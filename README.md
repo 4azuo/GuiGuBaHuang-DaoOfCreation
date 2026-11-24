@@ -9,7 +9,7 @@
 ## Install
 
 - **Steam Workshop** (automatic updates): subscribe to [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387)
-  and to [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.2.36 or newer).
+  and to [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.2.37 or newer).
 - **Manual**: the zip of the [latest GitHub release](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation/releases/latest):
   copy its `Mod_rLvJjS` folder into the `ModExportData` folder of the game (and ModLib's `Mod_flQrxq`).
 - ⚠ **Move ModLib to the TOP of your mod list**, then **restart the game**.
@@ -20,11 +20,11 @@
 | Folder | What |
 |---|---|
 | `3844723387/` | the mod (Workshop id): `ModProject/` (code, configs, images, Steam pictures), `debug/Mod_rLvJjS/` (build output), `scripts/`, `tests/` (scenarios) |
-| `GuiGuBaHuang-ModLib/` | submodule: ModLib source (built with the mod: ModLib.dll) and docs |
-| `scripts/` | build/deploy of all projects, release, unit tests, viewers; `scripts/game/` game runs, autotest, promo; `scripts/setup/` install |
+| `GuiGuBaHuang-ModLib/` | submodule: ModLib (its build `ModLib.dll` used here), docs, the shared scripts, viewers, Translate, test setup |
+| `scripts/` | `settings.json`, `setup/` (install); the scripts themselves are shared in `GuiGuBaHuang-ModLib/scripts/` (build, deploy, release, tests, game runs, autotest, promo) |
 | `tests/UnitTests/` | unit tests (no game) |
-| `test-viewer/`, `promo-viewer/` | results of the tests (every run, screenshots by step) and the Steam Workshop pictures |
-| `Translate/` | translation of the `*_localText.json` files into the locale folders |
+| `logs/test-viewer/`, `logs/promo-viewer/` | results of the tests (every run, screenshots by step) and the Steam Workshop pictures (generated, not in git) |
+| `GuiGuBaHuang-ModLib/Translate/` | translation of the `*_localText.json` files into the locale folders |
 | `marketing/` | Steam Workshop / Nexus descriptions |
 | `docs/` | documentation ([docs/README.md](docs/README.md)) |
 
@@ -36,12 +36,12 @@ Setup on a new machine: [INSTALLATION.md](INSTALLATION.md). Then:
 git clone --recurse-submodules https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation.git
 powershell -NoProfile -ExecutionPolicy Bypass -File .\3844723387\scripts\build-project.ps1        # build (Release)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\3844723387\scripts\rebuild-and-deploy.ps1   # build + copy to the Workshop folder
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-unittests.ps1                   # unit tests
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\game\run-autotest.ps1 -Deploy       # autotest in the game
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\game\run-promo.ps1 -Deploy          # Workshop pictures
+powershell -NoProfile -ExecutionPolicy Bypass -File .\GuiGuBaHuang-ModLib\scripts\run-unittests.ps1                   # unit tests
+powershell -NoProfile -ExecutionPolicy Bypass -File .\GuiGuBaHuang-ModLib\scripts\game\run-autotest.ps1 -Deploy       # autotest in the game
+powershell -NoProfile -ExecutionPolicy Bypass -File .\GuiGuBaHuang-ModLib\scripts\game\run-promo.ps1 -Deploy          # Workshop pictures
 ```
 
-Every script is also a VS Code task (`.vscode/tasks.json`). Start with [docs/00-Getting-Started.md](docs/00-Getting-Started.md).
+Every script is also a VS Code task (`.vscode/tasks.json`). Start with [GuiGuBaHuang-ModLib/docs/guide/00-Getting-Started.md](GuiGuBaHuang-ModLib/docs/guide/00-Getting-Started.md).
 
 ## License
 

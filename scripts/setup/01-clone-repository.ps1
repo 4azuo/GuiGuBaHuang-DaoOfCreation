@@ -90,5 +90,5 @@ if (-not $NoExplorer -and -not $Global:SetupAssumeYes) {
 
 Write-Host ''
 Write-Ok "Repository ready: $RepoPath"
-Write-Info 'Next: .\scripts\setup\02-configure-settings.ps1'
+Write-Info 'Next: .\GuiGuBaHuang-ModLib\scripts\setup\02-configure-settings.ps1'
 exit 0

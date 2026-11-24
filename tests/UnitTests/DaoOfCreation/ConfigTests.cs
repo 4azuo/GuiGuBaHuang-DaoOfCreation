@@ -1,6 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MOD_rLvJjS;
 using MOD_rLvJjS.AutoTest;
+using ModLib.AutoTest;
 using MOD_rLvJjS.Object;
 using ModLib.Attributes;
 using ModLib.Helper;

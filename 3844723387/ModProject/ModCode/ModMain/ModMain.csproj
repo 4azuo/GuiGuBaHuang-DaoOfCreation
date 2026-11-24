@@ -58,8 +58,6 @@
     <Compile Include="Helper\SummonCatalogHelper.cs" />
     <Compile Include="Enum\ForgeTriggerEnum.cs" />
     <Compile Include="Mod\AutoTestEvent.cs" />
-    <Compile Include="Mod\AutoTestEvent.KeepAlive.cs" />
-    <Compile Include="AutoTest\AutoTestContext.cs" />
     <Compile Include="AutoTest\AutoTestHelper.cs" />
     <Compile Include="AutoTest\AutoTestScenarios.cs" />
     <Compile Include="AutoTest\TownTestHelper.cs" />
@@ -267,7 +265,7 @@
     <Reference Include="netstandard" />
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\GuiGuBaHuang-ModLib\lib\Newtonsoft.Json.dll</HintPath>
+      <HintPath>..\..\..\..\GuiGuBaHuang-ModLib\3385996759\debug\Mod_flQrxq\ModCode\dll\Newtonsoft.Json.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Novell.Directory.Ldap">
@@ -703,11 +701,11 @@
     <None Include="app.config" />
   </ItemGroup>
   <ItemGroup>
-    <!-- ModLib.dll built from the source of the submodule (copied to bin\Release, then to debug\Mod_rLvJjS) -->
-    <ProjectReference Include="..\..\..\..\GuiGuBaHuang-ModLib\ModLib.csproj">
-      <Project>{981071a5-cc5c-4828-b4d0-0bba4aa24ebd}</Project>
-      <Name>ModLib</Name>
-    </ProjectReference>
+    <!-- ModLib.dll: the build committed in the submodule (ModLib is built and released by its own repository) -->
+    <Reference Include="ModLib">
+      <HintPath>..\..\..\..\GuiGuBaHuang-ModLib\3385996759\debug\Mod_flQrxq\ModCode\dll\ModLib.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

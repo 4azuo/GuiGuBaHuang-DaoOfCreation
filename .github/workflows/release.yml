@@ -1,19 +1,17 @@
-# Release of the mod for direct download: runs only on a release tag, made by the VS Code tasks
-# "Release: Tag DaoOfCreation / All" (scripts/create-release-tag.ps1, version read from the source code):
+# Release of Dao of Creation for direct download: runs only on a release tag, made by the VS Code task
+# "Release: Tag DaoOfCreation" (GuiGuBaHuang-ModLib/scripts/release/create-release-tag.ps1, version read from the source code):
 #   DaoOfCreation-<ver> -> DaoOfCreation-<ver>.zip
-#   Release-<ver> (All) -> one zip per project of scripts/settings.json
-# Each zip is the folder <ProjectId>/debug/<mod> (scripts/package-release.ps1). The CI cannot build (no game DLLs):
+# The zip is the folder 3844723387/debug/Mod_rLvJjS (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
 # the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
 # ModLib is not part of this release: players get it from the Steam Workshop (3385996759).
 # Then a GitHub Release, and a new file version on Nexus Mods when set up (VS Code task "Setup: Nexus Mods (CI)",
-# scripts/setup/setup-nexus.ps1).
+# GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1).
 name: Release
 
 on:
   push:
     tags:
       - "DaoOfCreation-*"
-      - "Release-*"
 
 permissions:
   contents: write
@@ -28,14 +26,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true   # SteamImg pictures and DLLs (Git LFS) are part of debug/<mod>
+          lfs: true          # SteamImg pictures and DLLs (Git LFS) are part of debug/<mod>
+          submodules: true   # shared scripts of GuiGuBaHuang-ModLib (release, build-project)
 
       - name: Zip debug/<mod>
         id: pkg
         shell: pwsh
         env:
           NEXUS_DAOOFCREATION_URL: ${{ vars.NEXUS_DAOOFCREATION_URL }}
-        run: ./scripts/package-release.ps1 -Tag "${{ github.ref_name }}" -PrepareResources -OutDir dist -GitHubOutput
+        run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -OutDir dist -GitHubOutput
 
       - name: GitHub Release
         env:

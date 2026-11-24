@@ -61,7 +61,7 @@
             "detail": "Rebuild every project in scripts/settings.json and copy all to Steam Workshop",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/rebuild-and-deploy-all.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/rebuild-and-deploy-all.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": "$msCompile",
             "group": { "kind": "build", "isDefault": true }
         },
@@ -70,7 +70,7 @@
             "detail": "Copy all projects to Steam Workshop folder",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/copy-both-to-steam.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/copy-both-to-steam.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": []
         },
         {
@@ -78,7 +78,7 @@
             "detail": "Copy all projects from Steam Workshop folder back to the repository",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/copy-both-from-steam.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/copy-both-from-steam.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": []
         },
         {
@@ -86,7 +86,7 @@
             "detail": "Compress debug/Mod_xxxxx of every project to .rar (WinRAR)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/compress-mods.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/compress-mods.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": []
         },
 
@@ -96,25 +96,16 @@
             "detail": "Tag DaoOfCreation-<DAO_OF_CREATION_VERSION> on HEAD and push it: the CI zips debug/Mod_rLvJjS and publishes the release",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/create-release-tag.ps1", "-Target", "DaoOfCreation"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/create-release-tag.ps1", "-RepoRoot", "${workspaceFolder}"],
             "presentation": { "focus": true },
             "problemMatcher": []
         },
-        {
-            "label": "Release: Tag All",
-            "detail": "Tag Release-<DAO_OF_CREATION_VERSION> on HEAD and push it: the CI zips every project of scripts/settings.json into one release",
-            "type": "process",
-            "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/create-release-tag.ps1", "-Target", "All"],
-            "presentation": { "focus": true },
-            "problemMatcher": []
-        },
-        {
+                {
             "label": "Release: Package Zips (local)",
-            "detail": "Zip debug/<mod> of every project into dist/ like the CI (no tag, nothing published)",
+            "detail": "Zip debug/Mod_rLvJjS into dist/ like the CI (no tag, nothing published)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/package-release.ps1", "-Target", "All"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/package-release.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": []
         },
 
@@ -195,7 +186,7 @@
             "detail": "Start the game through Steam and follow Player.log, MelonLoader and ModLib logs live (saved to logs/game-runs/)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/game/run-game.ps1", "-Duration", "${input:gameRunDuration}"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-Duration", "${input:gameRunDuration}"],
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "clear": true }
         },
@@ -204,7 +195,7 @@
             "detail": "Start the game, wait until MelonLoader finished loading code mods (max 10 min), then close it",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/game/run-game.ps1", "-UntilModLoaded", "-StopGame", "-Duration", "600"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-UntilModLoaded", "-StopGame", "-Duration", "600"],
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "clear": true }
         },
@@ -213,7 +204,7 @@
             "detail": "Game already running: follow only the new log lines",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/game/run-game.ps1", "-Attach"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-Attach"],
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "clear": true }
         },
@@ -222,18 +213,18 @@
             "detail": "Open a game / Workshop / build output / log folder in Explorer",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/open-folder.ps1", "${input:folder}"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/open-folder.ps1", "-RepoRoot", "${workspaceFolder}", "${input:folder}"],
             "problemMatcher": [],
             "presentation": { "reveal": "silent" }
         },
 
-        // ===== Tests (scripts/, scripts/game/) - results: test-viewer/index.html, newest 10 runs kept =====
+        // ===== Tests (scripts/, scripts/game/) - results: logs/test-viewer/index.html, newest 10 runs kept =====
         {
             "label": "Test: Unit Tests",
             "detail": "Build + run tests/UnitTests (no game), update the test viewer",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/run-unittests.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/run-unittests.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": "$msCompile",
             "group": "test",
             "presentation": { "panel": "dedicated", "clear": true }
@@ -243,7 +234,7 @@
             "detail": "Also run the KnownIssue tests reproducing the open bugs of docs/Known-Issues.md (they fail until fixed)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/run-unittests.ps1", "-IncludeKnownIssues"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/run-unittests.ps1", "-RepoRoot", "${workspaceFolder}", "-IncludeKnownIssues"],
             "problemMatcher": "$msCompile",
             "group": "test",
             "presentation": { "panel": "dedicated", "clear": true }
@@ -253,7 +244,7 @@
             "detail": "Deploy Dao of Creation, start the game, load the save, run all scenarios with screenshots (saves restored after)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/game/run-autotest.ps1", "-Deploy", "-Timeout", "2700", "-Save", "${input:autotestSave}"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1", "-Deploy", "-Timeout", "2700", "-Save", "${input:autotestSave}"],
             "problemMatcher": [],
             "group": "test",
             "presentation": { "panel": "dedicated", "clear": true }
@@ -263,16 +254,16 @@
             "detail": "Deploy, run only the scenarios with promo pictures (no check panels, 1600x900) and copy them to 3844723387/ModProject/SteamImg",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/game/run-promo.ps1", "-Deploy", "-Save", "${input:autotestSave}"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1", "-Deploy", "-Save", "${input:autotestSave}"],
             "problemMatcher": [],
             "presentation": { "panel": "dedicated", "clear": true }
         },
         {
             "label": "Test: Open Promo Viewer",
-            "detail": "SteamImg pictures with their captions, the takes of every promotion run (promo-viewer/index.html)",
+            "detail": "SteamImg pictures with their captions, the takes of every promotion run (logs/promo-viewer/index.html)",
             "type": "process",
             "command": "python",
-            "args": ["${workspaceFolder}/scripts/update-promo-viewer.py", "--open"],
+            "args": ["${workspaceFolder}/GuiGuBaHuang-ModLib/promo-viewer/update-data.py", "--open"],
             "problemMatcher": [],
             "presentation": { "reveal": "silent" }
         },
@@ -281,7 +272,7 @@
             "detail": "Run only the given scenario ids (no deploy)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/game/run-autotest.ps1", "-Save", "${input:autotestSave}", "-Scenario", "${input:autotestScenario}"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1", "-Save", "${input:autotestSave}", "-Scenario", "${input:autotestScenario}"],
             "problemMatcher": [],
             "group": "test",
             "presentation": { "panel": "dedicated", "clear": true }
@@ -291,26 +282,26 @@
             "detail": "Unit tests, then deploy + autotest in the game, then open the test viewer",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/run-all-tests.ps1", "-Deploy", "-Save", "${input:autotestSave}"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/run-all-tests.ps1", "-RepoRoot", "${workspaceFolder}", "-Deploy", "-Save", "${input:autotestSave}"],
             "problemMatcher": [],
             "group": { "kind": "test", "isDefault": true },
             "presentation": { "panel": "dedicated", "clear": true }
         },
         {
             "label": "Test: Open Test Viewer",
-            "detail": "Regenerate test-viewer/data/runs.js and open test-viewer/index.html in the default browser",
+            "detail": "Regenerate logs/test-viewer/data/runs.js and open logs/test-viewer/index.html in the default browser",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/update-test-viewer.ps1", "-Open"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/test-viewer/update-data.ps1", "-RepoRoot", "${workspaceFolder}", "-Open"],
             "problemMatcher": [],
             "presentation": { "reveal": "silent" }
         },
         {
             "label": "Test: Open Test Viewer (server)",
-            "detail": "Test viewer with saving (Pin / Unpin a run): local server http://localhost:8765/test-viewer/ - stop it with the terminal; run 'Test: Open Test Viewer' first for fresh data",
+            "detail": "Test viewer with saving (Pin / Unpin a run): local server http://localhost:8765/logs/test-viewer/ - stop it with the terminal; run 'Test: Open Test Viewer' first for fresh data",
             "type": "process",
             "command": "python",
-            "args": ["${workspaceFolder}/scripts/effect-viewer-server.py", "--open", "--page", "test-viewer"],
+            "args": ["${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/effect-viewer-server.py", "--open", "--page", "test-viewer"],
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "reveal": "always", "panel": "dedicated" }
@@ -320,7 +311,7 @@
             "detail": "Effect viewer with saving (your own assessment: user-* fields of GuiGuBaHuang-ModLib/docs/Effects/*/index.json): local server http://localhost:8765/GuiGuBaHuang-ModLib/effect-viewer/ - stop it with the terminal",
             "type": "process",
             "command": "python",
-            "args": ["${workspaceFolder}/scripts/effect-viewer-server.py", "--open"],
+            "args": ["${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/effect-viewer-server.py", "--open"],
             "isBackground": true,
             "problemMatcher": [],
             "presentation": { "reveal": "always", "panel": "dedicated" }
@@ -332,7 +323,7 @@
             "detail": "git pull + update submodules (fails if there are local changes)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/update-repo.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/update-repo.ps1", "-RepoRoot", "${workspaceFolder}"],
             "problemMatcher": []
         },
         {
@@ -340,7 +331,7 @@
             "detail": "Auto-stash local changes, git pull + update submodules, then restore stash",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/update-repo.ps1", "-Force"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/update-repo.ps1", "-RepoRoot", "${workspaceFolder}", "-Force"],
             "problemMatcher": []
         },
 
@@ -350,7 +341,7 @@
             "detail": "Detect repo/Steam/game paths and write them into all settings.json files (asks to confirm each value)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/setup/02-configure-settings.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/02-configure-settings.ps1", "-RepoPath", "${workspaceFolder}"],
             "problemMatcher": []
         },
         {
@@ -358,7 +349,7 @@
             "detail": "Check tools, submodules, settings paths, game + MelonLoader and .csproj references (read-only)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/setup/04-verify-environment.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/04-verify-environment.ps1", "-RepoPath", "${workspaceFolder}"],
             "problemMatcher": []
         },
         {
@@ -366,7 +357,7 @@
             "detail": "Set the GitHub secret NEXUSMODS_API_KEY and variables NEXUS_<MOD>_FILE_ID / _URL used by the release CI (needs gh)",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/setup/setup-nexus.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1", "-RepoPath", "${workspaceFolder}"],
             "presentation": { "focus": true },
             "problemMatcher": []
         },
@@ -383,7 +374,7 @@
             "detail": "Install missing tools (.NET 4.7.2 DevPack, .NET 9 SDK, Git, Python, GitHub CLI, Notepad++, 7-Zip) via Chocolatey. VS Code must run as Administrator",
             "type": "process",
             "command": "powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/setup/00-install-dependencies.ps1"],
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/00-install-dependencies.ps1"],
             "problemMatcher": []
         }
     ]

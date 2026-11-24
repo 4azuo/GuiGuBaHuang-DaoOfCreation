@@ -3,7 +3,7 @@
 Open issues of Dao of Creation. Fixed issues are removed from this file (their history is in git).
 
 Status: `Open` (to check) · `Confirmed` · `Fixed` · `Won't fix`. Severity: High = wrong behaviour players will see, Medium = feature partly broken, Low = robustness / cosmetic.
-`Test` = unit test reproducing the issue (`tests/UnitTests/KnownIssues.cs`, run with `scripts\run-unittests.ps1 -IncludeKnownIssues`); when an issue is fixed, move its test to the normal tests, remove it from the allow-lists in `KnownIssues` and remove the row here. Ids start at DOC-001.
+`Test` = unit test reproducing the issue (`tests/UnitTests/KnownIssues.cs`, run with `GuiGuBaHuang-ModLib\scripts\run-unittests.ps1 -IncludeKnownIssues`); when an issue is fixed, move its test to the normal tests, remove it from the allow-lists in `KnownIssues` and remove the row here. Ids start at DOC-001.
 
 | Id | Severity | Status | Where | Issue | Suggested fix | Test |
 |---|---|---|---|---|---|---|
