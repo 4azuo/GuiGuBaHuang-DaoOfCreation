@@ -1,0 +1,6 @@
+---
+paths:
+  - "**/3844723387/**/ModMain/Mod/*.cs"
+---
+
+Mod event handlers and features. Implements functionality by responding to game events.

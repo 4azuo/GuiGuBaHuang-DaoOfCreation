@@ -1,0 +1,6 @@
+---
+paths:
+  - "**/GuiGuBaHuang-ModLib/Enum/*.cs"
+---
+
+Enumerations for ModLib. Defines named constant sets representing discrete values used in the mod system.

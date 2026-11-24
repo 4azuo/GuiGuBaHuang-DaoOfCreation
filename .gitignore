@@ -1,0 +1,145 @@
+**/.vs/
+**/bin/
+**/obj/
+**/packages/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+# translation cache of Translate/ (shared: a text is never translated twice)
+!Translate/.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+*.rar
+
+# Game run / autotest / unit test logs (scripts/game, scripts/run-*.ps1)
+logs/
+logs/game-runs/
+
+
+# Autotest runs and status view (scripts/game/run-autotest.ps1)
+logs/autotest/
+logs/unittests/
+# Generated data of the test viewer (scripts/update-test-viewer.ps1)
+test-viewer/data/
+
+# Build output copied from <ProjectId>/ModProject/ by build-project.ps1 (ModCode/dll and ModExportData.cache stay tracked)
+*/debug/*/ModConf/
+*/debug/*/ModImg/
+*/debug/*/SteamImg/
+# Generated data of the promo viewer (scripts/update-promo-viewer.py)
+promo-viewer/data/

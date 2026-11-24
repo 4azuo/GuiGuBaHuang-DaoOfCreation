@@ -1,0 +1,18 @@
+﻿[
+  {
+    "id": -1200000000,
+    "key": "doc_ui_modlib_too_old",
+    "en": "Dao of Creation {0} is not supported in ModLib {1}!\nPlease install ModLib {2} or above.",
+    "ch": "Dao of Creation {0} 不支持 ModLib {1}！\n请安装 ModLib {2} 或更高版本。",
+    "tc": "Dao of Creation {0} 不支援 ModLib {1}！\n請安裝 ModLib {2} 或更高版本。",
+    "kr": "Dao of Creation {0}은(는) ModLib {1}을(를) 지원하지 않는다!\nModLib {2} 이상을 설치하라."
+  },
+  {
+    "id": -1200000001,
+    "key": "doc_ui_warning",
+    "en": "Warning",
+    "ch": "警告",
+    "tc": "警告",
+    "kr": "경고"
+  }
+]

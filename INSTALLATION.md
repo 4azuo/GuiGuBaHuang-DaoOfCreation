@@ -1,0 +1,54 @@
+# Installation (development machine)
+
+## Automatic
+
+```powershell
+# a new machine (as Administrator: installs the tools with Chocolatey, clones the repository with its submodules)
+powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1          # scripts/setup/install.ps1 downloaded alone
+# inside an existing clone: no admin, only the settings and the checks
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup\install.ps1 -SkipDependencies -Yes
+```
+
+Steps (each one can be run alone from `scripts/setup/`):
+
+| Step | Script | What |
+|---|---|---|
+| 1 | `00-install-dependencies.ps1` | .NET Framework 4.7.2 Developer Pack, .NET 9 SDK, Git (+ Git LFS), Python, GitHub CLI, 7-Zip (Administrator) |
+| 2 | `01-clone-repository.ps1` | clone + submodule `GuiGuBaHuang-ModLib`, Git LFS DLLs |
+| 3 | `02-configure-settings.ps1` | repository / Steam Workshop paths into `scripts/settings.json` and `3844723387/scripts/settings.json` |
+| 4 | `04-verify-environment.ps1` | checks tools, submodules, settings, game + MelonLoader, `.csproj` references (read-only) |
+
+## Manual
+
+1. Tools: Visual Studio 2019+ or the .NET SDK, .NET Framework 4.7.2 Developer Pack, Git with **Git LFS** (`git lfs install`),
+   Python 3 (auto-build watcher, Translate, viewers).
+2. The game with **MelonLoader** started once (it generates `<game>\MelonLoader\Managed`, the game DLLs of the build).
+3. Clone with the submodules:
+   ```powershell
+   git clone --recurse-submodules https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation.git
+   ```
+4. Edit `repositoryPath` / `steamWorkshopPath` in `scripts/settings.json` and `3844723387/scripts/settings.json`.
+5. Build: `powershell -NoProfile -ExecutionPolicy Bypass -File .\3844723387\scripts\build-project.ps1`.
+
+## Submodules
+
+| Submodule / folder | Used for |
+|---|---|
+| `GuiGuBaHuang-ModLib` | ModLib source: `ModLib.csproj` is built with the mod (ProjectReference) -> `ModLib.dll`; `lib/Newtonsoft.Json.dll`; docs (`docs/`, `docs/ModConf/` list of the config samples) |
+| `3844723387/CodeArtifacts` | third-party DLLs of ModLib (Git LFS), copied into `debug/Mod_rLvJjS` by the build |
+| ModLib from the Steam Workshop (`3385996759`) | needed in the game; its `SampleConfs` (config templates) and texts are read by the unit tests |
+
+- Empty submodule folder: `git submodule update --init GuiGuBaHuang-ModLib`
+- DLLs of 130 bytes (Git LFS pointers): `git lfs install`, then `git lfs pull`
+- A newer ModLib: `git -C GuiGuBaHuang-ModLib pull origin main`, rebuild, test, then commit the new submodule commit here
+  (and raise `MODLIB_REQUIRED_VERSION` in `Const/ModConst.cs` when the mod needs it). Keep the submodule on the ModLib
+  version published on the Workshop: the game loads the `ModLib.dll` of the ModLib mod.
+
+## Game installed in another folder
+
+The `.csproj` files reference the game DLLs at `C:\Program Files (x86)\Steam\steamapps\common\鬼谷八荒\MelonLoader\...`.
+Another folder: replace that path in `3844723387/ModProject/ModCode/ModMain/ModMain.csproj` (the unit tests take
+`-p:GameFolder=<path>`: `scripts\run-unittests.ps1 -GameFolder <path>`).
+
+Many "missing type/member" build errors after a game update: the game DLLs of `MelonLoader\Managed` are stale - start the
+game once (`scripts\game\run-game.ps1 -UntilModLoaded -StopGame -Duration 900`).

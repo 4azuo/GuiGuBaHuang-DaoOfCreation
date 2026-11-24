@@ -1,0 +1,185 @@
+{
+  "$comment": "Test scenarios of Dao of Creation (3844723387) ModMain/Mod. kind: auto = run by AutoTestEvent (TT title, TP pre-test, TG game, TB code-started battles, TX time-changing, TZ ends the character), watch = run automatically while the tester plays a battle (-WatchBattles), manual = steps for a human tester. Auto/watch ids must match AutoTest/Scenarios/<Group>/<Id>_<Feature>.cs. promo: pictures taken by scripts/game/run-promo.ps1 for the Steam Workshop (ModProject/SteamImg/promo-<promoVersion>). exclusive: changes the global settings of the mods (run-autotest-parallel.ps1 runs it alone, after the others). Docs: docs/DaoOfCreation/03-Test-Scenarios.md",
+  "scenarios": [
+    {
+      "id": "TT-01",
+      "kind": "auto",
+      "feature": "UITitleScreenEvent",
+      "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
+      "description": "Smoke test of the mod installation. On the title screen Dao of Creation adds its version button (one row below the Taoist one when Taoist is loaded too). If it is missing the mod did not load; if ModLib is older than the version the mod needs, a warning would appear.",
+      "preconditions": "Game started with ModLib and Dao of Creation enabled",
+      "steps": [
+        "Open the title screen",
+        "Close the popups of the title screen"
+      ],
+      "expected": [
+        "Button 'Dao of Creation <version>' exists",
+        "No 'not supported in ModLib' warning (ModLib >= MODLIB_REQUIRED_VERSION)"
+      ],
+      "promoVersion": "0.0.1",
+      "promo": [
+        {
+          "step": "login",
+          "nth": 1,
+          "name": "title-screen",
+          "caption": "Dao of Creation on the title screen"
+        }
+      ]
+    },
+    {
+      "id": "TP-01",
+      "kind": "auto",
+      "feature": "Pre-test (new character)",
+      "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
+      "description": "Pre-test: creates a new character for the run in a free save slot (never over an existing save), difficulty Common (TP01_NewCharacter.DIFFICULTY_NAME) and Sparse NPCs (faster world creation). Every other scenario then runs on it, from the same starting state on every run; the created save is removed by the restore after the run. Skipped with -Save / -ExistingSave / -ManualLoad (existing save).",
+      "preconditions": "Title screen, a free save slot",
+      "steps": [
+        "Open the save list, find a free slot",
+        "Difficulty Common, amount of NPCs Sparse; character creation: 3 destinies, OK",
+        "Wait for the world (intro dramas / first battle are dismissed)"
+      ],
+      "expected": [
+        "New save loaded on the map",
+        "Grade 1, difficulty Common",
+        "Save index of ModLib: save folder -> player id"
+      ]
+    },
+    {
+      "id": "TG-01",
+      "kind": "auto",
+      "feature": "ModMain",
+      "title": "Dao of Creation settings and events are loaded in the save",
+      "description": "First check after the save is loaded: Dao of Creation read its settings file (mod_configs.json) and created its feature objects (events). If this fails, the other TG scenarios are meaningless.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Load the save"
+      ],
+      "expected": [
+        "mod_configs.json deserialized",
+        "ModMain (rLvJjS) and DOC_AutoTestEvent loaded",
+        "DOC_UITitleScreenEvent unloaded in the save (WorkOn Global: removed by ModLib when the save is entered)"
+      ]
+    },
+    {
+      "id": "TG-02",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
+      "description": "Dao Insight (Ngo Phap) opens from the martial art tab of the player window. Page 1 lists the comprehended effects, filtered by the kind of martial art they suit (attack, spell, step, ultimate, heart art = passive), down to the bottom of the window, and plays the selected one on an arena background, described with icons of the game; page 2 has one row per number (label, slider, value) - the numbers of the pattern for an attack, size and duration for a step or a passive; page 3 plays the whole cast from the player's figure to a target figure with hit numbers and shows its hit power, quality chances and cost. Create pays Dao Essence and puts a martial art book of the player's realm in the bag, with the name given and a quality drawn from insight/luck. Screen-wide effects and effects not comprehended are refused; without Dao Essence Create is disabled.",
+      "preconditions": "Test save loaded (world map), a new character",
+      "steps": [
+        "Open the player window, martial art tab",
+        "Click 'Dao Insight' (right of Unlearn)",
+        "Page 1: comprehended effects, arena preview; each kind filter; basis needed",
+        "Page 2: each pattern of an attack; a passive; power options (MP 10%, cooldown x2)",
+        "5 projectiles as a spell, page 3: icon, name, description",
+        "Create",
+        "Dao Essence 0: Create disabled",
+        "Close"
+      ],
+      "expected": [
+        "'Dao Insight' and 'Arts Fusion (0/100)' right of 'Unlearn'",
+        "List of 14+ rows; the comprehended effects; arena background; description with icons; effect drawn outside the battle",
+        "Each kind filter lists only effects that suit it; screen-wide / not comprehended effects / not enough basis refused",
+        "Page 2 shows the numbers of the pattern only; a passive only size and duration; power options raise the power",
+        "Page 3: the 5 projectiles hit the target figure, hit numbers rise; skill icons of the game, one chosen",
+        "The book is in the bag with its name, description, kind, realm, quality, chosen base, power options; Dao Essence paid",
+        "No Dao Essence: Create disabled with the reason"
+      ],
+      "promoVersion": "0.0.1",
+      "promo": [
+        {
+          "step": "damage-shown",
+          "nth": 1,
+          "name": "dao-insight",
+          "caption": "Dao Insight: shape a visual effect into your own martial art, see its damage before writing the book"
+        }
+      ]
+    },
+    {
+      "id": "TG-03",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Dao Insight: learnt and taught martial arts keep their book",
+      "description": "The Harmony patches of Dao Insight are applied (shot of an attack, effects of a battle, name of a martial art, learning, teaching). A forged book keeps its book (stages, name) when the player learns it and when the player teaches it to an NPC.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make an attack book",
+        "The player learns it",
+        "The player teaches it to an NPC"
+      ],
+      "expected": [
+        "The 6 methods are patched",
+        "The learnt martial art has its book",
+        "The NPC knows the taught martial art with the same effect",
+        "A martial art that is not forged is never registered"
+      ]
+    },
+    {
+      "id": "TB-03",
+      "kind": "auto",
+      "feature": "ForgeBattle",
+      "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
+      "description": "The player learns and equips a forged spell (3 projectiles), a forged step and a forged passive (heart art), duels an NPC: the passive shows its effect when the battle starts; the attack of the game and the forged spell are measured (game damage statistics); the spell replaces the shot of the game by its stages and damages the NPC in the range of the game's attack; the step plays its effect; comprehension points are given; effects shown by martial arts in the battle are comprehended (chance raised for the test). The battle is then won and the former martial arts are equipped again.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make, learn and equip a spell (3 projectiles), a step and a passive",
+        "Duel the weakest NPC (kept alive)",
+        "Use the attack of the game, then the forged spell, then the step",
+        "Win, back to the map, restore"
+      ],
+      "expected": [
+        "Price of the power options paid (MP, HP); desperation refused above half HP; not enough MP refused",
+        "The passive shows its effect at the start of the battle",
+        "The forged spell replaces the shot of the game and damages the NPC",
+        "NPC forged attacks held by their cooldown (no cast every frame)",
+        "Its damage is in the range of the game's attack (x the spell multiplier)",
+        "The step plays its effect; comprehension points",
+        "Effects of the battle comprehended; no cast left after the battle"
+      ]
+    },
+    {
+      "id": "TG-04",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Dao Insight rules: Dao Essence, quality, comprehension chance, NPC martial arts",
+      "description": "Dao Essence comes back a little every year (more with insight) and never above its most. The quality of a book is drawn around a mean set by insight, luck and realm. The chance to comprehend an effect seen in a battle depends on the martial art that showed it: lower above the player's realm and for a high quality, none without a martial art. NPCs (who know every effect) sometimes create a martial art, learn and equip it.",
+      "preconditions": "Test save loaded (world map), NPCs alive",
+      "steps": [
+        "Yearly Dao Essence from 2 and from the most",
+        "Quality odds and 400 rolls",
+        "Comprehension chances by realm and quality",
+        "3 NPCs create a martial art; a normal year"
+      ],
+      "expected": [
+        "Dao Essence +yearly, capped",
+        "Odds add up to 100%, rolls around the mean, better with insight",
+        "Small chance, lower for a higher realm / quality, none without a cast",
+        "The NPCs learnt and may equip their martial art (their realm); few NPCs a year"
+      ]
+    },
+    {
+      "id": "TG-05",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Arts Fusion: locked, story, fuse two martial arts with their stages",
+      "description": "Arts Fusion (Hop Phap) is locked until the player has enough comprehension points (uses of forged martial arts in battle) and realm; then a story opens it. A book disappears when it is learnt: only learnt forged martial arts trained to the highest level can be fused, two of the same kind. The window lists them with their game icon, training level and icons; the fused cast plays first; the result has the stages of both, the best realm and quality (+1 by chance), is learnt at once; the sources are forgotten and Dao Essence is paid.",
+      "preconditions": "Test save loaded (world map); the test lowers the realm needed",
+      "steps": [
+        "Open Arts Fusion while locked",
+        "Comprehension points and realm enough: the story",
+        "Make two attack books and learn them",
+        "Fuse before training: refused; train both to their highest level (quality + realm + 1)",
+        "Step 1: the first art; step 2: the second of its kind; step 3",
+        "Fuse"
+      ],
+      "expected": [
+        "Locked: the requirements are shown",
+        "The story option opens Arts Fusion",
+        "Not trained: refused with the reason",
+        "Only learnt martial arts listed, with game icons; the preview plays the 2 stages on the arena",
+        "The fused martial art has both stages, the best quality, is learnt; sources forgotten; Dao Essence paid"
+      ]
+    }
+  ]
+}

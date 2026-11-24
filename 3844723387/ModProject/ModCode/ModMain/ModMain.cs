@@ -1,0 +1,49 @@
+using MOD_rLvJjS.Const;
+using MOD_rLvJjS.Object;
+using ModLib.Attributes;
+using ModLib.Helper;
+using ModLib.Mod;
+using Newtonsoft.Json;
+
+namespace MOD_rLvJjS
+{
+    /// <summary>
+    /// Dao of Creation entry class (ModChild, CacheId rLvJjS). Event order comes from _EventOrderIndex.json.
+    /// </summary>
+    [ModOrder("_EventOrderIndex.json")]
+    [Cache("rLvJjS", CacheType = CacheAttribute.CType.Global, OrderIndex = 0)]
+    public class ModMain : ModChild
+    {
+        /// <summary>Settings of ModConf/mod_configs.json.</summary>
+        public ModStts ModSettings { get; private set; }
+
+        /// <summary>The loaded entry object (null before OnLoadClass).</summary>
+        public static ModMain ModObj { get; private set; }
+
+        /// <summary>Harmony patches of Dao of Creation (SkillForgePatches...), made once.</summary>
+        public static HarmonyLib.Harmony Harmony { get; private set; }
+
+        /// <summary>World lists (units, towns, schools): the store of the mod when set, else the one of ModLib.</summary>
+        public static ModLib.Object.ParameterStore Store => ModObj?.ParameterStore ?? ModLib.Mod.ModMaster.ModObj?.ParameterStore;
+
+        /// <summary>
+        /// Loads mod_configs.json into ModSettings.
+        /// </summary>
+        public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
+        {
+            base.OnLoadClass(isNew, modId, attr);
+            ModObj = this;
+            ModSettings = JsonConvert.DeserializeObject<ModStts>(ConfHelper.ReadConfData(modId, "mod_configs.json")) ?? new ModStts();
+            DebugHelper.WriteLine($"DaoOfCreation-Version: {ModConst.DAO_OF_CREATION_VERSION}");
+            //version of the error reports of the mod
+            CrashReportHelper.SetModVersion(modId, ModConst.DAO_OF_CREATION_VERSION);
+            //patches of the mod (ModLib patches only its own assembly)
+            if (Harmony == null)
+            {
+                Harmony = new HarmonyLib.Harmony("DaoOfCreation." + modId);
+                Harmony.PatchAll(typeof(ModMain).Assembly);
+                DebugHelper.WriteLine($"DaoOfCreation-Patches: {string.Join(", ", Harmony.GetPatchedMethods())}");
+            }
+        }
+    }
+}

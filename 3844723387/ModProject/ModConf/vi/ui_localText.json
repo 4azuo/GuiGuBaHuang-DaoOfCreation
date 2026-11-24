@@ -1,0 +1,12 @@
+﻿[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} không hỗ trợ ModLib {1}!\nHãy cài ModLib {2} trở lên."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Cảnh báo"
+	}
+]

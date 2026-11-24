@@ -1,0 +1,296 @@
+using MOD_rLvJjS.Enum;
+using MOD_rLvJjS.Helper;
+using MOD_rLvJjS.Mod;
+using MOD_rLvJjS.Object;
+using ModLib.Helper;
+using System.Collections.Generic;
+using System.Linq;
+using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static MOD_rLvJjS.AutoTest.TownTestHelper;
+
+namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
+{
+    /// <summary>
+    /// TG-02 (SkillForgeEvent): the Dao Insight window opened from the martial art tab of the player window - page 1
+    /// (comprehended effects filtered by the kind of martial art they suit, list down to the bottom, preview on the arena),
+    /// page 2 (one row per number of the pattern; size and duration only for a passive), page 3 (the cast from the
+    /// player's figure to a target figure with hit numbers, hit power), "Create" (Dao Essence paid, name, realm,
+    /// quality), refusals (no Dao Essence, effect not comprehended, screen-wide effect).
+    /// </summary>
+    public class TG02_SkillForge : IScenarioDefinition
+    {
+        /// <summary>Scenario id (see 3844723387/tests/scenarios.json).</summary>
+        public string Id => "TG-02";
+
+        /// <summary>Lit pixels (1 of 16 read) needed to say the preview draws something.</summary>
+        public const int MIN_LIT_PIXELS = 30;
+
+        private static int _watchMax;
+        private static void ResetWatch() => _watchMax = 0;
+        /// <summary>Lit pixels of the effects now (no background); the most seen is kept.</summary>
+        private static int Watch()
+        {
+            var lit = SkillForgeEvent.Preview?.CountLitPixels() ?? 0;
+            if (lit > _watchMax) _watchMax = lit;
+            return lit;
+        }
+
+        /// <summary>Numbers page 2 shows for each pattern of an attack.</summary>
+        private static readonly string[][] EXPECTED_PARAMS =
+        {
+            new[] { "DelayMs", "Scale", "LifeMs", "Count", "SpreadDeg", "Speed", "Range" },
+            new[] { "DelayMs", "Scale", "LifeMs", "Radius", "Hits", "IntervalMs" },
+            new[] { "DelayMs", "Scale", "LifeMs", "Count", "Radius", "IntervalMs" },
+            new[] { "DelayMs", "Scale", "LifeMs", "Radius", "Hits", "IntervalMs" },
+        };
+
+        /// <summary>Builds the scenario and its steps.</summary>
+        public Scenario Create()
+        {
+            float essenceBefore = 0;
+            var chosenBase = 0;
+            int numbers = 0;
+            var sc = new Scenario { Id = "TG-02", Feature = "SkillForgeEvent", Title = "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals" }
+                .Step("player window", c =>
+                {
+                    CloseAll(UIType.TextInfo, UIType.TextInfoLong);
+                    c.Assert(SkillForgeEvent.Instance != null, "SkillForgeEvent loaded in the save");
+                    SkillForgeEvent.Instance.GiveStarterEffects();
+                    c.Info($"catalog {EffectCatalogHelper.All.Count} effects, forgeable {EffectCatalogHelper.All.Count(EffectCatalogHelper.IsForgeable)}; comprehended {SkillForgeEvent.Instance.Unlocked.Count}");
+                    foreach (var t in ForgeFormula.TYPES)
+                        c.Info($"suit {SkillForgeEvent.TypeName(t)}: {EffectCatalogHelper.All.Count(x => EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x).Contains(t))} effects");
+                    c.AssertEqual(ForgeFormula.Cfg.StarterEffects, SkillForgeEvent.Instance.Unlocked.Count, "starter effects of the save");
+                    // a few more comprehended effects so that every kind has some (a passive among them)
+                    foreach (var t in ForgeFormula.TYPES)
+                    {
+                        var e = EffectCatalogHelper.All.FirstOrDefault(x => x.Kind == "Skill" && EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x)[0] == t);
+                        if (e != null) SkillForgeEvent.Instance.Unlock(e.Path);
+                    }
+                    g.ui.OpenUISafe<UIPlayerInfo>(UIType.PlayerInfo);
+                }, 1000)
+                .Step("martial art tab", c =>
+                {
+                    var info = g.ui.GetUI<UIPlayerInfo>(UIType.PlayerInfo);
+                    if (!c.Assert(info != null, "player window open")) return;
+                    info.tglSkill.isOn = true;
+                }, 1000)
+                .Step("tab buttons", c =>
+                {
+                    var b = SkillForgeEvent.InsightButton;
+                    var f = SkillForgeEvent.FusionButton;
+                    c.Assert(b?.Item != null && b.Item.gameObject.activeInHierarchy, $"'{GameTool.LS("doc_skillforge_button")}' in the martial art tab");
+                    c.Assert(f?.Item != null && f.Item.gameObject.activeInHierarchy, $"'{f?.ButtonLabel?.text}' in the martial art tab");
+                    c.Assert((f?.ButtonLabel?.text ?? "").Contains($"/{ForgeFormula.Cfg.FusionInsightNeeded}"), "Arts Fusion shows its comprehension progress while locked");
+                    var unlearn = g.ui.GetUI<UIPlayerInfo>(UIType.PlayerInfo)?.uiSkill?.btnMartialUnequip;
+                    if (unlearn != null && b?.Item != null)
+                        c.Assert(b.Item.transform.position.x > unlearn.transform.position.x && f.Item.transform.position.x > b.Item.transform.position.x,
+                            "the buttons are right of 'Unlearn' (not under the menu of the window)");
+                    b?.Item.onClick.Invoke();
+                }, 1000)
+                .Wait("window opened by the button", c => SkillForgeEvent.Window != null && SkillForgeEvent.Window.UI.IsExists() && SkillForgeEvent.Preview != null, 10000, 500)
+                .Step("page 1 list", c =>
+                {
+                    c.Info($"list rows {SkillForgeEvent.PageSize}, results {SkillForgeEvent.Results.Count}");
+                    c.Assert(SkillForgeEvent.PageSize >= 14, $"the list goes down to the bottom of the window ({SkillForgeEvent.PageSize} rows)");
+                    c.AssertEqual(SkillForgeEvent.Instance.Unlocked.Count, SkillForgeEvent.Results.Count, "the comprehended effects");
+                    c.Assert(SkillForgeEvent.Selected != null, $"first effect selected: {SkillForgeEvent.Selected?.Name}");
+                    c.Assert(SkillForgeEvent.Preview.HasBackground, "arena background behind the effects");
+                    c.Assert((SkillForgeEvent.InfoText ?? "").Contains("<sprite"), "the description has icons of the game");
+                    ResetWatch();
+                }, 300)
+                .Wait("preview drawn", c => Watch() >= MIN_LIT_PIXELS, 8000, 100, 0)
+                .Step("preview check", c => c.Assert(_watchMax >= MIN_LIT_PIXELS, $"the effect is drawn outside the battle ({_watchMax} lit pixels)"), 0)
+                .Step("kind filter", c =>
+                {
+                    for (var i = 1; i <= ForgeFormula.TYPES.Length; i++)
+                    {
+                        var t = ForgeFormula.TYPES[i - 1];
+                        SkillForgeEvent.SearchFor(i, "");
+                        c.Info($"{SkillForgeEvent.TypeName(t)}: {SkillForgeEvent.Results.Count} comprehended effects");
+                        c.Assert(SkillForgeEvent.Results.All(x => ForgeFormula.SuitableTypes(x).Contains(t)), $"filter {SkillForgeEvent.TypeName(t)}: only effects that suit it");
+                    }
+                    var w = Player;
+                    var big = EffectCatalogHelper.All.FirstOrDefault(x => x.Kind == "Skill" && !EffectCatalogHelper.IsForgeable(x));
+                    var locked = EffectCatalogHelper.All.FirstOrDefault(x => EffectCatalogHelper.IsForgeable(x) && !SkillForgeEvent.Instance.IsUnlocked(x.Path));
+                    c.Assert(SkillForgeEvent.Instance.CannotForge(w, ForgeFormula.SKILL_LEFT, new[] { ForgeFormula.DefaultStage(big, ForgePatternEnum.Strike) }, true) == GameTool.LS("doc_skillforge_err_too_big"), $"screen-wide effect refused ({big?.Name})");
+                    c.Assert(SkillForgeEvent.Instance.CannotForge(w, ForgeFormula.SKILL_LEFT, new[] { ForgeFormula.DefaultStage(locked, ForgePatternEnum.Strike) }, true) == GameTool.LS("doc_skillforge_err_locked"), $"effect not comprehended refused ({locked?.Name})");
+                    c.Assert(!SkillForgeEvent.Instance.Unlock(big?.Path), "a screen-wide effect is never comprehended");
+                    // the basis of the element: a large fire / thunder... effect needs more than a new character has
+                    var hard = EffectCatalogHelper.All.FirstOrDefault(x => EffectCatalogHelper.IsForgeable(x) && ForgeFormula.Requirement(x, ForgeFormula.ULTIMATE) is var r && r != null
+                        && SkillForgeEvent.Basis(w, r.Value.Key) < r.Value.Value);
+                    if (hard != null)
+                    {
+                        SkillForgeEvent.Instance.Unlock(hard.Path);
+                        var req = ForgeFormula.Requirement(hard, ForgeFormula.ULTIMATE).Value;
+                        var error = SkillForgeEvent.Instance.CannotForge(w, ForgeFormula.ULTIMATE, new[] { ForgeFormula.DefaultStage(hard, ForgePatternEnum.Strike) }, true);
+                        c.Info($"{hard.Name} as an ultimate needs {req.Key} {req.Value}, the player has {SkillForgeEvent.Basis(w, req.Key)}: {error}");
+                        c.Assert(error == ModTextHelper.LSF("doc_skillforge_err_basis", SkillForgeEvent.BasisName(req.Key), req.Value, SkillForgeEvent.Basis(w, req.Key)), "not enough basis: refused with the basis needed");
+                    }
+                    // an effect for attacks and spells
+                    SkillForgeEvent.SearchFor(0, "");
+                    var both = SkillForgeEvent.Results.FindIndex(x => ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_LEFT) && ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_RIGHT));
+                    SkillForgeEvent.ClickRow(both >= 0 && both < SkillForgeEvent.PageSize ? both : 0);
+                    c.Info($"selected {SkillForgeEvent.Selected?.Name}: suits {string.Join(", ", ForgeFormula.SuitableTypes(SkillForgeEvent.Selected).Select(SkillForgeEvent.TypeName))}, patterns {string.Join(", ", ForgeFormula.AllowedPatterns(SkillForgeEvent.Selected))}");
+                }, 500)
+                .Step("page 2", c =>
+                {
+                    SkillForgeEvent.ShowTab(2);
+                    c.Assert(SkillForgeEvent.Preview.HasFigures, "the player's figure and a target figure on the arena");
+                }, 800);
+            var patterns = new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Strike, ForgePatternEnum.Rain, ForgePatternEnum.Area };
+            for (var i = 0; i < patterns.Length; i++)
+            {
+                var k = i;
+                sc = sc.Step($"pattern {patterns[k]}", c =>
+                {
+                    SkillForgeEvent.SetDraft(ForgeFormula.SKILL_LEFT, patterns[k]);
+                    c.AssertEqual(patterns[k], SkillForgeEvent.Draft?.Pattern, "pattern set");
+                    var shown = SkillForgeEvent.ShownParams;
+                    c.Info($"{patterns[k]}: {string.Join(", ", shown)}");
+                    c.Assert(shown.SequenceEqual(EXPECTED_PARAMS[k]), $"numbers of {patterns[k]} only ({string.Join(", ", EXPECTED_PARAMS[k])})");
+                }, 1500);
+            }
+            return sc
+                .Step("passive", c =>
+                {
+                    // a passive: its effect suits a passive
+                    SkillForgeEvent.ShowTab(1);
+                    SkillForgeEvent.SearchFor(1 + System.Array.IndexOf(ForgeFormula.TYPES, ForgeFormula.ABILITY), "");
+                    SkillForgeEvent.ClickRow(0);
+                    SkillForgeEvent.ShowTab(2);
+                    SkillForgeEvent.SetDraft(ForgeFormula.ABILITY, ForgePatternEnum.Area);
+                    c.AssertEqual(ForgeFormula.ABILITY, SkillForgeEvent.DraftType, "kind: heart art (filter of page 1)");
+                    c.Assert(SkillForgeEvent.TriggerShown, "a heart art has its trigger");
+                    c.Assert(!SkillForgeEvent.BoostsShown, "no power options for a heart art");
+                    SkillForgeEvent.SetTrigger(System.Array.IndexOf(System.Enum.GetValues(typeof(ForgeTriggerEnum)), ForgeTriggerEnum.Periodic));
+                    c.AssertEqual(ForgeTriggerEnum.Periodic, SkillForgeEvent.DraftTrigger, "trigger: periodic");
+                    c.Assert(SkillForgeEvent.DraftTriggerValue > 0, $"periodic every {SkillForgeEvent.DraftTriggerValue} s");
+                    c.Info($"heart art {SkillForgeEvent.Selected?.Name}: patterns {string.Join(", ", SkillForgeEvent.DraftPatterns)}; {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                    c.Assert(SkillForgeEvent.DraftPatterns.Contains(ForgePatternEnum.Stance) && SkillForgeEvent.DraftPatterns.Contains(ForgePatternEnum.Summon), "a heart art can also take a stance or summon");
+                }, 1500)
+                .Step("summon and stance", c =>
+                {
+                    // a spell: summon (monster, number, duration) and stance (heal, attack, defense)
+                    SkillForgeEvent.ShowTab(1);
+                    SkillForgeEvent.SearchFor(1 + System.Array.IndexOf(ForgeFormula.TYPES, ForgeFormula.SKILL_RIGHT), "");
+                    SkillForgeEvent.ClickRow(0);
+                    SkillForgeEvent.ShowTab(2);
+                    SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Summon);
+                    c.AssertEqual(ForgePatternEnum.Summon, SkillForgeEvent.Draft?.Pattern, "pattern summon");
+                    c.Assert(SkillForgeEvent.SummonShown, "the monster to call is chosen");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Count" }), $"numbers of a summon ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(!SkillForgeEvent.BoostsShown, "no power options for a summon");
+                    SkillForgeEvent.SetSummon(3);
+                    SkillForgeEvent.SetParam("Count", 9);
+                    c.AssertEqual(SkillForgeEvent.MAX_SUMMONS, SkillForgeEvent.Draft.Count, "at most 3 monsters");
+                    c.Info($"summon {SummonCatalogHelper.NameOf(SkillForgeEvent.Draft.SummonId)}: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                    SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Stance);
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Info($"stance: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                }, 1500)
+                .Step("projectiles", c =>
+                {
+                    SkillForgeEvent.ShowTab(1);
+                    SkillForgeEvent.SearchFor(0, "");
+                    var both = SkillForgeEvent.Results.FindIndex(x => ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_RIGHT)
+                        && (!(ForgeFormula.Requirement(x, ForgeFormula.SKILL_RIGHT) is KeyValuePair<string, int> r) || SkillForgeEvent.Basis(Player, r.Key) >= r.Value));
+                    if (both < 0)
+                    {
+                        // a spell effect whose basis the player has
+                        var e = EffectCatalogHelper.All.First(x => x.Kind == "Skill" && EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_RIGHT)
+                            && (!(ForgeFormula.Requirement(x, ForgeFormula.SKILL_RIGHT) is KeyValuePair<string, int> r2) || SkillForgeEvent.Basis(Player, r2.Key) >= r2.Value));
+                        SkillForgeEvent.Instance.Unlock(e.Path);
+                        SkillForgeEvent.SearchFor(0, e.Name);
+                        both = 0;
+                    }
+                    SkillForgeEvent.ClickRow(both < SkillForgeEvent.PageSize ? both : 0);
+                    c.Info($"spell effect {SkillForgeEvent.Selected?.Name}: {SkillForgeEvent.InfoText?.Replace("\n", " | ")}");
+                    SkillForgeEvent.ShowTab(2);
+                    SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Projectile);
+                    SkillForgeEvent.SetParam("Count", 5);
+                    SkillForgeEvent.SetParam("SpreadDeg", 30);
+                    SkillForgeEvent.SetParam("Range", 12);
+                    c.AssertEqual(5, SkillForgeEvent.Draft.Count, "5 projectiles");
+                    c.AssertEqual(ForgeFormula.SKILL_RIGHT, SkillForgeEvent.DraftType, "kind: spell");
+                    // power options
+                    c.Assert(SkillForgeEvent.BoostsShown, "power options shown for an attack");
+                    var before = ForgeFormula.BoostMul(SkillForgeEvent.DraftBoosts);
+                    SkillForgeEvent.SetBoost("MpPercent", 10);
+                    SkillForgeEvent.SetBoost("CooldownMul", 2);
+                    var after = ForgeFormula.BoostMul(SkillForgeEvent.DraftBoosts);
+                    c.Info($"power x{before:0.00} -> x{after:0.00}; {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                    c.Assert(after > before, "MP spent and a longer cooldown raise the power");
+                }, 1500)
+                .Step("page 3", c =>
+                {
+                    SkillForgeEvent.ShowTab(3);
+                    numbers = SkillForgeEvent.Preview.NumbersShown;
+                    SkillForgeEvent.SetNameDesc("Thunder Test Spell", "A spell made by the autotest");
+                    // the icon: the third base of the kind
+                    c.Info($"icons: {SkillForgeEvent.IconsShown} shown of {SkillForgeEvent.IconBases.Count} bases");
+                    c.Assert(SkillForgeEvent.IconsShown > 0, "icons of the martial arts of the kind shown");
+                    c.Assert(SkillForgeEvent.DistinctIconsShown > 1, $"skill icons of the game, each base its own ({SkillForgeEvent.DistinctIconsShown} different)");
+                    SkillForgeEvent.ClickIcon(System.Math.Min(2, SkillForgeEvent.IconBases.Count - 1));
+                    c.Assert(SkillForgeEvent.DraftBaseId > 0, $"icon chosen (base {SkillForgeEvent.DraftBaseId})");
+                    chosenBase = SkillForgeEvent.DraftBaseId;
+                }, 0)
+                .Wait("cast shown", c => (SkillForgeEvent.Preview?.SimRuns ?? 0) >= 1, 15000, 200, 0)
+                .Step("damage shown", c =>
+                {
+                    var p = SkillForgeEvent.Preview;
+                    c.Info($"run {p.SimRuns}: {p.LastRunSpawns} effects, {p.LastRunHits} hit(s) on the target, hit power {p.LastRunDamage}; numbers shown {p.NumbersShown - numbers}");
+                    c.Info(SkillForgeEvent.ShowText?.Replace("\n", " | "));
+                    c.Assert(p.HasFigures && p.HasBackground, "figures and arena on page 3");
+                    c.Assert(p.LastRunSpawns >= 5, "the 5 projectiles are shown");
+                    c.Assert(p.LastRunHits >= 1 && p.LastRunDamage > 0, "projectiles hit the target");
+                    c.Assert(p.NumbersShown > numbers, "hit numbers rise over the target");
+                    c.Assert((SkillForgeEvent.ShowText ?? "").Contains(p.LastRunDamage.ToString()), "page 3 shows the hit power of the cast");
+                    c.Assert(SkillForgeEvent.CreateEnabled, "Create enabled");
+                    essenceBefore = SkillForgeEvent.Instance.GetEssence(Player);
+                }, 300)
+                .Step("create", c =>
+                {
+                    var name = SkillForgeEvent.DraftName;
+                    var cost = ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft });
+                    var book = SkillForgeEvent.ClickCreate();
+                    if (!c.Assert(book != null, $"book made: {SkillForgeEvent.LastError}")) return;
+                    var prop = Player.GetUnitProps().FirstOrDefault(x => x.soleID == book.SoleId);
+                    if (!c.Assert(prop != null, "book in the bag")) return;
+                    var m = prop.To<DataProps.MartialData>();
+                    c.Info($"'{m.martialInfo?.name}' {m.martialType} base {m.baseID} grade {m.grade} level {m.martialInfo?.level}; essence {essenceBefore} -> {SkillForgeEvent.Instance.GetEssence(Player)} (cost {cost})");
+                    c.AssertEqual(name, m.martialInfo?.name, "the game shows the name given");
+                    c.AssertEqual(MartialType.SkillRight, m.martialType, "kind spell");
+                    c.AssertEqual(Player.GetGradeLvl(), m.grade, "realm of the player");
+                    c.AssertBetween(m.martialInfo.level, 1, 6, "quality 1-6");
+                    c.AssertEqual(book.Level, m.martialInfo.level, "quality remembered");
+                    c.AssertBetween(SkillForgeEvent.Instance.GetEssence(Player), essenceBefore - cost - 0.01, essenceBefore - cost + 0.01, "Dao Essence paid");
+                    c.AssertEqual(5, book.Stages[0].Count, "stage remembered (5 projectiles)");
+                    c.AssertEqual("Thunder Test Spell", book.Name, "name given on page 3");
+                    c.AssertEqual(chosenBase, m.baseID, "the base of the icon chosen");
+                    c.AssertEqual("A spell made by the autotest", book.Desc, "description given on page 3");
+                    c.Assert(book.Boosts.MpPercent == 10 && book.Boosts.CooldownMul > 1.9f, "power options remembered");
+                }, 800)
+                .Step("close message", c => CloseAll(UIType.TextInfo), 500)
+                .Step("no essence", c =>
+                {
+                    SkillForgeEvent.Instance.SetEssence(Player, 0);
+                    SkillForgeEvent.ShowTab(3);
+                    var error = SkillForgeEvent.Instance.CannotForge(Player, SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft }, true);
+                    c.Info($"without Dao Essence: {error}");
+                    c.Assert(error != null && !SkillForgeEvent.CreateEnabled, "no Dao Essence: Create disabled");
+                    c.Assert((SkillForgeEvent.ShowText ?? "").Contains(error ?? "-"), "the reason is shown");
+                }, 800)
+                .Step("close window", c =>
+                {
+                    SkillForgeEvent.Instance.SetEssence(Player, ForgeFormula.Cfg.StartEssence);
+                    SkillForgeEvent.CloseWindow();
+                    c.Assert(SkillForgeEvent.Preview == null && SkillForgeEvent.Window == null, "window and preview closed");
+                }, 500)
+                .Step("preview removed", c =>
+                {
+                    c.Assert(UnityEngine.GameObject.Find("DOC_EffectPreview") == null, "preview camera/effect objects destroyed");
+                    CloseAll(UIType.PlayerInfo);
+                });
+        }
+    }
+}

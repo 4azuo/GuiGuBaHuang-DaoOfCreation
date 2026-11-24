@@ -1,0 +1,269 @@
+using MOD_rLvJjS.Enum;
+using MOD_rLvJjS.Object;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace MOD_rLvJjS.Helper
+{
+    /// <summary>
+    /// Numbers of Dao Insight (no game objects: unit-tested): patterns an effect allows, default stage, Dao Essence
+    /// cost, damage of a cast, quality roll from insight/luck/realm, default name.
+    /// </summary>
+    public static class ForgeFormula
+    {
+        /// <summary>The settings (mod_configs.json, SkillForge).</summary>
+        public static ModStts._SkillForge Cfg => ModMain.ModObj?.ModSettings?.SkillForge ?? _default;
+        private static readonly ModStts._SkillForge _default = new ModStts._SkillForge();
+
+        /// <summary>Kinds of martial art (MartialType values): attack, spell, step, passive (ability), ultimate.</summary>
+        public const int SKILL_LEFT = 1, SKILL_RIGHT = 2, STEP = 3, ABILITY = 4, ULTIMATE = 5;
+        public static readonly int[] TYPES = { SKILL_LEFT, SKILL_RIGHT, STEP, ULTIMATE, ABILITY };
+
+        /// <summary>An attack (its shot is replaced in battle by the stages): attack, spell, ultimate.</summary>
+        public static bool IsAttack(int type) => type == SKILL_LEFT || type == SKILL_RIGHT || type == ULTIMATE;
+
+        /// <summary>A kind whose stages are cast (attacks by the player, heart arts by their trigger); a step only shows its effect.</summary>
+        public static bool CastsStages(int type) => type != STEP;
+
+        /// <summary>
+        /// Patterns of an effect for a kind: the attack patterns of the effect, + summon and stance for a spell, an
+        /// ultimate or a heart art (an attack is a plain hit).
+        /// </summary>
+        public static List<ForgePatternEnum> PatternsFor(EffectCatalogItem e, int type)
+        {
+            var rs = AllowedPatterns(e);
+            if (type == SKILL_RIGHT || type == ULTIMATE || type == ABILITY)
+            {
+                var usage = e?.Usage ?? new List<string>();
+                var stance = usage.Any(AREA_USAGES.Contains) || e?.Kind == "Unit";
+                if (stance) rs.Insert(0, ForgePatternEnum.Stance); else rs.Add(ForgePatternEnum.Stance);
+                if (usage.Contains("summon")) rs.Insert(0, ForgePatternEnum.Summon); else rs.Add(ForgePatternEnum.Summon);
+            }
+            return rs.Distinct().ToList();
+        }
+
+        private static readonly string[] LEFT_USAGES = { "projectile", "slash", "thrust", "hit", "beam", "chain" };
+        private static readonly string[] RIGHT_USAGES = { "explosion", "aoe", "rain", "field", "beam", "summon", "chain", "debuff", "projectile" };
+        private static readonly string[] ULTIMATE_USAGES = { "explosion", "aoe", "field", "rain", "beam", "summon" };
+        private static readonly string[] STEP_USAGES = { "teleport", "trail", "charge" };
+        private static readonly string[] STEP_TAGS = { "dash", "speed", "afterimage", "wind", "teleport", "blink", "trail" };
+        private static readonly string[] ABILITY_USAGES = { "aura", "buff", "shield", "heal", "status-icon", "decoration", "cast" };
+
+        /// <summary>
+        /// Kinds of martial art an effect suits (the best first):
+        /// attack = a small/medium thing that flies or hits; spell = explosions, areas, rains, beams, summons;
+        /// ultimate = a large/medium burst or area; step = dashes, trails, teleports (and effects on units);
+        /// passive = auras, buffs, shields, marks on a unit (and effects on units). At least one (spell).
+        /// </summary>
+        public static List<int> SuitableTypes(EffectCatalogItem e)
+        {
+            var rs = new List<int>();
+            if (e == null) return rs;
+            var usage = e.Usage ?? new List<string>();
+            var tags = e.Tags ?? new List<string>();
+            var big = e.Size == "large" || e.Coverage >= 0.08f;
+            var small = e.Size == "small" || e.Size == "medium" || string.IsNullOrEmpty(e.Size);
+            if (e.Kind == "Unit")
+            {
+                rs.Add(ABILITY);
+                rs.Add(STEP);
+                return rs;
+            }
+            if (small && usage.Any(LEFT_USAGES.Contains)) rs.Add(SKILL_LEFT);
+            if (usage.Any(RIGHT_USAGES.Contains)) rs.Add(SKILL_RIGHT);
+            if ((big || e.Size == "medium") && usage.Any(ULTIMATE_USAGES.Contains)) rs.Add(ULTIMATE);
+            if (usage.Any(STEP_USAGES.Contains) || tags.Any(t => STEP_TAGS.Any(t.Contains))) rs.Add(STEP);
+            if (usage.Any(ABILITY_USAGES.Contains)) rs.Add(ABILITY);
+            if (rs.Count == 0) rs.Add(SKILL_RIGHT);
+            return rs;
+        }
+
+        private static readonly string[] PROJECTILE_USAGES = { "projectile", "beam", "slash", "thrust", "chain", "trail", "charge" };
+        private static readonly string[] AREA_USAGES = { "aura", "field", "buff", "shield", "heal", "status-icon", "summon", "debuff" };
+
+        /// <summary>
+        /// Patterns the effect allows, the most fitting first: flying effects -> Projectile, lasting/around effects ->
+        /// Area, impacts -> Strike / Rain.
+        /// </summary>
+        public static List<ForgePatternEnum> AllowedPatterns(EffectCatalogItem e)
+        {
+            var usage = e?.Usage ?? new List<string>();
+            var rs = new List<ForgePatternEnum>();
+            if (usage.Any(PROJECTILE_USAGES.Contains)) rs.Add(ForgePatternEnum.Projectile);
+            if (usage.Any(AREA_USAGES.Contains) || (e?.Loop ?? false)) rs.Add(ForgePatternEnum.Area);
+            rs.Add(ForgePatternEnum.Strike);
+            if (usage.Contains("rain") || usage.Contains("explosion") || usage.Contains("hit") || usage.Contains("aoe")) rs.Insert(usage.Contains("rain") ? 0 : rs.Count, ForgePatternEnum.Rain);
+            if (!rs.Contains(ForgePatternEnum.Projectile)) rs.Add(ForgePatternEnum.Projectile);
+            if (!rs.Contains(ForgePatternEnum.Area)) rs.Add(ForgePatternEnum.Area);
+            if (!rs.Contains(ForgePatternEnum.Rain)) rs.Add(ForgePatternEnum.Rain);
+            return rs.Distinct().ToList();
+        }
+
+        /// <summary>The stage of an effect with the default numbers of a pattern.</summary>
+        public static ForgeStage DefaultStage(EffectCatalogItem e, ForgePatternEnum pattern)
+        {
+            var life = e == null || e.Loop || e.DurationMs <= 0 ? 1500 : Math.Min(4000, Math.Max(500, e.DurationMs));
+            var s = new ForgeStage { EffectPath = e?.Path, Pattern = pattern, LifeMs = life, Scale = 1f, DelayMs = 0 };
+            switch (pattern)
+            {
+                case ForgePatternEnum.Projectile: s.Count = 3; s.SpreadDeg = 30; s.Speed = 10; s.Range = 10; s.LifeMs = 1000; break;
+                case ForgePatternEnum.Strike: s.Radius = 2.5f; s.Hits = 1; s.IntervalMs = 300; break;
+                case ForgePatternEnum.Rain: s.Count = 5; s.Radius = 4f; s.IntervalMs = 150; break;
+                case ForgePatternEnum.Area: s.Radius = 3f; s.Hits = 3; s.IntervalMs = 400; s.LifeMs = Math.Max(life, 1200); break;
+                case ForgePatternEnum.Summon: s.Count = 1; s.LifeMs = 8000; s.SummonId = SummonCatalogHelper.All.FirstOrDefault()?.Id ?? 0; break;
+                case ForgePatternEnum.Stance: s.LifeMs = 6000; s.HealPercent = 10; s.AttackPercent = 15; s.DefensePercent = 0; break;
+            }
+            return s;
+        }
+
+        /// <summary>Dao Essence of a book: by kind, + CostPerExtra per projectile/hit/strike beyond the first of every stage.</summary>
+        public static float Cost(int type, IEnumerable<ForgeStage> stages)
+        {
+            var c = Cfg;
+            float baseCost = type == SKILL_RIGHT ? c.CostSkillRight : type == STEP ? c.CostStep : type == ULTIMATE ? c.CostUltimate : type == ABILITY ? c.CostAbility : c.CostSkillLeft;
+            // the numbers of a step are only looks
+            var extra = CastsStages(type) ? stages.Sum(s => s.ExpectedHits - 1) : 0;
+            var summons = stages.Where(s => s.Pattern == ForgePatternEnum.Summon).Sum(s => Math.Max(1, s.Count));
+            var stance = stages.Where(s => s.Pattern == ForgePatternEnum.Stance).Sum(s => s.HealPercent + s.AttackPercent + s.DefensePercent);
+            return (float)Math.Round(baseCost + c.CostPerExtra * extra + c.CostPerSummon * summons + c.CostPerStance10 * stance / 10f, 1);
+        }
+
+        /// <summary>Cooldown of a forged attack (seconds), at least the time the cast takes; x the cooldown option.</summary>
+        public static float Cooldown(int type, IEnumerable<ForgeStage> stages, ForgeBoosts boosts = null)
+        {
+            var c = Cfg;
+            var cd = type == SKILL_RIGHT ? c.CooldownSkillRight : type == ULTIMATE ? c.CooldownUltimate : c.CooldownSkillLeft;
+            var length = stages.Sum(s => Math.Max(0, s.DelayMs) / 1000.0 + ForgeSim.StageLength(s)) + (boosts?.ExtraDelayMs ?? 0) / 1000.0;
+            return (float)(Math.Max(cd, length) * Math.Max(1f, boosts?.CooldownMul ?? 1f));
+        }
+
+        /// <summary>
+        /// Basis an effect needs (its first element with a basis: weapon arts and the six roots; light, dark... need none)
+        /// and how much: by its size, x ReqUltimateFactor for an ultimate. Null: no need.
+        /// </summary>
+        public static KeyValuePair<string, int>? Requirement(EffectCatalogItem e, int type)
+        {
+            var el = e?.Element?.FirstOrDefault(x => BASIS_OF.ContainsKey(x));
+            if (el == null) return null;
+            var c = Cfg;
+            var v = e.Size == "small" ? c.ReqSmall : e.Size == "medium" ? c.ReqMedium : e.Size == "large" ? c.ReqLarge : c.ReqUnknown;
+            if (type == ULTIMATE) v = (int)Math.Round(v * c.ReqUltimateFactor);
+            return new KeyValuePair<string, int>(BASIS_OF[el], v);
+        }
+
+        /// <summary>Element of an effect -> basis key of the game (UnitDynPropertyEnum "basisXxx").</summary>
+        public static readonly Dictionary<string, string> BASIS_OF = new Dictionary<string, string>
+        {
+            ["blade"] = "basisBlade", ["spear"] = "basisSpear", ["sword"] = "basisSword", ["fist"] = "basisFist",
+            ["palm"] = "basisPalm", ["finger"] = "basisFinger", ["fire"] = "basisFire", ["frost"] = "basisFroze",
+            ["water"] = "basisFroze", ["thunder"] = "basisThunder", ["wind"] = "basisWind", ["earth"] = "basisEarth", ["wood"] = "basisWood",
+        };
+
+        /// <summary>Damage multiplier of a kind (a step / passive does no damage).</summary>
+        public static float TypeDamage(int type)
+        {
+            var c = Cfg;
+            return type == SKILL_RIGHT ? c.DamageSkillRight : type == ULTIMATE ? c.DamageUltimate : type == SKILL_LEFT ? c.DamageSkillLeft : type == ABILITY ? c.DamageAbility : 0f;
+        }
+
+        /// <summary>Damage factor of the power options (1: none).</summary>
+        public static float BoostMul(ForgeBoosts b)
+        {
+            if (b == null) return 1f;
+            var c = Cfg;
+            return 1f + c.BoostPerMpPercent * b.MpPercent + c.BoostPerHpPercent * b.HpPercent + c.BoostPerDelaySec * b.ExtraDelayMs / 1000f
+                + c.BoostPerCooldown * Math.Max(0f, b.CooldownMul - 1f) + (b.Desperate ? c.BoostDesperation : 0f);
+        }
+
+        /// <summary>Damage of one cast, all hits on one target together.</summary>
+        public static long Budget(long attack, int type, int level, bool fused, ForgeBoosts boosts = null)
+        {
+            var c = Cfg;
+            var v = attack * TypeDamage(type) * (1 + c.DamagePerLevel * (Math.Max(1, level) - 1)) * (fused ? c.FusionDamageBonus : 1f) * BoostMul(boosts);
+            return Math.Max(CastsStages(type) ? 1 : 0, (long)Math.Round(v));
+        }
+
+        /// <summary>Damage of one hit of a stage: the budget shared by the stages, then by the hits of the stage.</summary>
+        public static long PerHit(long budget, IList<ForgeStage> stages, ForgeStage stage)
+        {
+            // the budget is shared by the stages that hit (a summon / stance does not hit)
+            var hitting = stages.Count(s => s.DoesHit);
+            if (hitting == 0 || stage == null || !stage.DoesHit) return 0;
+            return Math.Max(budget > 0 ? 1 : 0, budget / hitting / stage.ExpectedHits);
+        }
+
+        /// <summary>Score of a creator: insight and luck weighted, + 5 per realm.</summary>
+        public static float QualityScore(float talent, float luck, int grade)
+        {
+            var c = Cfg;
+            return talent * c.QualityTalentWeight + luck * c.QualityLuckWeight + 5f * grade;
+        }
+
+        public const float QUALITY_SD = 0.9f;
+
+        /// <summary>Mean quality of a score (1..6).</summary>
+        public static float MeanQuality(float score) => 1f + 5f * Math.Max(0f, Math.Min(1f, score / Math.Max(1f, Cfg.QualityFullScore)));
+
+        /// <summary>Chances of the qualities 1..6 (index 0..5) for a score.</summary>
+        public static double[] QualityOdds(float score)
+        {
+            var mean = MeanQuality(score);
+            var rs = new double[6];
+            for (var l = 1; l <= 6; l++)
+            {
+                var lo = l == 1 ? 0 : Phi((l - 0.5 - mean) / QUALITY_SD);
+                var hi = l == 6 ? 1 : Phi((l + 0.5 - mean) / QUALITY_SD);
+                rs[l - 1] = Math.Max(0, hi - lo);
+            }
+            return rs;
+        }
+
+        /// <summary>A quality drawn for a score.</summary>
+        public static int RollQuality(float score, Random rnd)
+        {
+            var u1 = 1.0 - rnd.NextDouble();
+            var u2 = rnd.NextDouble();
+            var n = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2 * Math.PI * u2);
+            return Math.Max(1, Math.Min(6, (int)Math.Round(MeanQuality(score) + n * QUALITY_SD)));
+        }
+
+        /// <summary>Normal cumulative distribution.</summary>
+        public static double Phi(double x)
+        {
+            // Abramowitz-Stegun 7.1.26
+            var t = 1 / (1 + 0.3275911 * Math.Abs(x) / Math.Sqrt(2));
+            var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.Exp(-x * x / 2);
+            return 0.5 * (1 + Math.Sign(x) * y);
+        }
+
+        /// <summary>Dao Essence a unit gets back in a year.</summary>
+        public static float YearlyEssence(float talent) => Cfg.YearlyEssence + Cfg.YearlyEssencePerTalent * Math.Max(0, talent);
+
+        /// <summary>
+        /// Chance to comprehend an effect seen in a battle, shown by a martial art of realm <paramref name="skillGrade"/> and
+        /// quality <paramref name="skillLevel"/>: lower for a martial art above the player's realm and for a high quality.
+        /// </summary>
+        public static float UnlockChance(float talent, int playerGrade, int skillGrade, int skillLevel)
+        {
+            var c = Cfg;
+            var gradeF = Math.Max(c.UnlockMinFactor, Math.Min(c.UnlockMaxFactor, 1f + c.UnlockGradeFactor * (playerGrade - skillGrade)));
+            var levelF = Math.Max(c.UnlockMinFactor, 1f - c.UnlockLevelFactor * (Math.Max(1, skillLevel) - 1));
+            return Math.Min(1f, (c.UnlockChance + c.UnlockChancePerTalent * Math.Max(0, talent)) * gradeF * levelF);
+        }
+
+        /// <summary>Chance a year an NPC creates a martial art.</summary>
+        public static float NpcChance(float talent) => Cfg.NpcYearlyChance * (1 + Math.Max(0, talent) / 100f);
+
+        /// <summary>Elements with a word for names (the others: none).</summary>
+        public static readonly string[] NAME_ELEMENTS = { "fire", "light", "frost", "spirit", "earth", "thunder", "wood", "dark", "water", "blood", "wind", "sword", "poison", "blade", "spear", "fist", "palm", "finger", "none" };
+
+        /// <summary>Text keys of the default name: element word, pattern word, kind word.</summary>
+        public static string[] NameKeys(EffectCatalogItem e, ForgePatternEnum pattern, int type)
+        {
+            var el = e?.Element?.FirstOrDefault(x => x != "none" && NAME_ELEMENTS.Contains(x)) ?? "none";
+            var t = type == SKILL_RIGHT ? "right" : type == STEP ? "step" : type == ULTIMATE ? "ultimate" : type == ABILITY ? "ability" : "left";
+            return new[] { $"doc_skillforge_el_{el}", $"doc_skillforge_pat_{pattern.ToString().ToLowerInvariant()}", $"doc_skillforge_kind_{t}" };
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "projectId": "3844723387",
+    "modName": "Mod_rLvJjS",
+    "releaseName": "DaoOfCreation",
+    "versionFile": "ModProject/ModCode/ModMain/Const/ModConst.cs",
+    "versionPattern": "DAO_OF_CREATION_VERSION\\s*=\\s*\"([^\"]+)\"",
+    "steamWorkshopPath": "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1468810",
+    "repositoryPath": "C:\\GitHub\\GuiGuBaHuang-DaoOfCreation",
+    "autoBuildDebounceSeconds": 60,
+    "rapidChangeDebounceSeconds": 3
+}

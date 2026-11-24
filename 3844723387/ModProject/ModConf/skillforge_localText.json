@@ -1,0 +1,1402 @@
+﻿[
+  {
+    "id": -1200001000,
+    "key": "doc_skillforge_button",
+    "en": "Dao Insight",
+    "ch": "悟法",
+    "tc": "悟法",
+    "kr": "오법"
+  },
+  {
+    "id": -1200001001,
+    "key": "doc_skillforge_title",
+    "en": "Dao Insight",
+    "ch": "悟法",
+    "tc": "悟法",
+    "kr": "오법"
+  },
+  {
+    "id": -1200001002,
+    "key": "doc_skillforge_close",
+    "en": "Close",
+    "ch": "关闭",
+    "tc": "關閉",
+    "kr": "닫기"
+  },
+  {
+    "id": -1200001003,
+    "key": "doc_skillforge_no_catalog",
+    "en": "The effect catalog (skillforge_effectcatalog.json) is missing.",
+    "ch": "缺少特效目录 (skillforge_effectcatalog.json)。",
+    "tc": "缺少特效目錄 (skillforge_effectcatalog.json)。",
+    "kr": "이펙트 목록 (skillforge_effectcatalog.json)이 없다."
+  },
+  {
+    "id": -1200001004,
+    "key": "doc_skillforge_kind_all",
+    "en": "All kinds of martial art",
+    "ch": "所有功法类型",
+    "tc": "所有功法類型",
+    "kr": "모든 무공 종류"
+  },
+  {
+    "id": -1200001005,
+    "key": "doc_skillforge_search",
+    "en": "Search",
+    "ch": "搜索",
+    "tc": "搜尋",
+    "kr": "검색"
+  },
+  {
+    "id": -1200001008,
+    "key": "doc_skillforge_martial_type",
+    "en": "Martial art",
+    "ch": "功法类型",
+    "tc": "功法類型",
+    "kr": "무공 종류"
+  },
+  {
+    "id": -1200001010,
+    "key": "doc_skillforge_create",
+    "en": "Create book",
+    "ch": "创建秘籍",
+    "tc": "創建秘笈",
+    "kr": "비급 만들기"
+  },
+  {
+    "id": -1200001011,
+    "key": "doc_skillforge_no_preview",
+    "en": "(no preview: the effect cannot be loaded)",
+    "ch": "（无法预览：特效无法加载）",
+    "tc": "（無法預覽：特效無法載入）",
+    "kr": "(미리보기 불가: 이펙트를 불러올 수 없다)"
+  },
+  {
+    "id": -1200001017,
+    "key": "doc_skillforge_failed",
+    "en": "The book could not be created.",
+    "ch": "无法创建秘籍。",
+    "tc": "無法創建秘笈。",
+    "kr": "비급을 만들 수 없다."
+  },
+  {
+    "id": -1200001018,
+    "key": "doc_skillforge_created",
+    "en": "\"{0}\" ({1}, realm {2}, quality {3}) was written and put in your bag.",
+    "ch": "《{0}》（{1}，境界 {2}，品质 {3}）已写成并放入背包。",
+    "tc": "《{0}》（{1}，境界 {2}，品質 {3}）已寫成並放入背包。",
+    "kr": "「{0}」({1}, 경지 {2}, 품질 {3})을(를) 써서 가방에 넣었다."
+  },
+  {
+    "id": -1200001020,
+    "key": "doc_skillforge_tab1",
+    "en": "① Effect",
+    "ch": "① 特效",
+    "tc": "① 特效",
+    "kr": "① 이펙트"
+  },
+  {
+    "id": -1200001021,
+    "key": "doc_skillforge_tab2",
+    "en": "② Settings",
+    "ch": "② 参数",
+    "tc": "② 參數",
+    "kr": "② 설정"
+  },
+  {
+    "id": -1200001022,
+    "key": "doc_skillforge_tab3",
+    "en": "③ Show",
+    "ch": "③ 演示",
+    "tc": "③ 演示",
+    "kr": "③ 시연"
+  },
+  {
+    "id": -1200001028,
+    "key": "doc_skillforge_next_settings",
+    "en": "Settings >",
+    "ch": "参数 >",
+    "tc": "參數 >",
+    "kr": "설정 >"
+  },
+  {
+    "id": -1200001029,
+    "key": "doc_skillforge_next_show",
+    "en": "Show >",
+    "ch": "演示 >",
+    "tc": "演示 >",
+    "kr": "시연 >"
+  },
+  {
+    "id": -1200001030,
+    "key": "doc_skillforge_back_effect",
+    "en": "< Effect",
+    "ch": "< 特效",
+    "tc": "< 特效",
+    "kr": "< 이펙트"
+  },
+  {
+    "id": -1200001031,
+    "key": "doc_skillforge_back_settings",
+    "en": "< Settings",
+    "ch": "< 参数",
+    "tc": "< 參數",
+    "kr": "< 설정"
+  },
+  {
+    "id": -1200001032,
+    "key": "doc_skillforge_pattern",
+    "en": "Pattern",
+    "ch": "方式",
+    "tc": "方式",
+    "kr": "방식"
+  },
+  {
+    "id": -1200001033,
+    "key": "doc_skillforge_pattern_projectile",
+    "en": "Projectiles",
+    "ch": "飞弹",
+    "tc": "飛彈",
+    "kr": "투사체"
+  },
+  {
+    "id": -1200001034,
+    "key": "doc_skillforge_pattern_strike",
+    "en": "Strike",
+    "ch": "定点",
+    "tc": "定點",
+    "kr": "타격"
+  },
+  {
+    "id": -1200001035,
+    "key": "doc_skillforge_pattern_rain",
+    "en": "Rain",
+    "ch": "如雨",
+    "tc": "如雨",
+    "kr": "비처럼"
+  },
+  {
+    "id": -1200001036,
+    "key": "doc_skillforge_pattern_area",
+    "en": "Aura",
+    "ch": "护体",
+    "tc": "護體",
+    "kr": "기운"
+  },
+  {
+    "id": -1200001037,
+    "key": "doc_skillforge_p_delay",
+    "en": "Casting time",
+    "ch": "施法时间",
+    "tc": "施法時間",
+    "kr": "시전 시간"
+  },
+  {
+    "id": -1200001038,
+    "key": "doc_skillforge_p_scale",
+    "en": "Size",
+    "ch": "大小",
+    "tc": "大小",
+    "kr": "크기"
+  },
+  {
+    "id": -1200001039,
+    "key": "doc_skillforge_p_life",
+    "en": "Duration",
+    "ch": "持续",
+    "tc": "持續",
+    "kr": "지속"
+  },
+  {
+    "id": -1200001040,
+    "key": "doc_skillforge_p_count",
+    "en": "Number",
+    "ch": "数量",
+    "tc": "數量",
+    "kr": "개수"
+  },
+  {
+    "id": -1200001041,
+    "key": "doc_skillforge_p_spread",
+    "en": "Spread",
+    "ch": "扇角",
+    "tc": "扇角",
+    "kr": "퍼짐"
+  },
+  {
+    "id": -1200001042,
+    "key": "doc_skillforge_p_speed",
+    "en": "Speed",
+    "ch": "速度",
+    "tc": "速度",
+    "kr": "속도"
+  },
+  {
+    "id": -1200001043,
+    "key": "doc_skillforge_p_range",
+    "en": "Range",
+    "ch": "射程",
+    "tc": "射程",
+    "kr": "사거리"
+  },
+  {
+    "id": -1200001044,
+    "key": "doc_skillforge_p_radius",
+    "en": "Radius",
+    "ch": "范围",
+    "tc": "範圍",
+    "kr": "반경"
+  },
+  {
+    "id": -1200001045,
+    "key": "doc_skillforge_p_hits",
+    "en": "Hits",
+    "ch": "段数",
+    "tc": "段數",
+    "kr": "타수"
+  },
+  {
+    "id": -1200001046,
+    "key": "doc_skillforge_p_interval",
+    "en": "Interval",
+    "ch": "间隔",
+    "tc": "間隔",
+    "kr": "간격"
+  },
+  {
+    "id": -1200001047,
+    "key": "doc_skillforge_name_label",
+    "en": "Name",
+    "ch": "名称",
+    "tc": "名稱",
+    "kr": "이름"
+  },
+  {
+    "id": -1200001055,
+    "key": "doc_skillforge_name",
+    "en": "{0} {1} {2}",
+    "ch": "{0}{1}{2}",
+    "tc": "{0}{1}{2}",
+    "kr": "{0}{1}{2}"
+  },
+  {
+    "id": -1200001056,
+    "key": "doc_skillforge_comprehended",
+    "en": "Comprehended the effect {0}!",
+    "ch": "领悟了特效 {0}！",
+    "tc": "領悟了特效 {0}！",
+    "kr": "이펙트 {0}을(를) 깨달았다!"
+  },
+  {
+    "id": -1200001057,
+    "key": "doc_skillforge_err_no_effect",
+    "en": "Choose an effect.",
+    "ch": "请选择特效。",
+    "tc": "請選擇特效。",
+    "kr": "이펙트를 고르라."
+  },
+  {
+    "id": -1200001058,
+    "key": "doc_skillforge_err_locked",
+    "en": "This effect is not comprehended yet.",
+    "ch": "尚未领悟此特效。",
+    "tc": "尚未領悟此特效。",
+    "kr": "아직 깨닫지 못한 이펙트다."
+  },
+  {
+    "id": -1200001059,
+    "key": "doc_skillforge_err_too_big",
+    "en": "This effect covers the whole battle: it cannot be used.",
+    "ch": "此特效覆盖整个战场，无法使用。",
+    "tc": "此特效覆蓋整個戰場，無法使用。",
+    "kr": "전장 전체를 덮는 이펙트라 사용할 수 없다."
+  },
+  {
+    "id": -1200001060,
+    "key": "doc_skillforge_err_essence",
+    "en": "Not enough Dao Essence: {0} needed, {1} left.",
+    "ch": "道元不足：需要 {0}，剩余 {1}。",
+    "tc": "道元不足：需要 {0}，剩餘 {1}。",
+    "kr": "도원 부족: {0} 필요, {1} 남음."
+  },
+  {
+    "id": -1200001061,
+    "key": "doc_skillforge_fusion_button",
+    "en": "Arts Fusion",
+    "ch": "合法",
+    "tc": "合法",
+    "kr": "합법"
+  },
+  {
+    "id": -1200001062,
+    "key": "doc_skillforge_fusion_locked_button",
+    "en": "Arts Fusion ({0}/{1})",
+    "ch": "合法（{0}/{1}）",
+    "tc": "合法（{0}/{1}）",
+    "kr": "합법 ({0}/{1})"
+  },
+  {
+    "id": -1200001063,
+    "key": "doc_skillforge_fusion_title",
+    "en": "Arts Fusion",
+    "ch": "合法",
+    "tc": "合法",
+    "kr": "합법"
+  },
+  {
+    "id": -1200001064,
+    "key": "doc_skillforge_fusion_requirements",
+    "en": "Arts Fusion is still closed to you.\nComprehension: {0}/{1} (use your own martial arts in battle)\nRealm needed: {2} (yours: {3})",
+    "ch": "合法尚未开启。\n领悟：{0}/{1}（在战斗中使用自创功法）\n需要境界：{2}（当前：{3}）",
+    "tc": "合法尚未開啟。\n領悟：{0}/{1}（在戰鬥中使用自創功法）\n需要境界：{2}（當前：{3}）",
+    "kr": "합법은 아직 열리지 않았다.\n깨달음: {0}/{1} (전투에서 자창 무공 사용)\n필요 경지: {2} (현재: {3})"
+  },
+  {
+    "id": -1200001065,
+    "key": "doc_skillforge_fusion_locked",
+    "en": "Arts Fusion is not opened yet.",
+    "ch": "合法尚未开启。",
+    "tc": "合法尚未開啟。",
+    "kr": "합법이 아직 열리지 않았다."
+  },
+  {
+    "id": -1200001066,
+    "key": "doc_skillforge_fusion_opened",
+    "en": "Arts Fusion opened: two martial arts of your own can become one.",
+    "ch": "合法已开启：可将两门自创功法合而为一。",
+    "tc": "合法已開啟：可將兩門自創功法合而為一。",
+    "kr": "합법이 열렸다: 자창 무공 둘을 하나로 합칠 수 있다."
+  },
+  {
+    "id": -1200001067,
+    "key": "doc_skillforge_story",
+    "en": "Night after night you replay the arts you created. Suddenly the strands of qi of two techniques brush against each other and merge, like two streams meeting in one river.\nThe ten thousand methods return to one: what you made, you can also unite.",
+    "ch": "夜复一夜，你推演着自创的功法。忽然，两门功法的气机相互牵引，如两条溪流汇入一江。\n万法归一——自己所创，亦可自己合之。",
+    "tc": "夜復一夜，你推演著自創的功法。忽然，兩門功法的氣機相互牽引，如兩條溪流匯入一江。\n萬法歸一——自己所創，亦可自己合之。",
+    "kr": "밤마다 스스로 만든 무공을 되새기던 중, 두 무공의 기운이 서로 끌어당겨 두 줄기 시내가 한 강으로 모이듯 합쳐졌다.\n만법귀일 — 스스로 만든 것은 스스로 합칠 수도 있다."
+  },
+  {
+    "id": -1200001068,
+    "key": "doc_skillforge_story_opt",
+    "en": "Comprehend Arts Fusion",
+    "ch": "领悟合法",
+    "tc": "領悟合法",
+    "kr": "합법을 깨닫다"
+  },
+  {
+    "id": -1200001070,
+    "key": "doc_skillforge_fusion_pick2",
+    "en": "Pick two martial arts of the same kind.",
+    "ch": "请选择两门同类功法。",
+    "tc": "請選擇兩門同類功法。",
+    "kr": "같은 종류의 무공 둘을 고르라."
+  },
+  {
+    "id": -1200001071,
+    "key": "doc_skillforge_fusion_same_kind",
+    "en": "Only martial arts of the same kind can be fused.",
+    "ch": "只能合并同类功法。",
+    "tc": "只能合併同類功法。",
+    "kr": "같은 종류의 무공만 합칠 수 있다."
+  },
+  {
+    "id": -1200001072,
+    "key": "doc_skillforge_fusion_none",
+    "en": "No learnt martial art of your own. Learn a book made by Dao Insight first.",
+    "ch": "没有已学的自创功法。请先学习悟法所创的秘籍。",
+    "tc": "沒有已學的自創功法。請先學習悟法所創的秘笈。",
+    "kr": "배운 자창 무공이 없다. 먼저 오법으로 만든 비급을 배우라."
+  },
+  {
+    "id": -1200001075,
+    "key": "doc_skillforge_fusion_do",
+    "en": "Fuse",
+    "ch": "合法",
+    "tc": "合法",
+    "kr": "합치기"
+  },
+  {
+    "id": -1200001076,
+    "key": "doc_skillforge_fusion_done",
+    "en": "\"{0}\" is born: {1} stages, realm {2}, quality {3}.",
+    "ch": "《{0}》诞生：{1} 段，境界 {2}，品质 {3}。",
+    "tc": "《{0}》誕生：{1} 段，境界 {2}，品質 {3}。",
+    "kr": "「{0}」 탄생: {1}단계, 경지 {2}, 품질 {3}."
+  },
+  {
+    "id": -1200001077,
+    "key": "doc_skillforge_kind_left",
+    "en": "Art",
+    "ch": "诀",
+    "tc": "訣",
+    "kr": "결"
+  },
+  {
+    "id": -1200001078,
+    "key": "doc_skillforge_kind_right",
+    "en": "Spell",
+    "ch": "术",
+    "tc": "術",
+    "kr": "술"
+  },
+  {
+    "id": -1200001079,
+    "key": "doc_skillforge_kind_step",
+    "en": "Step",
+    "ch": "步",
+    "tc": "步",
+    "kr": "보"
+  },
+  {
+    "id": -1200001080,
+    "key": "doc_skillforge_kind_ultimate",
+    "en": "Supreme Art",
+    "ch": "绝学",
+    "tc": "絕學",
+    "kr": "절학"
+  },
+  {
+    "id": -1200001081,
+    "key": "doc_skillforge_pat_projectile",
+    "en": "Flying",
+    "ch": "飞",
+    "tc": "飛",
+    "kr": "비"
+  },
+  {
+    "id": -1200001082,
+    "key": "doc_skillforge_pat_strike",
+    "en": "Shattering",
+    "ch": "破",
+    "tc": "破",
+    "kr": "파"
+  },
+  {
+    "id": -1200001083,
+    "key": "doc_skillforge_pat_rain",
+    "en": "Raining",
+    "ch": "雨",
+    "tc": "雨",
+    "kr": "우"
+  },
+  {
+    "id": -1200001084,
+    "key": "doc_skillforge_pat_area",
+    "en": "Guarding",
+    "ch": "护",
+    "tc": "護",
+    "kr": "호"
+  },
+  {
+    "id": -1200001085,
+    "key": "doc_skillforge_el_fire",
+    "en": "Blazing",
+    "ch": "烈火",
+    "tc": "烈火",
+    "kr": "열화"
+  },
+  {
+    "id": -1200001086,
+    "key": "doc_skillforge_el_light",
+    "en": "Radiant",
+    "ch": "光明",
+    "tc": "光明",
+    "kr": "광명"
+  },
+  {
+    "id": -1200001087,
+    "key": "doc_skillforge_el_frost",
+    "en": "Frost",
+    "ch": "寒冰",
+    "tc": "寒冰",
+    "kr": "한빙"
+  },
+  {
+    "id": -1200001088,
+    "key": "doc_skillforge_el_spirit",
+    "en": "Spirit",
+    "ch": "灵",
+    "tc": "靈",
+    "kr": "영"
+  },
+  {
+    "id": -1200001089,
+    "key": "doc_skillforge_el_earth",
+    "en": "Mountain",
+    "ch": "厚土",
+    "tc": "厚土",
+    "kr": "후토"
+  },
+  {
+    "id": -1200001090,
+    "key": "doc_skillforge_el_thunder",
+    "en": "Thunder",
+    "ch": "雷霆",
+    "tc": "雷霆",
+    "kr": "뇌정"
+  },
+  {
+    "id": -1200001091,
+    "key": "doc_skillforge_el_wood",
+    "en": "Verdant",
+    "ch": "青木",
+    "tc": "青木",
+    "kr": "청목"
+  },
+  {
+    "id": -1200001092,
+    "key": "doc_skillforge_el_dark",
+    "en": "Shadow",
+    "ch": "幽冥",
+    "tc": "幽冥",
+    "kr": "유명"
+  },
+  {
+    "id": -1200001093,
+    "key": "doc_skillforge_el_water",
+    "en": "Flowing",
+    "ch": "流水",
+    "tc": "流水",
+    "kr": "유수"
+  },
+  {
+    "id": -1200001094,
+    "key": "doc_skillforge_el_blood",
+    "en": "Crimson",
+    "ch": "血煞",
+    "tc": "血煞",
+    "kr": "혈살"
+  },
+  {
+    "id": -1200001095,
+    "key": "doc_skillforge_el_wind",
+    "en": "Gale",
+    "ch": "疾风",
+    "tc": "疾風",
+    "kr": "질풍"
+  },
+  {
+    "id": -1200001096,
+    "key": "doc_skillforge_el_sword",
+    "en": "Sword",
+    "ch": "剑",
+    "tc": "劍",
+    "kr": "검"
+  },
+  {
+    "id": -1200001097,
+    "key": "doc_skillforge_el_poison",
+    "en": "Venom",
+    "ch": "毒",
+    "tc": "毒",
+    "kr": "독"
+  },
+  {
+    "id": -1200001098,
+    "key": "doc_skillforge_el_blade",
+    "en": "Blade",
+    "ch": "刀",
+    "tc": "刀",
+    "kr": "도"
+  },
+  {
+    "id": -1200001099,
+    "key": "doc_skillforge_el_spear",
+    "en": "Spear",
+    "ch": "枪",
+    "tc": "槍",
+    "kr": "창"
+  },
+  {
+    "id": -1200001100,
+    "key": "doc_skillforge_el_fist",
+    "en": "Fist",
+    "ch": "拳",
+    "tc": "拳",
+    "kr": "권"
+  },
+  {
+    "id": -1200001101,
+    "key": "doc_skillforge_el_palm",
+    "en": "Palm",
+    "ch": "掌",
+    "tc": "掌",
+    "kr": "장"
+  },
+  {
+    "id": -1200001102,
+    "key": "doc_skillforge_el_finger",
+    "en": "Finger",
+    "ch": "指",
+    "tc": "指",
+    "kr": "지"
+  },
+  {
+    "id": -1200001103,
+    "key": "doc_skillforge_el_none",
+    "en": "Nameless",
+    "ch": "无名",
+    "tc": "無名",
+    "kr": "무명"
+  },
+  {
+    "id": -1200001104,
+    "key": "doc_skillforge_essence",
+    "en": "Dao Essence",
+    "ch": "道元",
+    "tc": "道元",
+    "kr": "도원"
+  },
+  {
+    "id": -1200001105,
+    "key": "doc_skillforge_none_found",
+    "en": "No comprehended effect suits this. Watch martial arts in battle to comprehend more.",
+    "ch": "没有符合的已领悟特效。在战斗中观察功法可领悟更多。",
+    "tc": "沒有符合的已領悟特效。在戰鬥中觀察功法可領悟更多。",
+    "kr": "맞는 깨달은 이펙트가 없다. 전투에서 무공을 보면 더 깨달을 수 있다."
+  },
+  {
+    "id": -1200001106,
+    "key": "doc_skillforge_page",
+    "en": "{0}/{1} · {2} effects",
+    "ch": "{0}/{1} · {2} 个特效",
+    "tc": "{0}/{1} · {2} 個特效",
+    "kr": "{0}/{1} · 이펙트 {2}개"
+  },
+  {
+    "id": -1200001107,
+    "key": "doc_skillforge_suits",
+    "en": "Suits",
+    "ch": "适合",
+    "tc": "適合",
+    "kr": "어울림"
+  },
+  {
+    "id": -1200001108,
+    "key": "doc_skillforge_patterns_label",
+    "en": "Patterns",
+    "ch": "方式",
+    "tc": "方式",
+    "kr": "방식"
+  },
+  {
+    "id": -1200001109,
+    "key": "doc_skillforge_element_label",
+    "en": "Element",
+    "ch": "属性",
+    "tc": "屬性",
+    "kr": "속성"
+  },
+  {
+    "id": -1200001110,
+    "key": "doc_skillforge_usage_label",
+    "en": "Shows",
+    "ch": "表现",
+    "tc": "表現",
+    "kr": "표현"
+  },
+  {
+    "id": -1200001111,
+    "key": "doc_skillforge_duration_label",
+    "en": "Duration",
+    "ch": "持续",
+    "tc": "持續",
+    "kr": "지속"
+  },
+  {
+    "id": -1200001112,
+    "key": "doc_skillforge_tags_label",
+    "en": "Tags",
+    "ch": "标签",
+    "tc": "標籤",
+    "kr": "태그"
+  },
+  {
+    "id": -1200001113,
+    "key": "doc_skillforge_ideas_label",
+    "en": "Ideas",
+    "ch": "构想",
+    "tc": "構想",
+    "kr": "아이디어"
+  },
+  {
+    "id": -1200001114,
+    "key": "doc_skillforge_cost",
+    "en": "Dao Essence (cost / have)",
+    "ch": "道元（消耗 / 现有）",
+    "tc": "道元（消耗 / 現有）",
+    "kr": "도원 (소모 / 보유)"
+  },
+  {
+    "id": -1200001115,
+    "key": "doc_skillforge_hit_power",
+    "en": "Hit power",
+    "ch": "攻势",
+    "tc": "攻勢",
+    "kr": "공세"
+  },
+  {
+    "id": -1200001116,
+    "key": "doc_skillforge_hit_power_value",
+    "en": "{0} x {1} = {2} (before defense)",
+    "ch": "{0} x {1} = {2}（未计防御）",
+    "tc": "{0} x {1} = {2}（未計防禦）",
+    "kr": "{0} x {1} = {2} (방어 전)"
+  },
+  {
+    "id": -1200001117,
+    "key": "doc_skillforge_effect_kind",
+    "en": "Effect",
+    "ch": "效果",
+    "tc": "效果",
+    "kr": "효과"
+  },
+  {
+    "id": -1200001118,
+    "key": "doc_skillforge_step_note",
+    "en": "keeps the movement of the game; the effect plays when the step is used",
+    "ch": "保留原有身法位移；施展时显现特效",
+    "tc": "保留原有身法位移；施展時顯現特效",
+    "kr": "원래 신법 이동 유지; 사용 시 이펙트 표시"
+  },
+  {
+    "id": -1200001119,
+    "key": "doc_skillforge_ability_note",
+    "en": "passive: stats from the base art and its prefixes; casts its stages by itself (trigger)",
+    "ch": "被动：属性来自原功法与词条；按发动条件自动施展",
+    "tc": "被動：屬性來自原功法與詞條；按發動條件自動施展",
+    "kr": "패시브: 기본 무공과 접두어의 능력치; 발동 조건에 따라 자동 시전"
+  },
+  {
+    "id": -1200001120,
+    "key": "doc_skillforge_realm",
+    "en": "Realm of the book",
+    "ch": "秘籍境界",
+    "tc": "秘笈境界",
+    "kr": "비급 경지"
+  },
+  {
+    "id": -1200001121,
+    "key": "doc_skillforge_insight_luck",
+    "en": "Insight / luck",
+    "ch": "悟性 / 气运",
+    "tc": "悟性 / 氣運",
+    "kr": "오성 / 기운"
+  },
+  {
+    "id": -1200001122,
+    "key": "doc_skillforge_quality_odds",
+    "en": "Quality chances",
+    "ch": "品质概率",
+    "tc": "品質機率",
+    "kr": "품질 확률"
+  },
+  {
+    "id": -1200001123,
+    "key": "doc_skillforge_attack",
+    "en": "Attack in battle",
+    "ch": "战斗攻击",
+    "tc": "戰鬥攻擊",
+    "kr": "전투 공격력"
+  },
+  {
+    "id": -1200001124,
+    "key": "doc_skillforge_likely_quality",
+    "en": "likely quality",
+    "ch": "可能品质",
+    "tc": "可能品質",
+    "kr": "예상 품질"
+  },
+  {
+    "id": -1200001125,
+    "key": "doc_skillforge_on_target",
+    "en": "On the target",
+    "ch": "命中目标",
+    "tc": "命中目標",
+    "kr": "대상 명중"
+  },
+  {
+    "id": -1200001126,
+    "key": "doc_skillforge_on_target_value",
+    "en": "{0}/{1} hits, {2}",
+    "ch": "{0}/{1} 段，{2}",
+    "tc": "{0}/{1} 段，{2}",
+    "kr": "{0}/{1}타, {2}"
+  },
+  {
+    "id": -1200001127,
+    "key": "doc_skillforge_kind_ability",
+    "en": "Heart",
+    "ch": "心法",
+    "tc": "心法",
+    "kr": "심법"
+  },
+  {
+    "id": -1200001130,
+    "key": "doc_skillforge_fusion_hint",
+    "en": "Learnt arts trained to their highest level can be fused",
+    "ch": "修炼至最高等级的已学功法方可合法",
+    "tc": "修煉至最高等級的已學功法方可合法",
+    "kr": "최고 단계까지 수련한 배운 무공만 합칠 수 있다"
+  },
+  {
+    "id": -1200001131,
+    "key": "doc_skillforge_fusion_mastery",
+    "en": "Both martial arts must be trained to their highest level (quality + realm + 1).",
+    "ch": "两门功法都须修炼至最高等级（品质+境界+1）。",
+    "tc": "兩門功法都須修煉至最高等級（品質+境界+1）。",
+    "kr": "두 무공 모두 최고 수련 단계(품질+경지+1)까지 수련해야 한다."
+  },
+  {
+    "id": -1200001132,
+    "key": "doc_skillforge_fusion_mastery_short",
+    "en": "training {0}/{1}",
+    "ch": "修炼 {0}/{1}",
+    "tc": "修煉 {0}/{1}",
+    "kr": "수련 {0}/{1}"
+  },
+  {
+    "id": -1200001133,
+    "key": "doc_skillforge_quality",
+    "en": "Quality",
+    "ch": "品质",
+    "tc": "品質",
+    "kr": "품질"
+  },
+  {
+    "id": -1200001134,
+    "key": "doc_skillforge_stages",
+    "en": "Stages",
+    "ch": "段",
+    "tc": "段",
+    "kr": "단계"
+  },
+  {
+    "id": -1200001135,
+    "key": "doc_skillforge_cooldown",
+    "en": "Cooldown",
+    "ch": "冷却",
+    "tc": "冷卻",
+    "kr": "재사용 대기"
+  },
+  {
+    "id": -1200001136,
+    "key": "doc_skillforge_err_basis",
+    "en": "Your {0} is too low: {1} needed, {2} now.",
+    "ch": "{0}不足：需要 {1}，当前 {2}。",
+    "tc": "{0}不足：需要 {1}，當前 {2}。",
+    "kr": "{0}이(가) 부족하다: {1} 필요, 현재 {2}."
+  },
+  {
+    "id": -1200001137,
+    "key": "doc_skillforge_requires",
+    "en": "Requires",
+    "ch": "需要",
+    "tc": "需要",
+    "kr": "필요"
+  },
+  {
+    "id": -1200001138,
+    "key": "doc_skillforge_basisblade",
+    "en": "Blade",
+    "ch": "刀法",
+    "tc": "刀法",
+    "kr": "도법"
+  },
+  {
+    "id": -1200001139,
+    "key": "doc_skillforge_basisspear",
+    "en": "Spear",
+    "ch": "枪法",
+    "tc": "槍法",
+    "kr": "창법"
+  },
+  {
+    "id": -1200001140,
+    "key": "doc_skillforge_basissword",
+    "en": "Sword",
+    "ch": "剑法",
+    "tc": "劍法",
+    "kr": "검법"
+  },
+  {
+    "id": -1200001141,
+    "key": "doc_skillforge_basisfist",
+    "en": "Fist",
+    "ch": "拳法",
+    "tc": "拳法",
+    "kr": "권법"
+  },
+  {
+    "id": -1200001142,
+    "key": "doc_skillforge_basispalm",
+    "en": "Palm",
+    "ch": "掌法",
+    "tc": "掌法",
+    "kr": "장법"
+  },
+  {
+    "id": -1200001143,
+    "key": "doc_skillforge_basisfinger",
+    "en": "Finger",
+    "ch": "指法",
+    "tc": "指法",
+    "kr": "지법"
+  },
+  {
+    "id": -1200001144,
+    "key": "doc_skillforge_basisfire",
+    "en": "Fire",
+    "ch": "火灵根",
+    "tc": "火靈根",
+    "kr": "화 영근"
+  },
+  {
+    "id": -1200001145,
+    "key": "doc_skillforge_basisfroze",
+    "en": "Water",
+    "ch": "水灵根",
+    "tc": "水靈根",
+    "kr": "수 영근"
+  },
+  {
+    "id": -1200001146,
+    "key": "doc_skillforge_basisthunder",
+    "en": "Lightning",
+    "ch": "雷灵根",
+    "tc": "雷靈根",
+    "kr": "뇌 영근"
+  },
+  {
+    "id": -1200001147,
+    "key": "doc_skillforge_basiswind",
+    "en": "Wind",
+    "ch": "风灵根",
+    "tc": "風靈根",
+    "kr": "풍 영근"
+  },
+  {
+    "id": -1200001148,
+    "key": "doc_skillforge_basisearth",
+    "en": "Earth",
+    "ch": "土灵根",
+    "tc": "土靈根",
+    "kr": "토 영근"
+  },
+  {
+    "id": -1200001149,
+    "key": "doc_skillforge_basiswood",
+    "en": "Wood",
+    "ch": "木灵根",
+    "tc": "木靈根",
+    "kr": "목 영근"
+  },
+  {
+    "id": -1200001150,
+    "key": "doc_skillforge_boosts",
+    "en": "Power options",
+    "ch": "威力强化",
+    "tc": "威力強化",
+    "kr": "위력 강화"
+  },
+  {
+    "id": -1200001151,
+    "key": "doc_skillforge_b_mp",
+    "en": "MP spent",
+    "ch": "耗费灵力",
+    "tc": "耗費靈力",
+    "kr": "영력 소모"
+  },
+  {
+    "id": -1200001152,
+    "key": "doc_skillforge_b_hp",
+    "en": "Blood sacrifice",
+    "ch": "精血献祭",
+    "tc": "精血獻祭",
+    "kr": "정혈 희생"
+  },
+  {
+    "id": -1200001153,
+    "key": "doc_skillforge_b_delay",
+    "en": "Longer casting",
+    "ch": "延长蓄力",
+    "tc": "延長蓄力",
+    "kr": "시전 연장"
+  },
+  {
+    "id": -1200001154,
+    "key": "doc_skillforge_b_cooldown",
+    "en": "Longer cooldown",
+    "ch": "延长冷却",
+    "tc": "延長冷卻",
+    "kr": "재사용 연장"
+  },
+  {
+    "id": -1200001155,
+    "key": "doc_skillforge_b_desperate",
+    "en": "Desperation (HP < 50%)",
+    "ch": "绝境（生命低于50%）",
+    "tc": "絕境（生命低於50%）",
+    "kr": "절경 (체력 50% 미만)"
+  },
+  {
+    "id": -1200001156,
+    "key": "doc_skillforge_b_desperate_short",
+    "en": "HP < 50%",
+    "ch": "生命<50%",
+    "tc": "生命<50%",
+    "kr": "체력<50%"
+  },
+  {
+    "id": -1200001157,
+    "key": "doc_skillforge_boost_power",
+    "en": "Power",
+    "ch": "威力",
+    "tc": "威力",
+    "kr": "위력"
+  },
+  {
+    "id": -1200001158,
+    "key": "doc_skillforge_price",
+    "en": "Price a cast",
+    "ch": "每次代价",
+    "tc": "每次代價",
+    "kr": "시전당 대가"
+  },
+  {
+    "id": -1200001159,
+    "key": "doc_skillforge_desc_label",
+    "en": "Description",
+    "ch": "描述",
+    "tc": "描述",
+    "kr": "설명"
+  },
+  {
+    "id": -1200001160,
+    "key": "doc_skillforge_fstep1",
+    "en": "① First art",
+    "ch": "① 第一门",
+    "tc": "① 第一門",
+    "kr": "① 첫째 무공"
+  },
+  {
+    "id": -1200001161,
+    "key": "doc_skillforge_fstep2",
+    "en": "② Second art",
+    "ch": "② 第二门",
+    "tc": "② 第二門",
+    "kr": "② 둘째 무공"
+  },
+  {
+    "id": -1200001162,
+    "key": "doc_skillforge_fstep3",
+    "en": "③ Fuse",
+    "ch": "③ 合法",
+    "tc": "③ 合法",
+    "kr": "③ 합치기"
+  },
+  {
+    "id": -1200001163,
+    "key": "doc_skillforge_fusion_back",
+    "en": "< Back",
+    "ch": "< 上一步",
+    "tc": "< 上一步",
+    "kr": "< 이전"
+  },
+  {
+    "id": -1200001164,
+    "key": "doc_skillforge_fusion_next",
+    "en": "Next >",
+    "ch": "下一步 >",
+    "tc": "下一步 >",
+    "kr": "다음 >"
+  },
+  {
+    "id": -1200001165,
+    "key": "doc_skillforge_fusion_hint1",
+    "en": "Pick the first learnt martial art of your own",
+    "ch": "选择第一门已学的自创功法",
+    "tc": "選擇第一門已學的自創功法",
+    "kr": "배운 자창 무공 하나를 고르라"
+  },
+  {
+    "id": -1200001166,
+    "key": "doc_skillforge_fusion_hint2",
+    "en": "Pick the second, of the same kind",
+    "ch": "选择同类的第二门",
+    "tc": "選擇同類的第二門",
+    "kr": "같은 종류의 둘째를 고르라"
+  },
+  {
+    "id": -1200001167,
+    "key": "doc_skillforge_fusion_none_kind",
+    "en": "No other learnt martial art of this kind",
+    "ch": "没有其他同类已学功法",
+    "tc": "沒有其他同類已學功法",
+    "kr": "같은 종류의 다른 배운 무공이 없다"
+  },
+  {
+    "id": -1200001168,
+    "key": "doc_skillforge_fusion_first",
+    "en": "First art",
+    "ch": "第一门",
+    "tc": "第一門",
+    "kr": "첫째 무공"
+  },
+  {
+    "id": -1200001169,
+    "key": "doc_skillforge_training",
+    "en": "Training",
+    "ch": "修炼",
+    "tc": "修煉",
+    "kr": "수련"
+  },
+  {
+    "id": -1200001170,
+    "key": "doc_skillforge_icon",
+    "en": "Icon (base art)",
+    "ch": "图标（原功法）",
+    "tc": "圖標（原功法）",
+    "kr": "아이콘 (기본 무공)"
+  },
+  {
+    "id": -1200001171,
+    "key": "doc_skillforge_icon_random",
+    "en": "random",
+    "ch": "随机",
+    "tc": "隨機",
+    "kr": "무작위"
+  },
+  {
+    "id": -1200001172,
+    "key": "doc_skillforge_pattern_summon",
+    "en": "Summon",
+    "ch": "召唤",
+    "tc": "召喚",
+    "kr": "소환"
+  },
+  {
+    "id": -1200001173,
+    "key": "doc_skillforge_pattern_stance",
+    "en": "Stance",
+    "ch": "架势",
+    "tc": "架勢",
+    "kr": "자세"
+  },
+  {
+    "id": -1200001174,
+    "key": "doc_skillforge_pat_summon",
+    "en": "Calling",
+    "ch": "唤",
+    "tc": "喚",
+    "kr": "환"
+  },
+  {
+    "id": -1200001175,
+    "key": "doc_skillforge_pat_stance",
+    "en": "Stance",
+    "ch": "势",
+    "tc": "勢",
+    "kr": "세"
+  },
+  {
+    "id": -1200001176,
+    "key": "doc_skillforge_p_heal",
+    "en": "Heal",
+    "ch": "回复",
+    "tc": "回復",
+    "kr": "회복"
+  },
+  {
+    "id": -1200001177,
+    "key": "doc_skillforge_p_attack",
+    "en": "Attack up",
+    "ch": "攻击提升",
+    "tc": "攻擊提升",
+    "kr": "공격 증가"
+  },
+  {
+    "id": -1200001178,
+    "key": "doc_skillforge_p_defense",
+    "en": "Defense up",
+    "ch": "防御提升",
+    "tc": "防禦提升",
+    "kr": "방어 증가"
+  },
+  {
+    "id": -1200001179,
+    "key": "doc_skillforge_summon_monster",
+    "en": "Monster",
+    "ch": "召唤物",
+    "tc": "召喚物",
+    "kr": "소환수"
+  },
+  {
+    "id": -1200001180,
+    "key": "doc_skillforge_summon_line",
+    "en": "Summon",
+    "ch": "召唤",
+    "tc": "召喚",
+    "kr": "소환"
+  },
+  {
+    "id": -1200001181,
+    "key": "doc_skillforge_summon_value",
+    "en": "{0} x{1} for {2:0} s",
+    "ch": "{0} x{1}，持续 {2:0} 秒",
+    "tc": "{0} x{1}，持續 {2:0} 秒",
+    "kr": "{0} x{1}, {2:0}초"
+  },
+  {
+    "id": -1200001182,
+    "key": "doc_skillforge_stance_line",
+    "en": "Stance",
+    "ch": "架势",
+    "tc": "架勢",
+    "kr": "자세"
+  },
+  {
+    "id": -1200001183,
+    "key": "doc_skillforge_stance_value",
+    "en": "+{0}% HP, +{1}% attack, +{2}% defense for {3:0} s",
+    "ch": "+{0}%生命，+{1}%攻击，+{2}%防御，持续 {3:0} 秒",
+    "tc": "+{0}%生命，+{1}%攻擊，+{2}%防禦，持續 {3:0} 秒",
+    "kr": "+{0}% 체력, +{1}% 공격, +{2}% 방어, {3:0}초"
+  },
+  {
+    "id": -1200001184,
+    "key": "doc_skillforge_trigger",
+    "en": "Trigger",
+    "ch": "发动",
+    "tc": "發動",
+    "kr": "발동"
+  },
+  {
+    "id": -1200001185,
+    "key": "doc_skillforge_trigger_value",
+    "en": "{0} ({1}%, cooldown {2:0} s)",
+    "ch": "{0}（{1}%，冷却 {2:0} 秒）",
+    "tc": "{0}（{1}%，冷卻 {2:0} 秒）",
+    "kr": "{0} ({1}%, 재사용 {2:0}초)"
+  },
+  {
+    "id": -1200001186,
+    "key": "doc_skillforge_t_chance",
+    "en": "Chance",
+    "ch": "概率",
+    "tc": "機率",
+    "kr": "확률"
+  },
+  {
+    "id": -1200001187,
+    "key": "doc_skillforge_t_cooldown",
+    "en": "Trigger cooldown",
+    "ch": "发动冷却",
+    "tc": "發動冷卻",
+    "kr": "발동 재사용"
+  },
+  {
+    "id": -1200001188,
+    "key": "doc_skillforge_t_value",
+    "en": "Value",
+    "ch": "数值",
+    "tc": "數值",
+    "kr": "수치"
+  },
+  {
+    "id": -1200001189,
+    "key": "doc_skillforge_t_every",
+    "en": "Every",
+    "ch": "间隔",
+    "tc": "間隔",
+    "kr": "주기"
+  },
+  {
+    "id": -1200001190,
+    "key": "doc_skillforge_t_hits",
+    "en": "Hits needed",
+    "ch": "所需命中",
+    "tc": "所需命中",
+    "kr": "필요 타수"
+  },
+  {
+    "id": -1200001191,
+    "key": "doc_skillforge_t_below",
+    "en": "Below",
+    "ch": "低于",
+    "tc": "低於",
+    "kr": "미만"
+  },
+  {
+    "id": -1200001192,
+    "key": "doc_skillforge_trigger_battlestart",
+    "en": "Battle start",
+    "ch": "战斗开始",
+    "tc": "戰鬥開始",
+    "kr": "전투 시작"
+  },
+  {
+    "id": -1200001193,
+    "key": "doc_skillforge_trigger_periodic",
+    "en": "Periodic",
+    "ch": "周期",
+    "tc": "週期",
+    "kr": "주기적"
+  },
+  {
+    "id": -1200001194,
+    "key": "doc_skillforge_trigger_onhit",
+    "en": "When hit",
+    "ch": "受击时",
+    "tc": "受擊時",
+    "kr": "피격 시"
+  },
+  {
+    "id": -1200001195,
+    "key": "doc_skillforge_trigger_onkill",
+    "en": "On a kill",
+    "ch": "击杀时",
+    "tc": "擊殺時",
+    "kr": "처치 시"
+  },
+  {
+    "id": -1200001196,
+    "key": "doc_skillforge_trigger_lowhp",
+    "en": "Low HP",
+    "ch": "生命低下",
+    "tc": "生命低下",
+    "kr": "체력 낮음"
+  },
+  {
+    "id": -1200001197,
+    "key": "doc_skillforge_trigger_afterskill",
+    "en": "After a martial art",
+    "ch": "施展功法后",
+    "tc": "施展功法後",
+    "kr": "무공 사용 후"
+  },
+  {
+    "id": -1200001198,
+    "key": "doc_skillforge_trigger_afterstep",
+    "en": "After a step",
+    "ch": "施展身法后",
+    "tc": "施展身法後",
+    "kr": "신법 사용 후"
+  },
+  {
+    "id": -1200001199,
+    "key": "doc_skillforge_trigger_lowmp",
+    "en": "Low MP",
+    "ch": "灵力低下",
+    "tc": "靈力低下",
+    "kr": "영력 낮음"
+  },
+  {
+    "id": -1200001200,
+    "key": "doc_skillforge_trigger_everyhits",
+    "en": "Every N hits",
+    "ch": "每N次命中",
+    "tc": "每N次命中",
+    "kr": "N회 명중마다"
+  }
+]

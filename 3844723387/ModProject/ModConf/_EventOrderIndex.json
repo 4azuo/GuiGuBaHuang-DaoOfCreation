@@ -1,0 +1,10 @@
+﻿{
+	//common
+	"DOC_UITitleScreenEvent": 1000,
+
+	//features: skills
+	"DOC_SkillForgeEvent": 2000,
+
+	//tools (loaded only while an autotest request exists)
+	"DOC_AutoTestEvent": 9000
+}

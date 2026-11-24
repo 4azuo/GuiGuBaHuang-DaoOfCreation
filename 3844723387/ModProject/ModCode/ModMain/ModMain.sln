@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32328.378
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModMain", "ModMain.csproj", "{99759D55-93EB-4D7B-AEEC-41BF990706FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModLib", "..\..\..\..\GuiGuBaHuang-ModLib\ModLib.csproj", "{981071A5-CC5C-4828-B4D0-0BBA4AA24EBD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{99759D55-93EB-4D7B-AEEC-41BF990706FD}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{99759D55-93EB-4D7B-AEEC-41BF990706FD}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{99759D55-93EB-4D7B-AEEC-41BF990706FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99759D55-93EB-4D7B-AEEC-41BF990706FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{981071A5-CC5C-4828-B4D0-0BBA4AA24EBD}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{981071A5-CC5C-4828-B4D0-0BBA4AA24EBD}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{981071A5-CC5C-4828-B4D0-0BBA4AA24EBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{981071A5-CC5C-4828-B4D0-0BBA4AA24EBD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {95A8278E-0767-4DB6-B991-D8D2DC81EF3D}
+	EndGlobalSection
+EndGlobal

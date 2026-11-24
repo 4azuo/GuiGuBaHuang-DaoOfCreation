@@ -1,0 +1,282 @@
+[
+ {
+  "Id": 1611,
+  "Base": 161,
+  "Model": "bifangxiaoguai2",
+  "Hp": 1,
+  "Atk": 100,
+  "Name": "Sagittar"
+ },
+ {
+  "Id": 2871,
+  "Base": 287,
+  "Model": "niuxianfazhen",
+  "Hp": 1,
+  "Atk": 100,
+  "Name": "Taowu"
+ },
+ {
+  "Id": 1107,
+  "Base": 107,
+  "Model": "zhulinzhizhu",
+  "Hp": 2,
+  "Atk": 100,
+  "Name": "Arachnid"
+ },
+ {
+  "Id": 1304,
+  "Base": 114,
+  "Model": "yingzhaiyegou",
+  "Hp": 3,
+  "Atk": 100,
+  "Name": "Wild Dog"
+ },
+ {
+  "Id": 1403,
+  "Base": 117,
+  "Model": "qingqiucaojing",
+  "Hp": 3,
+  "Atk": 100,
+  "Name": "Reed"
+ },
+ {
+  "Id": 1404,
+  "Base": 118,
+  "Model": "qingqiuhu",
+  "Hp": 4,
+  "Atk": 100,
+  "Name": "Fox"
+ },
+ {
+  "Id": 1281,
+  "Base": 128,
+  "Model": "xiaohuayao2",
+  "Hp": 4,
+  "Atk": 100,
+  "Name": "Flower Spirit"
+ },
+ {
+  "Id": 1106,
+  "Base": 106,
+  "Model": "zhulinshe",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Serpent"
+ },
+ {
+  "Id": 1202,
+  "Base": 109,
+  "Model": "fendikulougongjiansou",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Archer Skeleton"
+ },
+ {
+  "Id": 1402,
+  "Base": 116,
+  "Model": "qingqiuxiaohuyao",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Fox Spirit"
+ },
+ {
+  "Id": 1291,
+  "Base": 129,
+  "Model": "denglong",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Haunted Lantern"
+ },
+ {
+  "Id": 1501,
+  "Base": 119,
+  "Model": "zhaozegongbing",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Swamp Archer"
+ },
+ {
+  "Id": 1503,
+  "Base": 121,
+  "Model": "zhaozexiyiqiangbing",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Swamp Spear"
+ },
+ {
+  "Id": 1504,
+  "Base": 122,
+  "Model": "zhaozexiyiren",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Swamp Sword"
+ },
+ {
+  "Id": 1309,
+  "Base": 130,
+  "Model": "huoyuansu",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Fire Spirit"
+ },
+ {
+  "Id": 1321,
+  "Base": 132,
+  "Model": "huayao",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "Flower Faerie"
+ },
+ {
+  "Id": 2000211,
+  "Base": 106,
+  "Model": "zhulinshe",
+  "Hp": 5,
+  "Atk": 100,
+  "Name": "\\\"Greatsky\\\" Dragon God"
+ },
+ {
+  "Id": 1001,
+  "Base": 102,
+  "Model": "zhuyaoqiangshou",
+  "Hp": 6,
+  "Atk": 100,
+  "Name": "Bambuki"
+ },
+ {
+  "Id": 1302,
+  "Base": 112,
+  "Model": "yingzhailiulangfanshi",
+  "Hp": 6,
+  "Atk": 100,
+  "Name": "Mage"
+ },
+ {
+  "Id": 1311,
+  "Base": 131,
+  "Model": "yuren",
+  "Hp": 6,
+  "Atk": 100,
+  "Name": "Dread Merloc"
+ },
+ {
+  "Id": 1203,
+  "Base": 110,
+  "Model": "fendikuloujingzhanbing",
+  "Hp": 7,
+  "Atk": 100,
+  "Name": "Warrior Skeleton"
+ },
+ {
+  "Id": 1303,
+  "Base": 113,
+  "Model": "yingzhaishanzei",
+  "Hp": 7,
+  "Atk": 100,
+  "Name": "Swordsman"
+ },
+ {
+  "Id": 1401,
+  "Base": 115,
+  "Model": "qingqiujianke",
+  "Hp": 7,
+  "Atk": 100,
+  "Name": "Swordfighter"
+ },
+ {
+  "Id": 1502,
+  "Base": 120,
+  "Model": "zhaozexiyi",
+  "Hp": 7,
+  "Atk": 100,
+  "Name": "Swamp Lizard"
+ },
+ {
+  "Id": 1201,
+  "Base": 108,
+  "Model": "fendilaolongshiyao",
+  "Hp": 8,
+  "Atk": 100,
+  "Name": "Cage Zombie"
+ },
+ {
+  "Id": 1301,
+  "Base": 111,
+  "Model": "yingzhaidalishi",
+  "Hp": 8,
+  "Atk": 100,
+  "Name": "Hammerer"
+ },
+ {
+  "Id": 1341,
+  "Base": 134,
+  "Model": "feitouman",
+  "Hp": 8,
+  "Atk": 100,
+  "Name": "Headless Horror"
+ },
+ {
+  "Id": 1351,
+  "Base": 135,
+  "Model": "xiaozhuzai",
+  "Hp": 8,
+  "Atk": 100,
+  "Name": "Dire Boar"
+ },
+ {
+  "Id": 1331,
+  "Base": 133,
+  "Model": "tuyuansu",
+  "Hp": 10,
+  "Atk": 100,
+  "Name": "Earth Spirit"
+ },
+ {
+  "Id": 20005,
+  "Base": 1003,
+  "Model": "sex_1|body_6010|hair_102",
+  "Hp": 10,
+  "Atk": 100,
+  "Name": "Celestial Palace Disciple"
+ },
+ {
+  "Id": 20006,
+  "Base": 1004,
+  "Model": "sex_1|body_6011|hair_102",
+  "Hp": 10,
+  "Atk": 100,
+  "Name": "Celestial Palace Acolyte"
+ },
+ {
+  "Id": 1101,
+  "Base": 101,
+  "Model": "zhulinxiong",
+  "Hp": 12,
+  "Atk": 100,
+  "Name": "Bear"
+ },
+ {
+  "Id": 7011,
+  "Base": 126,
+  "Model": "zhulinshuyaozhongzi",
+  "Hp": 15,
+  "Atk": 100,
+  "Name": "Seed"
+ },
+ {
+  "Id": 812251,
+  "Base": 81241,
+  "Model": "zhubieyuwangxiaoguai3",
+  "Hp": 30,
+  "Atk": 100,
+  "Name": "Tortoise Minion"
+ },
+ {
+  "Id": 7191,
+  "Base": 127,
+  "Model": "fusangshuhudun",
+  "Hp": 100,
+  "Atk": 100,
+  "Name": "Divine Mulberry Guardian\\'s Shield"
+ }
+]
