@@ -120,19 +120,12 @@ namespace MOD_rLvJjS.Mod
         /// <summary>A basis of a unit ("basisBlade"...).</summary>
         public static int Basis(WorldUnitBase w, string key)
         {
-            // a fixed map: EnumObject.GetEnumByVal<UnitDynPropertyEnum>(key) finds none in the game (every basis read 0)
-            var e = key != null && BASIS_PROPERTY.TryGetValue(key, out var p) ? p : null;
+            var e = BasisProperty(key);
             return e == null ? 0 : w?.GetDynProperty(e)?.value ?? 0;
         }
 
-        /// <summary>The basis keys of ForgeFormula.BASIS_OF -> their dynamic property.</summary>
-        public static readonly Dictionary<string, UnitDynPropertyEnum> BASIS_PROPERTY = new Dictionary<string, UnitDynPropertyEnum>
-        {
-            ["basisBlade"] = UnitDynPropertyEnum.BasisBlade, ["basisSpear"] = UnitDynPropertyEnum.BasisSpear, ["basisSword"] = UnitDynPropertyEnum.BasisSword,
-            ["basisFist"] = UnitDynPropertyEnum.BasisFist, ["basisPalm"] = UnitDynPropertyEnum.BasisPalm, ["basisFinger"] = UnitDynPropertyEnum.BasisFinger,
-            ["basisFire"] = UnitDynPropertyEnum.BasisFire, ["basisFroze"] = UnitDynPropertyEnum.BasisFroze, ["basisThunder"] = UnitDynPropertyEnum.BasisThunder,
-            ["basisWind"] = UnitDynPropertyEnum.BasisWind, ["basisEarth"] = UnitDynPropertyEnum.BasisEarth, ["basisWood"] = UnitDynPropertyEnum.BasisWood,
-        };
+        /// <summary>The dynamic property of a basis key of ForgeFormula.BASIS_OF ("basisFire": its Value, ModLib 2.3.00).</summary>
+        public static UnitDynPropertyEnum BasisProperty(string key) => string.IsNullOrEmpty(key) ? null : UnitDynPropertyEnum.GetEnumByVal<UnitDynPropertyEnum>(key);
 
         /// <summary>Name of a basis (texts of the mod: doc_skillforge_basis_xxx).</summary>
         public static string BasisName(string key) => GameTool.LS($"doc_skillforge_{key.ToLowerInvariant()}");

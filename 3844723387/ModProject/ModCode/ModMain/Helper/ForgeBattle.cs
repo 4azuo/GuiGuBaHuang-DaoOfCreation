@@ -62,39 +62,24 @@ namespace MOD_rLvJjS.Helper
         }
 
         /// <summary>
-        /// The parts of a unit in an effect taken out (UnitCtrlBaseMono removed, its body - Rigidbody2D, colliders - turned off): some effects of
-        /// the game are a unit of a skill (heluoyuciji: a tentacle of a boss). Spawned alone, its unit mono has no unit and
-        /// the effect commands (EffectCmdBase.InitUnitMono) throw inside the game's TimerMgr, which then stops every timer
-        /// of the game; its body would push the units around (destroyed, the effect commands throw on its colliders).
-        /// Matched by type (base types included), not by name.
+        /// The parts of a unit in an effect taken out (ModLib BattleEffectHelper.RemoveUnitParts: some effects of the game are
+        /// a unit of a skill - heluoyuciji -; spawned alone they stop every timer of the game), counted (tests).
         /// </summary>
         public static int RemoveUnitParts(GameObject go, bool monoOnly = false)
         {
-            if (go == null) return 0;
-            var n = 0;
-            foreach (var comp in go.GetComponentsInChildren<Component>(true))
-            {
-                if (comp == null) continue;
-                try
-                {
-                    // the unit mono removed; its body kept (the effect commands list its colliders) but turned off
-                    if (comp.TryCast<UnitCtrlBaseMono>() != null) { UnityEngine.Object.DestroyImmediate(comp); n++; }
-                    else if (comp.TryCast<Collider2D>() is Collider2D col) { col.enabled = false; if (!monoOnly) n++; }
-                    else if (comp.TryCast<Rigidbody2D>() is Rigidbody2D body) { body.simulated = false; if (!monoOnly) n++; }
-                }
-                catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: effect part: {ex.Message}"); }
-            }
+            var n = BattleEffectHelper.RemoveUnitParts(go, monoOnly);
             UnitPartsRemoved += n;
             return n;
         }
 
         /// <summary>
         /// An effect found to be a unit of a skill (a UnitCtrlBaseMono in it): taken out of Dao Insight for the session
-        /// (EffectCatalogHelper.UnitEffects) and reported once (BugSplat with the log: to be added to BannedEffects).
+        /// (BattleEffectHelper.UnitEffects: EffectCatalogHelper.IsBanned) and reported once (BugSplat with the log: to be
+        /// added to BannedEffects; made here so that the report goes to Dao of Creation).
         /// </summary>
         public static void ReportUnitEffect(string path)
         {
-            if (string.IsNullOrEmpty(path) || !EffectCatalogHelper.UnitEffects.Add(path)) return;
+            if (!BattleEffectHelper.NoteUnitEffect(path)) return;
             var ex = new InvalidOperationException($"Dao Insight: the effect {path} is a unit of a skill (UnitCtrlBaseMono): shown alone it breaks the battle; taken out of Dao Insight, add it to SkillForge.BannedEffects");
             DebugHelper.WriteLine(ex.Message);
             try { CrashReportHelper.Report(ex, "ForgeBattle.SpawnEffect"); } catch { }
@@ -110,17 +95,6 @@ namespace MOD_rLvJjS.Helper
         /// <summary>The components of each effect spawned (as created, before they are disarmed): tests, logs.</summary>
         public static Dictionary<string, string> SpawnedComponents { get; } = new Dictionary<string, string>();
 
-        /// <summary>The types of the components of an effect and its children (each once, with its count).</summary>
-        public static string ComponentNames(GameObject go)
-        {
-            try
-            {
-                return string.Join(", ", go.GetComponentsInChildren<Component>(true).Where(x => x != null)
-                    .GroupBy(x => x.GetIl2CppType().Name).Select(g => g.Count() > 1 ? $"{g.Key} x{g.Count()}" : g.Key));
-            }
-            catch (Exception ex) { return ex.Message; }
-        }
-
         /// <summary>An effect of the battle (no damage of its own, no camera control), removed after <paramref name="lifeSec"/>.</summary>
         public static GameObject SpawnEffect(string path, Vector2 pos, float lifeSec)
         {
@@ -130,26 +104,15 @@ namespace MOD_rLvJjS.Helper
             try { go = scene.effect.CreateSync(path, new Vector3(pos.x, pos.y, 0f), lifeSec, true, true); }
             catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: effect {path}: {ex.Message}"); }
             if (go == null) return null;
-            if (!SpawnedComponents.ContainsKey(path)) SpawnedComponents[path] = ComponentNames(go);
+            if (!SpawnedComponents.ContainsKey(path)) SpawnedComponents[path] = BattleEffectHelper.GetComponentSummary(go);
             BattleEffectHelper.Disarm(go);
             if (RemoveUnitParts(go, true) > 0) ReportUnitEffect(path);
             BattleEffectHelper.RemoveCameraControls(go);
             return go;
         }
 
-        /// <summary>
-        /// +percent (or -) of a battle value until end (a DynInt add handler): the value shown is the base x its scale
-        /// (attack of a battle unit: x100), so the handler adds percent of the base. Returns the value added (shown).
-        /// </summary>
-        public static int AddFor(DynInt v, int percent, float end)
-        {
-            if (v == null) return 0;
-            var scale = Math.Max(1, v.scaleGetValue);
-            var add = (int)Math.Round(v.value / (double)scale * percent / 100.0);
-            if (add == 0) return 0;
-            v.AddValue((DynInt.DynObjectAddHandler)(() => Time.time < end ? add : 0), "DOC_Forge");
-            return add * scale;
-        }
+        /// <summary>+percent (or -) of a battle value until end (ModLib CUnitHelper.AddPercentUntil). Returns the value added (shown).</summary>
+        public static int AddFor(DynInt v, int percent, float end) => CUnitHelper.AddPercentUntil(v, percent, end, "DOC_Forge");
 
         private class World : IForgeWorld
         {
@@ -237,7 +200,7 @@ namespace MOD_rLvJjS.Helper
                 if (Caster.IsPlayer() && damage > 0 && !u.isDie && u.data != null && u.data.hp > 0)
                 {
                     var lost = hp - u.data.hp;
-                    if (lost > 0) SkillForgeEvent.Instance?.NoteLanded(GradeOf(u) - GradeOf(Caster), lost / (double)damage);
+                    if (lost > 0) SkillForgeEvent.Instance?.NoteLanded(u.GetGradeLvl() - Caster.GetGradeLvl(), lost / (double)damage);
                 }
                 HitCount++;
                 DamageDone += damage;
@@ -322,8 +285,8 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Weapon type / element of the hits of a stage (by the elements of its effect), cached by effect.</summary>
         private static readonly Dictionary<string, KeyValuePair<int, int>> _hitTypes = new Dictionary<string, KeyValuePair<int, int>>();
 
-        /// <summary>The element of a hit of no kind without a martial art of the game behind it (fire).</summary>
-        public const int NO_KIND_MAGIC = 1;
+        /// <summary>The element of a hit of no kind without a martial art of the game behind it (fire: HitHelper.DEFAULT_MAGIC).</summary>
+        public const int NO_KIND_MAGIC = HitHelper.DEFAULT_MAGIC;
 
         public static KeyValuePair<int, int> HitTypes(ForgeStage stage)
         {
@@ -341,21 +304,11 @@ namespace MOD_rLvJjS.Helper
         public static MartialTool.HitData HitDataOf(UnitCtrlBase by, ForgeStage stage, long damage, SkillAttack skill = null)
         {
             var t = HitTypes(stage);
-            // no weapon and no element (light, dark...): the game cannot take a hit of no kind (MartialTool.HitDanagePow
-            // throws IndexOutOfRange): the kind of the martial art of the game it replaces, else an element (fire)
-            if (t.Key <= 0 && t.Value <= 0)
-            {
-                var w = 0; var m = 0;
-                try { w = skill?.data?.weaponType?.value ?? 0; m = skill?.data?.magicType?.value ?? 0; } catch { }
-                t = w > 0 ? new KeyValuePair<int, int>(w, 0) : new KeyValuePair<int, int>(0, m > 0 ? m : NO_KIND_MAGIC);
-            }
-            var hd = new MartialTool.HitData(by, null, t.Key, t.Value, (int)Math.Min(int.MaxValue, Math.Max(0, damage)));
-            if (skill != null)
-            {
-                try { hd.skillBase = skill; } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: hit of {skill.skillData?.data?.soleID}: {ex.Message}"); }
-            }
-            LastHitWeapon = t.Key;
-            LastHitMagic = t.Value;
+            // ModLib HitHelper: no weapon and no element (the game cannot take a hit of no kind: MartialTool.HitDanagePow
+            // throws IndexOutOfRange) -> the kind of the martial art of the game it replaces, else fire; skillBase set
+            var hd = HitHelper.NewHit(by, t.Key, t.Value, damage, skill);
+            LastHitWeapon = hd.weaponType;
+            LastHitMagic = hd.magicType;
             if (skill != null) SkillHits++;
             return hd;
         }
@@ -437,12 +390,6 @@ namespace MOD_rLvJjS.Helper
         /// <summary>One forged hit of a stage on a target, at once (tests: measures).</summary>
         public static void Hit(UnitCtrlBase caster, UnitCtrlBase target, ForgeStage stage, long damage) =>
             new World { Caster = caster }.Hit(target, damage, stage);
-
-        /// <summary>The realm of a battle unit (its world unit's, else the grade of its data).</summary>
-        public static int GradeOf(UnitCtrlBase u)
-        {
-            try { return u.IsWorldUnit() ? u.GetWorldUnit().GetGradeLvl() : u.data.grade.value; } catch { return 1; }
-        }
 
         /// <summary>Monsters called and when their time ends.</summary>
         private static readonly List<KeyValuePair<float, UnitCtrlBase>> _toEnd = new List<KeyValuePair<float, UnitCtrlBase>>();

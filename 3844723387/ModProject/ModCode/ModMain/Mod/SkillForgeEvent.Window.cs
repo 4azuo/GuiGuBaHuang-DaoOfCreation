@@ -204,64 +204,6 @@ namespace MOD_rLvJjS.Mod
         public static string IconPickText(bool chosen, int page, int pages, int count) =>
             ModTextHelper.LSF(chosen ? "doc_skillforge_icon_pick" : "doc_skillforge_icon_pick_random", page + 1, Math.Max(1, pages), count);
 
-        public const float GLOW_LINE = 2f, GLOW_PAD = 3f;
-
-        /// <summary>A glowing frame around the chosen icon / row: a transparent holder with 4 thin gold edges (the same width on
-        /// every side), pulsing (the window updates every 100 ms); PlaceGlow sizes it to the button.</summary>
-        public static UIItemImage AddIconGlow(UICustom1 ui, float width = 68f, float height = 68f)
-        {
-            var glow = ui.AddImage(0f, 0f, null).Size(width, height);
-            glow.Item.raycastTarget = false;
-            glow.Item.color = new Color(0f, 0f, 0f, 0f);
-            var edges = new List<Image>();
-            // top, bottom, left, right: anchored to the sides of the holder, GLOW_LINE thick
-            foreach (var (min, max, offMin, offMax) in new[]
-            {
-                (new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -GLOW_LINE), Vector2.zero),
-                (Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, GLOW_LINE)),
-                (Vector2.zero, new Vector2(0f, 1f), Vector2.zero, new Vector2(GLOW_LINE, 0f)),
-                (new Vector2(1f, 0f), Vector2.one, new Vector2(-GLOW_LINE, 0f), Vector2.zero),
-            })
-            {
-                var go = new GameObject("DOC_GlowEdge");
-                go.transform.SetParent(glow.Item.transform, false);
-                var img = go.AddComponent<Image>();
-                img.raycastTarget = false;
-                var rt = img.rectTransform;
-                rt.anchorMin = min;
-                rt.anchorMax = max;
-                rt.offsetMin = offMin;
-                rt.offsetMax = offMax;
-                edges.Add(img);
-            }
-            glow.SetWork(new UIItemWork
-            {
-                UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x =>
-                {
-                    var color = new Color(1f, 0.74f, 0.15f, 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5f));
-                    foreach (var e in edges) e.color = color;
-                }),
-            });
-            return glow;
-        }
-
-        /// <summary>The glowing frame around the button of the chosen icon / row (hidden when it is on another page):
-        /// centered on the button, GLOW_PAD larger on every side.</summary>
-        public static void PlaceGlow(UIItemImage glow, UIItemBase button, bool show)
-        {
-            if (glow == null) return;
-            glow.Active(show && button != null);
-            if (!show || button == null) return;
-            var b = ((Component)button.Component).GetComponent<RectTransform>();
-            var g = glow.Item.rectTransform;
-            var size = b.rect.size;
-            g.anchorMin = b.anchorMin;
-            g.anchorMax = b.anchorMax;
-            g.pivot = new Vector2(0.5f, 0.5f);
-            g.sizeDelta = new Vector2(size.x + 2f * GLOW_PAD, size.y + 2f * GLOW_PAD);
-            g.anchoredPosition = b.anchoredPosition + Vector2.Scale(new Vector2(0.5f, 0.5f) - b.pivot, size);
-        }
-
         /// <summary>A text block of a panel: top-left anchored at (left, top), wrapped.</summary>
         public static UIItemText AddPanelText(UICustom1 ui, float left, float top, float width, float height, int size = 13)
         {
@@ -428,7 +370,7 @@ namespace MOD_rLvJjS.Mod
             // the page row stays above the buttons of the bottom (drafts, next)
             var lastY = _bottom + 118f;
             PageSize = Math.Max(5, (int)((firstY - lastY) / rowH) + 1);
-            _listGlow = P1(AddIconGlow(ui, 310f, 37f));
+            _listGlow = P1(UIGlowHelper.Add(ui, 310f, 37f));
             for (var i = 0; i < PageSize; i++)
             {
                 var index = i;
@@ -580,7 +522,7 @@ namespace MOD_rLvJjS.Mod
                 else btn.Active(false);
             }
             // the chosen effect / draft glows (when it is on this page)
-            PlaceGlow(_listGlow, glowAt >= 0 ? _listButtons[glowAt] : null, glowAt >= 0 && Tab == 1);
+            UIGlowHelper.Place(_listGlow, glowAt >= 0 ? _listButtons[glowAt] : null, glowAt >= 0 && Tab == 1);
             _pageText.Set(ModTextHelper.LSF("doc_skillforge_page", Page + 1, PageCount, ListCount));
         }
 
@@ -1436,7 +1378,7 @@ namespace MOD_rLvJjS.Mod
 
             // band under B-C: the icon of the book = its base martial art (framed), then the notice (why it cannot be made)
             foreach (var x in AddIconFrame(ui, _left + COL_B, _top + BAND_Y, ICONS)) { P4(x); _iconFrame.Add(x); }
-            _iconGlow = P4(AddIconGlow(ui));
+            _iconGlow = P4(UIGlowHelper.Add(ui));
             _iconText = P4(ui.AddText(_left + COL_B + 300f, _top + BAND_Y, ""));
             _iconText.Align(TextAnchor.MiddleLeft).Format(brown, 14);
             _iconText.Item.Size(600f, 26f);
@@ -1503,8 +1445,8 @@ namespace MOD_rLvJjS.Mod
             var leftLine = Line("huafu", GameTool.LS("doc_skillforge_leftover"), ModTextHelper.LSF("doc_skillforge_leftover_value", left.ToString("0.#"), ForgeFormula.LeftoverQuality(points, limit).ToString("0.#"), ForgeFormula.FlawQuality(DraftFlaws).ToString("0.#")));
             var flawLine = DraftFlaws.Count > 0 ? Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", DraftFlaws.Select(ForgeUIHelper.FlawText))) : "";
             // the insight used is at the top of the window
-            SetTop(_settingsText, string.Join("\n", new[] { costLine, damageLine, triggerLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
-            SetTop(_tradeText, string.Join("\n", new[] { costLine, statusLine, boostLine, priceLine, flawLine, leftLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
+            _settingsText?.Set(string.Join("\n", new[] { costLine, damageLine, triggerLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
+            _tradeText?.Set(string.Join("\n", new[] { costLine, statusLine, boostLine, priceLine, flawLine, leftLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
             RefreshPointTags();
             _essenceText?.Set(EssenceLine());
             if (Preview != null) _shownRuns = Preview.SimRuns;
@@ -1548,10 +1490,10 @@ namespace MOD_rLvJjS.Mod
                 combat.Add(flawLine);
                 foreach (var f in DraftFlaws) combat.Add($"   · {Paint(LABEL, FlawDetail(f))}");
             }
-            SetTop(_showText, string.Join("\n", overview));
-            SetTop(_combatText, string.Join("\n", combat));
+            _showText?.Set(string.Join("\n", overview));
+            _combatText?.Set(string.Join("\n", combat));
             // the notice band: why it cannot be made, else what happens
-            SetTop(_noticeText, error != null ? Paint(BAD, $"{Icon("huixin")} {error}") : Paint(GOOD, GameTool.LS("doc_skillforge_ready")));
+            _noticeText?.Set(error != null ? Paint(BAD, $"{Icon("huixin")} {error}") : Paint(GOOD, GameTool.LS("doc_skillforge_ready")));
         }
 
         /// <summary>How the damage of a cast is made: attack x kind x quality x options (x fusion) = the cast.</summary>
@@ -1733,7 +1675,7 @@ namespace MOD_rLvJjS.Mod
                 if (IconBases[k] == DraftBaseId) glowAt = i;
             }
             // the chosen icon glows (when it is on this page); the label: the page, how many suit
-            PlaceGlow(_iconGlow, glowAt >= 0 ? _iconButtons[glowAt] : null, glowAt >= 0 && Tab == TAB_SHOW && !heart);
+            UIGlowHelper.Place(_iconGlow, glowAt >= 0 ? _iconButtons[glowAt] : null, glowAt >= 0 && Tab == TAB_SHOW && !heart);
             if (heart) { _iconText?.Set(Line("jineng", GameTool.LS("doc_skillforge_icon"), GameTool.LS("doc_skillforge_icon_heart"))); return; }
             _iconText?.Set(Line("jineng", GameTool.LS("doc_skillforge_icon"), IconPickText(DraftBaseId > 0, _iconPage, pages, IconBases.Count)));
         }
@@ -1818,25 +1760,9 @@ namespace MOD_rLvJjS.Mod
             return new Vector2(c[1].y, c[0].y);
         }
 
-        /// <summary>The index of the button framed by the glow (-1: the glow is hidden or around none): the glow is centered on
-        /// it and GLOW_PAD larger on every side.</summary>
-        public static int GlowedIndex(UIItemImage glow, IList<UIItemButton> buttons)
-        {
-            if (glow == null || !glow.Item.gameObject.activeInHierarchy) return -1;
-            var g = glow.Item.rectTransform;
-            for (var i = 0; i < buttons.Count; i++)
-            {
-                var b = ((Component)buttons[i].Component).GetComponent<RectTransform>();
-                var center = b.anchoredPosition + Vector2.Scale(new Vector2(0.5f, 0.5f) - b.pivot, b.rect.size);
-                if ((g.anchoredPosition - center).magnitude < 0.5f && Math.Abs(g.rect.width - b.rect.width - 2f * GLOW_PAD) < 0.5f
-                    && Math.Abs(g.rect.height - b.rect.height - 2f * GLOW_PAD) < 0.5f) return i;
-            }
-            return -1;
-        }
-
         /// <summary>Page 4: the icon (of this page) that glows; page 1: the row that glows.</summary>
-        public static int IconGlowed => GlowedIndex(_iconGlow, _iconButtons);
-        public static int RowGlowed => GlowedIndex(_listGlow, _listButtons);
+        public static int IconGlowed => UIGlowHelper.FramedIndex(_iconGlow, _iconButtons);
+        public static int RowGlowed => UIGlowHelper.FramedIndex(_listGlow, _listButtons);
         /// <summary>Page 4: the frame of the icon picker is shown (not for a heart art).</summary>
         public static bool IconPickerShown => _iconFrame.Count > 0 && _iconFrame[0].Item.gameObject.activeInHierarchy;
         /// <summary>Page 4: how far the notice is moved up (NOTICE_UP for a heart art: no icon row).</summary>

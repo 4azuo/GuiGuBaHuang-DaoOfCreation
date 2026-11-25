@@ -9,7 +9,7 @@ Keys starting with `__` are comments.
 |---|---|---|
 | `BaseConfigs.VerboseLog` | `false` | more lines in the ModLib log (debug) |
 | `SkillForge.StartEssence` / `MaxEssence` | `50` / `100` | Dao Essence of a unit that never forged / most it holds |
-| `SkillForge.YearlyEssence` / `YearlyEssencePerTalent` | `0` / `0.12` | Dao Essence back every year = base + insight x this (insight 80: 9.6) |
+| `SkillForge.YearlyEssence` / `YearlyEssencePerTalent` | `0` / `0.01` | Dao Essence back every year = base + insight x this = insight/100 (insight 80: 0.8; a book of 10-40: decades) |
 | `SkillForge.CostSkillLeft` / `CostSkillRight` / `CostStep` / `CostUltimate` / `CostAbility` | `10` / `20` / `10` / `40` / `20` | Dao Essence of a book by kind (Ability = heart art, passive) |
 | `SkillForge.CostPerExtra` | `1.5` | Dao Essence per hit / strike beyond the first |
 | `SkillForge.PointsPerExtraProjectile` / `CostPerExtraProjectile` | `4` / `2.5` | creation points / Dao Essence per projectile beyond the first (more than another hit) |

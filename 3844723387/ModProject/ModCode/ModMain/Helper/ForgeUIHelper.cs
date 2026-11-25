@@ -17,33 +17,10 @@ namespace MOD_rLvJjS.Helper
         public const string BAD = "#a02020";
         public const string GOLD = "#9a6a12";
 
-        /// <summary>
-        /// Sets a block of text that starts at its top: a text with icons is shown by a TextMeshPro twin (TextIconHelper)
-        /// cloned from a tooltip of the game, whose ContentSizeFitter shrinks it to its lines around the middle of the
-        /// block; the fitter is turned off and the twin fills the block again (ModLib after 2.2.37 does it itself: see the backlog).
-        /// </summary>
-        public static void SetTop(ModLib.Object.UIItemText t, string text)
-        {
-            if (t == null) return;
-            t.Set(text);
-            try
-            {
-                var tw = TextIconHelper.GetTwin(t.Item);
-                if (tw == null) return;
-                foreach (var f in tw.GetComponents<UnityEngine.UI.ContentSizeFitter>()) f.enabled = false;
-                var rt = tw.rectTransform;
-                rt.anchorMin = UnityEngine.Vector2.zero;
-                rt.anchorMax = UnityEngine.Vector2.one;
-                rt.offsetMin = UnityEngine.Vector2.zero;
-                rt.offsetMax = UnityEngine.Vector2.zero;
-            }
-            catch (System.Exception ex) { DebugHelper.WriteLine($"Dao Insight: text block: {ex.Message}"); }
-        }
+        /// <summary>An icon of the game in a text (ModLib TextIconHelper).</summary>
+        public static string Icon(string name) => TextIconHelper.Icon(name);
 
-        /// <summary>An icon of the game in a text.</summary>
-        public static string Icon(string name) => TextIconHelper.ToSprites($"[icon:{name}]");
-
-        public static string Paint(string color, string text) => $"<color={color}>{text}</color>";
+        public static string Paint(string color, string text) => TextIconHelper.Paint(color, text);
 
         /// <summary>A title line: icon + bold coloured text.</summary>
         public static string Title(string icon, string text) => $"{Icon(icon)} <b>{Paint(TITLE, text)}</b>";
@@ -119,25 +96,6 @@ namespace MOD_rLvJjS.Helper
             }
         }
 
-        public static string ElementIcon(EffectCatalogItem e)
-        {
-            var el = e?.Element?.FirstOrDefault(x => x != "none") ?? "none";
-            switch (el)
-            {
-                case "fire": return "huolinggen";
-                case "frost": return "shuilinggen";
-                case "thunder": return "leilinggen";
-                case "wind": return "fenglinggen";
-                case "earth": return "tulinggen";
-                case "wood": return "mulinggen";
-                case "sword": return "jianfa";
-                case "blade": return "daofa";
-                case "spear": return "qiangfa";
-                case "fist": return "quanfa";
-                case "palm": return "zhangfa";
-                case "finger": return "zhifa";
-                default: return "lingli";
-            }
-        }
+        public static string ElementIcon(EffectCatalogItem e) => TextIconHelper.AttributeIcon(e?.Element?.FirstOrDefault(x => x != "none"));
     }
 }

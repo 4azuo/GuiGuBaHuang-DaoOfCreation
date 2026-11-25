@@ -55,7 +55,8 @@ namespace MOD_rLvJjS.AutoTest
         {
             var have = SkillForgeEvent.Basis(Player, key);
             if (have >= min) return;
-            if (SkillForgeEvent.BASIS_PROPERTY.TryGetValue(key, out var p)) Player.GetDynProperty(p).baseValue += min - have;
+            var p = SkillForgeEvent.BasisProperty(key);
+            if (p != null) Player.GetDynProperty(p).baseValue += min - have;
         }
 
         /// <summary>The player's Dao Essence at its most (tests that make books).</summary>

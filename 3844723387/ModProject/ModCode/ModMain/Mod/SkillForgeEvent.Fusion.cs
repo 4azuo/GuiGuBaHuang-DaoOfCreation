@@ -317,7 +317,7 @@ namespace MOD_rLvJjS.Mod
             hint.Item.Size(380f, 28f);
             hint.Set(ModTextHelper.LSF("doc_skillforge_fusion_hint", "-"));
             _fusionPicked = hint;
-            _fusionRowGlow = AddIconGlow(ui, 310f, 38f);
+            _fusionRowGlow = UIGlowHelper.Add(ui, 310f, 38f);
             for (var i = 0; i < FUSION_ROWS; i++)
             {
                 var index = i;
@@ -340,7 +340,7 @@ namespace MOD_rLvJjS.Mod
             _fusionResultTitle = AddPanelTitle(ui, _fl + COL_C, _ft + PANEL_TOP, _fr - _fl - COL_C, "diejiacengshu", "doc_skillforge_panel_fused");
             _fusionResult = AddPanelText(ui, _fl + COL_C, _ft + PANEL_TOP - 20f, _fr - _fl - COL_C, PANEL_H);
             _fusionIconFrame = AddIconFrame(ui, _fl + COL_B, _ft + BAND_Y, FUSION_ICONS);
-            _fusionIconGlow = AddIconGlow(ui);
+            _fusionIconGlow = UIGlowHelper.Add(ui);
             _fusionIconText = ui.AddText(_fl + COL_B + 300f, _ft + BAND_Y, "");
             _fusionIconText.Align(TextAnchor.MiddleLeft).Format(brown, 14);
             _fusionIconText.Item.Size(600f, 26f);
@@ -484,7 +484,7 @@ namespace MOD_rLvJjS.Mod
             // the arrows only with more than one page
             _fusionIconPrev.Active(FusionStep == 3 && pages > 1);
             _fusionIconNext.Active(FusionStep == 3 && pages > 1);
-            PlaceGlow(_fusionIconGlow, glowAt >= 0 ? _fusionIconButtons[glowAt] : null, glowAt >= 0 && FusionStep == 3);
+            UIGlowHelper.Place(_fusionIconGlow, glowAt >= 0 ? _fusionIconButtons[glowAt] : null, glowAt >= 0 && FusionStep == 3);
             _fusionIconText?.Set(ForgeUIHelper.Line("jineng", GameTool.LS("doc_skillforge_icon"), IconPickText(true, _fusionIconPage, pages, FusionIconBases.Count)));
         }
 
@@ -620,7 +620,7 @@ namespace MOD_rLvJjS.Mod
             {
                 var show = fuse && i < shownStages.Count;
                 _stageTexts[i].Active(show);
-                if (show) ForgeUIHelper.SetTop(_stageTexts[i], $"<b>{ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}</b>  {StageText(shownStages[i]).Replace($"[{ForgeUIHelper.ConditionText(shownStages[i].Condition)}] ", "")}\n{ForgeUIHelper.Paint(ForgeUIHelper.LABEL, StageNumbers(shownStages, i))}");
+                if (show) _stageTexts[i]?.Set($"<b>{ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}</b>  {StageText(shownStages[i]).Replace($"[{ForgeUIHelper.ConditionText(shownStages[i].Condition)}] ", "")}\n{ForgeUIHelper.Paint(ForgeUIHelper.LABEL, StageNumbers(shownStages, i))}");
             }
             for (var i = 0; i < _condSelects.Count; i++)
             {
@@ -694,7 +694,7 @@ namespace MOD_rLvJjS.Mod
                     _fusionDetails[i].Active(false);
                 }
             }
-            PlaceGlow(_fusionRowGlow, glowAt >= 0 ? _fusionRows[glowAt] : null, glowAt >= 0 && FusionStep < 3);
+            UIGlowHelper.Place(_fusionRowGlow, glowAt >= 0 ? _fusionRows[glowAt] : null, glowAt >= 0 && FusionStep < 3);
             _fusionPicked.Set(FusionStep == 1 ? GameTool.LS("doc_skillforge_fusion_hint1")
                 : FusionStep == 2 ? (_fusionList.Count == 0 ? ForgeUIHelper.Paint(ForgeUIHelper.BAD, GameTool.LS("doc_skillforge_fusion_none_kind")) : GameTool.LS("doc_skillforge_fusion_hint2"))
                 : "");
@@ -720,17 +720,17 @@ namespace MOD_rLvJjS.Mod
             {
                 lines = FusedLines(w, picked[0], picked[1]);
                 var error = Instance.CannotFuse(w, picked[0].SoleId, picked[1].SoleId);
-                ForgeUIHelper.SetTop(_fusionNotice, error != null ? ForgeUIHelper.Paint(ForgeUIHelper.BAD, $"{ForgeUIHelper.Icon("huixin")} {error}") : ForgeUIHelper.Paint(ForgeUIHelper.GOOD, GameTool.LS("doc_skillforge_fusion_ready")));
-                ForgeUIHelper.SetTop(_fusionResult, string.Join("\n", lines));
+                _fusionNotice?.Set(error != null ? ForgeUIHelper.Paint(ForgeUIHelper.BAD, $"{ForgeUIHelper.Icon("huixin")} {error}") : ForgeUIHelper.Paint(ForgeUIHelper.GOOD, GameTool.LS("doc_skillforge_fusion_ready")));
+                _fusionResult?.Set(string.Join("\n", lines));
                 // the stage lines (column A): their numbers follow the conditions
                 var shown = FusedStages(picked[0], picked[1], FusionConditions);
                 for (var i = 0; i < _stageTexts.Count && i < shown.Count; i++)
-                    ForgeUIHelper.SetTop(_stageTexts[i], $"<b>{ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}</b>  {StageText(shown[i]).Replace($"[{ForgeUIHelper.ConditionText(shown[i].Condition)}] ", "")}\n{ForgeUIHelper.Paint(ForgeUIHelper.LABEL, StageNumbers(shown, i))}");
+                    _stageTexts[i]?.Set($"<b>{ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}</b>  {StageText(shown[i]).Replace($"[{ForgeUIHelper.ConditionText(shown[i].Condition)}] ", "")}\n{ForgeUIHelper.Paint(ForgeUIHelper.LABEL, StageNumbers(shown, i))}");
                 var boostsF = FusedBoosts(picked[0], picked[1]);
                 Preview?.Simulate(ForgeFormula.PlayedStages(shown, FusedFlaws(picked[0], picked[1])), PlayerBudget(picked[0].MartialType, FusedLevel(picked[0], picked[1]), true, boostsF), boostsF.ExtraDelayMs);
                 return;
             }
-            ForgeUIHelper.SetTop(_fusionText, string.Join("\n", lines));
+            _fusionText?.Set(string.Join("\n", lines));
         }
 
         /// <summary>Step 3, column C: what the fused art will be (sources, kind, realm, quality, insight, damage, MP, cooldown, Dao Essence).</summary>
@@ -821,8 +821,8 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>The text of the fusion window (tests).</summary>
         /// <summary>Step 3: the icon (of this page) that glows; steps 1-2: the row of the art picked in this step that glows.</summary>
-        public static int FusionIconGlowed => GlowedIndex(_fusionIconGlow, _fusionIconButtons);
-        public static int FusionRowGlowed => GlowedIndex(_fusionRowGlow, _fusionRows);
+        public static int FusionIconGlowed => UIGlowHelper.FramedIndex(_fusionIconGlow, _fusionIconButtons);
+        public static int FusionRowGlowed => UIGlowHelper.FramedIndex(_fusionRowGlow, _fusionRows);
         /// <summary>Step 3: the frame of the icons is level with the name box (top) and the description box (bottom).</summary>
         public static bool FusionBandAligned => BandAligned(_fusionIconFrame.FirstOrDefault(), _fusionName, _fusionDesc);
 

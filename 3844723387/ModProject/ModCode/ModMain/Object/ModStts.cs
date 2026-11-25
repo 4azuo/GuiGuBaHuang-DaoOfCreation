@@ -48,9 +48,9 @@ namespace MOD_rLvJjS.Object
             public float StartEssence { get; set; } = 50f;
             /// <summary>Most Dao Essence a unit can hold.</summary>
             public float MaxEssence { get; set; } = 100f;
-            /// <summary>Dao Essence back every year: YearlyEssence + YearlyEssencePerTalent x insight (talent) - insight 80: 9.6.</summary>
+            /// <summary>Dao Essence back every year: YearlyEssence + YearlyEssencePerTalent x insight (talent) = insight/100: insight 80 -> 0.8 a year (the years of a cultivator are long).</summary>
             public float YearlyEssence { get; set; } = 0f;
-            public float YearlyEssencePerTalent { get; set; } = 0.12f;
+            public float YearlyEssencePerTalent { get; set; } = 0.01f;
 
             /// <summary>Dao Essence of a book by kind (SkillLeft, SkillRight, Step, Ultimate, Ability = passive).</summary>
             public float CostSkillLeft { get; set; } = 10f;

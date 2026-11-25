@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-25T12:28:03",
+  "updatedAt": "2026-11-25T17:52:36",
   "counts": {
-    "OK": 11,
+    "OK": 10,
     "NG": 0,
-    "SKIP": 0,
+    "SKIP": 1,
     "NOT RUN": 0,
     "-": 0
   },
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
       "result": "OK",
-      "lastRun": "2026-11-25T12:22:17",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-121741",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -33,27 +33,12 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "OK",
-      "lastRun": "2026-11-25T12:28:03",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-122405",
+      "result": "SKIP",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
-      "checks": {
-        "TP-01-01": "OK",
-        "TP-01-02": "OK",
-        "TP-01-03": "OK",
-        "TP-01-04": "OK",
-        "TP-01-05": "OK",
-        "TP-01-06": "OK",
-        "TP-01-07": "OK",
-        "TP-01-08": "OK",
-        "TP-01-09": "OK",
-        "TP-01-10": "OK",
-        "TP-01-11": "OK",
-        "TP-01-12": "OK",
-        "TP-01-13": "OK",
-        "TP-01-14": "OK"
-      }
+      "checks": {}
     },
     {
       "id": "TG-01",
@@ -78,8 +63,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-11-25T12:28:03",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-122405",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -206,8 +191,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: learnt and taught martial arts keep their book",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -236,7 +221,13 @@
         "TG-03-23": "OK",
         "TG-03-24": "OK",
         "TG-03-25": "OK",
-        "TG-03-26": "OK"
+        "TG-03-26": "OK",
+        "TG-03-27": "OK",
+        "TG-03-28": "OK",
+        "TG-03-29": "OK",
+        "TG-03-30": "OK",
+        "TG-03-31": "OK",
+        "TG-03-32": "OK"
       }
     },
     {
@@ -245,8 +236,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -322,8 +313,8 @@
       "feature": "ForgeStatuses",
       "title": "Statuses, flaws and noted techniques in a battle",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -371,8 +362,8 @@
       "feature": "ForgeBattle",
       "title": "Forged hits through the damage pipeline of Taoist",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -484,8 +475,8 @@
       "feature": "SkillForgeEvent",
       "title": "Arts Fusion: locked, story, fuse two martial arts with their stages",
       "result": "OK",
-      "lastRun": "2026-11-25T12:22:17",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-121741",
+      "lastRun": "2026-11-25T17:52:36",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
       "tester": "autotest",
       "note": null,
       "checks": {

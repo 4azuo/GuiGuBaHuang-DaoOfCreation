@@ -8,7 +8,7 @@
 		"StartEssence": 50.0,
 		"MaxEssence": 100.0,
 		"YearlyEssence": 0.0,
-		"YearlyEssencePerTalent": 0.12,
+		"YearlyEssencePerTalent": 0.01,
 		"CostSkillLeft": 10.0,
 		"CostSkillRight": 20.0,
 		"CostStep": 10.0,

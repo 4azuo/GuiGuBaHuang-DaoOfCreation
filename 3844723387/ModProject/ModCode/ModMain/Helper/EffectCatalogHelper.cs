@@ -81,8 +81,8 @@ namespace MOD_rLvJjS.Helper
         public static bool IsForgeable(EffectCatalogItem e) =>
             e != null && e.Kind != "Scenes" && e.Size != "huge" && e.Coverage <= MAX_COVERAGE && !IsBanned(e.Path);
 
-        /// <summary>Effects found to be a unit of a skill when shown (this session): taken out of Dao Insight at once.</summary>
-        public static readonly HashSet<string> UnitEffects = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Effects found to be a unit of a skill when shown (this session, ModLib BattleEffectHelper): taken out of Dao Insight at once.</summary>
+        public static HashSet<string> UnitEffects => ModLib.Helper.BattleEffectHelper.UnitEffects;
 
         /// <summary>An effect never offered: banned in the settings (SkillForge.BannedEffects) or found to be a unit of a skill.</summary>
         public static bool IsBanned(string path) =>

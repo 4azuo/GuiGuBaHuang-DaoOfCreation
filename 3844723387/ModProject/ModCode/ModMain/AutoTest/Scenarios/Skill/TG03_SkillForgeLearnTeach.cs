@@ -73,6 +73,21 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(copy != null && copy != made && Player.data.unitData.GetActionMartial(copy) != null, "a copy taught to the player (learnt)");
                     c.AssertEqual(SkillForgeEvent.GetBook(made)?.EffectPath, SkillForgeEvent.GetBook(copy)?.EffectPath, "the copy keeps the book");
                     c.Assert(Helper.DocApi.NpcForge("no-such-unit") == null && Helper.DocApi.GiveCopy("x", Player.GetUnitId(), false) == null, "unknown ids: null");
+                })
+                .Step("api by reflection", c =>
+                {
+                    // as another mod calls it (no reference to Dao of Creation): ModLib ModApiHelper
+                    const string API = "MOD_rLvJjS.Helper.DocApi";
+                    var npc = Npcs.Where(x => !x.isDie).OrderBy(x => x.GetGradeLvl()).Skip(2).FirstOrDefault();
+                    c.Assert(ModApiHelper.Has(API, 1) && ModApiHelper.Get(API, "IsReady", false), $"DocApi found, version {ModApiHelper.VersionOf(API)}, ready");
+                    if (!c.Assert(npc != null, "an NPC")) return;
+                    ModApiHelper.Invoke(API, "AddEssence", npc.GetUnitId(), 100f);
+                    var made = ModApiHelper.Call<string>(API, "NpcForge", null, npc.GetUnitId());
+                    c.Info($"by reflection: {npc.GetName()} made {made} '{ModApiHelper.Call<string>(API, "BookName", null, made)}'");
+                    c.Assert(made != null && ModApiHelper.Call(API, "IsForged", false, made), "an NPC creates a martial art");
+                    c.Assert(ModApiHelper.Call(API, "ArtsOf", new string[0], npc.GetUnitId()).Contains(made), "and has learnt it");
+                    c.Assert(ModApiHelper.Call(API, "GetEssence", -1f, npc.GetUnitId()) >= 0f, "its Dao Essence");
+                    c.Assert(ModApiHelper.Call(API, "NoSuchMember", "fallback") == "fallback", "a missing member: the fallback");
                 });
         }
     }

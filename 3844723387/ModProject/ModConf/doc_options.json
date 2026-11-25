@@ -101,8 +101,8 @@
    "Key": "SkillForge.YearlyEssencePerTalent",
    "Type": "float",
    "Min": 0,
-   "Max": 0.6,
-   "Step": 0.01,
+   "Max": 0.2,
+   "Step": 0.005,
    "Label": "doc_opt_yearly_essence",
    "Group": "doc_opt_g_essence"
   },

@@ -437,31 +437,12 @@ namespace MOD_rLvJjS.Helper
         public static bool SummonStays(ForgeStage s) =>
             s != null && (s.SummonStay || (SummonCatalogHelper.All.FirstOrDefault(x => x.Id == s.SummonId)?.StandsStill ?? false));
 
-        /// <summary>Weapon types of the game (HitData.weaponType 1..6) and elements (HitData.magicType 1..6) of the effects.</summary>
-        public static readonly Dictionary<string, int> WEAPON_OF = new Dictionary<string, int>
-        {
-            ["blade"] = 1, ["spear"] = 2, ["sword"] = 3, ["fist"] = 4, ["palm"] = 5, ["finger"] = 6,
-        };
-        public static readonly Dictionary<string, int> MAGIC_OF = new Dictionary<string, int>
-        {
-            ["fire"] = 1, ["frost"] = 2, ["thunder"] = 3, ["wind"] = 4, ["earth"] = 5, ["wood"] = 6,
-        };
-
         /// <summary>
         /// The weapon type / element of the hits of an effect (its first element that is a weapon or one of the six roots):
         /// the game and the mods (Taoist: basis damage and defense) count the hit as that kind; light, dark, none: 0 / 0
         /// (ForgeBattle.HitDataOf gives such a hit the kind of the martial art it replaces: the game needs one).
         /// </summary>
-        public static KeyValuePair<int, int> HitTypes(IEnumerable<string> elements)
-        {
-            foreach (var e in elements ?? Enumerable.Empty<string>())
-            {
-                if (e == null) continue;
-                if (WEAPON_OF.TryGetValue(e, out var w)) return new KeyValuePair<int, int>(w, 0);
-                if (MAGIC_OF.TryGetValue(e, out var m)) return new KeyValuePair<int, int>(0, m);
-            }
-            return new KeyValuePair<int, int>(0, 0);
-        }
+        public static KeyValuePair<int, int> HitTypes(IEnumerable<string> elements) => ModLib.Helper.HitHelper.TypesOf(elements);
 
         /// <summary>Damage multiplier of a kind (a step / passive does no damage).</summary>
         public static float TypeDamage(int type)

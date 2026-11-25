@@ -4,6 +4,7 @@ using MOD_rLvJjS.Mod;
 using ModLib.Mod;
 using System.Linq;
 using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static MOD_rLvJjS.AutoTest.TownTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Title
 {
@@ -18,13 +19,27 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
         /// <summary>Builds the scenario and its steps.</summary>
         public Scenario Create()
         {
-            return new Scenario { Id = "TT-01", Feature = "UITitleScreenEvent", Title = "Title screen shows the Dao of Creation button and ModLib is compatible", Scope = ScenarioScope.Title }
+            return new Scenario { Id = "TT-01", Feature = "UITitleScreenEvent", Title = "Title screen shows the Dao of Creation button and ModLib is compatible", Scope = ScenarioScope.Title, Overlay = false }
                 .Step("login", c =>
                 {
                     c.Info($"popups shown on the title screen (closed by the runner before the scenarios): {string.Join(", ", TitlePopups)}");
                     c.Assert(FindButtons(UIType.Login, UITitleScreenEvent.VersionText).Count == 1, $"button '{UITitleScreenEvent.VersionText}' exists");
                     c.Assert(VersionGreaterOrEqual(ModMaster.ModObj.Version, ModConst.MODLIB_REQUIRED_VERSION), $"ModLib {ModMaster.ModObj.Version} >= required {ModConst.MODLIB_REQUIRED_VERSION} (no warning popup)");
                 })
+                .Step("title buttons", c =>
+                {
+                    // the popups closed: the row of the buttons of the mods at the bottom (ModLib TitleModHelper)
+                    CloseAll(UIType.TextInfoLong, UIType.TextInfo, UIType.CheckPopup);
+                    var b = UITitleScreenEvent.VersionButton;
+                    var rt = b == null ? null : ((UnityEngine.Component)b.Component).GetComponent<UnityEngine.RectTransform>();
+                    var cam = UnityEngine.Camera.main;
+                    var screen = rt == null ? UnityEngine.Vector2.zero : UnityEngine.RectTransformUtility.WorldToScreenPoint(null, rt.position);
+                    var canvas = rt?.GetComponentInParent<UnityEngine.Canvas>();
+                    var cam2 = canvas == null || canvas.renderMode == UnityEngine.RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                    var at = rt == null ? UnityEngine.Vector2.zero : UnityEngine.RectTransformUtility.WorldToScreenPoint(cam2, rt.position);
+                    c.Info($"version button: screen {at.x:0},{at.y:0} of {UnityEngine.Screen.width}x{UnityEngine.Screen.height}; row: {ModLib.Helper.TitleModHelper.Buttons.Count} button(s), {ModLib.Helper.TitleModHelper.LastLayout}");
+                    c.Assert(rt != null && at.y > 0 && at.y < UnityEngine.Screen.height * 0.3f && UnityEngine.Mathf.Abs(at.x - UnityEngine.Screen.width / 2f) < UnityEngine.Screen.width * 0.25f, "the version button at the bottom, centered");
+                }, 800)
                 .Step("error reports window", c =>
                 {
                     // the consent window of ModLib (BugSplat): Dao of Creation listed (ModConf/crash_reports.json); the answer of
@@ -46,8 +61,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
                 {
                     var t = ModTitleEvent.Instance;
                     if (t == null || _consent < 0) return;
+                    // closed by its button, unless another window took its place (a notice of a mod opened directly)
                     var answer = typeof(ModTitleEvent).GetMethod("AnswerConsent");
-                    c.Assert(answer != null && (bool)answer.Invoke(null, new object[] { false }), "closed by its button");
+                    var closed = answer != null && (bool)answer.Invoke(null, new object[] { false });
+                    if (!closed) c.Info("the consent window was already closed (replaced by another window)");
                     t.CrashReportConsent = (ModLib.Enum.CrashReportConsentEnum)_consent;
                     t.CrashReportConsentKey = _consentKey;
                     ModLib.Helper.CacheHelper.SaveGlobalCache(t);
