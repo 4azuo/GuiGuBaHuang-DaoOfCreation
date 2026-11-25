@@ -282,6 +282,13 @@ namespace MOD_rLvJjS.Mod
             }
             CloseWindow();
             CloseFusion();
+            // a UITextInfoLong of the game: made once no other one is open (it would get these texts over its own)
+            UICustom1.WhenFree(BuildFusion);
+        }
+
+        /// <summary>The Arts Fusion window made and filled (UICustom1.WhenFree: no other UITextInfoLong open).</summary>
+        private static void BuildFusion()
+        {
             var ui = FusionWindow = new UICustom1(GameTool.LS("doc_skillforge_fusion_title"), GameTool.LS("doc_skillforge_close"), CloseFusion);
             _fl = ui.Columns[ui.FirstCol];
             _fr = ui.Columns[ui.LastCol];

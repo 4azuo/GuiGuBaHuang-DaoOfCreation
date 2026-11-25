@@ -60,6 +60,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     SkillForgeEvent.Instance.GiveStarterEffects();
                     // some basis of every attribute (small and medium effects; large ones / ultimates still refused)
                     GiveBasis(ForgeFormula.Cfg.ReqMedium);
+                    // insight enough for the spell of the test (5 projectiles, a status, power options: more with Taoist)
+                    var talent = Player.GetDynProperty(ModLib.Enum.UnitDynPropertyEnum.Talent);
+                    if (talent.value < 110) talent.baseValue += 110 - talent.value;
                     var thunder = ModLib.Object.EnumObject.GetEnumByVal<ModLib.Enum.UnitPropertyEnum>("basisThunder");
                     c.Info($"basis after GiveBasis: thunder {SkillForgeEvent.Basis(Player, "basisThunder")} (property {(thunder == null ? "?" : Player.GetProperty<int>(thunder).ToString())}, dyn base {Player.GetDynProperty(ModLib.Enum.UnitDynPropertyEnum.BasisThunder).baseValue}), fire {SkillForgeEvent.Basis(Player, "basisFire")}");
                     c.Info($"catalog {EffectCatalogHelper.All.Count} effects, forgeable {EffectCatalogHelper.All.Count(EffectCatalogHelper.IsForgeable)}; comprehended {SkillForgeEvent.Instance.Unlocked.Count}");

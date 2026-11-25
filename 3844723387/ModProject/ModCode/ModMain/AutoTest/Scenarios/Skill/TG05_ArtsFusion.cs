@@ -80,9 +80,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.AssertEqual(SkillForgeEvent.MaxMasteryOf(Player, b.SoleId), Master(c, b.SoleId), $"second martial art trained to its highest level (quality {b.Level} + realm {b.Grade} + 1)");
                     essence = SkillForgeEvent.Instance.GetEssence(Player);
                 })
+                .Step("open fusion", c => SkillForgeEvent.OpenFusion(), 300)
+                .Wait("fusion window open", c => SkillForgeEvent.FusionWindow != null, 5000, 200)
                 .Step("fusion window", c =>
                 {
-                    SkillForgeEvent.OpenFusion();
                     c.Assert(SkillForgeEvent.FusionWindow != null, "window open");
                     var list = SkillForgeEvent.FusionList;
                     c.Info($"books: {string.Join(", ", list.Select(x => $"{x.Name} ({x.SoleId})"))}");

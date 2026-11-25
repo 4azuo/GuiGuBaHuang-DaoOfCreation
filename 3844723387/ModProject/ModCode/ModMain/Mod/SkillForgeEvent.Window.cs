@@ -284,6 +284,13 @@ namespace MOD_rLvJjS.Mod
                 return;
             }
             Instance?.GiveStarterEffects();
+            // a UITextInfoLong of the game: made once no other one is open (it would get these texts over its own)
+            UICustom1.WhenFree(BuildWindow);
+        }
+
+        /// <summary>The Dao Insight window made and filled (UICustom1.WhenFree: no other UITextInfoLong open).</summary>
+        private static void BuildWindow()
+        {
             var ui = Window = new UICustom1(GameTool.LS("doc_skillforge_title"), GameTool.LS("doc_skillforge_close"), CloseWindow);
             foreach (var p in _pages) p.Clear();
             _listButtons.Clear();

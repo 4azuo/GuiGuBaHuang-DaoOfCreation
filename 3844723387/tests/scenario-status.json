@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T11:45:56",
+  "updatedAt": "2026-11-25T12:28:03",
   "counts": {
     "OK": 11,
     "NG": 0,
@@ -14,14 +14,18 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
       "result": "OK",
-      "lastRun": "2026-11-25T11:45:56",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-114153",
+      "lastRun": "2026-11-25T12:22:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-121741",
       "tester": "autotest",
       "note": null,
       "checks": {
         "TT-01-01": "OK",
         "TT-01-02": "OK",
-        "TT-01-03": "OK"
+        "TT-01-03": "OK",
+        "TT-01-04": "OK",
+        "TT-01-05": "OK",
+        "TT-01-06": "OK",
+        "TT-01-07": "OK"
       }
     },
     {
@@ -30,8 +34,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-11-25T11:45:56",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-114153",
+      "lastRun": "2026-11-25T12:28:03",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-122405",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -74,8 +78,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-11-25T11:45:56",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-114153",
+      "lastRun": "2026-11-25T12:28:03",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-122405",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -480,8 +484,8 @@
       "feature": "SkillForgeEvent",
       "title": "Arts Fusion: locked, story, fuse two martial arts with their stages",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-25T12:22:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-121741",
       "tester": "autotest",
       "note": null,
       "checks": {
