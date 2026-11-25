@@ -1,21 +1,41 @@
-MIT License
+Dao of Creation - Supporter License (proprietary, non-commercial)
 
-Copyright (c) 2026 Huỳnh Chí Phong
+Copyright (c) 2026 Huỳnh Chí Phong. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+"Dao of Creation" (the "Software") means the source code, compiled files, configurations, texts, images and
+documentation of this repository, except the parts listed under "Third-party parts" below.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Who may use it
+   The Software is private. It is made available only to people who support the author with a donation and who
+   were given access by the author ("Supporters"). Access is personal and cannot be transferred.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. What a Supporter may do
+   a. Install and use the Software to play Gui Gu Ba Huang (鬼谷八荒) on their own computers, for personal,
+      non-commercial use only.
+   b. Read the source code and change it for their own personal use, without sharing the changes.
+
+3. What is not allowed (without the written permission of the author)
+   a. Any commercial use: selling, renting, paid access, paid services, advertising revenue, or bundling the
+      Software (or a part of it) with anything that is sold.
+   b. Sharing, publishing, uploading, mirroring or giving the Software, a part of it, a modified version or the
+      access to this repository to anyone else, in any form (files, archives, Steam Workshop, websites, chats...).
+   c. Using the Software or a part of it in another mod, program or project.
+   d. Removing or changing this license or the copyright notices.
+
+4. Access
+   The author may end the access of a Supporter at any time, in particular when these terms are not respected.
+   When the access ends, the Supporter deletes their copies of the Software. A donation is a support of the
+   work: it does not buy the Software, its ownership nor a right to future versions.
+
+5. Third-party parts
+   The following parts are not covered by this license and keep their own licenses:
+   - GuiGuBaHuang-ModLib (git submodule): see its own LICENSE;
+   - the third-party libraries in 3844723387/CodeArtifacts and in the build output (MonoMod, Mono.Cecil,
+     Newtonsoft.Json, MethodBoundaryAspect, Tomlet, AssetsTools.NET, AssetRipper...): see their own licenses;
+   - Gui Gu Ba Huang, its assemblies, assets and texts: property of their owners.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+   THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY (INCLUDING LOST OR DAMAGED SAVE FILES), ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

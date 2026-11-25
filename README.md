@@ -45,4 +45,5 @@ Every script is also a VS Code task (`.vscode/tasks.json`). Start with [GuiGuBaH
 
 ## License
 
-[MIT](LICENSE)
+Private, for supporters (donors) only: personal, non-commercial use; no sharing, no redistribution. See [LICENSE](LICENSE)
+(GuiGuBaHuang-ModLib and the third-party libraries keep their own licenses).

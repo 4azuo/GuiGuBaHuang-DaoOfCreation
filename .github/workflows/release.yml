@@ -4,8 +4,8 @@
 # The zip is the folder 3844723387/debug/Mod_rLvJjS (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
 # the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
 # ModLib is not part of this release: players get it from the Steam Workshop (3385996759).
-# Then a GitHub Release, and a new file version on Nexus Mods when set up (VS Code task "Setup: Nexus Mods (CI)",
-# GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1).
+# Then a GitHub Release. The Nexus Mods upload is disabled for now (in development, private: see the step below);
+# its setup: VS Code task "Setup: Nexus Mods (CI)", GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1.
 name: Release
 
 on:
@@ -48,8 +48,11 @@ jobs:
             gh release create "$TAG" dist/*.zip --verify-tag --title "$TITLE" --notes-file dist/release-notes.md
           fi
 
+      # DISABLED: Dao of Creation is still in development and its repository is private (LICENSE: supporters only).
+      # Later: either a public release (Nexus Mods, maybe with a key to unlock it) or a private one that only the
+      # supporters (donors) can download. Until that is decided nothing is uploaded to Nexus Mods: `false &&` below.
       - name: Nexus Mods - Dao of Creation
-        if: steps.pkg.outputs.daoofcreation_zip != '' && vars.NEXUS_DAOOFCREATION_FILE_ID != ''
+        if: false && steps.pkg.outputs.daoofcreation_zip != '' && vars.NEXUS_DAOOFCREATION_FILE_ID != ''
         uses: Nexus-Mods/upload-action@v1.0.0-beta.11
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
