@@ -35,6 +35,9 @@ namespace MOD_rLvJjS.Helper
             var rs = AllowedPatterns(e);
             if (type == SKILL_RIGHT || type == ULTIMATE || type == ABILITY)
             {
+                // effects that stay on the ground: traps, fields
+                rs.Add(ForgePatternEnum.Trap);
+                rs.Add(ForgePatternEnum.Field);
                 var usage = e?.Usage ?? new List<string>();
                 var stance = usage.Any(AREA_USAGES.Contains) || e?.Kind == "Unit";
                 if (stance) rs.Insert(0, ForgePatternEnum.Stance); else rs.Add(ForgePatternEnum.Stance);
@@ -111,32 +114,300 @@ namespace MOD_rLvJjS.Helper
                 case ForgePatternEnum.Strike: s.Radius = 2.5f; s.Hits = 1; s.IntervalMs = 300; break;
                 case ForgePatternEnum.Rain: s.Count = 5; s.Radius = 4f; s.IntervalMs = 150; break;
                 case ForgePatternEnum.Area: s.Radius = 3f; s.Hits = 3; s.IntervalMs = 400; s.LifeMs = Math.Max(life, 1200); break;
-                case ForgePatternEnum.Summon: s.Count = 1; s.LifeMs = 8000; s.SummonId = SummonCatalogHelper.All.FirstOrDefault()?.Id ?? 0; break;
+                case ForgePatternEnum.Summon: s.Count = 1; s.LifeMs = 8000; s.Radius = 3f; s.SummonId = (SummonCatalogHelper.All.FirstOrDefault(x => !x.StandsStill) ?? SummonCatalogHelper.All.FirstOrDefault())?.Id ?? 0; break;
                 case ForgePatternEnum.Stance: s.LifeMs = 6000; s.HealPercent = 10; s.AttackPercent = 15; s.DefensePercent = 0; break;
+                case ForgePatternEnum.Trap: s.Count = 3; s.Radius = 1.5f; s.LifeMs = 10000; break;
+                case ForgePatternEnum.Field: s.Radius = 3f; s.LifeMs = 6000; s.IntervalMs = 1000; break;
             }
             return s;
         }
 
-        /// <summary>Dao Essence of a book: by kind, + CostPerExtra per projectile/hit/strike beyond the first of every stage.</summary>
-        public static float Cost(int type, IEnumerable<ForgeStage> stages)
+        /// <summary>
+        /// Dao Essence of a book: by kind, + CostPerExtra per projectile/hit/strike beyond the first of every stage, +
+        /// monsters, stance, statuses; less for its flaws (at least FlawMinEssence of the price).
+        /// </summary>
+        public static float Cost(int type, IEnumerable<ForgeStage> stages, IEnumerable<ForgeFlawEnum> flaws = null)
+        {
+            var full = RawCost(type, stages);
+            var cut = Math.Min(1f - Cfg.FlawMinEssence, FlawEssenceCut(flaws));
+            return (float)Math.Round(full * (1f - cut), 1);
+        }
+
+        private static float RawCost(int type, IEnumerable<ForgeStage> stages)
         {
             var c = Cfg;
+            stages = stages.ToList();
             float baseCost = type == SKILL_RIGHT ? c.CostSkillRight : type == STEP ? c.CostStep : type == ULTIMATE ? c.CostUltimate : type == ABILITY ? c.CostAbility : c.CostSkillLeft;
             // the numbers of a step are only looks
-            var extra = CastsStages(type) ? stages.Sum(s => s.ExpectedHits - 1) : 0;
+            var extra = CastsStages(type) ? stages.Sum(ExtraCost) : 0f;
             var summons = stages.Where(s => s.Pattern == ForgePatternEnum.Summon).Sum(s => Math.Max(1, s.Count));
             var stance = stages.Where(s => s.Pattern == ForgePatternEnum.Stance).Sum(s => s.HealPercent + s.AttackPercent + s.DefensePercent);
-            return (float)Math.Round(baseCost + c.CostPerExtra * extra + c.CostPerSummon * summons + c.CostPerStance10 * stance / 10f, 1);
+            var statuses = CastsStages(type) ? stages.Sum(s => StatusShare(s) * (StatusCfg(s.Status)?.Essence ?? 0f) + DotEssence(s)) : 0f;
+            return (float)Math.Round(Math.Max(0f, baseCost + extra + c.CostPerSummon * summons + c.CostPerStance10 * stance / 10f + statuses), 1);
         }
+
+        // ------------------------------------------------------------------ extra hits (Taoist)
+
+        /// <summary>Tests: Taoist taken as loaded (true) / not (false); null: whether it is.</summary>
+        public static bool? TaoistOverride { get; set; }
+
+        /// <summary>Taoist is loaded (its damage pipeline adds to every hit: basis, MP, SP, DP, mastery...).</summary>
+        public static bool TaoistLoaded
+        {
+            get
+            {
+                if (TaoistOverride.HasValue) return TaoistOverride.Value;
+                try { return IsTaoistEventLoaded(); } catch { return false; }
+            }
+        }
+
+        // apart: outside the game (unit tests) ModLib's events cannot load, the exception is caught above
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static bool IsTaoistEventLoaded() => ModLib.Helper.EventHelper.IsLoaded(TAOIST_EVENT);
+
+        /// <summary>Cache id of the damage pipeline of Taoist (its BattleModifyEvent).</summary>
+        public const string TAOIST_EVENT = "BattleModifyEvent";
+
+        /// <summary>Extra hits / projectiles / faster ticks cost this many times more with Taoist (1 without).</summary>
+        public static float ExtraHitMul => TaoistLoaded ? Math.Max(1f, Cfg.TaoistExtraHitMul) : 1f;
+
+        /// <summary>Creation points of the hits of a stage beyond the first (an extra projectile costs more).</summary>
+        public static float ExtraPoints(ForgeStage s) =>
+            s == null ? 0f : s.Extras * (s.Pattern == ForgePatternEnum.Projectile ? Cfg.PointsPerExtraProjectile : Cfg.PointsPerExtra) * ExtraHitMul;
+
+        /// <summary>Dao Essence of the hits of a stage beyond the first.</summary>
+        public static float ExtraCost(ForgeStage s) =>
+            s == null ? 0f : s.Extras * (s.Pattern == ForgePatternEnum.Projectile ? Cfg.CostPerExtraProjectile : Cfg.CostPerExtra) * ExtraHitMul;
+
+        // ------------------------------------------------------------------ damage statuses (ticks)
+
+        /// <summary>Time between two ticks of a damage status (ms), within its bounds.</summary>
+        public static int DotTickMs(ForgeStage s) =>
+            Math.Max(Cfg.DotTickMinMs, Math.Min(Cfg.DotTickMaxMs, s == null || s.StatusTickMs <= 0 ? Cfg.DotTickMs : s.StatusTickMs));
+        public static int DotFlat(ForgeStage s) => s == null ? 0 : Math.Max(Cfg.DotFlatMin, Math.Min(Cfg.DotFlatMax, s.StatusFlat));
+        public static float DotAtkPercent(ForgeStage s) => s == null ? 0f : Math.Max(Cfg.DotAtkPercentMin, Math.Min(Cfg.DotAtkPercentMax, s.StatusAtkPercent));
+
+        /// <summary>Ticks of the status above the default rate (x1 = twice as often; less than 0: slower).</summary>
+        public static float DotRateUp(ForgeStage s) => Cfg.DotTickMs / (float)Math.Max(1, DotTickMs(s)) - 1f;
+
+        /// <summary>
+        /// Damage of one tick: the share of the hit for the tick (the damage per second of the status stays the same at any
+        /// rate) + flat + % of the caster's attack; at least 1.
+        /// </summary>
+        public static long DotTickDamage(ForgeStage s, long hitDamage, long attack)
+        {
+            var cfg = StatusCfg(s?.Status ?? ForgeStatusEnum.None);
+            if (cfg == null || !IsDot(s.Status)) return 0;
+            var v = hitDamage * cfg.Value * DotTickMs(s) / 1000.0 + DotFlat(s) + attack * DotAtkPercent(s) / 100.0;
+            return Math.Max(1, (long)Math.Round(v));
+        }
+
+        /// <summary>Creation points of the ticks of a damage status: a faster rate (x Taoist), flat, % of attack (by its chance).</summary>
+        public static float DotPoints(ForgeStage s)
+        {
+            if (s == null || !s.DoesHit || !IsDot(s.Status)) return 0f;
+            var c = Cfg;
+            var rate = DotRateUp(s);
+            var share = StatusShare(s);
+            return share * (c.PointsDotTickRate * rate * (rate > 0 ? ExtraHitMul : 1f) + c.PointsPerDotFlat100 * DotFlat(s) / 100f + c.PointsPerDotAtkPercent * DotAtkPercent(s));
+        }
+
+        /// <summary>Dao Essence of the ticks of a damage status (as DotPoints).</summary>
+        public static float DotEssence(ForgeStage s)
+        {
+            if (s == null || !s.DoesHit || !IsDot(s.Status)) return 0f;
+            var c = Cfg;
+            var rate = DotRateUp(s);
+            var share = StatusShare(s);
+            return share * (c.EssenceDotTickRate * rate * (rate > 0 ? ExtraHitMul : 1f) + c.EssencePerDotFlat100 * DotFlat(s) / 100f + c.EssencePerDotAtkPercent * DotAtkPercent(s));
+        }
+
+        // ------------------------------------------------------------------ creation points (insight)
+
+        /// <summary>
+        /// Creation points a martial art needs (it may use at most the creator's insight: PointsLimit): by kind, + hits
+        /// beyond the first, monsters, stance, statuses, power options, a frequent heart art trigger; flaws give some back.
+        /// </summary>
+        public static float Points(int type, IEnumerable<ForgeStage> stages, ForgeBoosts boosts = null, IEnumerable<ForgeFlawEnum> flaws = null,
+            int triggerChance = 100, float triggerCooldown = 5f)
+        {
+            var c = Cfg;
+            var list = stages?.ToList() ?? new List<ForgeStage>();
+            float p = type == SKILL_RIGHT ? c.PointsSkillRight : type == STEP ? c.PointsStep : type == ULTIMATE ? c.PointsUltimate : type == ABILITY ? c.PointsAbility : c.PointsSkillLeft;
+            if (CastsStages(type))
+            {
+                p += list.Sum(ExtraPoints);
+                p += c.PointsPerSummon * list.Where(s => s.Pattern == ForgePatternEnum.Summon).Sum(s => Math.Max(1, s.Count));
+                p += c.PointsPerStance10 * list.Where(s => s.Pattern == ForgePatternEnum.Stance).Sum(s => s.HealPercent + s.AttackPercent + s.DefensePercent) / 10f;
+                p += list.Sum(StatusPoints) + list.Sum(DotPoints);
+                p += list.Sum(ScalePoints);
+            }
+            if (IsAttack(type) && boosts != null) p += c.PointsPerBoost * (BoostMul(boosts) - 1f);
+            if (type == ABILITY)
+                p += c.PointsPerTriggerChance10 * Math.Max(0, Math.Min(100, triggerChance)) / 10f + c.PointsPerFastTrigger * Math.Max(0f, 10f - triggerCooldown);
+            p -= FlawPoints(flaws);
+            return (float)Math.Round(Math.Max(1f, p), 1);
+        }
+
+        /// <summary>Quality score of the insight left unused by a martial art (points under the limit).</summary>
+        public static float LeftoverQuality(float points, float limit) => Math.Max(0f, limit - points) * Cfg.QualityPerLeftoverPoint;
+
+        /// <summary>
+        /// The stages as they play for these flaws: ShortReach makes the range / radius shorter (a copy; the book keeps
+        /// its numbers).
+        /// </summary>
+        public static List<ForgeStage> PlayedStages(IList<ForgeStage> stages, IEnumerable<ForgeFlawEnum> flaws)
+        {
+            var rs = stages.Select(x => x.Clone()).ToList();
+            if (flaws != null && flaws.Contains(ForgeFlawEnum.ShortReach))
+            {
+                var k = Math.Max(0.1f, 1f - FlawValue(ForgeFlawEnum.ShortReach) / 100f);
+                foreach (var s in rs) { s.Range *= k; s.Radius *= k; }
+            }
+            return rs;
+        }
+
+        /// <summary>Creation points a creator of this insight may put in one martial art.</summary>
+        public static float PointsLimit(float talent) => (float)Math.Round(Math.Max(0f, talent) * Cfg.PointsInsightFactor, 1);
+
+        // ------------------------------------------------------------------ statuses
+
+        /// <summary>Settings of a status (null: none / not set).</summary>
+        public static ModStts._Status StatusCfg(ForgeStatusEnum s) =>
+            s == ForgeStatusEnum.None ? null : Cfg.Statuses != null && Cfg.Statuses.TryGetValue(s.ToString(), out var v) ? v : null;
+
+        /// <summary>Statuses each element allows.</summary>
+        public static readonly Dictionary<string, ForgeStatusEnum[]> STATUS_OF = new Dictionary<string, ForgeStatusEnum[]>
+        {
+            ["fire"] = new[] { ForgeStatusEnum.Burn },
+            ["poison"] = new[] { ForgeStatusEnum.Poison, ForgeStatusEnum.Weaken },
+            ["wood"] = new[] { ForgeStatusEnum.Poison, ForgeStatusEnum.Chill },
+            ["frost"] = new[] { ForgeStatusEnum.Chill, ForgeStatusEnum.Freeze },
+            ["water"] = new[] { ForgeStatusEnum.Chill, ForgeStatusEnum.Freeze },
+            ["thunder"] = new[] { ForgeStatusEnum.Paralyze, ForgeStatusEnum.Seal },
+            ["earth"] = new[] { ForgeStatusEnum.ArmorBreak, ForgeStatusEnum.Stun },
+            ["wind"] = new[] { ForgeStatusEnum.Knockback, ForgeStatusEnum.Chill },
+            ["sword"] = new[] { ForgeStatusEnum.Bleed },
+            ["blade"] = new[] { ForgeStatusEnum.Bleed },
+            ["spear"] = new[] { ForgeStatusEnum.Bleed, ForgeStatusEnum.ArmorBreak },
+            ["blood"] = new[] { ForgeStatusEnum.Bleed, ForgeStatusEnum.Weaken },
+            ["fist"] = new[] { ForgeStatusEnum.Stun, ForgeStatusEnum.Knockback },
+            ["palm"] = new[] { ForgeStatusEnum.Stun, ForgeStatusEnum.Knockback },
+            ["finger"] = new[] { ForgeStatusEnum.Seal, ForgeStatusEnum.Bleed },
+            ["light"] = new[] { ForgeStatusEnum.Seal, ForgeStatusEnum.Weaken },
+            ["dark"] = new[] { ForgeStatusEnum.Weaken, ForgeStatusEnum.Seal },
+            ["spirit"] = new[] { ForgeStatusEnum.Weaken, ForgeStatusEnum.Seal },
+        };
+
+        /// <summary>Statuses the effect allows (by its elements; Weaken when none), set in the settings.</summary>
+        public static List<ForgeStatusEnum> StatusesFor(EffectCatalogItem e)
+        {
+            var rs = (e?.Element ?? new List<string>()).Where(STATUS_OF.ContainsKey).SelectMany(x => STATUS_OF[x]).Distinct().ToList();
+            if (rs.Count == 0) rs.Add(ForgeStatusEnum.Weaken);
+            return rs.Where(x => StatusCfg(x) != null).ToList();
+        }
+
+        /// <summary>A status that takes the control of the target (short).</summary>
+        public static bool IsControl(ForgeStatusEnum s) => s == ForgeStatusEnum.Freeze || s == ForgeStatusEnum.Paralyze || s == ForgeStatusEnum.Stun || s == ForgeStatusEnum.Seal;
+
+        /// <summary>A status that deals damage every second.</summary>
+        public static bool IsDot(ForgeStatusEnum s) => s == ForgeStatusEnum.Burn || s == ForgeStatusEnum.Poison || s == ForgeStatusEnum.Bleed;
+
+        /// <summary>Duration of a status (s), within its longest.</summary>
+        public static float StatusSec(ForgeStage s)
+        {
+            var cfg = StatusCfg(s?.Status ?? ForgeStatusEnum.None);
+            return cfg == null ? 0f : Math.Max(0.5f, Math.Min(cfg.MaxSec, s.StatusSec));
+        }
+
+        /// <summary>Share of the price of a status for its chance and duration (1: 100 % for the default duration).</summary>
+        public static float StatusShare(ForgeStage s)
+        {
+            var cfg = StatusCfg(s?.Status ?? ForgeStatusEnum.None);
+            if (cfg == null || !s.DoesHit) return 0f;
+            var chance = Math.Max(0, Math.Min(100, s.StatusChance)) / 100f;
+            return (0.4f + 0.6f * chance) * (0.5f + 0.5f * StatusSec(s) / Math.Max(0.5f, cfg.DefaultSec));
+        }
+
+        public static float StatusPoints(ForgeStage s) => StatusShare(s) * (StatusCfg(s?.Status ?? ForgeStatusEnum.None)?.Points ?? 0f);
+
+        // ------------------------------------------------------------------ size of the effect
+
+        /// <summary>Smallest / largest size of an effect (Scale).</summary>
+        public const float MIN_SCALE = 0.5f, MAX_SCALE = 2.5f;
+
+        /// <summary>
+        /// Damage factor of the size of a stage that hits: the power is spread over the area - size ^ -ScaleDamagePow
+        /// (x2: about x0.71, x0.5: about x1.41 with 0.5); a small area hits harder, a large one softer.
+        /// </summary>
+        public static float ScaleMul(ForgeStage s) =>
+            s == null || !s.DoesHit ? 1f : (float)Math.Pow(Math.Max(MIN_SCALE, Math.Min(MAX_SCALE, s.Scale)), -Math.Max(0f, Cfg.ScaleDamagePow));
+
+        /// <summary>
+        /// Creation points of the size of a stage that hits: PointsPerScale10 per 0.1 away from 1, both ways (larger: more
+        /// targets; smaller: harder hits).
+        /// </summary>
+        public static float ScalePoints(ForgeStage s) => s == null || !s.DoesHit ? 0f : Cfg.PointsPerScale10 * Math.Abs(s.Scale - 1f) * 10f;
+
+        /// <summary>MP of the size of a stage that hits (% of max MP): ScaleMpPercent per size above 1.</summary>
+        public static int ScaleMpPercent(ForgeStage s) =>
+            s == null || !s.DoesHit ? 0 : (int)Math.Round(Math.Max(0f, s.Scale - 1f) * Cfg.ScaleMpPercent);
+
+        /// <summary>MP spent per cast for the stages (% of max MP): their statuses and sizes.</summary>
+        public static int StageMpPercent(IEnumerable<ForgeStage> stages) =>
+            stages == null ? 0 : StatusMpPercent(stages) + stages.Sum(ScaleMpPercent);
+
+        /// <summary>MP spent per cast for the statuses of the stages (% of max MP).</summary>
+        public static int StatusMpPercent(IEnumerable<ForgeStage> stages) =>
+            stages?.Where(s => s.DoesHit).Sum(s => StatusCfg(s.Status)?.MpPercent ?? 0) ?? 0;
+
+        // ------------------------------------------------------------------ flaws
+
+        public static ModStts._Flaw FlawCfg(ForgeFlawEnum f) => Cfg.Flaws != null && Cfg.Flaws.TryGetValue(f.ToString(), out var v) ? v : null;
+
+        public static readonly ForgeFlawEnum[] FLAWS = (ForgeFlawEnum[])System.Enum.GetValues(typeof(ForgeFlawEnum));
+
+        /// <summary>Flaws a kind may take: those of a cast (a step casts nothing).</summary>
+        public static List<ForgeFlawEnum> FlawsFor(int type) => CastsStages(type) ? FLAWS.Where(f => FlawCfg(f) != null).ToList() : new List<ForgeFlawEnum>();
+
+        public static float FlawPoints(IEnumerable<ForgeFlawEnum> flaws) => flaws?.Distinct().Sum(f => FlawCfg(f)?.Points ?? 0f) ?? 0f;
+        public static float FlawEssenceCut(IEnumerable<ForgeFlawEnum> flaws) => flaws?.Distinct().Sum(f => FlawCfg(f)?.EssenceCut ?? 0f) ?? 0f;
+        /// <summary>Quality score added by the flaws.</summary>
+        public static float FlawQuality(IEnumerable<ForgeFlawEnum> flaws) => flaws?.Distinct().Sum(f => FlawCfg(f)?.Quality ?? 0f) ?? 0f;
+        /// <summary>Strength of a flaw (its Value).</summary>
+        public static float FlawValue(ForgeFlawEnum f) => FlawCfg(f)?.Value ?? 0f;
+
+        // ------------------------------------------------------------------ conditions (Arts Fusion)
+
+        /// <summary>Damage factor of a stage played under its condition.</summary>
+        public static float ConditionMul(ForgeConditionEnum c)
+        {
+            switch (c)
+            {
+                case ForgeConditionEnum.PrevHit: return Cfg.ConditionPrevHit;
+                case ForgeConditionEnum.TargetLowHp: return Cfg.ConditionTargetLowHp;
+                case ForgeConditionEnum.TargetHasStatus: return Cfg.ConditionTargetHasStatus;
+                default: return 1f;
+            }
+        }
+
+        /// <summary>Damage factor of a stage: its condition and size, less the cut of its status.</summary>
+        public static float StageMul(ForgeStage s) =>
+            s == null ? 1f : ConditionMul(s.Condition) * ScaleMul(s) * (1f - Math.Max(0f, Math.Min(0.9f, StatusCfg(s.Status)?.DamageCut ?? 0f)));
 
         /// <summary>Cooldown of a forged attack (seconds), at least the time the cast takes; x the cooldown option.</summary>
         public static float Cooldown(int type, IEnumerable<ForgeStage> stages, ForgeBoosts boosts = null)
         {
             var c = Cfg;
             var cd = type == SKILL_RIGHT ? c.CooldownSkillRight : type == ULTIMATE ? c.CooldownUltimate : c.CooldownSkillLeft;
-            var length = stages.Sum(s => Math.Max(0, s.DelayMs) / 1000.0 + ForgeSim.StageLength(s)) + (boosts?.ExtraDelayMs ?? 0) / 1000.0;
+            // traps and fields stay: the cooldown is at least how long they last
+            var length = stages.Sum(s => Math.Max(0, s.DelayMs) / 1000.0 + ForgeSim.StageLasting(s)) + (boosts?.ExtraDelayMs ?? 0) / 1000.0;
             return (float)(Math.Max(cd, length) * Math.Max(1f, boosts?.CooldownMul ?? 1f));
         }
+
+        /// <summary>Cooldown of a book: the cooldown of its fusion when it was fused, else by its stages.</summary>
+        public static float BookCooldown(ForgedBook b) =>
+            b == null ? 0f : b.FusedCooldown > 0 ? b.FusedCooldown : Cooldown(b.MartialType, b.Stages, b.Boosts);
 
         /// <summary>
         /// Basis an effect needs (its first element with a basis: weapon arts and the six roots; light, dark... need none)
@@ -159,6 +430,36 @@ namespace MOD_rLvJjS.Helper
             ["palm"] = "basisPalm", ["finger"] = "basisFinger", ["fire"] = "basisFire", ["frost"] = "basisFroze",
             ["water"] = "basisFroze", ["thunder"] = "basisThunder", ["wind"] = "basisWind", ["earth"] = "basisEarth", ["wood"] = "basisWood",
         };
+
+        /// <summary>The monsters of a summon stay where they are called: chosen so, or a monster that stands still in the game.</summary>
+        public static bool SummonStays(ForgeStage s) =>
+            s != null && (s.SummonStay || (SummonCatalogHelper.All.FirstOrDefault(x => x.Id == s.SummonId)?.StandsStill ?? false));
+
+        /// <summary>Weapon types of the game (HitData.weaponType 1..6) and elements (HitData.magicType 1..6) of the effects.</summary>
+        public static readonly Dictionary<string, int> WEAPON_OF = new Dictionary<string, int>
+        {
+            ["blade"] = 1, ["spear"] = 2, ["sword"] = 3, ["fist"] = 4, ["palm"] = 5, ["finger"] = 6,
+        };
+        public static readonly Dictionary<string, int> MAGIC_OF = new Dictionary<string, int>
+        {
+            ["fire"] = 1, ["frost"] = 2, ["water"] = 2, ["thunder"] = 3, ["wind"] = 4, ["earth"] = 5, ["wood"] = 6,
+        };
+
+        /// <summary>
+        /// The weapon type / element of the hits of an effect (its first element that is a weapon or one of the six roots):
+        /// the game and the mods (Taoist: basis damage and defense) count the hit as that kind; light, dark, none: 0 / 0
+        /// (ForgeBattle.HitDataOf gives such a hit the kind of the martial art it replaces: the game needs one).
+        /// </summary>
+        public static KeyValuePair<int, int> HitTypes(IEnumerable<string> elements)
+        {
+            foreach (var e in elements ?? Enumerable.Empty<string>())
+            {
+                if (e == null) continue;
+                if (WEAPON_OF.TryGetValue(e, out var w)) return new KeyValuePair<int, int>(w, 0);
+                if (MAGIC_OF.TryGetValue(e, out var m)) return new KeyValuePair<int, int>(0, m);
+            }
+            return new KeyValuePair<int, int>(0, 0);
+        }
 
         /// <summary>Damage multiplier of a kind (a step / passive does no damage).</summary>
         public static float TypeDamage(int type)
@@ -190,7 +491,7 @@ namespace MOD_rLvJjS.Helper
             // the budget is shared by the stages that hit (a summon / stance does not hit)
             var hitting = stages.Count(s => s.DoesHit);
             if (hitting == 0 || stage == null || !stage.DoesHit) return 0;
-            return Math.Max(budget > 0 ? 1 : 0, budget / hitting / stage.ExpectedHits);
+            return Math.Max(budget > 0 ? 1 : 0, (long)Math.Round(budget / (double)hitting / stage.ExpectedHits * StageMul(stage)));
         }
 
         /// <summary>Score of a creator: insight and luck weighted, + 5 per realm.</summary>

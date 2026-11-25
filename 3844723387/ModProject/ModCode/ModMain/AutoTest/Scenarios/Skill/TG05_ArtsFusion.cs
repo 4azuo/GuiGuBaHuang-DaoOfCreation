@@ -26,7 +26,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
         {
             ForgedBook a = null, b = null;
             int minGrade = 0, insight = 0;
-            float essence = 0;
+            float essence = 0, cost = 0, cooldown = 0;
+            int grade = 0, mean = 0, mp = 0, chosenBase = 0;
             return new Scenario { Id = "TG-05", Feature = "SkillForgeEvent", Title = "Arts Fusion: locked, story, fuse two martial arts with their stages" }
                 .Step("locked", c =>
                 {
@@ -97,8 +98,36 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     SkillForgeEvent.Pick(second.FindIndex(x => x.SoleId == b?.SoleId));
                     c.AssertEqual(2, SkillForgeEvent.FusionPicks.Count, "two martial arts picked");
                 }, 1200)
-                .Step("step 2 shown", c => c.AssertEqual(2, SkillForgeEvent.FusionStep, "step 2 shown"), 300)
-                .Step("step 3", c => SkillForgeEvent.ShowFusionStep(3), 300)
+                .Step("step 2 shown", c =>
+                {
+                    c.AssertEqual(2, SkillForgeEvent.FusionStep, "step 2 shown");
+                    c.AssertEqual(SkillForgeEvent.FusionList.FindIndex(x => x.SoleId == b?.SoleId), SkillForgeEvent.FusionRowGlowed, "the row of the art picked in this step glows");
+                }, 300)
+                .Step("step 3", c =>
+                {
+                    SkillForgeEvent.ShowFusionStep(3);
+                    // the second stage plays only when the first one hit, and hits harder
+                    c.AssertEqual(1, SkillForgeEvent.ConditionsShown, "one condition (stage 2)");
+                    SkillForgeEvent.SetFusionCondition(0, (int)ForgeConditionEnum.PrevHit);
+                    c.AssertEqual(ForgeConditionEnum.PrevHit, SkillForgeEvent.FusionConditions.FirstOrDefault(), "condition of stage 2: previous stage hit");
+                    c.Assert((SkillForgeEvent.FusionText ?? "").Contains(ForgeUIHelper.ConditionText(ForgeConditionEnum.PrevHit)), "the condition is shown in the stages");
+                    // what the fusion will be: realm / quality the mean of the two, MP of both, the longest cooldown x a factor, its own price
+                    grade = SkillForgeEvent.FusedGrade(a, b);
+                    mean = SkillForgeEvent.FusedLevel(a, b);
+                    mp = SkillForgeEvent.FusedMpPercent(a, b);
+                    cooldown = SkillForgeEvent.FusedCooldownSec(a, b);
+                    cost = SkillForgeEvent.FusionEssence(a, b);
+                    c.Info($"realm {a.Grade}+{b.Grade} -> {grade}, quality {a.Level}+{b.Level} -> {mean}(+1), MP +{mp}%, cooldown {ForgeFormula.BookCooldown(a)}/{ForgeFormula.BookCooldown(b)} -> {cooldown} s, Dao Essence {cost}");
+                    c.Assert(cooldown >= System.Math.Max(ForgeFormula.BookCooldown(a), ForgeFormula.BookCooldown(b)) * ForgeFormula.Cfg.FusionCooldownMul - 0.06f, "cooldown: the longest x the factor");
+                    // the icon of the fused art: those that suit its effects, chosen again
+                    c.Info($"icons offered: {SkillForgeEvent.FusionIconBases.Count}, shown {SkillForgeEvent.FusionIconsShown}");
+                    c.Assert(SkillForgeEvent.FusionIconsShown > 0, "icons to choose for the fused art");
+                    SkillForgeEvent.ClickFusionIcon(System.Math.Min(1, SkillForgeEvent.FusionIconBases.Count - 1));
+                    chosenBase = SkillForgeEvent.FusionBaseId;
+                    c.AssertEqual(SkillForgeEvent.FusionIconBases.IndexOf(chosenBase) % SkillForgeEvent.FUSION_ICONS, SkillForgeEvent.FusionIconGlowed, "the chosen icon glows (a frame centered on it)");
+                    c.AssertEqual(-1, SkillForgeEvent.FusionRowGlowed, "no row glows in step 3");
+                    c.Assert(SkillForgeEvent.FusionBandAligned, "the frame of the icons is level with the name box (top) and the description box (bottom)");
+                }, 300)
                 .Wait("fused cast shown", c => (SkillForgeEvent.Preview?.SimRuns ?? 0) >= 1, 15000, 200)
                 .Step("preview of the fusion", c =>
                 {
@@ -117,10 +146,17 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Info($"'{book.Name}' grade {book.Grade} level {book.Level} (sources {a?.Level}, {b?.Level}), stages {string.Join(" + ", book.Stages.Select(s => s.Pattern))}");
                     c.Assert(Player.data.unitData.GetActionMartial(book.SoleId) != null, "the fused martial art is learnt at once");
                     c.Assert(book.Fused && book.Stages.Count == 2, "fused book with both stages");
-                    c.Assert(book.Level >= System.Math.Max(a.Level, b.Level), "quality at least the best of the two");
+                    c.AssertEqual(ForgeConditionEnum.Always, book.Stages[0].Condition, "stage 1 always plays");
+                    c.AssertEqual(ForgeConditionEnum.PrevHit, book.Stages[1].Condition, "stage 2: the condition chosen");
                     c.Assert(SkillForgeEvent.GetBook(a.SoleId) == null && SkillForgeEvent.GetBook(b.SoleId) == null, "sources removed from the books");
                     c.Assert(Player.data.unitData.GetActionMartial(a.SoleId) == null && Player.data.unitData.GetActionMartial(b.SoleId) == null, "sources forgotten");
-                    c.AssertBetween(SkillForgeEvent.Instance.GetEssence(Player), essence - ForgeFormula.Cfg.FusionCost - 0.01, essence - ForgeFormula.Cfg.FusionCost + 0.01, "Dao Essence paid");
+                    c.AssertBetween(SkillForgeEvent.Instance.GetEssence(Player), essence - cost - 0.01, essence - cost + 0.01, $"Dao Essence paid ({cost}, by the fused art)");
+                    c.AssertEqual(grade, book.Grade, "realm: the mean of the two");
+                    c.AssertBetween(book.Level, mean, System.Math.Min(6, mean + 1), "quality: the mean of the two, maybe +1");
+                    c.AssertEqual(mp, book.ExtraMpPercent, "MP of both arts");
+                    c.AssertBetween(book.FusedCooldown, cooldown - 0.01, cooldown + 0.01, "cooldown of the fusion");
+                    // learnt at once: the book is no longer in the bag, the learnt martial art has its base
+                    c.AssertEqual(chosenBase, Player.data.unitData.GetActionMartial(book.SoleId)?.data?.To<DataProps.MartialData>()?.baseID, "the icon (base art) chosen");
                 }, 800)
                 .Step("close", c =>
                 {

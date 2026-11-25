@@ -21,6 +21,11 @@ namespace MOD_rLvJjS.Helper
             public string Model { get; set; }
             public int Hp { get; set; }
             public int Atk { get; set; }
+            /// <summary>Move speed of the monster in the game (0: it stands still, a turret, a plant...).</summary>
+            public int MoveSpeed { get; set; }
+            /// <summary>It stands still in the game: its AI does not move it, whatever its speed (a turret, a plant...).</summary>
+            [JsonIgnore]
+            public bool StandsStill => MoveSpeed <= 0;
             /// <summary>English name (docs); the game's name: NameOf.</summary>
             public string Name { get; set; }
         }

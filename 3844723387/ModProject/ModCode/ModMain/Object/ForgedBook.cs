@@ -20,6 +20,8 @@ namespace MOD_rLvJjS.Object
         public string Desc { get; set; }
         /// <summary>Power options (attacks).</summary>
         public ForgeBoosts Boosts { get; set; } = new ForgeBoosts();
+        /// <summary>Flaws taken (page 3): drawbacks in battle for creation points, Dao Essence and quality.</summary>
+        public List<Enum.ForgeFlawEnum> Flaws { get; set; } = new List<Enum.ForgeFlawEnum>();
         /// <summary>Heart art (passive): when it casts its stages by itself, chance (%), cooldown (s), value of the trigger.</summary>
         public Enum.ForgeTriggerEnum Trigger { get; set; }
         public int TriggerChance { get; set; } = 100;
@@ -33,11 +35,16 @@ namespace MOD_rLvJjS.Object
         public int Level { get; set; }
         /// <summary>Unit that created it (player or NPC id).</summary>
         public string CreatorId { get; set; }
+        /// <summary>Arts Fusion: MP spent at each cast beyond the options (% of the max MP: both sources need theirs), cooldown (s, 0: by the stages).</summary>
+        public int ExtraMpPercent { get; set; }
+        public float FusedCooldown { get; set; }
         /// <summary>Made by Arts Fusion.</summary>
         public bool Fused { get; set; }
         /// <summary>The forged martial art this one was copied from (learnt, taught); null: made by the forge.</summary>
         public string SourceId { get; set; }
 
+        /// <summary>The book has this flaw.</summary>
+        public bool HasFlaw(Enum.ForgeFlawEnum f) => Flaws != null && Flaws.Contains(f);
         /// <summary>Effect of the first stage.</summary>
         [JsonIgnore]
         public string EffectPath => Stages.FirstOrDefault()?.EffectPath;
@@ -62,6 +69,7 @@ namespace MOD_rLvJjS.Object
             b.SourceId = sourceId;
             b.Stages = Stages.Select(x => x.Clone()).ToList();
             b.Boosts = (Boosts ?? new ForgeBoosts()).Clone();
+            b.Flaws = (Flaws ?? new List<Enum.ForgeFlawEnum>()).ToList();
             return b;
         }
     }

@@ -1,0 +1,200 @@
+{
+ "Title": "doc_opt_title",
+ "Note": "doc_opt_note",
+ "Options": [
+  {
+   "Key": "SkillForge.DamageSkillLeft",
+   "Type": "float",
+   "Min": 0.01,
+   "Max": 0.3,
+   "Step": 0.01,
+   "Label": "doc_opt_dmg_left",
+   "Group": "doc_opt_g_damage",
+   "Desc": "doc_opt_x_attack"
+  },
+  {
+   "Key": "SkillForge.DamageSkillRight",
+   "Type": "float",
+   "Min": 0.02,
+   "Max": 0.6,
+   "Step": 0.01,
+   "Label": "doc_opt_dmg_right",
+   "Group": "doc_opt_g_damage",
+   "Desc": "doc_opt_x_attack"
+  },
+  {
+   "Key": "SkillForge.DamageUltimate",
+   "Type": "float",
+   "Min": 0.05,
+   "Max": 1.5,
+   "Step": 0.01,
+   "Label": "doc_opt_dmg_ultimate",
+   "Group": "doc_opt_g_damage",
+   "Desc": "doc_opt_x_attack"
+  },
+  {
+   "Key": "SkillForge.DamageAbility",
+   "Type": "float",
+   "Min": 0.01,
+   "Max": 0.3,
+   "Step": 0.01,
+   "Label": "doc_opt_dmg_ability",
+   "Group": "doc_opt_g_damage",
+   "Desc": "doc_opt_x_attack"
+  },
+  {
+   "Key": "SkillForge.ScaleDamagePow",
+   "Type": "float",
+   "Min": 0,
+   "Max": 1.5,
+   "Step": 0.05,
+   "Label": "doc_opt_scale_pow",
+   "Group": "doc_opt_g_damage"
+  },
+  {
+   "Key": "SkillForge.PointsInsightFactor",
+   "Type": "float",
+   "Min": 0.5,
+   "Max": 3,
+   "Step": 0.1,
+   "Label": "doc_opt_insight_factor",
+   "Group": "doc_opt_g_insight"
+  },
+  {
+   "Key": "SkillForge.PointsPerExtra",
+   "Type": "float",
+   "Min": 0,
+   "Max": 10,
+   "Step": 0.5,
+   "Label": "doc_opt_points_extra",
+   "Group": "doc_opt_g_insight"
+  },
+  {
+   "Key": "SkillForge.PointsPerExtraProjectile",
+   "Type": "float",
+   "Min": 0,
+   "Max": 15,
+   "Step": 0.5,
+   "Label": "doc_opt_points_projectile",
+   "Group": "doc_opt_g_insight"
+  },
+  {
+   "Key": "SkillForge.TaoistExtraHitMul",
+   "Type": "float",
+   "Min": 1,
+   "Max": 6,
+   "Step": 0.1,
+   "Label": "doc_opt_taoist_mul",
+   "Group": "doc_opt_g_insight",
+   "Desc": "doc_opt_taoist_mul_desc"
+  },
+  {
+   "Key": "SkillForge.MaxEssence",
+   "Type": "float",
+   "Min": 50,
+   "Max": 500,
+   "Step": 10,
+   "Label": "doc_opt_max_essence",
+   "Group": "doc_opt_g_essence"
+  },
+  {
+   "Key": "SkillForge.YearlyEssencePerTalent",
+   "Type": "float",
+   "Min": 0,
+   "Max": 0.6,
+   "Step": 0.01,
+   "Label": "doc_opt_yearly_essence",
+   "Group": "doc_opt_g_essence"
+  },
+  {
+   "Key": "SkillForge.CostPerExtra",
+   "Type": "float",
+   "Min": 0,
+   "Max": 6,
+   "Step": 0.5,
+   "Label": "doc_opt_cost_extra",
+   "Group": "doc_opt_g_essence"
+  },
+  {
+   "Key": "SkillForge.CostPerExtraProjectile",
+   "Type": "float",
+   "Min": 0,
+   "Max": 8,
+   "Step": 0.5,
+   "Label": "doc_opt_cost_projectile",
+   "Group": "doc_opt_g_essence"
+  },
+  {
+   "Key": "SkillForge.FusionCost",
+   "Type": "float",
+   "Min": 0,
+   "Max": 100,
+   "Step": 5,
+   "Label": "doc_opt_fusion_cost",
+   "Group": "doc_opt_g_essence"
+  },
+  {
+   "Key": "SkillForge.MaxDrafts",
+   "Type": "int",
+   "Min": 1,
+   "Max": 30,
+   "Step": 1,
+   "Label": "doc_opt_max_drafts",
+   "Group": "doc_opt_g_essence"
+  },
+  {
+   "Key": "SkillForge.SummonHpShare",
+   "Type": "float",
+   "Min": 0.2,
+   "Max": 3,
+   "Step": 0.1,
+   "Label": "doc_opt_summon_hp",
+   "Group": "doc_opt_g_summon"
+  },
+  {
+   "Key": "SkillForge.SummonAttackShare",
+   "Type": "float",
+   "Min": 0.05,
+   "Max": 1.5,
+   "Step": 0.05,
+   "Label": "doc_opt_summon_atk",
+   "Group": "doc_opt_g_summon"
+  },
+  {
+   "Key": "SkillForge.SummonDefenseShare",
+   "Type": "float",
+   "Min": 0.1,
+   "Max": 2,
+   "Step": 0.1,
+   "Label": "doc_opt_summon_def",
+   "Group": "doc_opt_g_summon"
+  },
+  {
+   "Key": "SkillForge.PointsDotTickRate",
+   "Type": "float",
+   "Min": 0,
+   "Max": 20,
+   "Step": 0.5,
+   "Label": "doc_opt_dot_rate",
+   "Group": "doc_opt_g_dot"
+  },
+  {
+   "Key": "SkillForge.DotFlatMax",
+   "Type": "int",
+   "Min": 0,
+   "Max": 1000,
+   "Step": 10,
+   "Label": "doc_opt_dot_flat",
+   "Group": "doc_opt_g_dot"
+  },
+  {
+   "Key": "SkillForge.DotAtkPercentMax",
+   "Type": "float",
+   "Min": 0,
+   "Max": 10,
+   "Step": 0.5,
+   "Label": "doc_opt_dot_atk",
+   "Group": "doc_opt_g_dot"
+  }
+ ]
+}

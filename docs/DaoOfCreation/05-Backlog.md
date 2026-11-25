@@ -15,4 +15,10 @@ Open work (no TODO notes in the code: write them here).
 | Dao Insight: balance | damage measured once (TB-03, realm 1): check at higher realms, steps do no damage |
 | Dao Insight: summons | the monster list (`3844723387/scripts/update-summon-list.py`) is picked by hand; the monsters follow the AI of the game (no order to stay near the caster) |
 | Dao Insight: heart arts of NPCs | NPCs create heart arts with the battle start trigger only (`NpcCreate`): draw other triggers |
+| Dao Insight: balance of the trade-offs | points / Dao Essence / damage cut of the statuses and flaws are first guesses (insight of a new character ~70): tune after play |
+| Dao Insight: statuses on bosses | the states of the game (freeze, stun) may be ignored by bosses (Stoic): check, maybe shorter |
 | Dao Insight: arena | the arena is a drama background of the game (ink picture); a real battle map (tiles) would need a battle scene |
+| ModLib: text blocks with icons | Fixed in ModLib after 2.2.37 (`TextIconHelper.CreateTwin` turns off the ContentSizeFitter of the twin: a long block with icons starts at its top); Dao of Creation keeps `ForgeUIHelper.SetTop` for ModLib 2.2.37: drop it (use `Set`) once `MODLIB_REQUIRED_VERSION` is the ModLib release with the fix |
+| Options of the player need ModLib 2.2.39 in every mod | Each mod folder ships its own ModLib.dll and the first loaded wins: until Taoist (and any other ModLib mod) ships 2.2.39, `ModOptionsHelper` is missing and Dao of Creation leaves its options out (logged "DaoOfCreation-Options: not applied"); then: release ModLib 2.2.39, check the options in a run with Taoist |
+| Taoist S&M Configs page for the options of the mods | Taoist side (its session): `ModOptionsHelper.LoadedOptions()` + `ModOptionsPage.AddPages` after page 4 of S&M Configs, `WriteValues` on OK |
+| Damage of a forged hit before Taoist | TB-05: the game passes on far less than the hit value of a forged art (478 -> 7 for a new character); find how `MartialTool.HitDanagePow` reduces it, then check the balance with Taoist at higher realms |

@@ -17,6 +17,29 @@ namespace MOD_rLvJjS.Helper
         public const string BAD = "#a02020";
         public const string GOLD = "#9a6a12";
 
+        /// <summary>
+        /// Sets a block of text that starts at its top: a text with icons is shown by a TextMeshPro twin (TextIconHelper)
+        /// cloned from a tooltip of the game, whose ContentSizeFitter shrinks it to its lines around the middle of the
+        /// block; the fitter is turned off and the twin fills the block again (ModLib after 2.2.37 does it itself: see the backlog).
+        /// </summary>
+        public static void SetTop(ModLib.Object.UIItemText t, string text)
+        {
+            if (t == null) return;
+            t.Set(text);
+            try
+            {
+                var tw = TextIconHelper.GetTwin(t.Item);
+                if (tw == null) return;
+                foreach (var f in tw.GetComponents<UnityEngine.UI.ContentSizeFitter>()) f.enabled = false;
+                var rt = tw.rectTransform;
+                rt.anchorMin = UnityEngine.Vector2.zero;
+                rt.anchorMax = UnityEngine.Vector2.one;
+                rt.offsetMin = UnityEngine.Vector2.zero;
+                rt.offsetMax = UnityEngine.Vector2.zero;
+            }
+            catch (System.Exception ex) { DebugHelper.WriteLine($"Dao Insight: text block: {ex.Message}"); }
+        }
+
         /// <summary>An icon of the game in a text.</summary>
         public static string Icon(string name) => TextIconHelper.ToSprites($"[icon:{name}]");
 
@@ -47,6 +70,8 @@ namespace MOD_rLvJjS.Helper
                 case ForgePatternEnum.Projectile: return "dandaoshuliang";
                 case ForgePatternEnum.Rain: return "mubiaogeshu";
                 case ForgePatternEnum.Area: return "hudun";
+                case ForgePatternEnum.Trap: return "fengshui";
+                case ForgePatternEnum.Field: return "fanwei";
                 default: return "zhijieshanghai";
             }
         }
@@ -71,6 +96,29 @@ namespace MOD_rLvJjS.Helper
         }
 
         /// <summary>Icon of the element of an effect (spiritual roots, weapon arts), else spirit power.</summary>
+        /// <summary>Name of a status / flaw / condition (texts of the mod).</summary>
+        public static string StatusText(Enum.ForgeStatusEnum s) => GameTool.LS($"doc_skillforge_status_{s.ToString().ToLowerInvariant()}");
+        public static string FlawText(Enum.ForgeFlawEnum f) => GameTool.LS($"doc_skillforge_flaw_{f.ToString().ToLowerInvariant()}");
+        public static string ConditionText(Enum.ForgeConditionEnum c) => GameTool.LS($"doc_skillforge_cond_{c.ToString().ToLowerInvariant()}");
+
+        /// <summary>Text icon of a status.</summary>
+        public static string StatusIcon(Enum.ForgeStatusEnum s)
+        {
+            switch (s)
+            {
+                case Enum.ForgeStatusEnum.Burn: return "huolinggen";
+                case Enum.ForgeStatusEnum.Poison: return "mulinggen";
+                case Enum.ForgeStatusEnum.Bleed: return "jiankang";
+                case Enum.ForgeStatusEnum.Chill:
+                case Enum.ForgeStatusEnum.Freeze: return "shuilinggen";
+                case Enum.ForgeStatusEnum.Paralyze: return "leilinggen";
+                case Enum.ForgeStatusEnum.Knockback: return "fenglinggen";
+                case Enum.ForgeStatusEnum.Stun:
+                case Enum.ForgeStatusEnum.ArmorBreak: return "tulinggen";
+                default: return "zhandouxiaoguo";
+            }
+        }
+
         public static string ElementIcon(EffectCatalogItem e)
         {
             var el = e?.Element?.FirstOrDefault(x => x != "none") ?? "none";

@@ -18,14 +18,48 @@ namespace MOD_rLvJjS.Mod
     /// </summary>
     public static class SkillForgePatches
     {
-        /// <summary>A forged attack: the shot of the game is replaced by the stages of the book.</summary>
-        [HarmonyPatch(typeof(SkillAttack), nameof(SkillAttack.Create))]
+        /// <summary>
+        /// A forged attack: the shot of the game is replaced by the stages of the book. SkillAttack.Create and every
+        /// Create of its subclasses (SkillSpecial, Skill7111... - 30+ classes of the game override it: a base martial art
+        /// of such a class would shoot its own attack instead of the forged one).
+        /// </summary>
+        [HarmonyPatch]
         public static class SkillAttackCreatePatch
         {
-            public static bool Prefix(SkillAttack __instance, Vector2 posi, Vector2 dire, Il2CppSystem.Action onOneShotCall)
+            /// <summary>The methods patched (tests).</summary>
+            public static List<MethodBase> Patched { get; } = new List<MethodBase>();
+
+            public static IEnumerable<MethodBase> TargetMethods()
+            {
+                Patched.Clear();
+                Type[] types;
+                // some types of the game cannot be loaded (ReflectionTypeLoadException): the others are kept
+                try { types = typeof(SkillAttack).Assembly.GetTypes(); }
+                catch (ReflectionTypeLoadException ex) { types = ex.Types.Where(x => x != null).ToArray(); }
+                foreach (var t in types)
+                {
+                    try
+                    {
+                        if (t != typeof(SkillAttack) && !t.IsSubclassOf(typeof(SkillAttack))) continue;
+                        var m = t.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+                            .FirstOrDefault(x => x.Name == "Create" && x.GetParameters().Length == 5 && x.GetParameters()[0].ParameterType == typeof(Vector2));
+                        if (m != null) Patched.Add(m);
+                    }
+                    catch { }
+                }
+                if (!Patched.Contains(typeof(SkillAttack).GetMethod(nameof(SkillAttack.Create))))
+                    Patched.Insert(0, AccessTools.Method(typeof(SkillAttack), nameof(SkillAttack.Create)));
+                DebugHelper.WriteLine($"Dao Insight: {Patched.Count} Create methods of attacks patched");
+                return Patched;
+            }
+
+            public static bool Prefix(SkillAttack __instance, object[] __args)
             {
                 try
                 {
+                    var posi = __args != null && __args.Length > 0 && __args[0] is Vector2 p0 ? p0 : Vector2.zero;
+                    var dire = __args != null && __args.Length > 1 && __args[1] is Vector2 p1 ? p1 : Vector2.right;
+                    var onOneShotCall = __args != null && __args.Length > 2 ? __args[2] as Il2CppSystem.Action : null;
                     var book = SkillForgeEvent.GetBook(__instance?.skillData?.data?.soleID);
                     if (book == null || book.MartialType == ForgeFormula.STEP || book.Stages.Count == 0)
                     {
@@ -36,9 +70,9 @@ namespace MOD_rLvJjS.Mod
                     var unit = __instance.unit;
                     if (unit == null) return true;
                     // cooling down: no shot at all (the shot of the game is replaced, so is its cooldown)
-                    if (ForgeBattle.IsCooling(unit, book)) { ForgeBattle.Cast(unit, book, posi, dire); return false; }
+                    if (ForgeBattle.IsCooling(unit, book)) { ForgeBattle.Cast(unit, book, posi, dire, __instance); return false; }
                     SkillForgeEvent.NoteCast(book.Grade, book.Level);
-                    ForgeBattle.Cast(unit, book, posi, dire);
+                    ForgeBattle.Cast(unit, book, posi, dire, __instance);
                     if (unit.IsPlayer()) SkillForgeEvent.Instance?.AddInsight();
                     try { onOneShotCall?.Invoke(); } catch (Exception ex) { DebugHelper.WriteLine(ex); }
                     return false;

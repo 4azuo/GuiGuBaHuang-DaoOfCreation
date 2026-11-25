@@ -166,5 +166,37 @@ namespace UnitTests.DaoOfCreation
                 Assert.AreEqual(kind == "watch", s.Trigger != null, $"{s.Id} trigger");
             }
         }
+
+        [TestMethod, Description("doc_options.json (options of the player, Taoist S&M Configs): every Key a property of ModStts, its default within its bounds, its texts in localText; ModOptionsHelper applies the values within the bounds")]
+        public void Options_SchemaMatchesSettings()
+        {
+            var schema = ModOptionsHelper.ParseSchema(File.ReadAllText(Path.Combine(ModConf, "doc_options.json")));
+            Check.True(schema != null && schema.Options.Count > 0, "options listed");
+            var texts = new HashSet<string>(Directory.GetFiles(ModConf, "*localText.json").SelectMany(f => JArray.Parse(File.ReadAllText(f)).Select(x => (string)x["key"])));
+            var problems = new List<string>();
+            var settings = new ModStts();
+            var current = ModOptionsHelper.Current(settings, schema);
+            foreach (var o in schema.Options)
+            {
+                if (!current.TryGetValue(o.Key, out var v) || v == null) { problems.Add($"{o.Key}: not a setting"); continue; }
+                var d = Convert.ToDouble(typeof(ModStts).GetProperty("SkillForge").GetValue(settings).GetType().GetProperty(o.Key.Split('.')[1])?.GetValue(settings.SkillForge) ?? double.NaN);
+                if (d < o.Min || d > o.Max) problems.Add($"{o.Key}: default {d} out of {o.Min}..{o.Max}");
+                foreach (var k in new[] { o.Label, o.Desc, o.Group }.Where(x => x != null))
+                    if (!texts.Contains(k)) problems.Add($"{o.Key}: text {k} missing");
+            }
+            foreach (var k in new[] { schema.Title, schema.Note })
+                if (!texts.Contains(k)) problems.Add($"text {k} missing");
+            Check.None(problems, "options of doc_options.json", schema.Options.Count);
+
+            // applied within the bounds; a value not set keeps the setting; unknown keys ignored
+            var values = ModOptionsHelper.ParseValues("{ \"SkillForge.DamageSkillRight\": 9.0, \"SkillForge.MaxDrafts\": 3.4, \"Unknown.Key\": 1 }");
+            var s2 = new ModStts();
+            var keep = s2.SkillForge.DamageUltimate;
+            Check.Eq(2, ModOptionsHelper.Apply(s2, schema, values), 0, "two options set");
+            var max = schema.Options.First(x => x.Key == "SkillForge.DamageSkillRight").Max;
+            Check.Eq(max, s2.SkillForge.DamageSkillRight, 0.0001, "a value above the bound: the bound");
+            Check.Eq(3, s2.SkillForge.MaxDrafts, 0, "an int rounded");
+            Check.Eq(keep, s2.SkillForge.DamageUltimate, 0.0001, "not in the values: unchanged");
+        }
     }
 }

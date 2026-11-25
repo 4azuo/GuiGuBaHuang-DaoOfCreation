@@ -29,11 +29,37 @@ namespace MOD_rLvJjS
         /// <summary>
         /// Loads mod_configs.json into ModSettings.
         /// </summary>
+        /// <summary>
+        /// mod_configs.json, then the options the player chose (ModConf/doc_options.json: Taoist S&amp;M Configs, or the
+        /// values file of the global cache folder: ModOptionsHelper.ValuesFilePath). Again at every world load: the
+        /// options may have been changed on the title screen.
+        /// </summary>
+        public void LoadSettings(string modId)
+        {
+            ModSettings = JsonConvert.DeserializeObject<ModStts>(ConfHelper.ReadConfData(modId, "mod_configs.json")) ?? new ModStts();
+            // a ModLib without ModOptionsHelper (an older one loaded by another mod): the options are left out, the mod runs
+            try { DebugHelper.WriteLine($"DaoOfCreation-Options: {ApplyOptions(modId)}"); }
+            catch (System.Exception ex) { DebugHelper.WriteLine($"DaoOfCreation-Options: not applied ({ex.GetType().Name}: {ex.Message})"); }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private string ApplyOptions(string modId)
+        {
+            var values = ModOptionsHelper.Load(modId, ModSettings);
+            return $"{values.Count} ({ModOptionsHelper.ValuesFilePath(modId)})";
+        }
+
+        public override void OnLoadGame()
+        {
+            base.OnLoadGame();
+            LoadSettings(ModId);
+        }
+
         public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
         {
             base.OnLoadClass(isNew, modId, attr);
             ModObj = this;
-            ModSettings = JsonConvert.DeserializeObject<ModStts>(ConfHelper.ReadConfData(modId, "mod_configs.json")) ?? new ModStts();
+            LoadSettings(modId);
             DebugHelper.WriteLine($"DaoOfCreation-Version: {ModConst.DAO_OF_CREATION_VERSION}");
             //version of the error reports of the mod
             CrashReportHelper.SetModVersion(modId, ModConst.DAO_OF_CREATION_VERSION);

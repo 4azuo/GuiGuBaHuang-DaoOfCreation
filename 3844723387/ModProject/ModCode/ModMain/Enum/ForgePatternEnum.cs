@@ -17,5 +17,9 @@ namespace MOD_rLvJjS.Enum
         Summon = 4,
         /// <summary>A stance on the caster for a while: heal, attack and defense up (semi-active: cast from an active slot).</summary>
         Stance = 5,
+        /// <summary>Traps laid around the target point (count, trigger radius, how long they wait): each bursts once when an enemy comes near.</summary>
+        Trap = 6,
+        /// <summary>A field at the target point for a while (radius, duration, interval): it hits what stands in it at every interval.</summary>
+        Field = 7,
     }
 }

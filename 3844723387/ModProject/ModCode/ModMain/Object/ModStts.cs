@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 namespace MOD_rLvJjS.Object
 {
     /// <summary>
@@ -18,6 +19,29 @@ namespace MOD_rLvJjS.Object
         /// Dao Insight (SkillForgeEvent): Dao Essence, costs, damage of the forged martial arts, effects comprehended in
         /// battle, Arts Fusion, NPCs creating martial arts.
         /// </summary>
+        /// <summary>A status of SkillForge.Statuses.</summary>
+        public class _Status
+        {
+            public float Points { get; set; }
+            public float Essence { get; set; }
+            public float DamageCut { get; set; }
+            public int MpPercent { get; set; }
+            public float Value { get; set; }
+            public float DefaultSec { get; set; } = 3f;
+            public float MaxSec { get; set; } = 6f;
+            public string Effect { get; set; }
+        }
+
+        /// <summary>A flaw of SkillForge.Flaws.</summary>
+        public class _Flaw
+        {
+            public float Points { get; set; }
+            public float EssenceCut { get; set; }
+            public float Quality { get; set; }
+            public float Value { get; set; }
+            public float Sec { get; set; }
+        }
+
         public class _SkillForge
         {
             /// <summary>Dao Essence of a unit that never forged.</summary>
@@ -88,8 +112,117 @@ namespace MOD_rLvJjS.Object
             /// <summary>Level of the monsters called = realm x this (the game scales monsters by level).</summary>
             public int SummonLevelPerGrade { get; set; } = 5;
             /// <summary>A monster called has at least this share of the caster's max HP / attack.</summary>
-            public float SummonHpShare { get; set; } = 0.5f;
+            public float SummonHpShare { get; set; } = 1.2f;
+            /// <summary>Defense of a monster called: at least this share of the caster's.</summary>
+            public float SummonDefenseShare { get; set; } = 0.8f;
+            /// <summary>Size of the effect (Scale): damage x size ^ -this (spread over the area), MP % of max per size above 1, points per 0.1 away from 1.</summary>
+            public float ScaleDamagePow { get; set; } = 0.5f;
+            public float ScaleMpPercent { get; set; } = 6f;
+            public float PointsPerScale10 { get; set; } = 1f;
             public float SummonAttackShare { get; set; } = 0.3f;
+
+            /// <summary>
+            /// Creation points (the creator's insight is the most a martial art may need): by kind, per hit beyond the first,
+            /// per monster, per 10 % of a stance, per x1 of damage of the power options, of a heart art trigger (per 10 %
+            /// of chance, per second of cooldown under 10).
+            /// </summary>
+            public float PointsSkillLeft { get; set; } = 10f;
+            public float PointsSkillRight { get; set; } = 15f;
+            public float PointsStep { get; set; } = 5f;
+            public float PointsUltimate { get; set; } = 25f;
+            public float PointsAbility { get; set; } = 15f;
+            public float PointsPerExtra { get; set; } = 2f;
+            /// <summary>An extra projectile (Count of a Projectile stage): creation points / Dao Essence (more than another hit).</summary>
+            public float PointsPerExtraProjectile { get; set; } = 4f;
+            public float CostPerExtraProjectile { get; set; } = 2.5f;
+            /// <summary>With Taoist loaded (it adds to every hit: basis, MP...): extra hits, projectiles and faster ticks
+            /// cost this many times more creation points / Dao Essence.</summary>
+            public float TaoistExtraHitMul { get; set; } = 2.5f;
+            /// <summary>Ticks of a damage status: default / shortest / longest time between two (ms); creation points / Dao
+            /// Essence per x1 of ticks above the default rate (a slower rate gives them back).</summary>
+            public int DotTickMs { get; set; } = 500;
+            public int DotTickMinMs { get; set; } = 250;
+            public int DotTickMaxMs { get; set; } = 2000;
+            public float PointsDotTickRate { get; set; } = 6f;
+            public float EssenceDotTickRate { get; set; } = 3f;
+            /// <summary>Damage added to each tick: flat (most / least) and % of the caster's attack (most / least); creation
+            /// points / Dao Essence per +100 flat, per +1 %.</summary>
+            public int DotFlatMax { get; set; } = 300;
+            public int DotFlatMin { get; set; } = -100;
+            public float DotAtkPercentMax { get; set; } = 3f;
+            public float DotAtkPercentMin { get; set; } = -1f;
+            public float PointsPerDotFlat100 { get; set; } = 3f;
+            public float EssencePerDotFlat100 { get; set; } = 1.5f;
+            public float PointsPerDotAtkPercent { get; set; } = 4f;
+            public float EssencePerDotAtkPercent { get; set; } = 2f;
+            public float PointsPerSummon { get; set; } = 8f;
+            public float PointsPerStance10 { get; set; } = 3f;
+            public float PointsPerBoost { get; set; } = 40f;
+            public float PointsPerTriggerChance10 { get; set; } = 1f;
+            public float PointsPerFastTrigger { get; set; } = 1f;
+            /// <summary>The insight a martial art may use: the creator's insight x this.</summary>
+            public float PointsInsightFactor { get; set; } = 1f;
+
+            /// <summary>
+            /// Statuses (ForgeStatusEnum name): creation points, Dao Essence, damage cut of the stage, MP spent per cast
+            /// (%), strength (damage per second as a share of a hit, or %, or distance), longest duration (s), effect shown.
+            /// Points and Dao Essence are for 100 % / the default duration, less for a smaller chance / shorter time.
+            /// </summary>
+            public Dictionary<string, _Status> Statuses { get; set; } = new Dictionary<string, _Status>
+            {
+                ["Burn"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, Value = 0.3f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\huoyan" },
+                ["Poison"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, Value = 0.2f, DefaultSec = 6, MaxSec = 10, Effect = "Effect\\Battle\\Unit\\zhongdu" },
+                ["Bleed"] = new _Status { Points = 10, Essence = 7, DamageCut = 0.12f, Value = 0.2f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\liuxue" },
+                ["Chill"] = new _Status { Points = 8, Essence = 6, DamageCut = 0.1f, Value = 40f, DefaultSec = 3, MaxSec = 6, Effect = "Effect\\Battle\\Unit\\jiansubing" },
+                ["Freeze"] = new _Status { Points = 20, Essence = 14, DamageCut = 0.3f, MpPercent = 5, DefaultSec = 1, MaxSec = 2, Effect = "Effect\\Battle\\Unit\\bingdong" },
+                ["Paralyze"] = new _Status { Points = 18, Essence = 12, DamageCut = 0.25f, MpPercent = 4, DefaultSec = 1, MaxSec = 2, Effect = "Effect\\Battle\\Unit\\mabi" },
+                ["Stun"] = new _Status { Points = 18, Essence = 12, DamageCut = 0.25f, MpPercent = 4, DefaultSec = 1, MaxSec = 2, Effect = "Effect\\Battle\\Unit\\xuanyun" },
+                ["ArmorBreak"] = new _Status { Points = 10, Essence = 7, DamageCut = 0.1f, Value = 25f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\boss_chujian_yandun_posui" },
+                ["Weaken"] = new _Status { Points = 10, Essence = 7, DamageCut = 0.1f, Value = 25f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\huoyanhei" },
+                ["Knockback"] = new _Status { Points = 8, Essence = 5, DamageCut = 0.1f, Value = 2.5f, DefaultSec = 1, MaxSec = 1, Effect = "" },
+                ["Seal"] = new _Status { Points = 15, Essence = 10, DamageCut = 0.2f, MpPercent = 3, DefaultSec = 2, MaxSec = 3, Effect = "Effect\\Battle\\Unit\\jiansuwuji" },
+            };
+
+            /// <summary>
+            /// Flaws (ForgeFlawEnum name): creation points given back, Dao Essence cut (share), quality score added,
+            /// strength (%, degrees), duration (s).
+            /// </summary>
+            public Dictionary<string, _Flaw> Flaws { get; set; } = new Dictionary<string, _Flaw>
+            {
+                ["Backlash"] = new _Flaw { Points = 6, EssenceCut = 0.1f, Quality = 4, Value = 5f },
+                ["Unstable"] = new _Flaw { Points = 6, EssenceCut = 0.1f, Quality = 4, Value = 15f },
+                ["Drained"] = new _Flaw { Points = 5, EssenceCut = 0.08f, Quality = 3, Value = 20f, Sec = 4f },
+                ["Wild"] = new _Flaw { Points = 4, EssenceCut = 0.06f, Quality = 3, Value = 25f },
+                ["Bound"] = new _Flaw { Points = 5, EssenceCut = 0.08f, Quality = 3 },
+                ["Rooted"] = new _Flaw { Points = 4, EssenceCut = 0.06f, Quality = 2 },
+                ["SelfHurt"] = new _Flaw { Points = 6, EssenceCut = 0.1f, Quality = 4, Value = 10f },
+                ["Exposed"] = new _Flaw { Points = 7, EssenceCut = 0.12f, Quality = 5, Value = 15f },
+                ["ShortReach"] = new _Flaw { Points = 4, EssenceCut = 0.06f, Quality = 2, Value = 30f },
+                ["Sluggish"] = new _Flaw { Points = 4, EssenceCut = 0.06f, Quality = 2, Value = 30f, Sec = 3f },
+                ["SlowStart"] = new _Flaw { Points = 5, EssenceCut = 0.08f, Quality = 3, Sec = 8f },
+                ["ManaBurn"] = new _Flaw { Points = 5, EssenceCut = 0.08f, Quality = 3, Value = 8f },
+            };
+            /// <summary>Quality score added per creation point left unused (the insight of the creator not put in the art).</summary>
+            public float QualityPerLeftoverPoint { get; set; } = 0.2f;
+            /// <summary>The Dao Essence of a book is at least this share of its price without flaws.</summary>
+            public float FlawMinEssence { get; set; } = 0.4f;
+
+            /// <summary>
+            /// Arts Fusion: MP % of the max added at every cast by each fusion (the MP of both arts), cooldown = the longest of
+            /// the two x FusionCooldownMul, Dao Essence = the price of the fused art x FusionEssenceFactor (at least FusionCost).
+            /// </summary>
+            public int FusionMpPercent { get; set; } = 5;
+            public float FusionCooldownMul { get; set; } = 1.2f;
+            public float FusionEssenceFactor { get; set; } = 0.8f;
+
+            /// <summary>Damage of a stage played under a condition (Arts Fusion): x this.</summary>
+            public float ConditionPrevHit { get; set; } = 1.2f;
+            public float ConditionTargetLowHp { get; set; } = 1.35f;
+            public float ConditionTargetHasStatus { get; set; } = 1.3f;
+
+            /// <summary>Drafts the player keeps (Dao Insight); chance to note the structure of an NPC's forged art that hits the player (x the comprehension chance).</summary>
+            public int MaxDrafts { get; set; } = 10;
+            public float TechniqueChanceFactor { get; set; } = 0.5f;
 
             /// <summary>Damage bonus of a fused martial art (all its stages).</summary>
             public float FusionDamageBonus { get; set; } = 1.25f;

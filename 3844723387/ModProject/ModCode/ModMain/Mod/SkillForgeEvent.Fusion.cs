@@ -1,3 +1,4 @@
+using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Helper;
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
@@ -118,16 +119,79 @@ namespace MOD_rLvJjS.Mod
             if (ba == null || bb == null || a == b) return GameTool.LS("doc_skillforge_fusion_pick2");
             if (ba.MartialType != bb.MartialType) return GameTool.LS("doc_skillforge_fusion_same_kind");
             if (Mastery(w, a) < MaxMasteryOf(w, a) || Mastery(w, b) < MaxMasteryOf(w, b)) return GameTool.LS("doc_skillforge_fusion_mastery");
-            if (GetEssence(w) + 0.001f < Cfg.FusionCost) return ModTextHelper.LSF("doc_skillforge_err_essence", Cfg.FusionCost.ToString("0.0"), GetEssence(w).ToString("0.0"));
+            if (ba.Stages.Count + bb.Stages.Count > Math.Max(1, Cfg.MaxStages)) return ModTextHelper.LSF("doc_skillforge_fusion_too_many", ba.Stages.Count + bb.Stages.Count, Cfg.MaxStages);
+            var cost = FusionEssence(ba, bb);
+            if (GetEssence(w) + 0.001f < cost) return ModTextHelper.LSF("doc_skillforge_err_essence", cost.ToString("0.0"), GetEssence(w).ToString("0.0"));
+            // the fused art may need at most the player's insight
+            var points = FusedPoints(ba, bb);
+            var limit = ForgeFormula.PointsLimit(Talent(w));
+            if (points > limit + 0.001f) return ModTextHelper.LSF("doc_skillforge_err_points", points.ToString("0.#"), limit.ToString("0.#"));
             return null;
         }
 
+        /// <summary>Creation points of the fusion of two books (stages of both, power options of the first, flaws of both).</summary>
+        public static float FusedPoints(ForgedBook a, ForgedBook b) =>
+            ForgeFormula.Points(a.MartialType, FusedStages(a, b), FusedBoosts(a, b), FusedFlaws(a, b), a.TriggerChance, a.TriggerCooldown);
+
+        /// <summary>The power options of a fusion: the higher of each of the two.</summary>
+        public static ForgeBoosts FusedBoosts(ForgedBook a, ForgedBook b)
+        {
+            var x = a.Boosts ?? new ForgeBoosts();
+            var y = b.Boosts ?? new ForgeBoosts();
+            return new ForgeBoosts
+            {
+                MpPercent = Math.Max(x.MpPercent, y.MpPercent),
+                HpPercent = Math.Max(x.HpPercent, y.HpPercent),
+                ExtraDelayMs = Math.Max(x.ExtraDelayMs, y.ExtraDelayMs),
+                CooldownMul = Math.Max(x.CooldownMul, y.CooldownMul),
+                Desperate = x.Desperate || y.Desperate,
+            };
+        }
+
+        /// <summary>Realm of a fusion: the mean of the two (rounded up at .5).</summary>
+        public static int FusedGrade(ForgedBook a, ForgedBook b) => (int)Math.Round((a.Grade + b.Grade) / 2.0, MidpointRounding.AwayFromZero);
+
+        /// <summary>Quality of a fusion before its chance of +1: the mean of the two (rounded up at .5).</summary>
+        public static int FusedLevel(ForgedBook a, ForgedBook b) => (int)Math.Round((a.Level + b.Level) / 2.0, MidpointRounding.AwayFromZero);
+
+        /// <summary>MP % of the max spent beyond the options: both sources' + FusionMpPercent.</summary>
+        public static int FusedMpPercent(ForgedBook a, ForgedBook b) => a.ExtraMpPercent + b.ExtraMpPercent + Math.Max(0, Cfg.FusionMpPercent);
+
+        /// <summary>Cooldown of a fusion: the longest of the two x FusionCooldownMul.</summary>
+        public static float FusedCooldownSec(ForgedBook a, ForgedBook b) =>
+            (float)Math.Round(Math.Max(ForgeFormula.BookCooldown(a), ForgeFormula.BookCooldown(b)) * Math.Max(1f, Cfg.FusionCooldownMul), 1);
+
+        /// <summary>Dao Essence of a fusion: the price of the fused art (its stages, statuses, flaws) x FusionEssenceFactor, at least FusionCost.</summary>
+        public static float FusionEssence(ForgedBook a, ForgedBook b) =>
+            (float)Math.Round(Math.Max(Cfg.FusionCost, ForgeFormula.Cost(a.MartialType, FusedStages(a, b), FusedFlaws(a, b)) * Cfg.FusionEssenceFactor), 1);
+
+        /// <summary>The elements of the effects of the stages of a fusion (icons that suit it).</summary>
+        public static EffectCatalogItem FusedLook(ForgedBook a, ForgedBook b) => new EffectCatalogItem
+        {
+            Element = a.Stages.Concat(b.Stages).Select(s => EffectCatalogHelper.Find(s.EffectPath)).Where(e => e != null).SelectMany(e => e.Element).Distinct().ToList(),
+        };
+
+        /// <summary>The flaws of a fusion: those of both.</summary>
+        public static List<ForgeFlawEnum> FusedFlaws(ForgedBook a, ForgedBook b) =>
+            (a.Flaws ?? new List<ForgeFlawEnum>()).Concat(b.Flaws ?? new List<ForgeFlawEnum>()).Distinct().ToList();
+
+        /// <summary>Step 3: the condition of each stage after the first (index 0 = stage 2).</summary>
+        public static List<ForgeConditionEnum> FusionConditions { get; } = new List<ForgeConditionEnum>();
+
         /// <summary>The stages of a fusion: both, MaxStages at most.</summary>
-        public static List<ForgeStage> FusedStages(ForgedBook a, ForgedBook b) =>
-            a.Stages.Concat(b.Stages).Take(Math.Max(1, Cfg.MaxStages)).Select(x => x.Clone()).ToList();
+        public static List<ForgeStage> FusedStages(ForgedBook a, ForgedBook b, IList<ForgeConditionEnum> conditions = null)
+        {
+            var rs = a.Stages.Concat(b.Stages).Take(Math.Max(1, Cfg.MaxStages)).Select(x => x.Clone()).ToList();
+            rs[0].Condition = ForgeConditionEnum.Always;
+            // the conditions chosen in step 3 (else those the stages had)
+            if (conditions != null)
+                for (var i = 1; i < rs.Count; i++)
+                    rs[i].Condition = i - 1 < conditions.Count ? conditions[i - 1] : ForgeConditionEnum.Always;
+            return rs;
+        }
 
         /// <summary>Fuses two books of the unit: both removed, the new one in the bag. Null (and <paramref name="error"/>) when it cannot.</summary>
-        public ForgedBook Fuse(WorldUnitBase w, string a, string b, string name, out string error, string desc = null)
+        public ForgedBook Fuse(WorldUnitBase w, string a, string b, string name, out string error, string desc = null, IList<ForgeConditionEnum> conditions = null, int baseId = 0)
         {
             error = CannotFuse(w, a, b);
             if (error != null) return null;
@@ -136,26 +200,35 @@ namespace MOD_rLvJjS.Mod
             var pb = owned.First(x => x.Value.SoleId == b);
             var ba = pa.Value;
             var bb = pb.Value;
-            var grade = Math.Max(ba.Grade, bb.Grade);
-            var top = Math.Max(ba.Level, bb.Level);
-            var level = Math.Min(MAX_LEVEL, top + (ForgeFormula.RollQuality(QualityScore(w), _random) > top ? 1 : 0));
-            var baseId = pa.Key.To<DataProps.MartialData>()?.baseID ?? 0;
+            // realm and quality: the mean of the two; a chance of +1 (insight, luck, realm, flaws, insight left unused)
+            var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, FusedGrade(ba, bb)));
+            var mean = FusedLevel(ba, bb);
+            var flaws = FusedFlaws(ba, bb);
+            var score = QualityScore(w) + ForgeFormula.FlawQuality(flaws) + ForgeFormula.LeftoverQuality(FusedPoints(ba, bb), ForgeFormula.PointsLimit(Talent(w)));
+            var level = Math.Min(MAX_LEVEL, mean + (ForgeFormula.RollQuality(score, _random) > mean ? 1 : 0));
             var type = (MartialType)ba.MartialType;
-            if (baseId <= 0) baseId = GetBaseIds(type, grade).FirstOrDefault();
+            // the base chosen (its icon) when it exists at the realm, else the base of the first
+            var bases = GetBaseIds(type, grade);
+            if (!bases.Contains(baseId)) baseId = pa.Key.To<DataProps.MartialData>()?.baseID ?? 0;
+            if (baseId <= 0) baseId = bases.FirstOrDefault();
+            var cost = FusionEssence(ba, bb);
             var prop = NewMartial(type, baseId, grade, level);
             if (prop == null) { error = GameTool.LS("doc_skillforge_failed"); return null; }
             RemoveMartial(w, a);
             RemoveMartial(w, b);
             // the fused martial art is learnt at once (its sources were learnt): see below
             w.AddUnitProp(prop);
-            SetEssence(w, GetEssence(w) - Cfg.FusionCost);
+            SetEssence(w, GetEssence(w) - cost);
             var book = new ForgedBook
             {
                 SoleId = prop.soleID,
                 Name = string.IsNullOrWhiteSpace(name) ? ba.Name : name.Trim(),
                 Desc = string.IsNullOrWhiteSpace(desc) ? null : desc.Trim(),
-                Stages = FusedStages(ba, bb),
-                Boosts = (ba.Boosts ?? new ForgeBoosts()).Clone(),
+                Stages = FusedStages(ba, bb, conditions),
+                Flaws = flaws,
+                Boosts = FusedBoosts(ba, bb),
+                ExtraMpPercent = FusedMpPercent(ba, bb),
+                FusedCooldown = FusedCooldownSec(ba, bb),
                 Trigger = ba.Trigger,
                 TriggerChance = ba.TriggerChance,
                 TriggerCooldown = ba.TriggerCooldown,
@@ -215,6 +288,7 @@ namespace MOD_rLvJjS.Mod
             _ft = ui.Rows[ui.FirstRow];
             _fb = ui.Rows[ui.LastRow];
             FusionPicks.Clear();
+            FusionConditions.Clear();
             _fusionRows.Clear();
             _fusionDetails.Clear();
             _fusionTabs.Clear();
@@ -236,6 +310,7 @@ namespace MOD_rLvJjS.Mod
             hint.Item.Size(380f, 28f);
             hint.Set(ModTextHelper.LSF("doc_skillforge_fusion_hint", "-"));
             _fusionPicked = hint;
+            _fusionRowGlow = AddIconGlow(ui, 310f, 38f);
             for (var i = 0; i < FUSION_ROWS; i++)
             {
                 var index = i;
@@ -248,21 +323,82 @@ namespace MOD_rLvJjS.Mod
                 _fusionDetails.Add(detail);
             }
             Preview = new EffectPreview(ui.UI.canvas.transform, new Vector2(_fl + 600f, _ft - 250f), 400f);
-            _fusionText = ui.AddText(_fr - 175f, _ft - 250f, "");
+            _fusionText = ui.AddText(_fr - 175f, _ft - 232f, "");
             _fusionText.Align(TextAnchor.UpperLeft, VerticalWrapMode.Truncate, HorizontalWrapMode.Wrap).Format(Color.black, 14);
-            _fusionText.Item.Size(340f, 420f);
+            _fusionText.Item.Size(340f, 384f);
 
-            // step 3: name, description, Fuse
-            _fusionNameLabel = ui.AddText(_fl + 450f, _ft - 485f, "");
-            _fusionNameLabel.Align(TextAnchor.MiddleRight).Format(new Color(0.35f, 0.24f, 0.13f), 14);
-            _fusionNameLabel.Item.Size(150f, 30f);
+            // step 3 (as page 4 of Dao Insight): column A the stages, name, description; B the preview; C the fused art;
+            // the band under B-C: the icon (base art) of the fused art (those that suit its effects), the notice
+            var brown = new Color(0.35f, 0.24f, 0.13f);
+            _fusionResultTitle = AddPanelTitle(ui, _fl + COL_C, _ft + PANEL_TOP, _fr - _fl - COL_C, "diejiacengshu", "doc_skillforge_panel_fused");
+            _fusionResult = AddPanelText(ui, _fl + COL_C, _ft + PANEL_TOP - 20f, _fr - _fl - COL_C, PANEL_H);
+            _fusionIconFrame = AddIconFrame(ui, _fl + COL_B, _ft + BAND_Y, FUSION_ICONS);
+            _fusionIconGlow = AddIconGlow(ui);
+            _fusionIconText = ui.AddText(_fl + COL_B + 300f, _ft + BAND_Y, "");
+            _fusionIconText.Align(TextAnchor.MiddleLeft).Format(brown, 14);
+            _fusionIconText.Item.Size(600f, 26f);
+            var iconsY = _ft + BAND_Y - 42f;
+            _fusionIconPrev = ui.AddButton(_fl + COL_B + 20f, iconsY, () => ShowFusionIcons(_fusionIconPage - 1), "<").Size(32f, 52f).Align(TextAnchor.MiddleCenter);
+            _fusionIconButtons.Clear();
+            _fusionIconImages.Clear();
+            for (var i = 0; i < FUSION_ICONS; i++)
+            {
+                var index = i;
+                var x = _fl + COL_B + 70f + i * 62f;
+                _fusionIconButtons.Add(ui.AddButton(x, iconsY, () => ClickFusionIcon(index), "").Size(56f, 56f));
+                var img = ui.AddImage(x, iconsY, null).Size(46f, 46f);
+                img.Item.raycastTarget = false;
+                _fusionIconImages.Add(img);
+            }
+            _fusionIconNext = ui.AddButton(_fl + COL_B + 70f + FUSION_ICONS * 62f - 12f, iconsY, () => ShowFusionIcons(_fusionIconPage + 1), ">").Size(32f, 52f).Align(TextAnchor.MiddleCenter);
+            _fusionNotice = AddPanelText(ui, _fl + COL_B + 5f, iconsY - 34f, 70f + FUSION_ICONS * 62f + 10f, 64f, 14);
+
+            // column A: each stage (the icon of its source A / B, its line, its numbers), its condition under it (after the first)
+            _stageIcons.Clear();
+            _condLabels.Clear();
+            _condSelects.Clear();
+            _stageTexts.Clear();
+            var conds = CONDITIONS.Select(ForgeUIHelper.ConditionText).ToArray();
+            _stagesTitle = AddPanelTitle(ui, _fl + COL_A, _ft + PANEL_TOP, COL_A_W, "diejiacengshu", "doc_skillforge_stages");
+            for (var i = 0; i < Math.Max(1, Cfg.MaxStages); i++)
+            {
+                var y = StageY(i);
+                var img = ui.AddImage(_fl + COL_A + 16f, y - 8f, null).Size(30f, 30f);
+                img.Item.raycastTarget = false;
+                _stageIcons.Add(img);
+                var st = AddPanelText(ui, _fl + COL_A + 38f, y + 8f, COL_A_W - 38f, 40f, 13);
+                _stageTexts.Add(st);
+            }
+            for (var i = 0; i < Math.Max(1, Cfg.MaxStages) - 1; i++)
+            {
+                var index = i;
+                // under the lines of stage i + 2
+                var y = StageY(i + 1) - 56f;
+                var label = ui.AddText(_fl + COL_A + 85f, y, "");
+                label.Align(TextAnchor.MiddleRight).Format(brown, 13);
+                label.Item.Size(110f, 28f);
+                label.Set($"{ForgeUIHelper.Icon("zhandouxiaoguo")} {GameTool.LS("doc_skillforge_cond_label")}");
+                var sel = ui.AddSelect(_fl + COL_A + 265f, y, conds, 0).Size(250f, 28f);
+                sel.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetFusionCondition(index, (int)v)) });
+                _condLabels.Add(label);
+                _condSelects.Add(sel);
+            }
+
+            // column A, under the stages: name, description (as page 4)
+            var nameY = _ft + PANEL_TOP - PREVIEW_SIZE - 32f;
+            _fusionNameLabel = ui.AddText(_fl + COL_A + 45f, nameY, "");
+            _fusionNameLabel.Align(TextAnchor.MiddleRight).Format(brown, 14);
+            _fusionNameLabel.Item.Size(90f, 30f);
             _fusionNameLabel.Set($"{ForgeUIHelper.Icon("shengwang")} {GameTool.LS("doc_skillforge_name_label")}");
-            _fusionName = ui.AddInput(_fl + 680f, _ft - 485f, "").Size(300f, 30f);
-            _fusionDescLabel = ui.AddText(_fl + 450f, _ft - 522f, "");
-            _fusionDescLabel.Align(TextAnchor.MiddleRight).Format(new Color(0.35f, 0.24f, 0.13f), 14);
-            _fusionDescLabel.Item.Size(150f, 30f);
+            _fusionName = ui.AddInput(_fl + COL_A + 245f, nameY, "").Size(290f, 30f);
+            _fusionDescLabel = ui.AddText(_fl + COL_A + 45f, nameY - 38f, "");
+            _fusionDescLabel.Align(TextAnchor.MiddleRight).Format(brown, 14);
+            _fusionDescLabel.Item.Size(90f, 30f);
             _fusionDescLabel.Set($"{ForgeUIHelper.Icon("citiaoqianzhui_2")} {GameTool.LS("doc_skillforge_desc_label")}");
-            _fusionDesc = ui.AddInput(_fl + 680f, _ft - 522f, "").Size(300f, 30f);
+            _fusionDesc = ui.AddInput(_fl + COL_A + 245f, nameY - 88f, "").Size(290f, 116f);
+            _fusionDesc.Item.lineType = UnityEngine.UI.InputField.LineType.MultiLineNewline;
+            _fusionDesc.Item.characterLimit = 300;
+            _fusionDesc.Item.textComponent.alignment = TextAnchor.UpperLeft;
 
             _fusionBack = ui.AddButton(_fl + 110f, _fb + 40f, () => ShowFusionStep(FusionStep - 1), GameTool.LS("doc_skillforge_fusion_back")).Size(200f, 38f).Align(TextAnchor.MiddleCenter);
             _fusionNext = ui.AddButton(_fr - 110f, _fb + 40f, () => ShowFusionStep(FusionStep + 1), GameTool.LS("doc_skillforge_fusion_next")).Size(200f, 38f).Align(TextAnchor.MiddleCenter);
@@ -272,6 +408,107 @@ namespace MOD_rLvJjS.Mod
             ui.IsAutoUpdate = true;
             ShowFusionStep(1);
         }
+
+        private static readonly ForgeConditionEnum[] CONDITIONS = (ForgeConditionEnum[])System.Enum.GetValues(typeof(ForgeConditionEnum));
+        private static readonly List<UIItemText> _condLabels = new List<UIItemText>();
+        private static readonly List<UIItemSelect> _condSelects = new List<UIItemSelect>();
+        private static readonly List<UIItemText> _stageTexts = new List<UIItemText>();
+        private static UIItemText _stagesTitle;
+        private static bool _condLoading;
+
+        public const int FUSION_ICONS = 8;
+        private static UIItemText _fusionResultTitle, _fusionResult, _fusionNotice;
+        private static UIItemImage[] _fusionIconFrame = new UIItemImage[0];
+        private static UIItemImage _fusionIconGlow, _fusionRowGlow;
+
+        /// <summary>y of the line of stage <paramref name="i"/> (step 3, column A): 78 apart, a condition under each after the first.</summary>
+        private static float StageY(int i) => _ft + PANEL_TOP - 40f - i * 80f;
+        private static readonly List<UIItemButton> _fusionIconButtons = new List<UIItemButton>();
+        private static readonly List<UIItemImage> _fusionIconImages = new List<UIItemImage>();
+        private static readonly List<UIItemImage> _stageIcons = new List<UIItemImage>();
+        private static UIItemText _fusionIconText;
+        private static UIItemButton _fusionIconPrev, _fusionIconNext;
+        private static int _fusionIconPage;
+        /// <summary>Step 3: the bases offered (their icons suit the effects of the stages), the base chosen (0: the first art's).</summary>
+        public static List<int> FusionIconBases { get; private set; } = new List<int>();
+        public static int FusionBaseId { get; private set; }
+
+        /// <summary>The base art of a learnt forged art.</summary>
+        public static int BaseOf(string soleId) => _fusionAll.FirstOrDefault(x => x.Value.SoleId == soleId).Key?.To<DataProps.MartialData>()?.baseID ?? 0;
+
+        /// <summary>The skill icon of a learnt forged art (its base).</summary>
+        private static Sprite SourceIcon(string soleId)
+        {
+            var b = Book(soleId);
+            return b == null ? null : SkillIcon(BaseOf(soleId), b.MartialType, b.Level);
+        }
+
+        /// <summary>The bases of the kind at the realm of the fusion whose icons suit its effects; the first art's base chosen by default.</summary>
+        private static void LoadFusionIcons()
+        {
+            var a = Book(FusionPicks[0]);
+            var b = Book(FusionPicks[1]);
+            if (a == null || b == null) return;
+            var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, FusedGrade(a, b)));
+            FusionIconBases = SkillIconHelper.Suited(GetBaseIds((MartialType)a.MartialType, grade), FusedLook(a, b), x => IconName(x, a.MartialType));
+            var baseA = BaseOf(a.SoleId);
+            if (FusionBaseId == 0 || !FusionIconBases.Contains(FusionBaseId)) FusionBaseId = FusionIconBases.Contains(baseA) ? baseA : FusionIconBases.FirstOrDefault();
+            ShowFusionIcons(Math.Max(0, FusionIconBases.IndexOf(FusionBaseId)) / FUSION_ICONS);
+        }
+
+        private static void ShowFusionIcons(int page)
+        {
+            var a = FusionPicks.Count > 0 ? Book(FusionPicks[0]) : null;
+            if (a == null) return;
+            var pages = Math.Max(1, (FusionIconBases.Count + FUSION_ICONS - 1) / FUSION_ICONS);
+            _fusionIconPage = Math.Max(0, Math.Min(pages - 1, page));
+            var glowAt = -1;
+            for (var i = 0; i < FUSION_ICONS; i++)
+            {
+                var k = _fusionIconPage * FUSION_ICONS + i;
+                var show = k < FusionIconBases.Count && FusionStep == 3;
+                _fusionIconButtons[i].Active(show);
+                _fusionIconImages[i].Active(show);
+                if (!show) continue;
+                _fusionIconImages[i].Item.sprite = SkillIcon(FusionIconBases[k], a.MartialType, a.Level);
+                _fusionIconButtons[i].Item.image.color = Color.white;
+                if (FusionIconBases[k] == FusionBaseId) glowAt = i;
+            }
+            // the arrows only with more than one page
+            _fusionIconPrev.Active(FusionStep == 3 && pages > 1);
+            _fusionIconNext.Active(FusionStep == 3 && pages > 1);
+            PlaceGlow(_fusionIconGlow, glowAt >= 0 ? _fusionIconButtons[glowAt] : null, glowAt >= 0 && FusionStep == 3);
+            _fusionIconText?.Set(ForgeUIHelper.Line("jineng", GameTool.LS("doc_skillforge_icon"), IconPickText(true, _fusionIconPage, pages, FusionIconBases.Count)));
+        }
+
+        /// <summary>Clicks icon <paramref name="index"/> of the page: the fused art takes that base (tests).</summary>
+        public static void ClickFusionIcon(int index)
+        {
+            var k = _fusionIconPage * FUSION_ICONS + index;
+            if (FusionWindow == null || k < 0 || k >= FusionIconBases.Count) return;
+            FusionBaseId = FusionIconBases[k];
+            ShowFusionIcons(_fusionIconPage);
+        }
+
+        /// <summary>Icons shown in step 3 (tests).</summary>
+        public static int FusionIconsShown => _fusionIconImages.Count(x => x.IsActive() && x.Item.sprite != null);
+
+        /// <summary>The condition of stage <paramref name="index"/> + 2 of the fusion (step 3, tests).</summary>
+        public static void SetFusionCondition(int index, int value)
+        {
+            if (_condLoading || index < 0 || value < 0 || value >= CONDITIONS.Length) return;
+            while (FusionConditions.Count <= index) FusionConditions.Add(ForgeConditionEnum.Always);
+            FusionConditions[index] = CONDITIONS[value];
+            if (index < _condSelects.Count)
+            {
+                _condLoading = true;
+                try { _condSelects[index].SelectIndex(value, true); } finally { _condLoading = false; }
+            }
+            RefreshFusion();
+        }
+
+        /// <summary>Condition selects shown in step 3 (tests).</summary>
+        public static int ConditionsShown => _condSelects.Count(x => x.IsActive());
 
         public static void CloseFusion()
         {
@@ -285,6 +522,7 @@ namespace MOD_rLvJjS.Mod
                 if (UIHelper.IsAlive(w)) w.Dispose();
             }
             FusionPicks.Clear();
+            FusionConditions.Clear();
         }
 
         private static void ClearFusionIcons()
@@ -346,8 +584,50 @@ namespace MOD_rLvJjS.Mod
             _fusionNext.Active(!fuse);
             _fusionBack.Active(step > 1);
             if (fuse && FusionPicks.Count > 0) _fusionName.Set(BookName(Book(FusionPicks[0]), null));
+            // one condition per stage after the first (the stages of both)
+            var stageCount = fuse && FusionPicks.Count == 2 ? FusedStages(Book(FusionPicks[0]), Book(FusionPicks[1])).Count : 0;
+            if (fuse && FusionConditions.Count != Math.Max(0, stageCount - 1))
+            {
+                FusionConditions.Clear();
+                for (var i = 1; i < stageCount; i++) FusionConditions.Add(ForgeConditionEnum.Always);
+            }
+            var shownStages = fuse && FusionPicks.Count == 2 ? FusedStages(Book(FusionPicks[0]), Book(FusionPicks[1]), FusionConditions) : new List<ForgeStage>();
+            var countA = fuse && FusionPicks.Count == 2 ? Book(FusionPicks[0]).Stages.Count : 0;
+            _stagesTitle.Active(fuse);
+            _fusionResultTitle.Active(fuse);
+            _fusionResult.Active(fuse);
+            _fusionNotice.Active(fuse);
+            _fusionText.Active(!fuse);
+            for (var i = 0; i < _stageIcons.Count; i++)
+            {
+                var show = fuse && i < shownStages.Count;
+                _stageIcons[i].Active(show);
+                if (show) _stageIcons[i].Item.sprite = SourceIcon(FusionPicks[i < countA ? 0 : 1]);
+            }
+            _fusionIconText.Active(fuse);
+            foreach (var f in _fusionIconFrame) f.Active(fuse);
+            if (!fuse) { _fusionIconPrev.Active(false); _fusionIconNext.Active(false); _fusionIconGlow.Active(false); }
+            if (fuse) LoadFusionIcons();
+            else foreach (var x in _fusionIconButtons.Cast<UIItemBase>().Concat(_fusionIconImages)) x.Active(false);
+            for (var i = 0; i < _stageTexts.Count; i++)
+            {
+                var show = fuse && i < shownStages.Count;
+                _stageTexts[i].Active(show);
+                if (show) ForgeUIHelper.SetTop(_stageTexts[i], $"<b>{ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}</b>  {StageText(shownStages[i]).Replace($"[{ForgeUIHelper.ConditionText(shownStages[i].Condition)}] ", "")}\n{ForgeUIHelper.Paint(ForgeUIHelper.LABEL, StageNumbers(shownStages, i))}");
+            }
+            for (var i = 0; i < _condSelects.Count; i++)
+            {
+                var show = fuse && i < stageCount - 1;
+                _condLabels[i].Active(show);
+                _condSelects[i].Active(show);
+                if (show)
+                {
+                    _condLoading = true;
+                    try { _condSelects[i].SelectIndex(Array.IndexOf(CONDITIONS, FusionConditions[i]), true); } finally { _condLoading = false; }
+                }
+            }
             // step 3: the preview in the middle; 1-2: right of the list
-            Preview?.Place(new Vector2(_fl + 600f, _ft - 250f), fuse ? 400f : 380f);
+            Preview?.Place(fuse ? new Vector2(_fl + COL_B + COL_B_W / 2f, _ft + PANEL_TOP - COL_B_W / 2f) : new Vector2(_fl + 600f, _ft - 250f), fuse ? COL_B_W : 380f);
             RefreshFusion();
         }
 
@@ -361,11 +641,14 @@ namespace MOD_rLvJjS.Mod
             if (FusionStep == 1)
             {
                 FusionPicks.Clear();
+                FusionConditions.Clear();
                 FusionPicks.Add(id);
             }
             else
             {
                 while (FusionPicks.Count > 1) FusionPicks.RemoveAt(1);
+                FusionBaseId = 0;
+                FusionConditions.Clear();
                 FusionPicks.Add(id);
             }
             RefreshFusion();
@@ -377,6 +660,7 @@ namespace MOD_rLvJjS.Mod
             _fusionEssence?.Set(ForgeUIHelper.Line("daodian", GameTool.LS("doc_skillforge_essence"), $"{Instance.GetEssence(w):0.0}/{Cfg.MaxEssence:0}"));
             ClearFusionIcons();
             var picked = FusionPicks.Select(Book).Where(x => x != null).ToList();
+            var glowAt = -1;
             for (var i = 0; i < _fusionRows.Count; i++)
             {
                 if (i < _fusionList.Count)
@@ -387,6 +671,8 @@ namespace MOD_rLvJjS.Mod
                     var max = MaxMasteryOf(w, b.SoleId);
                     var ready = m >= max;
                     var mark = n >= 0 ? ForgeUIHelper.Paint(ForgeUIHelper.TITLE, $"[{n + 1}] ") : "";
+                    // the art picked in this step glows
+                    if (n == FusionStep - 1) glowAt = i;
                     _fusionRows[i].Set($"{mark}{ForgeUIHelper.Icon(ForgeUIHelper.TypeIcon(b.MartialType))} {BookName(b, _fusionList[i].Key)}");
                     _fusionRows[i].Format(n >= 0 ? new Color(0.55f, 0.1f, 0.1f) : ready ? Color.black : Color.gray, 14, n >= 0 ? FontStyle.Bold : FontStyle.Normal);
                     _fusionRows[i].Active(true);
@@ -401,6 +687,7 @@ namespace MOD_rLvJjS.Mod
                     _fusionDetails[i].Active(false);
                 }
             }
+            PlaceGlow(_fusionRowGlow, glowAt >= 0 ? _fusionRows[glowAt] : null, glowAt >= 0 && FusionStep < 3);
             _fusionPicked.Set(FusionStep == 1 ? GameTool.LS("doc_skillforge_fusion_hint1")
                 : FusionStep == 2 ? (_fusionList.Count == 0 ? ForgeUIHelper.Paint(ForgeUIHelper.BAD, GameTool.LS("doc_skillforge_fusion_none_kind")) : GameTool.LS("doc_skillforge_fusion_hint2"))
                 : "");
@@ -424,24 +711,71 @@ namespace MOD_rLvJjS.Mod
             }
             else if (picked.Count == 2)
             {
-                var stages = FusedStages(picked[0], picked[1]);
-                var level = Math.Max(picked[0].Level, picked[1].Level);
-                var budget = PlayerBudget(picked[0].MartialType, level, true, picked[0].Boosts);
-                lines.Add($"{ForgeUIHelper.Icon(ForgeUIHelper.TypeIcon(picked[0].MartialType))}{BookName(picked[0], null)}  {ForgeUIHelper.Icon("diejiacengshu")}  {ForgeUIHelper.Icon(ForgeUIHelper.TypeIcon(picked[1].MartialType))}{BookName(picked[1], null)}");
+                lines = FusedLines(w, picked[0], picked[1]);
+                var error = Instance.CannotFuse(w, picked[0].SoleId, picked[1].SoleId);
+                ForgeUIHelper.SetTop(_fusionNotice, error != null ? ForgeUIHelper.Paint(ForgeUIHelper.BAD, $"{ForgeUIHelper.Icon("huixin")} {error}") : ForgeUIHelper.Paint(ForgeUIHelper.GOOD, GameTool.LS("doc_skillforge_fusion_ready")));
+                ForgeUIHelper.SetTop(_fusionResult, string.Join("\n", lines));
+                // the stage lines (column A): their numbers follow the conditions
+                var shown = FusedStages(picked[0], picked[1], FusionConditions);
+                for (var i = 0; i < _stageTexts.Count && i < shown.Count; i++)
+                    ForgeUIHelper.SetTop(_stageTexts[i], $"<b>{ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}</b>  {StageText(shown[i]).Replace($"[{ForgeUIHelper.ConditionText(shown[i].Condition)}] ", "")}\n{ForgeUIHelper.Paint(ForgeUIHelper.LABEL, StageNumbers(shown, i))}");
+                var boostsF = FusedBoosts(picked[0], picked[1]);
+                Preview?.Simulate(ForgeFormula.PlayedStages(shown, FusedFlaws(picked[0], picked[1])), PlayerBudget(picked[0].MartialType, FusedLevel(picked[0], picked[1]), true, boostsF), boostsF.ExtraDelayMs);
+                return;
+            }
+            ForgeUIHelper.SetTop(_fusionText, string.Join("\n", lines));
+        }
+
+        /// <summary>Step 3, column C: what the fused art will be (sources, kind, realm, quality, insight, damage, MP, cooldown, Dao Essence).</summary>
+        private static List<string> FusedLines(WorldUnitBase w, ForgedBook a, ForgedBook b)
+        {
+            var lines = new List<string>();
+            var picked = new List<ForgedBook> { a, b };
+            {
+                var stages = FusedStages(picked[0], picked[1], FusionConditions);
+                var level = FusedLevel(picked[0], picked[1]);
+                var boosts = FusedBoosts(picked[0], picked[1]);
+                var budget = PlayerBudget(picked[0].MartialType, level, true, boosts);
+                lines.Add($"{ForgeUIHelper.Icon(ForgeUIHelper.TypeIcon(picked[0].MartialType))}<b>{BookName(picked[0], null)}</b>");
+                lines.Add($"  + {ForgeUIHelper.Icon(ForgeUIHelper.TypeIcon(picked[1].MartialType))}<b>{BookName(picked[1], null)}</b>");
                 lines.Add("");
                 lines.Add(ForgeUIHelper.Line(ForgeUIHelper.TypeIcon(picked[0].MartialType), GameTool.LS("doc_skillforge_martial_type"), TypeName(picked[0].MartialType)));
-                lines.Add(ForgeUIHelper.Line("jingli", GameTool.LS("doc_skillforge_realm"), Math.Max(picked[0].Grade, picked[1].Grade)));
-                lines.Add(ForgeUIHelper.Line("huafu", GameTool.LS("doc_skillforge_quality"), $"{level} ~ {Math.Min(MAX_LEVEL, level + 1)}"));
-                lines.Add(ForgeUIHelper.Line("diejiacengshu", GameTool.LS("doc_skillforge_stages"), string.Join(" → ", stages.Select(s => $"{PatternName(s.Pattern)} x{s.ExpectedHits}"))));
+                lines.Add(ForgeUIHelper.Line("jingli", GameTool.LS("doc_skillforge_realm"), ModTextHelper.LSF("doc_skillforge_fusion_mean", FusedGrade(picked[0], picked[1]), picked[0].Grade, picked[1].Grade)));
+                lines.Add(ForgeUIHelper.Line("huafu", GameTool.LS("doc_skillforge_quality"), $"{level} ~ {Math.Min(MAX_LEVEL, level + 1)} ({picked[0].Level}, {picked[1].Level})"));
+                lines.Add(ForgeUIHelper.Line("diejiacengshu", GameTool.LS("doc_skillforge_stages"), $"{stages.Count} / {Cfg.MaxStages}"));
+                // the conditions of the later stages and how much harder they hit
+                for (var i = 1; i < stages.Count; i++)
+                    if (stages[i].Condition != ForgeConditionEnum.Always)
+                        lines.Add($"   {ModTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}: {ForgeUIHelper.ConditionText(stages[i].Condition)} (x{ForgeFormula.ConditionMul(stages[i].Condition):0.##} {GameTool.LS("doc_skillforge_dmg_short")})");
+                lines.Add("");
+                var points = FusedPoints(picked[0], picked[1]);
+                var limit = ForgeFormula.PointsLimit(Talent(w));
+                lines.Add(ForgeUIHelper.Line("wuxing", GameTool.LS("doc_skillforge_points"), $"{ForgeUIHelper.Paint(points <= limit ? ForgeUIHelper.GOOD : ForgeUIHelper.BAD, points.ToString("0.#"))} / {limit:0.#}"));
+                var flaws = FusedFlaws(picked[0], picked[1]);
+                if (flaws.Count > 0) lines.Add(ForgeUIHelper.Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", flaws.Select(ForgeUIHelper.FlawText))));
                 if (ForgeFormula.IsAttack(picked[0].MartialType))
                     lines.Add(ForgeUIHelper.Line("shanghaiweili", GameTool.LS("doc_skillforge_hit_power"), $"{budget} (x{Cfg.FusionDamageBonus:0.##})"));
-                lines.Add("");
-                lines.Add(ForgeUIHelper.Line("daodian", GameTool.LS("doc_skillforge_cost"), $"{Cfg.FusionCost:0.0} / {Instance.GetEssence(w):0.0}"));
-                var error = Instance.CannotFuse(w, picked[0].SoleId, picked[1].SoleId);
-                if (error != null) lines.Add(ForgeUIHelper.Paint(ForgeUIHelper.BAD, error));
-                Preview?.Simulate(stages, budget, picked[0].Boosts?.ExtraDelayMs ?? 0);
+                // MP: the base art's (game) + both arts' + the options; cooldown: the longest x FusionCooldownMul
+                var mp = FusedMpPercent(picked[0], picked[1]) + boosts.MpPercent + ForgeFormula.StageMpPercent(stages);
+                lines.Add(ForgeUIHelper.Line("lingli", GameTool.LS("doc_skillforge_price"), $"{GameTool.LS("doc_skillforge_price_base_mp")} +{mp}% {GameTool.LS("doc_skillforge_price_max_mp")}"));
+                var maxMp = w.GetDynProperty(ModLib.Enum.UnitDynPropertyEnum.MpMax)?.value ?? 0;
+                if (mp > 0 && maxMp > 0) lines.Add($"   {ForgeUIHelper.Paint(ForgeUIHelper.LABEL, ModTextHelper.LSF("doc_skillforge_mp_now", maxMp * mp / 100))}");
+                if (ForgeFormula.CastsStages(picked[0].MartialType))
+                    lines.Add(ForgeUIHelper.Line("jinenglengque", GameTool.LS("doc_skillforge_cooldown"), ModTextHelper.LSF("doc_skillforge_fusion_cooldown", FusedCooldownSec(picked[0], picked[1]).ToString("0.#"), ForgeFormula.BookCooldown(picked[0]).ToString("0.#"), ForgeFormula.BookCooldown(picked[1]).ToString("0.#"), Cfg.FusionCooldownMul.ToString("0.##"))));
+                lines.Add(ForgeUIHelper.Line("daodian", GameTool.LS("doc_skillforge_cost"), $"{FusionEssence(picked[0], picked[1]):0.0} / {Instance.GetEssence(w):0.0}"));
             }
-            _fusionText?.Set(string.Join("\n", lines));
+            return lines;
+        }
+
+        /// <summary>The numbers of stage <paramref name="i"/> of a fusion: damage of a hit x hits, where it hits.</summary>
+        private static string StageNumbers(List<ForgeStage> stages, int i)
+        {
+            var a = Book(FusionPicks[0]);
+            var b = FusionPicks.Count > 1 ? Book(FusionPicks[1]) : null;
+            var st = stages[i];
+            if (a == null || b == null || !st.DoesHit || !ForgeFormula.CastsStages(a.MartialType)) return $"   {AreaText(st)}";
+            var budget = PlayerBudget(a.MartialType, FusedLevel(a, b), true, FusedBoosts(a, b));
+            return $"   {ModTextHelper.LSF("doc_skillforge_stage_numbers", ForgeFormula.PerHit(budget, stages, st), st.ExpectedHits, AreaText(st))}";
         }
 
         /// <summary>What a forged martial art is (steps 1-2).</summary>
@@ -458,9 +792,20 @@ namespace MOD_rLvJjS.Mod
             lines.Add(ForgeUIHelper.Line(ForgeUIHelper.TypeIcon(b.MartialType), GameTool.LS("doc_skillforge_martial_type"), TypeName(b.MartialType)));
             lines.Add(ForgeUIHelper.Line("jingli", GameTool.LS("doc_skillforge_realm"), b.Grade));
             lines.Add(ForgeUIHelper.Line("huafu", GameTool.LS("doc_skillforge_quality"), b.Level));
-            lines.Add(ForgeUIHelper.Line("diejiacengshu", GameTool.LS("doc_skillforge_stages"), string.Join(" → ", b.Stages.Select(s => $"{PatternName(s.Pattern)} x{s.ExpectedHits}"))));
+            lines.Add(ForgeUIHelper.Line("diejiacengshu", GameTool.LS("doc_skillforge_stages"), b.Stages.Count.ToString()));
+            for (var i = 0; i < b.Stages.Count; i++)
+                lines.Add($"   {i + 1}. {StageText(b.Stages[i])}");
+            if (b.Flaws != null && b.Flaws.Count > 0) lines.Add(ForgeUIHelper.Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", b.Flaws.Select(ForgeUIHelper.FlawText))));
             lines.Add(ForgeUIHelper.Line("jineng", GameTool.LS("doc_skillforge_training"), ForgeUIHelper.Paint(m >= max ? ForgeUIHelper.GOOD : ForgeUIHelper.BAD, $"{m}/{max}")));
             return string.Join("\n", lines);
+        }
+
+        /// <summary>A stage in a line: its condition, pattern, hits, status.</summary>
+        public static string StageText(ForgeStage s)
+        {
+            var cond = s.Condition == ForgeConditionEnum.Always ? "" : $"[{ForgeUIHelper.ConditionText(s.Condition)}] ";
+            var status = s.Status == ForgeStatusEnum.None ? "" : $" {ForgeUIHelper.Icon(ForgeUIHelper.StatusIcon(s.Status))}{ForgeUIHelper.StatusText(s.Status)}";
+            return $"{cond}{PatternName(s.Pattern)} x{s.ExpectedHits}{status}";
         }
 
         /// <summary>The name shown for a book: its own name, else the game's.</summary>
@@ -468,14 +813,22 @@ namespace MOD_rLvJjS.Mod
             b == null ? "-" : !string.IsNullOrEmpty(b.Name) ? b.Name : p?.To<DataProps.MartialData>()?.martialInfo?.name ?? b.SoleId;
 
         /// <summary>The text of the fusion window (tests).</summary>
-        public static string FusionText => _fusionText?.Get()?.ToString();
+        /// <summary>Step 3: the icon (of this page) that glows; steps 1-2: the row of the art picked in this step that glows.</summary>
+        public static int FusionIconGlowed => GlowedIndex(_fusionIconGlow, _fusionIconButtons);
+        public static int FusionRowGlowed => GlowedIndex(_fusionRowGlow, _fusionRows);
+        /// <summary>Step 3: the frame of the icons is level with the name box (top) and the description box (bottom).</summary>
+        public static bool FusionBandAligned => BandAligned(_fusionIconFrame.FirstOrDefault(), _fusionName, _fusionDesc);
+
+        public static string FusionText => FusionStep == 3
+            ? string.Join("\n", new[] { _fusionResult, _fusionNotice }.Concat(_stageTexts).Select(x => x?.Get()?.ToString() ?? ""))
+            : _fusionText?.Get()?.ToString();
         public static ForgedBook LastFused { get; private set; }
 
         /// <summary>"Fuse" (step 3): the book made and learnt (null: message with the reason).</summary>
         public static ForgedBook ClickFuse()
         {
             if (Instance == null || FusionPicks.Count != 2) return null;
-            var book = Instance.Fuse(g.world.playerUnit, FusionPicks[0], FusionPicks[1], _fusionName?.Get()?.ToString(), out var error, _fusionDesc?.Get()?.ToString());
+            var book = Instance.Fuse(g.world.playerUnit, FusionPicks[0], FusionPicks[1], _fusionName?.Get()?.ToString(), out var error, _fusionDesc?.Get()?.ToString(), FusionConditions.ToList(), FusionBaseId);
             LastFused = book;
             if (book == null)
             {
@@ -484,6 +837,7 @@ namespace MOD_rLvJjS.Mod
             }
             g.ui.MsgBox(GameTool.LS("doc_skillforge_fusion_title"), ModTextHelper.LSF("doc_skillforge_fusion_done", book.Name, book.Stages.Count, book.Grade, book.Level));
             FusionPicks.Clear();
+            FusionConditions.Clear();
             _fusionAll = Instance.OwnedBooks(g.world.playerUnit);
             ShowFusionStep(1);
             return book;

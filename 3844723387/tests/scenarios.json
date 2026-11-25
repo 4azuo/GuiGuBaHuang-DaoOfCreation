@@ -79,12 +79,14 @@
       ],
       "expected": [
         "'Dao Insight' and 'Arts Fusion (0/100)' right of 'Unlearn'",
-        "List of 14+ rows; the comprehended effects; arena background; description with icons; effect drawn outside the battle",
+        "List of 14+ rows; the comprehended effects, the chosen one framed by a glow; arena background; description with icons; effect drawn outside the battle",
         "Each kind filter lists only effects that suit it; screen-wide / not comprehended effects / not enough basis refused",
-        "Page 2 shows the numbers of the pattern only; a passive only size and duration; power options raise the power",
-        "Page 3: the 5 projectiles hit the target figure, hit numbers rise; skill icons of the game, one chosen",
+        "Page 2 shows the numbers of the pattern only; a passive only size and duration; power options raise the power; a summon: its monster and whether it moves or stays (then its radius)",
+        "Page 3: the 5 projectiles hit the target figure, hit numbers rise; skill icons of the game in a frame level with the name and description boxes, the chosen one framed by a glow, the notice under them; a heart art: no icon to choose, the notice moved up",
         "The book is in the bag with its name, description, kind, realm, quality, chosen base, power options; Dao Essence paid",
-        "No Dao Essence: Create disabled with the reason"
+        "No Dao Essence: Create disabled with the reason",
+        "Page 3 (trade-offs): statuses of the element of the effect; a status needs insight, costs Dao Essence and cuts the damage; flaws give insight back; more than the insight is refused with its reason",
+        "Drafts: saved (at most MaxDrafts), listed on page 1, loaded on page 2 with all settings, deleted"
       ],
       "promoVersion": "0.0.1",
       "promo": [
@@ -135,7 +137,48 @@
         "NPC forged attacks held by their cooldown (no cast every frame)",
         "Its damage is in the range of the game's attack (x the spell multiplier)",
         "The step plays its effect; comprehension points",
+        "Summon: monsters called to move move to fight (also one that stands still in the game); monsters that stay are called within the radius around the caster and do not move",
         "Effects of the battle comprehended; no cast left after the battle"
+      ]
+    },
+    {
+      "id": "TB-04",
+      "kind": "auto",
+      "feature": "ForgeStatuses",
+      "title": "Statuses, flaws and noted techniques in a battle",
+      "description": "The player makes a fire spell that burns (flaws Backlash + Exposed, equipped), a frost spell that freezes and an attack with the flaws Unstable + Bound; the weakest NPC makes an attack of its own. In a duel: the equipped exposed art lowers the player's defense; the burn deals damage every second; the freeze stops the NPC (state NotMove of the game); the backlash costs HP; an unstable cast fails; a bound art is refused below half HP; the player hit by the NPC's forged attack notes its structure as a draft (chance raised for the test). The battle is then won and the equipped spell restored.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make a burning spell (equipped), a freezing spell, an attack with flaws; the NPC makes an attack",
+        "Duel the weakest NPC (kept alive)",
+        "Cast the burning spell, then the freezing spell, then the flawed attack",
+        "The NPC casts its forged attack at the player",
+        "Win, back to the map, restore"
+      ],
+      "expected": [
+        "Exposed: the player's defense is lowered when the battle starts",
+        "Burn: the target takes damage every second; backlash: the caster loses HP",
+        "Freeze: the target cannot move",
+        "Unstable: the cast fails; Bound: refused below half HP",
+        "The structure of the NPC's art becomes a draft of the player",
+        "No status left after the battle"
+      ]
+    },
+    {
+      "id": "TB-05",
+      "kind": "auto",
+      "feature": "ForgeBattle",
+      "title": "Forged hits through the damage pipeline of Taoist",
+      "description": "With Taoist loaded (skipped without it): a fire spell of one projectile (burn) cast by the game, then the same spell with 5 projectiles cast by code, on an NPC in a duel; the steps of Taoist's damage pipeline (BattleModifyEvent, read from its DamageInfo) are reported for one hit, one burn tick and one of the 5 projectiles: what Taoist adds to a forged hit.",
+      "preconditions": "Test save loaded (world map); Taoist loaded",
+      "steps": [
+        "Make a fire spell (1 projectile, burn) and equip it; make one with 5 projectiles",
+        "Duel an NPC",
+        "Cast the spell as the game casts it; then the 5 projectiles by code"
+      ],
+      "expected": [
+        "The hit is a fire hit and counts as the martial art of the game (Taoist adds the fire basis and its mastery)",
+        "Taoist's pipeline records the steps of a forged hit, a burn tick and one of 5 projectiles (reported)"
       ]
     },
     {
@@ -177,8 +220,9 @@
         "Locked: the requirements are shown",
         "The story option opens Arts Fusion",
         "Not trained: refused with the reason",
-        "Only learnt martial arts listed, with game icons; the preview plays the 2 stages on the arena",
-        "The fused martial art has both stages, the best quality, is learnt; sources forgotten; Dao Essence paid"
+        "Only learnt martial arts listed, with game icons, the picked one framed by a glow; the preview plays the 2 stages on the arena",
+        "The fused martial art has both stages, the mean quality, is learnt; sources forgotten; Dao Essence paid",
+        "Step 3: a condition for the second stage, kept by the fused martial art; the chosen icon framed by a glow, its frame level with the name and description boxes"
       ]
     }
   ]

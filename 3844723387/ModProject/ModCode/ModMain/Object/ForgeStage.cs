@@ -32,15 +32,41 @@ namespace MOD_rLvJjS.Object
         public int IntervalMs { get; set; } = 300;
         /// <summary>Summon: monster called (BattleUnitAttr id, SummonCatalogHelper).</summary>
         public int SummonId { get; set; }
+        /// <summary>Summon: the monsters stay where they are called (each at a random spot within Radius of the caster)
+        /// instead of moving to fight.</summary>
+        public bool SummonStay { get; set; }
         /// <summary>Stance: HP healed, attack and defense added for LifeMs (% of the caster's).</summary>
         public int HealPercent { get; set; }
         public int AttackPercent { get; set; }
         public int DefensePercent { get; set; }
 
+        /// <summary>Status put on the targets hit (page 3): which, chance of a hit (%), how long (s).</summary>
+        public ForgeStatusEnum Status { get; set; }
+        public int StatusChance { get; set; } = 30;
+        public float StatusSec { get; set; } = 3f;
+        /// <summary>A status that deals damage: time between two ticks (ms), damage added to each tick (flat, and % of the
+        /// caster's attack; less than 0: softer ticks).</summary>
+        public int StatusTickMs { get; set; } = 500;
+        public int StatusFlat { get; set; }
+        public float StatusAtkPercent { get; set; }
+        /// <summary>A stage after the first: when it plays (Arts Fusion), its value (TargetLowHp: HP %).</summary>
+        public ForgeConditionEnum Condition { get; set; }
+        public int ConditionValue { get; set; } = 50;
         /// <summary>Hits this stage gives on one target that stands in all of it.</summary>
         [Newtonsoft.Json.JsonIgnore]
         public int ExpectedHits => Pattern == ForgePatternEnum.Projectile || Pattern == ForgePatternEnum.Rain ? System.Math.Max(1, Count)
-            : Pattern == ForgePatternEnum.Summon || Pattern == ForgePatternEnum.Stance ? 1 : System.Math.Max(1, Hits);
+            : Pattern == ForgePatternEnum.Summon || Pattern == ForgePatternEnum.Stance || Pattern == ForgePatternEnum.Trap ? 1
+            : Pattern == ForgePatternEnum.Field ? FieldTicks : System.Math.Max(1, Hits);
+        /// <summary>Hits of a field: its duration / its interval.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public int FieldTicks => System.Math.Max(1, LifeMs / System.Math.Max(100, IntervalMs));
+        /// <summary>Hits / traps / monsters this stage makes beyond the first (creation points, Dao Essence).</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public int Extras => Pattern == ForgePatternEnum.Trap ? System.Math.Max(0, Count - 1) : System.Math.Max(0, ExpectedHits - 1);
+
+        /// <summary>Radius of the hits of a strike / area / trap / field: its radius x the size of the effect.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public float AreaRadius => Radius * System.Math.Max(0.1f, Scale);
 
         /// <summary>A stage that hits (not a summon / stance).</summary>
         [Newtonsoft.Json.JsonIgnore]

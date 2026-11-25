@@ -20,6 +20,11 @@ namespace MOD_rLvJjS.AutoTest
             return skills.FirstOrDefault(x => x.Usage.Contains(usage)) ?? skills.FirstOrDefault();
         }
 
+        /// <summary>A forgeable Skill effect of an element (fire, frost...) that does not loop; any forgeable one when none.</summary>
+        public static EffectCatalogItem EffectOf(params string[] elements) =>
+            EffectCatalogHelper.All.FirstOrDefault(x => x.Kind == "Skill" && !x.Loop && x.DurationMs > 300 && EffectCatalogHelper.IsForgeable(x) && x.Element.Any(elements.Contains))
+            ?? TestEffect();
+
         /// <summary>A forgeable Skill effect that suits this kind of martial art first.</summary>
         public static EffectCatalogItem EffectFor(int type) =>
             EffectCatalogHelper.All.FirstOrDefault(x => x.Kind == "Skill" && EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x)[0] == type)
@@ -33,16 +38,18 @@ namespace MOD_rLvJjS.AutoTest
         /// changed by <paramref name="setup"/>.
         /// </summary>
         public static ForgedBook Forge(AutoTestContext c, int type, EffectCatalogItem effect, ForgePatternEnum pattern, System.Action<ForgeStage> setup = null, ForgeBoosts boosts = null,
-            ForgeTriggerEnum trigger = ForgeTriggerEnum.BattleStart, int chance = 100, float cooldown = 5f, int value = 0)
+            ForgeTriggerEnum trigger = ForgeTriggerEnum.BattleStart, int chance = 100, float cooldown = 5f, int value = 0, List<ForgeFlawEnum> flaws = null, WorldUnitBase owner = null)
         {
+            var w = owner ?? Player;
             var ev = SkillForgeEvent.Instance;
             if (!c.Assert(ev != null && effect != null, "Dao Insight loaded, an effect to use")) return null;
-            FillEssence();
+            if (owner == null) FillEssence();
+            else ev.SetEssence(owner, ForgeFormula.Cfg.MaxEssence);
             ev.Unlock(effect.Path);
             var stage = ForgeFormula.DefaultStage(effect, pattern);
             setup?.Invoke(stage);
             // the basis needed by the effect is not checked here (TG-02 checks it in the window)
-            var book = ev.Forge(Player, type, new List<ForgeStage> { stage }, $"Test {effect.Name}", out var error, false, "made by a test", boosts, 0, trigger, chance, cooldown, value);
+            var book = ev.Forge(w, type, new List<ForgeStage> { stage }, $"Test {effect.Name}", out var error, false, "made by a test", boosts, 0, trigger, chance, cooldown, value, flaws);
             c.Assert(book != null, $"{SkillForgeEvent.TypeName(type)} book made with {effect.Name} ({pattern}){(error != null ? ": " + error : "")}");
             return book;
         }

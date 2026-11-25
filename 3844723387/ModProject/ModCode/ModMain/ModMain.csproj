@@ -55,6 +55,12 @@
     <Compile Include="Helper\ForgeBattle.cs" />
     <Compile Include="Helper\ForgeUIHelper.cs" />
     <Compile Include="Helper\ForgePassives.cs" />
+    <Compile Include="Helper\ForgeStatuses.cs" />
+    <Compile Include="Helper\SkillIconHelper.cs" />
+    <Compile Include="Enum\ForgeStatusEnum.cs" />
+    <Compile Include="Enum\ForgeFlawEnum.cs" />
+    <Compile Include="Enum\ForgeConditionEnum.cs" />
+    <Compile Include="Object\ForgeDraft.cs" />
     <Compile Include="Helper\SummonCatalogHelper.cs" />
     <Compile Include="Enum\ForgeTriggerEnum.cs" />
     <Compile Include="Mod\AutoTestEvent.cs" />
@@ -70,6 +76,9 @@
     <Compile Include="AutoTest\Scenarios\Skill\TG04_SkillForgeRules.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG05_ArtsFusion.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB03_ForgedSkillBattle.cs" />
+    <Compile Include="AutoTest\Scenarios\Battle\TB04_ForgeStatusesFlaws.cs" />
+    <Compile Include="AutoTest\Scenarios\Battle\TB05_TaoistDamage.cs" />
+    <Compile Include="Helper\DocApi.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

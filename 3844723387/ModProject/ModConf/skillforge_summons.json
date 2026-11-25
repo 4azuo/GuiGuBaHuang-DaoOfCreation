@@ -5,6 +5,7 @@
   "Model": "bifangxiaoguai2",
   "Hp": 1,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Sagittar"
  },
  {
@@ -13,6 +14,7 @@
   "Model": "niuxianfazhen",
   "Hp": 1,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Taowu"
  },
  {
@@ -21,6 +23,7 @@
   "Model": "zhulinzhizhu",
   "Hp": 2,
   "Atk": 100,
+  "MoveSpeed": 450,
   "Name": "Arachnid"
  },
  {
@@ -29,6 +32,7 @@
   "Model": "yingzhaiyegou",
   "Hp": 3,
   "Atk": 100,
+  "MoveSpeed": 400,
   "Name": "Wild Dog"
  },
  {
@@ -37,6 +41,7 @@
   "Model": "qingqiucaojing",
   "Hp": 3,
   "Atk": 100,
+  "MoveSpeed": 500,
   "Name": "Reed"
  },
  {
@@ -45,6 +50,7 @@
   "Model": "qingqiuhu",
   "Hp": 4,
   "Atk": 100,
+  "MoveSpeed": 325,
   "Name": "Fox"
  },
  {
@@ -53,6 +59,7 @@
   "Model": "xiaohuayao2",
   "Hp": 4,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Flower Spirit"
  },
  {
@@ -61,6 +68,7 @@
   "Model": "zhulinshe",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Serpent"
  },
  {
@@ -69,6 +77,7 @@
   "Model": "fendikulougongjiansou",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 150,
   "Name": "Archer Skeleton"
  },
  {
@@ -77,6 +86,7 @@
   "Model": "qingqiuxiaohuyao",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 150,
   "Name": "Fox Spirit"
  },
  {
@@ -85,6 +95,7 @@
   "Model": "denglong",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Haunted Lantern"
  },
  {
@@ -93,6 +104,7 @@
   "Model": "zhaozegongbing",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 150,
   "Name": "Swamp Archer"
  },
  {
@@ -101,6 +113,7 @@
   "Model": "zhaozexiyiqiangbing",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 300,
   "Name": "Swamp Spear"
  },
  {
@@ -109,6 +122,7 @@
   "Model": "zhaozexiyiren",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Swamp Sword"
  },
  {
@@ -117,6 +131,7 @@
   "Model": "huoyuansu",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Fire Spirit"
  },
  {
@@ -125,6 +140,7 @@
   "Model": "huayao",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Flower Faerie"
  },
  {
@@ -133,6 +149,7 @@
   "Model": "zhulinshe",
   "Hp": 5,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "\\\"Greatsky\\\" Dragon God"
  },
  {
@@ -141,6 +158,7 @@
   "Model": "zhuyaoqiangshou",
   "Hp": 6,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Bambuki"
  },
  {
@@ -149,6 +167,7 @@
   "Model": "yingzhailiulangfanshi",
   "Hp": 6,
   "Atk": 100,
+  "MoveSpeed": 100,
   "Name": "Mage"
  },
  {
@@ -157,6 +176,7 @@
   "Model": "yuren",
   "Hp": 6,
   "Atk": 100,
+  "MoveSpeed": 300,
   "Name": "Dread Merloc"
  },
  {
@@ -165,6 +185,7 @@
   "Model": "fendikuloujingzhanbing",
   "Hp": 7,
   "Atk": 100,
+  "MoveSpeed": 300,
   "Name": "Warrior Skeleton"
  },
  {
@@ -173,6 +194,7 @@
   "Model": "yingzhaishanzei",
   "Hp": 7,
   "Atk": 100,
+  "MoveSpeed": 250,
   "Name": "Swordsman"
  },
  {
@@ -181,6 +203,7 @@
   "Model": "qingqiujianke",
   "Hp": 7,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Swordfighter"
  },
  {
@@ -189,6 +212,7 @@
   "Model": "zhaozexiyi",
   "Hp": 7,
   "Atk": 100,
+  "MoveSpeed": 300,
   "Name": "Swamp Lizard"
  },
  {
@@ -197,6 +221,7 @@
   "Model": "fendilaolongshiyao",
   "Hp": 8,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Cage Zombie"
  },
  {
@@ -205,6 +230,7 @@
   "Model": "yingzhaidalishi",
   "Hp": 8,
   "Atk": 100,
+  "MoveSpeed": 175,
   "Name": "Hammerer"
  },
  {
@@ -213,6 +239,7 @@
   "Model": "feitouman",
   "Hp": 8,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Headless Horror"
  },
  {
@@ -221,6 +248,7 @@
   "Model": "xiaozhuzai",
   "Hp": 8,
   "Atk": 100,
+  "MoveSpeed": 200,
   "Name": "Dire Boar"
  },
  {
@@ -229,6 +257,7 @@
   "Model": "tuyuansu",
   "Hp": 10,
   "Atk": 100,
+  "MoveSpeed": 100,
   "Name": "Earth Spirit"
  },
  {
@@ -237,6 +266,7 @@
   "Model": "sex_1|body_6010|hair_102",
   "Hp": 10,
   "Atk": 100,
+  "MoveSpeed": 120,
   "Name": "Celestial Palace Disciple"
  },
  {
@@ -245,6 +275,7 @@
   "Model": "sex_1|body_6011|hair_102",
   "Hp": 10,
   "Atk": 100,
+  "MoveSpeed": 120,
   "Name": "Celestial Palace Acolyte"
  },
  {
@@ -253,6 +284,7 @@
   "Model": "zhulinxiong",
   "Hp": 12,
   "Atk": 100,
+  "MoveSpeed": 250,
   "Name": "Bear"
  },
  {
@@ -261,6 +293,7 @@
   "Model": "zhulinshuyaozhongzi",
   "Hp": 15,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Seed"
  },
  {
@@ -269,6 +302,7 @@
   "Model": "zhubieyuwangxiaoguai3",
   "Hp": 30,
   "Atk": 100,
+  "MoveSpeed": 150,
   "Name": "Tortoise Minion"
  },
  {
@@ -277,6 +311,7 @@
   "Model": "fusangshuhudun",
   "Hp": 100,
   "Atk": 100,
+  "MoveSpeed": 0,
   "Name": "Divine Mulberry Guardian\\'s Shield"
  }
 ]

@@ -29,8 +29,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 {
                     var patched = ModMain.Harmony?.GetPatchedMethods().Select(x => $"{x.DeclaringType?.Name}.{x.Name}").ToList() ?? new System.Collections.Generic.List<string>();
                     c.Info($"patched: {string.Join(", ", patched)}");
-                    foreach (var m in new[] { "UnitInfoData.StudyActionMartialProp", "UnitActionRoleTeachSkill.SkillTeach", "SkillAttack.Create", "MartialInfoData.get_name", "BattleEffectMgr.Create", "BattleEffectMgr.CreateSync" })
+                    foreach (var m in new[] { "UnitInfoData.StudyActionMartialProp", "UnitActionRoleTeachSkill.SkillTeach", "SkillAttack.Create", "SkillSpecial.Create", "MartialInfoData.get_name", "BattleEffectMgr.Create", "BattleEffectMgr.CreateSync" })
                         c.Assert(patched.Contains(m), $"{m} patched");
+                    // the attacks of the subclasses of SkillAttack that have their own Create (a forged book on such a base)
+                    var creates = SkillForgePatches.SkillAttackCreatePatch.Patched.Count;
+                    c.Info($"Create of SkillAttack and its subclasses patched: {creates}");
+                    c.Assert(creates > 20, "every Create of the attacks of the game is patched");
                 })
                 .Step("forge", c => book = Forge(c, ForgeFormula.SKILL_LEFT, TestEffect(), ForgePatternEnum.Strike))
                 .Step("learn", c => { if (book != null) learnt = Learn(c, book); })
@@ -52,6 +56,23 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     // a martial art that is not forged is never registered
                     c.Assert(SkillForgeEvent.Instance.RegisterCopy("not-a-book", "x", "test") == false, "copy of a martial art that is not forged: ignored");
                     c.Assert(SkillForgeEvent.GetBook("x") == null, "no book for it");
+                })
+                .Step("api of other mods", c =>
+                {
+                    // DocApi (other mods by reflection: Taoist's storylines): an NPC creates an art, a copy is taught to the player
+                    var npc = Npcs.Where(x => !x.isDie).OrderBy(x => x.GetGradeLvl()).Skip(1).FirstOrDefault();
+                    if (!c.Assert(npc != null && Helper.DocApi.IsReady, "Dao of Creation ready, an NPC")) return;
+                    var essence = Helper.DocApi.GetEssence(npc.GetUnitId());
+                    Helper.DocApi.AddEssence(npc.GetUnitId(), 100f);
+                    var made = Helper.DocApi.NpcForge(npc.GetUnitId());
+                    c.Info($"{npc.GetName()} (Dao Essence {essence:0.#}) made {made} '{Helper.DocApi.BookName(made)}'; its arts: {string.Join(", ", Helper.DocApi.ArtsOf(npc.GetUnitId()))}");
+                    if (!c.Assert(made != null && Helper.DocApi.IsForged(made), "an NPC creates a martial art")) return;
+                    c.Assert(Helper.DocApi.ArtsOf(npc.GetUnitId()).Contains(made), "and has learnt it");
+                    var copy = Helper.DocApi.GiveCopy(made, Player.GetUnitId(), true);
+                    c.Info($"taught to the player: {copy}");
+                    c.Assert(copy != null && copy != made && Player.data.unitData.GetActionMartial(copy) != null, "a copy taught to the player (learnt)");
+                    c.AssertEqual(SkillForgeEvent.GetBook(made)?.EffectPath, SkillForgeEvent.GetBook(copy)?.EffectPath, "the copy keeps the book");
+                    c.Assert(Helper.DocApi.NpcForge("no-such-unit") == null && Helper.DocApi.GiveCopy("x", Player.GetUnitId(), false) == null, "unknown ids: null");
                 });
         }
     }

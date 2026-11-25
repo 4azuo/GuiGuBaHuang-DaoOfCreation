@@ -106,10 +106,10 @@
   {
     "id": -1200001022,
     "key": "doc_skillforge_tab3",
-    "en": "③ Show",
-    "ch": "③ 演示",
-    "tc": "③ 演示",
-    "kr": "③ 시연"
+    "en": "③ Trade-offs",
+    "ch": "③ 取舍",
+    "tc": "③ 取捨",
+    "kr": "③ 대가"
   },
   {
     "id": -1200001028,
@@ -1398,5 +1398,1061 @@
     "ch": "每N次命中",
     "tc": "每N次命中",
     "kr": "N회 명중마다"
+  },
+  {
+    "id": -1200001201,
+    "key": "doc_skillforge_tab4",
+    "en": "④ Show",
+    "ch": "④ 展示",
+    "tc": "④ 展示",
+    "kr": "④ 시연"
+  },
+  {
+    "id": -1200001202,
+    "key": "doc_skillforge_next_trade",
+    "en": "Trade-offs >",
+    "ch": "取舍 >",
+    "tc": "取捨 >",
+    "kr": "대가 >"
+  },
+  {
+    "id": -1200001203,
+    "key": "doc_skillforge_back_trade",
+    "en": "< Trade-offs",
+    "ch": "< 取舍",
+    "tc": "< 取捨",
+    "kr": "< 대가"
+  },
+  {
+    "id": -1200001204,
+    "key": "doc_skillforge_points",
+    "en": "Insight (used / have)",
+    "ch": "悟性（所需/拥有）",
+    "tc": "悟性（所需/擁有）",
+    "kr": "오성 (필요/보유)"
+  },
+  {
+    "id": -1200001205,
+    "key": "doc_skillforge_points_short",
+    "en": "Insight",
+    "ch": "悟性",
+    "tc": "悟性",
+    "kr": "오성"
+  },
+  {
+    "id": -1200001206,
+    "key": "doc_skillforge_err_points",
+    "en": "Not enough insight: this art needs {0}, you have {1}",
+    "ch": "悟性不足：此功法需要 {0}，你只有 {1}",
+    "tc": "悟性不足：此功法需要 {0}，你只有 {1}",
+    "kr": "오성 부족: 필요 {0}, 보유 {1}"
+  },
+  {
+    "id": -1200001207,
+    "key": "doc_skillforge_err_bound_desperate",
+    "en": "'Bound' and 'Desperation' cannot be taken together",
+    "ch": "「束缚」与「搏命」不能同时选择",
+    "tc": "「束縛」與「搏命」不能同時選擇",
+    "kr": "'속박'과 '필사'는 함께 선택할 수 없습니다"
+  },
+  {
+    "id": -1200001208,
+    "key": "doc_skillforge_status",
+    "en": "Status",
+    "ch": "状态",
+    "tc": "狀態",
+    "kr": "상태이상"
+  },
+  {
+    "id": -1200001209,
+    "key": "doc_skillforge_status_none",
+    "en": "None",
+    "ch": "无",
+    "tc": "無",
+    "kr": "없음"
+  },
+  {
+    "id": -1200001210,
+    "key": "doc_skillforge_status_chance",
+    "en": "Chance",
+    "ch": "几率",
+    "tc": "機率",
+    "kr": "확률"
+  },
+  {
+    "id": -1200001211,
+    "key": "doc_skillforge_status_sec",
+    "en": "Duration",
+    "ch": "持续",
+    "tc": "持續",
+    "kr": "지속"
+  },
+  {
+    "id": -1200001212,
+    "key": "doc_skillforge_status_value",
+    "en": "{0} ({1}%, {2:0.#} s), damage -{3}%",
+    "ch": "{0}（{1}%，{2:0.#} 秒），伤害 -{3}%",
+    "tc": "{0}（{1}%，{2:0.#} 秒），傷害 -{3}%",
+    "kr": "{0} ({1}%, {2:0.#}초), 피해 -{3}%"
+  },
+  {
+    "id": -1200001213,
+    "key": "doc_skillforge_status_burn",
+    "en": "Burn",
+    "ch": "灼烧",
+    "tc": "灼燒",
+    "kr": "화상"
+  },
+  {
+    "id": -1200001214,
+    "key": "doc_skillforge_status_poison",
+    "en": "Poison",
+    "ch": "中毒",
+    "tc": "中毒",
+    "kr": "중독"
+  },
+  {
+    "id": -1200001215,
+    "key": "doc_skillforge_status_bleed",
+    "en": "Bleed",
+    "ch": "流血",
+    "tc": "流血",
+    "kr": "출혈"
+  },
+  {
+    "id": -1200001216,
+    "key": "doc_skillforge_status_chill",
+    "en": "Chill",
+    "ch": "减速",
+    "tc": "減速",
+    "kr": "둔화"
+  },
+  {
+    "id": -1200001217,
+    "key": "doc_skillforge_status_freeze",
+    "en": "Freeze",
+    "ch": "冰冻",
+    "tc": "冰凍",
+    "kr": "빙결"
+  },
+  {
+    "id": -1200001218,
+    "key": "doc_skillforge_status_paralyze",
+    "en": "Paralyze",
+    "ch": "麻痹",
+    "tc": "麻痺",
+    "kr": "마비"
+  },
+  {
+    "id": -1200001219,
+    "key": "doc_skillforge_status_stun",
+    "en": "Stun",
+    "ch": "眩晕",
+    "tc": "眩暈",
+    "kr": "기절"
+  },
+  {
+    "id": -1200001220,
+    "key": "doc_skillforge_status_armorbreak",
+    "en": "Armor break",
+    "ch": "破甲",
+    "tc": "破甲",
+    "kr": "방어 파괴"
+  },
+  {
+    "id": -1200001221,
+    "key": "doc_skillforge_status_weaken",
+    "en": "Weaken",
+    "ch": "虚弱",
+    "tc": "虛弱",
+    "kr": "약화"
+  },
+  {
+    "id": -1200001222,
+    "key": "doc_skillforge_status_knockback",
+    "en": "Knockback",
+    "ch": "击退",
+    "tc": "擊退",
+    "kr": "넉백"
+  },
+  {
+    "id": -1200001223,
+    "key": "doc_skillforge_status_seal",
+    "en": "Seal",
+    "ch": "封印",
+    "tc": "封印",
+    "kr": "봉인"
+  },
+  {
+    "id": -1200001224,
+    "key": "doc_skillforge_flaws",
+    "en": "Flaws",
+    "ch": "瑕疵",
+    "tc": "瑕疵",
+    "kr": "결함"
+  },
+  {
+    "id": -1200001225,
+    "key": "doc_skillforge_flaw_backlash",
+    "en": "Backlash",
+    "ch": "反噬",
+    "tc": "反噬",
+    "kr": "반동"
+  },
+  {
+    "id": -1200001226,
+    "key": "doc_skillforge_flaw_unstable",
+    "en": "Unstable",
+    "ch": "不稳",
+    "tc": "不穩",
+    "kr": "불안정"
+  },
+  {
+    "id": -1200001227,
+    "key": "doc_skillforge_flaw_drained",
+    "en": "Drained",
+    "ch": "神识耗损",
+    "tc": "神識耗損",
+    "kr": "정신 소모"
+  },
+  {
+    "id": -1200001228,
+    "key": "doc_skillforge_flaw_wild",
+    "en": "Wild aim",
+    "ch": "失准",
+    "tc": "失準",
+    "kr": "난사"
+  },
+  {
+    "id": -1200001229,
+    "key": "doc_skillforge_flaw_bound",
+    "en": "Bound",
+    "ch": "束缚",
+    "tc": "束縛",
+    "kr": "속박"
+  },
+  {
+    "id": -1200001230,
+    "key": "doc_skillforge_flaw_rooted",
+    "en": "Rooted",
+    "ch": "定身",
+    "tc": "定身",
+    "kr": "고정"
+  },
+  {
+    "id": -1200001231,
+    "key": "doc_skillforge_flaw_selfhurt",
+    "en": "Self hurt",
+    "ch": "自伤",
+    "tc": "自傷",
+    "kr": "자해"
+  },
+  {
+    "id": -1200001232,
+    "key": "doc_skillforge_flaw_exposed",
+    "en": "Exposed",
+    "ch": "破绽",
+    "tc": "破綻",
+    "kr": "허점"
+  },
+  {
+    "id": -1200001233,
+    "key": "doc_skillforge_cond_always",
+    "en": "Always",
+    "ch": "总是",
+    "tc": "總是",
+    "kr": "항상"
+  },
+  {
+    "id": -1200001234,
+    "key": "doc_skillforge_cond_prevhit",
+    "en": "Previous stage hit",
+    "ch": "前段命中",
+    "tc": "前段命中",
+    "kr": "앞 단계 명중"
+  },
+  {
+    "id": -1200001235,
+    "key": "doc_skillforge_cond_targetlowhp",
+    "en": "Target below half HP",
+    "ch": "目标生命低于一半",
+    "tc": "目標生命低於一半",
+    "kr": "대상 체력 절반 미만"
+  },
+  {
+    "id": -1200001236,
+    "key": "doc_skillforge_cond_targethasstatus",
+    "en": "Target has a status",
+    "ch": "目标带有状态",
+    "tc": "目標帶有狀態",
+    "kr": "대상 상태이상"
+  },
+  {
+    "id": -1200001237,
+    "key": "doc_skillforge_cond_stage",
+    "en": "Stage {0}",
+    "ch": "第{0}段",
+    "tc": "第{0}段",
+    "kr": "{0}단계"
+  },
+  {
+    "id": -1200001238,
+    "key": "doc_skillforge_drafts",
+    "en": "Drafts ({0}/{1})",
+    "ch": "草稿（{0}/{1}）",
+    "tc": "草稿（{0}/{1}）",
+    "kr": "초안 ({0}/{1})"
+  },
+  {
+    "id": -1200001239,
+    "key": "doc_skillforge_draft_back",
+    "en": "< Effects",
+    "ch": "< 特效",
+    "tc": "< 特效",
+    "kr": "< 효과"
+  },
+  {
+    "id": -1200001240,
+    "key": "doc_skillforge_draft_delete",
+    "en": "Delete draft",
+    "ch": "删除草稿",
+    "tc": "刪除草稿",
+    "kr": "초안 삭제"
+  },
+  {
+    "id": -1200001241,
+    "key": "doc_skillforge_draft_save",
+    "en": "Save draft",
+    "ch": "保存草稿",
+    "tc": "保存草稿",
+    "kr": "초안 저장"
+  },
+  {
+    "id": -1200001242,
+    "key": "doc_skillforge_draft_saved",
+    "en": "Draft '{0}' saved ({1}/{2})",
+    "ch": "草稿「{0}」已保存（{1}/{2}）",
+    "tc": "草稿「{0}」已保存（{1}/{2}）",
+    "kr": "초안 '{0}' 저장 ({1}/{2})"
+  },
+  {
+    "id": -1200001243,
+    "key": "doc_skillforge_draft_full",
+    "en": "The drafts are full ({0}): delete one on the Effect page",
+    "ch": "草稿已满（{0}）：请在特效页删除一个",
+    "tc": "草稿已滿（{0}）：請在特效頁刪除一個",
+    "kr": "초안이 가득 찼습니다 ({0}): 효과 페이지에서 하나를 삭제하세요"
+  },
+  {
+    "id": -1200001244,
+    "key": "doc_skillforge_draft_none",
+    "en": "No draft yet: save one on the Show page",
+    "ch": "暂无草稿：可在展示页保存",
+    "tc": "暫無草稿：可在展示頁保存",
+    "kr": "초안 없음: 시연 페이지에서 저장하세요"
+  },
+  {
+    "id": -1200001245,
+    "key": "doc_skillforge_draft_hint",
+    "en": "Pick a draft, then Next to load its settings",
+    "ch": "选择草稿，点击下一步载入设置",
+    "tc": "選擇草稿，點擊下一步載入設定",
+    "kr": "초안을 고른 뒤 다음을 눌러 불러오세요"
+  },
+  {
+    "id": -1200001246,
+    "key": "doc_skillforge_draft_from",
+    "en": "Noted from {0}'s art",
+    "ch": "记自{0}的功法",
+    "tc": "記自{0}的功法",
+    "kr": "{0}의 무공에서 기록"
+  },
+  {
+    "id": -1200001247,
+    "key": "doc_skillforge_technique_noted",
+    "en": "You noted the structure of '{0}' ({1}): a new draft",
+    "ch": "你记下了「{0}」（{1}）的结构：新草稿",
+    "tc": "你記下了「{0}」（{1}）的結構：新草稿",
+    "kr": "'{0}' ({1})의 구조를 기억했습니다: 새 초안"
+  },
+  {
+    "id": -1200001248,
+    "key": "doc_skillforge_effect_label",
+    "en": "Effect",
+    "ch": "特效",
+    "tc": "特效",
+    "kr": "효과"
+  },
+  {
+    "id": -1200001249,
+    "key": "doc_skillforge_price_base_mp",
+    "en": "MP of the base art",
+    "ch": "原功法灵力",
+    "tc": "原功法靈力",
+    "kr": "기본 무공 영력"
+  },
+  {
+    "id": -1200001250,
+    "key": "doc_skillforge_price_max_mp",
+    "en": "of max MP",
+    "ch": "灵力上限",
+    "tc": "靈力上限",
+    "kr": "최대 영력"
+  },
+  {
+    "id": -1200001251,
+    "key": "doc_skillforge_flaw_shortreach",
+    "en": "Short reach",
+    "ch": "短距",
+    "tc": "短距",
+    "kr": "짧은 사거리"
+  },
+  {
+    "id": -1200001252,
+    "key": "doc_skillforge_flaw_sluggish",
+    "en": "Sluggish",
+    "ch": "迟滞",
+    "tc": "遲滯",
+    "kr": "둔중"
+  },
+  {
+    "id": -1200001253,
+    "key": "doc_skillforge_flaw_slowstart",
+    "en": "Slow start",
+    "ch": "迟发",
+    "tc": "遲發",
+    "kr": "늦은 시작"
+  },
+  {
+    "id": -1200001254,
+    "key": "doc_skillforge_flaw_manaburn",
+    "en": "Mana burn",
+    "ch": "耗灵",
+    "tc": "耗靈",
+    "kr": "영력 소모"
+  },
+  {
+    "id": -1200001255,
+    "key": "doc_skillforge_cond_label",
+    "en": "Condition",
+    "ch": "条件",
+    "tc": "條件",
+    "kr": "조건"
+  },
+  {
+    "id": -1200001256,
+    "key": "doc_skillforge_leftover",
+    "en": "Quality score",
+    "ch": "品质加成",
+    "tc": "品質加成",
+    "kr": "품질 보너스"
+  },
+  {
+    "id": -1200001257,
+    "key": "doc_skillforge_leftover_value",
+    "en": "+{1} (insight left {0}) +{2} (flaws)",
+    "ch": "+{1}（剩余悟性 {0}）+{2}（瑕疵）",
+    "tc": "+{1}（剩餘悟性 {0}）+{2}（瑕疵）",
+    "kr": "+{1} (남은 오성 {0}) +{2} (결함)"
+  },
+  {
+    "id": -1200001258,
+    "key": "doc_skillforge_pattern_trap",
+    "en": "Trap",
+    "ch": "陷阱",
+    "tc": "陷阱",
+    "kr": "함정"
+  },
+  {
+    "id": -1200001259,
+    "key": "doc_skillforge_pattern_field",
+    "en": "Field",
+    "ch": "阵",
+    "tc": "陣",
+    "kr": "진"
+  },
+  {
+    "id": -1200001260,
+    "key": "doc_skillforge_pat_trap",
+    "en": "Snare",
+    "ch": "伏",
+    "tc": "伏",
+    "kr": "복"
+  },
+  {
+    "id": -1200001261,
+    "key": "doc_skillforge_pat_field",
+    "en": "Array",
+    "ch": "阵",
+    "tc": "陣",
+    "kr": "진"
+  },
+  {
+    "id": -1200001262,
+    "key": "doc_skillforge_fusion_mean",
+    "en": "{0} (mean of {1} and {2})",
+    "ch": "{0}（{1} 与 {2} 的平均）",
+    "tc": "{0}（{1} 與 {2} 的平均）",
+    "kr": "{0} ({1}, {2}의 평균)"
+  },
+  {
+    "id": -1200001263,
+    "key": "doc_skillforge_fusion_cooldown",
+    "en": "{0} s (longest of {1} s / {2} s x{3})",
+    "ch": "{0} 秒（{1} 秒 / {2} 秒 较长者 x{3}）",
+    "tc": "{0} 秒（{1} 秒 / {2} 秒 較長者 x{3}）",
+    "kr": "{0}초 ({1}초 / {2}초 중 긴 쪽 x{3})"
+  },
+  {
+    "id": -1200001264,
+    "key": "doc_skillforge_fusion_too_many",
+    "en": "Too many stages: {0} (at most {1})",
+    "ch": "段数过多：{0}（最多 {1}）",
+    "tc": "段數過多：{0}（最多 {1}）",
+    "kr": "단계가 너무 많습니다: {0} (최대 {1})"
+  },
+  {
+    "id": -1200001265,
+    "key": "doc_skillforge_panel_overview",
+    "en": "Overview",
+    "ch": "概览",
+    "tc": "概覽",
+    "kr": "개요"
+  },
+  {
+    "id": -1200001266,
+    "key": "doc_skillforge_panel_combat",
+    "en": "In battle",
+    "ch": "战斗",
+    "tc": "戰鬥",
+    "kr": "전투"
+  },
+  {
+    "id": -1200001267,
+    "key": "doc_skillforge_panel_fused",
+    "en": "The fused art",
+    "ch": "合成之法",
+    "tc": "合成之法",
+    "kr": "합성된 무공"
+  },
+  {
+    "id": -1200001268,
+    "key": "doc_skillforge_dmg_short",
+    "en": "dmg",
+    "ch": "伤害",
+    "tc": "傷害",
+    "kr": "피해"
+  },
+  {
+    "id": -1200001269,
+    "key": "doc_skillforge_breakdown",
+    "en": "Damage of a cast",
+    "ch": "一次施放伤害",
+    "tc": "一次施放傷害",
+    "kr": "1회 시전 피해"
+  },
+  {
+    "id": -1200001270,
+    "key": "doc_skillforge_stage_mul",
+    "en": "this stage",
+    "ch": "本段",
+    "tc": "本段",
+    "kr": "이 단계"
+  },
+  {
+    "id": -1200001271,
+    "key": "doc_skillforge_area",
+    "en": "Reach",
+    "ch": "范围",
+    "tc": "範圍",
+    "kr": "범위"
+  },
+  {
+    "id": -1200001272,
+    "key": "doc_skillforge_area_projectile",
+    "en": "range {0}, width {1}",
+    "ch": "射程 {0}，宽 {1}",
+    "tc": "射程 {0}，寬 {1}",
+    "kr": "사거리 {0}, 폭 {1}"
+  },
+  {
+    "id": -1200001273,
+    "key": "doc_skillforge_area_radius",
+    "en": "radius {0} (size x{1})",
+    "ch": "半径 {0}（大小 x{1}）",
+    "tc": "半徑 {0}（大小 x{1}）",
+    "kr": "반경 {0} (크기 x{1})"
+  },
+  {
+    "id": -1200001274,
+    "key": "doc_skillforge_mp_now",
+    "en": "= {0} MP of yours now",
+    "ch": "= 当前 {0} 灵力",
+    "tc": "= 當前 {0} 靈力",
+    "kr": "= 현재 MP {0}"
+  },
+  {
+    "id": -1200001275,
+    "key": "doc_skillforge_ready",
+    "en": "Ready: the book can be made.",
+    "ch": "就绪：可以成书。",
+    "tc": "就緒：可以成書。",
+    "kr": "준비 완료: 책을 만들 수 있습니다."
+  },
+  {
+    "id": -1200001276,
+    "key": "doc_skillforge_fusion_ready",
+    "en": "Ready: the two arts can be fused.",
+    "ch": "就绪：可以合成两门功法。",
+    "tc": "就緒：可以合成兩門功法。",
+    "kr": "준비 완료: 두 무공을 합성할 수 있습니다."
+  },
+  {
+    "id": -1200001277,
+    "key": "doc_skillforge_icon_heart",
+    "en": "a heart art looks like its book in the game: no icon to choose",
+    "ch": "心法在游戏中显示为其书本：无图标可选",
+    "tc": "心法在遊戲中顯示為其書本：無圖示可選",
+    "kr": "심법은 게임에서 책으로 표시됩니다: 고를 아이콘 없음"
+  },
+  {
+    "id": -1200001278,
+    "key": "doc_skillforge_stage_numbers",
+    "en": "{0} x{1} hits · {2}",
+    "ch": "{0} x{1} 次 · {2}",
+    "tc": "{0} x{1} 次 · {2}",
+    "kr": "{0} x{1}회 · {2}"
+  },
+  {
+    "id": -1200001279,
+    "key": "doc_skillforge_flawd_backlash",
+    "en": "each cast costs {0}% of max HP",
+    "ch": "每次施放损失 {0}% 最大生命",
+    "tc": "每次施放損失 {0}% 最大生命",
+    "kr": "시전마다 최대 HP {0}% 소모"
+  },
+  {
+    "id": -1200001280,
+    "key": "doc_skillforge_flawd_unstable",
+    "en": "{0}% chance the cast fails",
+    "ch": "{0}% 几率施放失败",
+    "tc": "{0}% 機率施放失敗",
+    "kr": "{0}% 확률로 시전 실패"
+  },
+  {
+    "id": -1200001281,
+    "key": "doc_skillforge_flawd_drained",
+    "en": "-{0}% defense during the cast and {1} s after",
+    "ch": "施放时及之后 {1} 秒防御 -{0}%",
+    "tc": "施放時及之後 {1} 秒防禦 -{0}%",
+    "kr": "시전 중과 이후 {1}초 방어 -{0}%"
+  },
+  {
+    "id": -1200001282,
+    "key": "doc_skillforge_flawd_wild",
+    "en": "aim off by up to {0}°",
+    "ch": "瞄准最多偏离 {0}°",
+    "tc": "瞄準最多偏離 {0}°",
+    "kr": "조준이 최대 {0}° 빗나감"
+  },
+  {
+    "id": -1200001283,
+    "key": "doc_skillforge_flawd_bound",
+    "en": "cannot be cast below half HP",
+    "ch": "生命低于一半时无法施放",
+    "tc": "生命低於一半時無法施放",
+    "kr": "HP 절반 미만이면 시전 불가"
+  },
+  {
+    "id": -1200001284,
+    "key": "doc_skillforge_flawd_rooted",
+    "en": "cannot move while casting",
+    "ch": "施放时无法移动",
+    "tc": "施放時無法移動",
+    "kr": "시전 중 이동 불가"
+  },
+  {
+    "id": -1200001285,
+    "key": "doc_skillforge_flawd_selfhurt",
+    "en": "{0}% of each hit hurts the caster too",
+    "ch": "每次命中的 {0}% 反伤自身",
+    "tc": "每次命中的 {0}% 反傷自身",
+    "kr": "명중 피해의 {0}%를 자신도 받음"
+  },
+  {
+    "id": -1200001286,
+    "key": "doc_skillforge_flawd_exposed",
+    "en": "-{0}% defense in every battle while equipped",
+    "ch": "装备时每场战斗防御 -{0}%",
+    "tc": "裝備時每場戰鬥防禦 -{0}%",
+    "kr": "장착 시 모든 전투에서 방어 -{0}%"
+  },
+  {
+    "id": -1200001287,
+    "key": "doc_skillforge_flawd_shortreach",
+    "en": "range and radius -{0}%",
+    "ch": "射程与半径 -{0}%",
+    "tc": "射程與半徑 -{0}%",
+    "kr": "사거리와 반경 -{0}%"
+  },
+  {
+    "id": -1200001288,
+    "key": "doc_skillforge_flawd_sluggish",
+    "en": "-{0}% move speed during the cast and {1} s after",
+    "ch": "施放时及之后 {1} 秒移速 -{0}%",
+    "tc": "施放時及之後 {1} 秒移速 -{0}%",
+    "kr": "시전 중과 이후 {1}초 이동 속도 -{0}%"
+  },
+  {
+    "id": -1200001289,
+    "key": "doc_skillforge_flawd_slowstart",
+    "en": "cannot be cast in the first {1} s of a battle",
+    "ch": "战斗开始 {1} 秒内无法施放",
+    "tc": "戰鬥開始 {1} 秒內無法施放",
+    "kr": "전투 시작 후 {1}초간 시전 불가"
+  },
+  {
+    "id": -1200001290,
+    "key": "doc_skillforge_flawd_manaburn",
+    "en": "+{0}% of max MP each cast",
+    "ch": "每次施放额外 +{0}% 最大灵力",
+    "tc": "每次施放額外 +{0}% 最大靈力",
+    "kr": "시전마다 최대 MP +{0}% 추가 소모"
+  },
+  {
+    "id": -1200001291,
+    "key": "doc_skillforge_icon_pick",
+    "en": "page {0}/{1} · {2} icons suit the effects",
+    "ch": "第 {0}/{1} 页 · {2} 个图标契合效果",
+    "tc": "第 {0}/{1} 頁 · {2} 個圖示契合效果",
+    "kr": "{0}/{1} 페이지 · 효과에 맞는 아이콘 {2}개"
+  },
+  {
+    "id": -1200001292,
+    "key": "doc_skillforge_icon_pick_random",
+    "en": "random (click one to choose) · page {0}/{1} · {2} suit the effects",
+    "ch": "随机（点击选择）· 第 {0}/{1} 页 · {2} 个契合效果",
+    "tc": "隨機（點擊選擇）· 第 {0}/{1} 頁 · {2} 個契合效果",
+    "kr": "무작위 (클릭하여 선택) · {0}/{1} 페이지 · 효과에 맞는 {2}개"
+  },
+  {
+    "id": -1200001293,
+    "key": "doc_skillforge_summon_move",
+    "en": "Movement",
+    "ch": "行动",
+    "tc": "行動",
+    "kr": "이동"
+  },
+  {
+    "id": -1200001294,
+    "key": "doc_skillforge_summon_moves",
+    "en": "moves to fight",
+    "ch": "移动作战",
+    "tc": "移動作戰",
+    "kr": "이동하며 싸움"
+  },
+  {
+    "id": -1200001295,
+    "key": "doc_skillforge_summon_stays",
+    "en": "stays (random spot in the radius)",
+    "ch": "原地驻守（半径内随机位置）",
+    "tc": "原地駐守（半徑內隨機位置）",
+    "kr": "제자리 고정 (반경 내 무작위 위치)"
+  },
+  {
+    "id": -1200001296,
+    "key": "doc_skillforge_summon_stay_line",
+    "en": "stays, random spots within {0:0.#}",
+    "ch": "原地驻守，半径 {0:0.#} 内随机",
+    "tc": "原地駐守，半徑 {0:0.#} 內隨機",
+    "kr": "제자리 고정, 반경 {0:0.#} 내 무작위"
+  },
+  {
+    "id": -1200001297,
+    "key": "doc_skillforge_summon_still",
+    "en": " (stands still)",
+    "ch": "（不动）",
+    "tc": "（不動）",
+    "kr": " (고정)"
+  },
+  {
+    "id": -1200001298,
+    "key": "doc_skillforge_dot_tick",
+    "en": "Tick every",
+    "ch": "跳伤间隔",
+    "tc": "跳傷間隔",
+    "kr": "틱 간격"
+  },
+  {
+    "id": -1200001299,
+    "key": "doc_skillforge_dot_flat",
+    "en": "Tick damage",
+    "ch": "每跳固定伤害",
+    "tc": "每跳固定傷害",
+    "kr": "틱 고정 피해"
+  },
+  {
+    "id": -1200001300,
+    "key": "doc_skillforge_dot_atk",
+    "en": "Tick % attack",
+    "ch": "每跳攻击%",
+    "tc": "每跳攻擊%",
+    "kr": "틱 공격력 %"
+  },
+  {
+    "id": -1200001301,
+    "key": "doc_skillforge_dot_line",
+    "en": "{0} a tick every {1:0.##} s",
+    "ch": "每 {1:0.##} 秒一跳 {0}",
+    "tc": "每 {1:0.##} 秒一跳 {0}",
+    "kr": "{1:0.##}초마다 {0}"
+  },
+  {
+    "id": -1200001302,
+    "key": "doc_skillforge_taoist_mul",
+    "en": "(Taoist: extra hits x{0:0.#} insight / Dao Essence)",
+    "ch": "（Taoist：额外命中 x{0:0.#} 悟性/道韵）",
+    "tc": "（Taoist：額外命中 x{0:0.#} 悟性/道韻）",
+    "kr": "(Taoist: 추가 타격 x{0:0.#} 깨달음 / 도운)"
+  },
+  {
+    "id": -1200001303,
+    "key": "doc_opt_title",
+    "en": "Dao of Creation",
+    "ch": "造化之道",
+    "tc": "造化之道",
+    "kr": "조화의 도"
+  },
+  {
+    "id": -1200001304,
+    "key": "doc_opt_note",
+    "en": "Dao Insight / Arts Fusion; kept for every save, used at the next world load. With Taoist, each extra hit, projectile or faster tick costs x the Taoist factor (Taoist adds to every hit).",
+    "ch": "悟法/合法；对所有存档有效，下次进入世界时生效。与 Taoist 同用时，每个额外命中、弹道或更快的跳伤消耗 x Taoist 系数（Taoist 对每次命中都有加成）。",
+    "tc": "悟法/合法；對所有存檔有效，下次進入世界時生效。與 Taoist 同用時，每個額外命中、彈道或更快的跳傷消耗 x Taoist 係數（Taoist 對每次命中都有加成）。",
+    "kr": "깨달음 / 합법; 모든 저장에 적용, 다음 월드 로드 시 사용. Taoist와 함께면 추가 타격, 투사체, 빠른 틱마다 x Taoist 배수 소모 (Taoist는 모든 타격에 추가)."
+  },
+  {
+    "id": -1200001305,
+    "key": "doc_opt_g_damage",
+    "en": "Damage",
+    "ch": "伤害",
+    "tc": "傷害",
+    "kr": "피해"
+  },
+  {
+    "id": -1200001306,
+    "key": "doc_opt_g_insight",
+    "en": "Insight (creation points)",
+    "ch": "悟性（创造点）",
+    "tc": "悟性（創造點）",
+    "kr": "깨달음 (창조 점수)"
+  },
+  {
+    "id": -1200001307,
+    "key": "doc_opt_g_essence",
+    "en": "Dao Essence",
+    "ch": "道韵",
+    "tc": "道韻",
+    "kr": "도운"
+  },
+  {
+    "id": -1200001308,
+    "key": "doc_opt_g_summon",
+    "en": "Summons",
+    "ch": "召唤",
+    "tc": "召喚",
+    "kr": "소환"
+  },
+  {
+    "id": -1200001309,
+    "key": "doc_opt_g_dot",
+    "en": "Damage over time",
+    "ch": "持续伤害",
+    "tc": "持續傷害",
+    "kr": "지속 피해"
+  },
+  {
+    "id": -1200001310,
+    "key": "doc_opt_x_attack",
+    "en": "x attack a cast",
+    "ch": "x 攻击/次",
+    "tc": "x 攻擊/次",
+    "kr": "x 공격력 / 시전"
+  },
+  {
+    "id": -1200001311,
+    "key": "doc_opt_dmg_left",
+    "en": "Attack art",
+    "ch": "武技",
+    "tc": "武技",
+    "kr": "무기술"
+  },
+  {
+    "id": -1200001312,
+    "key": "doc_opt_dmg_right",
+    "en": "Spell",
+    "ch": "灵技",
+    "tc": "靈技",
+    "kr": "영기"
+  },
+  {
+    "id": -1200001313,
+    "key": "doc_opt_dmg_ultimate",
+    "en": "Ultimate",
+    "ch": "绝技",
+    "tc": "絕技",
+    "kr": "절기"
+  },
+  {
+    "id": -1200001314,
+    "key": "doc_opt_dmg_ability",
+    "en": "Heart art",
+    "ch": "心法",
+    "tc": "心法",
+    "kr": "심법"
+  },
+  {
+    "id": -1200001315,
+    "key": "doc_opt_scale_pow",
+    "en": "Size spreads damage",
+    "ch": "大小分散伤害",
+    "tc": "大小分散傷害",
+    "kr": "크기에 따른 피해 분산"
+  },
+  {
+    "id": -1200001316,
+    "key": "doc_opt_insight_factor",
+    "en": "Insight usable",
+    "ch": "可用悟性",
+    "tc": "可用悟性",
+    "kr": "사용 가능 깨달음"
+  },
+  {
+    "id": -1200001317,
+    "key": "doc_opt_points_extra",
+    "en": "Per extra hit",
+    "ch": "每个额外命中",
+    "tc": "每個額外命中",
+    "kr": "추가 타격당"
+  },
+  {
+    "id": -1200001318,
+    "key": "doc_opt_points_projectile",
+    "en": "Per extra projectile",
+    "ch": "每个额外弹道",
+    "tc": "每個額外彈道",
+    "kr": "추가 투사체당"
+  },
+  {
+    "id": -1200001319,
+    "key": "doc_opt_taoist_mul",
+    "en": "Taoist factor",
+    "ch": "Taoist 系数",
+    "tc": "Taoist 係數",
+    "kr": "Taoist 배수"
+  },
+  {
+    "id": -1200001320,
+    "key": "doc_opt_taoist_mul_desc",
+    "en": "x extra hits, projectiles, faster ticks",
+    "ch": "x 额外命中/弹道/更快跳伤",
+    "tc": "x 額外命中/彈道/更快跳傷",
+    "kr": "x 추가 타격/투사체/빠른 틱"
+  },
+  {
+    "id": -1200001321,
+    "key": "doc_opt_max_essence",
+    "en": "Most Dao Essence",
+    "ch": "道韵上限",
+    "tc": "道韻上限",
+    "kr": "도운 최대"
+  },
+  {
+    "id": -1200001322,
+    "key": "doc_opt_yearly_essence",
+    "en": "Yearly per insight",
+    "ch": "每年每点悟性",
+    "tc": "每年每點悟性",
+    "kr": "매년 깨달음당"
+  },
+  {
+    "id": -1200001323,
+    "key": "doc_opt_cost_extra",
+    "en": "Per extra hit",
+    "ch": "每个额外命中",
+    "tc": "每個額外命中",
+    "kr": "추가 타격당"
+  },
+  {
+    "id": -1200001324,
+    "key": "doc_opt_cost_projectile",
+    "en": "Per extra projectile",
+    "ch": "每个额外弹道",
+    "tc": "每個額外彈道",
+    "kr": "추가 투사체당"
+  },
+  {
+    "id": -1200001325,
+    "key": "doc_opt_fusion_cost",
+    "en": "Arts Fusion (least)",
+    "ch": "合法（最少）",
+    "tc": "合法（最少）",
+    "kr": "합법 (최소)"
+  },
+  {
+    "id": -1200001326,
+    "key": "doc_opt_max_drafts",
+    "en": "Drafts",
+    "ch": "草稿",
+    "tc": "草稿",
+    "kr": "초안"
+  },
+  {
+    "id": -1200001327,
+    "key": "doc_opt_summon_hp",
+    "en": "HP (x caster)",
+    "ch": "生命（x 施法者）",
+    "tc": "生命（x 施法者）",
+    "kr": "HP (x 시전자)"
+  },
+  {
+    "id": -1200001328,
+    "key": "doc_opt_summon_atk",
+    "en": "Attack (x caster)",
+    "ch": "攻击（x 施法者）",
+    "tc": "攻擊（x 施法者）",
+    "kr": "공격 (x 시전자)"
+  },
+  {
+    "id": -1200001329,
+    "key": "doc_opt_summon_def",
+    "en": "Defense (x caster)",
+    "ch": "防御（x 施法者）",
+    "tc": "防禦（x 施法者）",
+    "kr": "방어 (x 시전자)"
+  },
+  {
+    "id": -1200001330,
+    "key": "doc_opt_dot_rate",
+    "en": "Insight per x1 tick rate",
+    "ch": "每 x1 跳伤频率悟性",
+    "tc": "每 x1 跳傷頻率悟性",
+    "kr": "틱 빈도 x1당 깨달음"
+  },
+  {
+    "id": -1200001331,
+    "key": "doc_opt_dot_flat",
+    "en": "Most flat a tick",
+    "ch": "每跳固定伤害上限",
+    "tc": "每跳固定傷害上限",
+    "kr": "틱 고정 피해 최대"
+  },
+  {
+    "id": -1200001332,
+    "key": "doc_opt_dot_atk",
+    "en": "Most % attack a tick",
+    "ch": "每跳攻击%上限",
+    "tc": "每跳攻擊%上限",
+    "kr": "틱 공격력 % 최대"
   }
 ]

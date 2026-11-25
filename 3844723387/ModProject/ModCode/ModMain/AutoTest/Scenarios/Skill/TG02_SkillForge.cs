@@ -95,6 +95,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(SkillForgeEvent.PageSize >= 14, $"the list goes down to the bottom of the window ({SkillForgeEvent.PageSize} rows)");
                     c.AssertEqual(SkillForgeEvent.Instance.Unlocked.Count, SkillForgeEvent.Results.Count, "the comprehended effects");
                     c.Assert(SkillForgeEvent.Selected != null, $"first effect selected: {SkillForgeEvent.Selected?.Name}");
+                    c.AssertEqual(SkillForgeEvent.Results.IndexOf(SkillForgeEvent.Selected) % SkillForgeEvent.PageSize, SkillForgeEvent.RowGlowed, "the row of the chosen effect glows (a frame centered on it)");
                     c.Assert(SkillForgeEvent.Preview.HasBackground, "arena background behind the effects");
                     c.Assert((SkillForgeEvent.InfoText ?? "").Contains("<sprite"), "the description has icons of the game");
                     ResetWatch();
@@ -169,6 +170,15 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Info($"heart art {SkillForgeEvent.Selected?.Name}: patterns {string.Join(", ", SkillForgeEvent.DraftPatterns)}; {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
                     c.Assert(SkillForgeEvent.DraftPatterns.Contains(ForgePatternEnum.Stance) && SkillForgeEvent.DraftPatterns.Contains(ForgePatternEnum.Summon), "a heart art can also take a stance or summon");
                 }, 1500)
+                .Step("heart art shown", c =>
+                {
+                    // page 4 of a heart art: no icon to choose (no frame, no glow), the notice moved up under the label
+                    SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SHOW);
+                    c.Assert(!SkillForgeEvent.IconPickerShown, "no icon picker for a heart art");
+                    c.AssertEqual(-1, SkillForgeEvent.IconGlowed, "no icon glows");
+                    c.Assert(System.Math.Abs(SkillForgeEvent.NoticeRaised - SkillForgeEvent.NOTICE_UP) < 0.5f, $"the notice moved up under the label ({SkillForgeEvent.NoticeRaised})");
+                    c.Info(SkillForgeEvent.ShowText?.Replace("\n", " | "));
+                }, 1500)
                 .Step("summon and stance", c =>
                 {
                     // a spell: summon (monster, number, duration) and stance (heal, attack, defense)
@@ -185,9 +195,34 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     SkillForgeEvent.SetParam("Count", 9);
                     c.AssertEqual(SkillForgeEvent.MAX_SUMMONS, SkillForgeEvent.Draft.Count, "at most 3 monsters");
                     c.Info($"summon {SummonCatalogHelper.NameOf(SkillForgeEvent.Draft.SummonId)}: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                    // how the monsters fight: they move (no radius) or stay, spread within a radius
+                    c.Assert(SkillForgeEvent.SummonMoveShown && !SkillForgeEvent.Draft.SummonStay, "the monsters move by default (their movement is chosen)");
+                    SkillForgeEvent.SetSummonStay(true);
+                    c.Assert(SkillForgeEvent.Draft.SummonStay && SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Count", "Radius" }), $"monsters that stay: their radius too ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    SkillForgeEvent.SetSummonStay(false);
+                    // a monster that stands still in the game (a turret, a plant): it always stays
+                    var still = SummonCatalogHelper.All.FindIndex(x => x.StandsStill);
+                    if (still >= 0)
+                    {
+                        var keep = SummonCatalogHelper.All.FindIndex(x => x.Id == SkillForgeEvent.Draft.SummonId);
+                        SkillForgeEvent.SetSummon(still);
+                        c.Assert(SkillForgeEvent.SummonStays && !SkillForgeEvent.SummonMoveEnabled && SkillForgeEvent.ShownParams.Contains("Radius"),
+                            $"{SummonCatalogHelper.All[still].Name} stands still in the game: it stays (movement locked, its radius shown)");
+                        SkillForgeEvent.SetSummon(keep);
+                        c.Assert(!SkillForgeEvent.SummonStays && SkillForgeEvent.SummonMoveEnabled, "a monster that moves: the movement can be chosen again");
+                    }
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Stance);
                     c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     c.Info($"stance: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                    // trap: count (at most 5), trigger radius, how long it waits; field: radius, duration, interval
+                    SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Trap);
+                    c.AssertEqual(ForgePatternEnum.Trap, SkillForgeEvent.Draft?.Pattern, "pattern trap");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Count", "Radius" }), $"numbers of a trap ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    SkillForgeEvent.SetParam("Count", 9);
+                    c.AssertEqual(SkillForgeEvent.MAX_TRAPS, SkillForgeEvent.Draft.Count, "at most 5 traps");
+                    SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Field);
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Radius", "IntervalMs" }), $"numbers of a field ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Info($"field: {SkillForgeEvent.Draft.FieldTicks} hits; {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
                 }, 1500)
                 .Step("projectiles", c =>
                 {
@@ -204,7 +239,13 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                         SkillForgeEvent.SearchFor(0, e.Name);
                         both = 0;
                     }
-                    SkillForgeEvent.ClickRow(both < SkillForgeEvent.PageSize ? both : 0);
+                    // a row of a later page: found by its name
+                    if (both >= SkillForgeEvent.PageSize)
+                    {
+                        SkillForgeEvent.SearchFor(0, SkillForgeEvent.Results[both].Name);
+                        both = SkillForgeEvent.Results.FindIndex(x => ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_RIGHT));
+                    }
+                    SkillForgeEvent.ClickRow(System.Math.Max(0, both));
                     c.Info($"spell effect {SkillForgeEvent.Selected?.Name}: {SkillForgeEvent.InfoText?.Replace("\n", " | ")}");
                     SkillForgeEvent.ShowTab(2);
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Projectile);
@@ -213,7 +254,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     SkillForgeEvent.SetParam("Range", 12);
                     c.AssertEqual(5, SkillForgeEvent.Draft.Count, "5 projectiles");
                     c.AssertEqual(ForgeFormula.SKILL_RIGHT, SkillForgeEvent.DraftType, "kind: spell");
-                    // power options
+                    // power options: page 3 (trade-offs)
+                    SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_TRADE);
                     c.Assert(SkillForgeEvent.BoostsShown, "power options shown for an attack");
                     var before = ForgeFormula.BoostMul(SkillForgeEvent.DraftBoosts);
                     SkillForgeEvent.SetBoost("MpPercent", 10);
@@ -222,17 +264,73 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Info($"power x{before:0.00} -> x{after:0.00}; {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
                     c.Assert(after > before, "MP spent and a longer cooldown raise the power");
                 }, 1500)
+                .Step("trade-offs", c =>
+                {
+                    // status of the element of the effect: points, Dao Essence and damage
+                    var statuses = SkillForgeEvent.DraftStatuses;
+                    c.Info($"statuses of {SkillForgeEvent.Selected?.Name} ({string.Join(", ", SkillForgeEvent.Selected?.Element ?? new List<string>())}): {string.Join(", ", statuses)}");
+                    c.Assert(SkillForgeEvent.StatusShown && statuses.Count > 0, "statuses offered by the element of the effect");
+                    c.Assert(statuses.SequenceEqual(ForgeFormula.StatusesFor(SkillForgeEvent.Selected)), "the statuses of its element");
+                    var points = SkillForgeEvent.DraftPoints();
+                    var cost = ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft });
+                    var perHit = ForgeFormula.PerHit(1000, new[] { SkillForgeEvent.Draft }, SkillForgeEvent.Draft);
+                    SkillForgeEvent.SetStatus(1);
+                    SkillForgeEvent.SetStatusNumbers(30, 2f);
+                    c.AssertEqual(statuses[0], SkillForgeEvent.Draft.Status, "status set");
+                    c.Info($"{statuses[0]} 30 % {SkillForgeEvent.Draft.StatusSec} s: points {points} -> {SkillForgeEvent.DraftPoints()}, essence {cost} -> {ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft })}, hit {perHit} -> {ForgeFormula.PerHit(1000, new[] { SkillForgeEvent.Draft }, SkillForgeEvent.Draft)}");
+                    c.Assert(SkillForgeEvent.DraftPoints() > points, "a status needs insight");
+                    c.Assert(ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft }) > cost, "a status costs Dao Essence");
+                    c.Assert(ForgeFormula.PerHit(1000, new[] { SkillForgeEvent.Draft }, SkillForgeEvent.Draft) < perHit, "a status cuts the damage");
+                    // flaws: points given back, cheaper
+                    c.AssertEqual(ForgeFormula.FLAWS.Length, SkillForgeEvent.FlawsShown.Count, "every flaw offered for a spell");
+                    var withStatus = SkillForgeEvent.DraftPoints();
+                    SkillForgeEvent.SetFlaw(ForgeFlawEnum.Backlash, true);
+                    SkillForgeEvent.SetFlaw(ForgeFlawEnum.Wild, true);
+                    c.Assert(SkillForgeEvent.DraftPoints() < withStatus, $"flaws give insight back ({withStatus} -> {SkillForgeEvent.DraftPoints()})");
+                    // too much: refused by the insight
+                    SkillForgeEvent.SetBoost("MpPercent", ForgeFormula.Cfg.MaxMpPercent);
+                    SkillForgeEvent.SetBoost("HpPercent", ForgeFormula.Cfg.MaxHpPercent);
+                    SkillForgeEvent.SetBoost("CooldownMul", ForgeFormula.Cfg.MaxCooldownMul);
+                    var error = SkillForgeEvent.DraftError();
+                    c.Info($"everything at the most: {SkillForgeEvent.DraftPoints()} / {ForgeFormula.PointsLimit(SkillForgeEvent.Talent(Player))}: {error}");
+                    c.Assert(error != null && error.Contains(ModTextHelper.LSF("doc_skillforge_err_points", SkillForgeEvent.DraftPoints().ToString("0.#"), ForgeFormula.PointsLimit(SkillForgeEvent.Talent(Player)).ToString("0.#"))), "more than the insight: refused");
+                    c.Assert((SkillForgeEvent.TradeText ?? "").Contains(error ?? "-"), "the reason is shown on page 3");
+                    // back to a martial art the player can make
+                    SkillForgeEvent.SetBoost("MpPercent", 10);
+                    SkillForgeEvent.SetBoost("HpPercent", 0);
+                    SkillForgeEvent.SetBoost("CooldownMul", 2);
+                    SkillForgeEvent.SetFlaw(ForgeFlawEnum.Wild, false);
+                    c.Info(SkillForgeEvent.TradeText?.Replace("\n", " | "));
+                    c.Assert(SkillForgeEvent.DraftError() == null, $"within the insight ({SkillForgeEvent.DraftPoints()})");
+                    // every row tells the insight it needs (+) or gives back (-)
+                    c.Info($"rows: MP {SkillForgeEvent.RowText("MpPercent")}, cooldown {SkillForgeEvent.RowText("CooldownMul")}, flaw {SkillForgeEvent.FlawLabel(ForgeFlawEnum.Backlash)}");
+                    c.Assert((SkillForgeEvent.RowText("MpPercent") ?? "").Contains("+"), "a power option shows the insight it needs");
+                    c.Assert((SkillForgeEvent.FlawLabel(ForgeFlawEnum.Backlash) ?? "").Contains("-" + ForgeFormula.FlawCfg(ForgeFlawEnum.Backlash).Points.ToString("0.#")), "a flaw shows the insight it gives back");
+                    // the insight left unused raises the quality score
+                    var leftScore = ForgeFormula.LeftoverQuality(SkillForgeEvent.DraftPoints(), ForgeFormula.PointsLimit(SkillForgeEvent.Talent(Player)));
+                    c.Info($"insight left: quality score +{leftScore:0.#}");
+                    c.Assert(leftScore > 0 && SkillForgeEvent.DraftQualityScore() > SkillForgeEvent.QualityScore(Player), "the insight left unused raises the quality score");
+                }, 1500)
                 .Step("page 3", c =>
                 {
-                    SkillForgeEvent.ShowTab(3);
+                    SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SHOW);
                     numbers = SkillForgeEvent.Preview.NumbersShown;
                     SkillForgeEvent.SetNameDesc("Thunder Test Spell", "A spell made by the autotest");
                     // the icon: the third base of the kind
                     c.Info($"icons: {SkillForgeEvent.IconsShown} shown of {SkillForgeEvent.IconBases.Count} bases");
                     c.Assert(SkillForgeEvent.IconsShown > 0, "icons of the martial arts of the kind shown");
-                    c.Assert(SkillForgeEvent.DistinctIconsShown > 1, $"skill icons of the game, each base its own ({SkillForgeEvent.DistinctIconsShown} different)");
+                    // only the icons that suit the effect (its elements vs the tags of the pictures), when some do
+                    var all = SkillForgeEvent.GetBaseIds((MartialType)SkillForgeEvent.DraftType, Player.GetGradeLvl());
+                    var suit = all.Count(b => SkillIconHelper.Score(SkillForgeEvent.IconName(b, SkillForgeEvent.DraftType), SkillForgeEvent.Selected) > 0);
+                    c.Info($"elements {string.Join(", ", SkillIconHelper.Wanted(SkillForgeEvent.Selected))}: {SkillForgeEvent.IconBases.Count} icons offered of {all.Count} ({suit} suit)");
+                    if (suit > 0)
+                        c.Assert(SkillForgeEvent.IconBases.Count == suit && SkillForgeEvent.IconBases.All(b => SkillIconHelper.Score(SkillForgeEvent.IconName(b, SkillForgeEvent.DraftType), SkillForgeEvent.Selected) > 0), "only the icons that suit the effect");
+                    c.Assert(SkillForgeEvent.DistinctIconsShown >= System.Math.Min(2, SkillForgeEvent.IconBases.Count), $"skill icons of the game, each base its own ({SkillForgeEvent.DistinctIconsShown} different)");
                     SkillForgeEvent.ClickIcon(System.Math.Min(2, SkillForgeEvent.IconBases.Count - 1));
                     c.Assert(SkillForgeEvent.DraftBaseId > 0, $"icon chosen (base {SkillForgeEvent.DraftBaseId})");
+                    c.AssertEqual(SkillForgeEvent.IconBases.IndexOf(SkillForgeEvent.DraftBaseId) % SkillForgeEvent.ICONS, SkillForgeEvent.IconGlowed, "the chosen icon glows (a frame centered on it)");
+                    c.Assert(SkillForgeEvent.IconPickerShown && SkillForgeEvent.IconBandAligned, "the frame of the icons is level with the name box (top) and the description box (bottom)");
+                    c.Assert(System.Math.Abs(SkillForgeEvent.NoticeRaised) < 0.5f, "the notice under the icons, inside the frame");
                     chosenBase = SkillForgeEvent.DraftBaseId;
                 }, 0)
                 .Wait("cast shown", c => (SkillForgeEvent.Preview?.SimRuns ?? 0) >= 1, 15000, 200, 0)
@@ -252,7 +350,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 .Step("create", c =>
                 {
                     var name = SkillForgeEvent.DraftName;
-                    var cost = ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft });
+                    var cost = ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft }, SkillForgeEvent.DraftFlaws);
                     var book = SkillForgeEvent.ClickCreate();
                     if (!c.Assert(book != null, $"book made: {SkillForgeEvent.LastError}")) return;
                     var prop = Player.GetUnitProps().FirstOrDefault(x => x.soleID == book.SoleId);
@@ -270,12 +368,50 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.AssertEqual(chosenBase, m.baseID, "the base of the icon chosen");
                     c.AssertEqual("A spell made by the autotest", book.Desc, "description given on page 3");
                     c.Assert(book.Boosts.MpPercent == 10 && book.Boosts.CooldownMul > 1.9f, "power options remembered");
+                    c.AssertEqual(SkillForgeEvent.DraftStatuses[0], book.Stages[0].Status, "status remembered");
+                    c.Assert(book.Flaws.SequenceEqual(new[] { ForgeFlawEnum.Backlash }), "flaw remembered");
                 }, 800)
                 .Step("close message", c => CloseAll(UIType.TextInfo), 500)
+                .Step("save draft", c =>
+                {
+                    SkillForgeEvent.Instance.Drafts.Clear();
+                    var d = SkillForgeEvent.ClickSaveDraft();
+                    c.Assert(d != null && SkillForgeEvent.Instance.Drafts.Count == 1, "draft saved");
+                    // the drafts are full: refused
+                    for (var i = 1; i < ForgeFormula.Cfg.MaxDrafts; i++)
+                    {
+                        var more = d.Clone();
+                        more.Name = $"Draft {i}";
+                        SkillForgeEvent.Instance.SaveDraft(more, out _);
+                    }
+                    var extra = d.Clone();
+                    extra.Name = "One too many";
+                    c.Assert(SkillForgeEvent.Instance.SaveDraft(extra, out var full) == null && full != null, $"at most {ForgeFormula.Cfg.MaxDrafts} drafts: {full}");
+                    while (SkillForgeEvent.Instance.Drafts.Count > 1) SkillForgeEvent.Instance.DeleteDraft(1);
+                    SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_EFFECT);
+                    SkillForgeEvent.ShowDrafts(true);
+                    c.Info(SkillForgeEvent.InfoText?.Replace("\n", " | "));
+                    c.Assert(SkillForgeEvent.DraftsMode && SkillForgeEvent.SelectedDraft == 0, "page 1 lists the drafts");
+                }, 1000)
+                .Step("load draft", c =>
+                {
+                    SkillForgeEvent.NextFromEffect();
+                    c.AssertEqual(SkillForgeEvent.TAB_SETTINGS, SkillForgeEvent.Tab, "page 2 with the draft");
+                    c.AssertEqual(ForgeFormula.SKILL_RIGHT, SkillForgeEvent.DraftType, "kind loaded");
+                    c.AssertEqual(5, SkillForgeEvent.Draft?.Count, "numbers loaded (5 projectiles)");
+                    c.AssertEqual(SkillForgeEvent.DraftStatuses[0], SkillForgeEvent.Draft?.Status, "status loaded");
+                    c.Assert(SkillForgeEvent.DraftFlaws.SequenceEqual(new[] { ForgeFlawEnum.Backlash }), "flaws loaded");
+                    c.AssertEqual("Thunder Test Spell", SkillForgeEvent.DraftName, "name loaded");
+                    SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_EFFECT);
+                    SkillForgeEvent.ShowDrafts(true);
+                    SkillForgeEvent.ClickDeleteDraft();
+                    c.AssertEqual(0, SkillForgeEvent.Instance.Drafts.Count, "draft deleted");
+                    SkillForgeEvent.ShowDrafts(false);
+                }, 1000)
                 .Step("no essence", c =>
                 {
                     SkillForgeEvent.Instance.SetEssence(Player, 0);
-                    SkillForgeEvent.ShowTab(3);
+                    SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SHOW);
                     var error = SkillForgeEvent.Instance.CannotForge(Player, SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft }, true);
                     c.Info($"without Dao Essence: {error}");
                     c.Assert(error != null && !SkillForgeEvent.CreateEnabled, "no Dao Essence: Create disabled");

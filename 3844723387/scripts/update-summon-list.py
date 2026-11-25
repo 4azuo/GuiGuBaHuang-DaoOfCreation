@@ -1,6 +1,6 @@
 """Summons of Dao Insight (pattern Summon): monsters of the game that can be called (named, plain - no transformation,
 skill sign or object), from the SampleConfs of ModLib (BattleUnitAttr + BattleUnitBase + LocalText) ->
-3844723387/ModProject/ModConf/skillforge_summons.json (id, base, model, hp, atk, en name for the docs). Spread over the
+3844723387/ModProject/ModConf/skillforge_summons.json (id, base, model, hp, atk, move speed - 0: it stands still -, en name for the docs). Spread over the
 hp range, one per name.
 
 usage: python 3844723387/scripts/update-summon-list.py
@@ -28,13 +28,13 @@ for a in attrs:
     if name in seen:
         continue
     try:
-        hp, atk = int(b["hp"]), int(b["atk"])
+        hp, atk, speed = int(b["hp"]), int(b["atk"]), int(b["moveSpeed"])
     except ValueError:
         continue
     if hp <= 0 or atk <= 0:
         continue
     seen.add(name)
-    rows.append({"Id": int(a["id"]), "Base": int(b["id"]), "Model": b["model"], "Hp": hp, "Atk": atk, "Name": name})
+    rows.append({"Id": int(a["id"]), "Base": int(b["id"]), "Model": b["model"], "Hp": hp, "Atk": atk, "MoveSpeed": speed, "Name": name})
 
 rows.sort(key=lambda r: r["Hp"])
 if len(rows) > MAX:

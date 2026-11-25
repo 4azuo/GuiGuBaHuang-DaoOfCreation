@@ -36,14 +36,28 @@ namespace MOD_rLvJjS.Helper
         public static string LastFired { get; private set; }
         public static int Count => _all.Count;
 
-        /// <summary>The forged heart arts equipped by the units of the battle; battle start triggers fire.</summary>
+        /// <summary>Units whose defense is lowered by an equipped art with the flaw Exposed (tests).</summary>
+        public static int ExposedUnits { get; private set; }
+
+        /// <summary>
+        /// The forged heart arts equipped by the units of the battle; battle start triggers fire. The flaw Exposed of an
+        /// equipped forged art lowers the defense of its unit for the battle.
+        /// </summary>
         public static void Start()
         {
             _all.Clear();
             foreach (var u in ModBattleEvent.BattleUnits.ToArray())
             {
-                var slots = u?.GetWorldUnit()?.data?.unitData?.abilitys;
+                var ud = u?.GetWorldUnit()?.data?.unitData;
+                var slots = ud?.abilitys;
                 if (slots == null || u.isDie) continue;
+                var equipped = new[] { ud.skillLeft, ud.skillRight, ud.step, ud.ultimate }.Concat(slots).Where(x => !string.IsNullOrEmpty(x)).Distinct();
+                var exposed = equipped.Select(SkillForgeEvent.GetBook).Count(b => b != null && b.HasFlaw(ForgeFlawEnum.Exposed));
+                if (exposed > 0)
+                {
+                    ForgeBattle.AddFor(u.data.defense, -(int)(ForgeFormula.FlawValue(ForgeFlawEnum.Exposed) * exposed), float.MaxValue);
+                    ExposedUnits++;
+                }
                 foreach (var id in slots)
                 {
                     var book = SkillForgeEvent.GetBook(id);

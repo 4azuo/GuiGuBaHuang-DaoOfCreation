@@ -60,7 +60,247 @@
 		"CostPerSummon": 6.0,
 		"CostPerStance10": 2.0,
 		"SummonLevelPerGrade": 5,
-		"SummonHpShare": 0.5,
-		"SummonAttackShare": 0.3
+		"SummonHpShare": 1.2,
+		"SummonDefenseShare": 0.8,
+		"ScaleDamagePow": 0.5,
+		"ScaleMpPercent": 6,
+		"PointsPerScale10": 1,
+		"SummonAttackShare": 0.3,
+		"PointsSkillLeft": 10,
+		"PointsSkillRight": 15,
+		"PointsStep": 5,
+		"PointsUltimate": 25,
+		"PointsAbility": 15,
+		"PointsPerExtra": 2,
+		"PointsPerExtraProjectile": 4,
+		"CostPerExtraProjectile": 2.5,
+		"TaoistExtraHitMul": 2.5,
+		"DotTickMs": 500,
+		"DotTickMinMs": 250,
+		"DotTickMaxMs": 2000,
+		"PointsDotTickRate": 6,
+		"EssenceDotTickRate": 3,
+		"DotFlatMax": 300,
+		"DotFlatMin": -100,
+		"DotAtkPercentMax": 3,
+		"DotAtkPercentMin": -1,
+		"PointsPerDotFlat100": 3,
+		"EssencePerDotFlat100": 1.5,
+		"PointsPerDotAtkPercent": 4,
+		"EssencePerDotAtkPercent": 2,
+		"PointsPerSummon": 8,
+		"PointsPerStance10": 3,
+		"PointsPerBoost": 40,
+		"PointsPerTriggerChance10": 1,
+		"PointsPerFastTrigger": 1,
+		"PointsInsightFactor": 1,
+		"Statuses": {
+			"Burn": {
+				"Points": 12,
+				"Essence": 8,
+				"DamageCut": 0.15,
+				"MpPercent": 0,
+				"Value": 0.3,
+				"DefaultSec": 4,
+				"MaxSec": 8,
+				"Effect": "Effect\\Battle\\Unit\\huoyan"
+			},
+			"Poison": {
+				"Points": 12,
+				"Essence": 8,
+				"DamageCut": 0.15,
+				"MpPercent": 0,
+				"Value": 0.2,
+				"DefaultSec": 6,
+				"MaxSec": 10,
+				"Effect": "Effect\\Battle\\Unit\\zhongdu"
+			},
+			"Bleed": {
+				"Points": 10,
+				"Essence": 7,
+				"DamageCut": 0.12,
+				"MpPercent": 0,
+				"Value": 0.2,
+				"DefaultSec": 4,
+				"MaxSec": 8,
+				"Effect": "Effect\\Battle\\Unit\\liuxue"
+			},
+			"Chill": {
+				"Points": 8,
+				"Essence": 6,
+				"DamageCut": 0.1,
+				"MpPercent": 0,
+				"Value": 40,
+				"DefaultSec": 3,
+				"MaxSec": 6,
+				"Effect": "Effect\\Battle\\Unit\\jiansubing"
+			},
+			"Freeze": {
+				"Points": 20,
+				"Essence": 14,
+				"DamageCut": 0.3,
+				"MpPercent": 5,
+				"Value": 0,
+				"DefaultSec": 1,
+				"MaxSec": 2,
+				"Effect": "Effect\\Battle\\Unit\\bingdong"
+			},
+			"Paralyze": {
+				"Points": 18,
+				"Essence": 12,
+				"DamageCut": 0.25,
+				"MpPercent": 4,
+				"Value": 0,
+				"DefaultSec": 1,
+				"MaxSec": 2,
+				"Effect": "Effect\\Battle\\Unit\\mabi"
+			},
+			"Stun": {
+				"Points": 18,
+				"Essence": 12,
+				"DamageCut": 0.25,
+				"MpPercent": 4,
+				"Value": 0,
+				"DefaultSec": 1,
+				"MaxSec": 2,
+				"Effect": "Effect\\Battle\\Unit\\xuanyun"
+			},
+			"ArmorBreak": {
+				"Points": 10,
+				"Essence": 7,
+				"DamageCut": 0.1,
+				"MpPercent": 0,
+				"Value": 25,
+				"DefaultSec": 4,
+				"MaxSec": 8,
+				"Effect": "Effect\\Battle\\Unit\\boss_chujian_yandun_posui"
+			},
+			"Weaken": {
+				"Points": 10,
+				"Essence": 7,
+				"DamageCut": 0.1,
+				"MpPercent": 0,
+				"Value": 25,
+				"DefaultSec": 4,
+				"MaxSec": 8,
+				"Effect": "Effect\\Battle\\Unit\\huoyanhei"
+			},
+			"Knockback": {
+				"Points": 8,
+				"Essence": 5,
+				"DamageCut": 0.1,
+				"MpPercent": 0,
+				"Value": 2.5,
+				"DefaultSec": 1,
+				"MaxSec": 1,
+				"Effect": ""
+			},
+			"Seal": {
+				"Points": 15,
+				"Essence": 10,
+				"DamageCut": 0.2,
+				"MpPercent": 3,
+				"Value": 0,
+				"DefaultSec": 2,
+				"MaxSec": 3,
+				"Effect": "Effect\\Battle\\Unit\\jiansuwuji"
+			}
+		},
+		"Flaws": {
+			"Backlash": {
+				"Points": 6,
+				"EssenceCut": 0.1,
+				"Quality": 4,
+				"Value": 5,
+				"Sec": 0
+			},
+			"Unstable": {
+				"Points": 6,
+				"EssenceCut": 0.1,
+				"Quality": 4,
+				"Value": 15,
+				"Sec": 0
+			},
+			"Drained": {
+				"Points": 5,
+				"EssenceCut": 0.08,
+				"Quality": 3,
+				"Value": 20,
+				"Sec": 4
+			},
+			"Wild": {
+				"Points": 4,
+				"EssenceCut": 0.06,
+				"Quality": 3,
+				"Value": 25,
+				"Sec": 0
+			},
+			"Bound": {
+				"Points": 5,
+				"EssenceCut": 0.08,
+				"Quality": 3,
+				"Value": 0,
+				"Sec": 0
+			},
+			"Rooted": {
+				"Points": 4,
+				"EssenceCut": 0.06,
+				"Quality": 2,
+				"Value": 0,
+				"Sec": 0
+			},
+			"SelfHurt": {
+				"Points": 6,
+				"EssenceCut": 0.1,
+				"Quality": 4,
+				"Value": 10,
+				"Sec": 0
+			},
+			"Exposed": {
+				"Points": 7,
+				"EssenceCut": 0.12,
+				"Quality": 5,
+				"Value": 15,
+				"Sec": 0
+			},
+			"ShortReach": {
+				"Points": 4,
+				"EssenceCut": 0.06,
+				"Quality": 2,
+				"Value": 30,
+				"Sec": 0
+			},
+			"Sluggish": {
+				"Points": 4,
+				"EssenceCut": 0.06,
+				"Quality": 2,
+				"Value": 30,
+				"Sec": 3
+			},
+			"SlowStart": {
+				"Points": 5,
+				"EssenceCut": 0.08,
+				"Quality": 3,
+				"Value": 0,
+				"Sec": 8
+			},
+			"ManaBurn": {
+				"Points": 5,
+				"EssenceCut": 0.08,
+				"Quality": 3,
+				"Value": 8,
+				"Sec": 0
+			}
+		},
+		"FlawMinEssence": 0.4,
+		"ConditionPrevHit": 1.2,
+		"ConditionTargetLowHp": 1.35,
+		"ConditionTargetHasStatus": 1.3,
+		"MaxDrafts": 10,
+		"TechniqueChanceFactor": 0.5,
+		"QualityPerLeftoverPoint": 0.2,
+		"FusionMpPercent": 5,
+		"FusionCooldownMul": 1.2,
+		"FusionEssenceFactor": 0.8
 	}
 }

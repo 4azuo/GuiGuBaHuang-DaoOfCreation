@@ -25,15 +25,21 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
         public string Id => "TB-03";
 
         /// <summary>Builds the scenario and its steps.</summary>
+        /// <summary>A monster that moves and fights (Wild Dog; Arachnid ends itself: its skill kills it).</summary>
+        private const int WILD_DOG = 1304;
+
         public Scenario Create()
         {
             WorldUnitBase npc = null;
-            ForgedBook skillBook = null, stepBook = null, passiveBook = null, hitBook = null, stanceBook = null, summonBook = null;
+            ForgedBook skillBook = null, stepBook = null, passiveBook = null, hitBook = null, stanceBook = null, summonBook = null, stayBook = null, shortBook = null;
             string skillId = null, stepId = null, oldLeft = null, oldStep = null, passiveId = null, oldPassive = null, hitId = null, oldPassive2 = null;
+            int npcCasts = 0;
             int startFires = 0, hitFires = 0, stanceAtk = 0, stances = 0, summons = 0;
             int casts = 0, hits = 0, played = 0, insight = 0, unlocked = 0, enemyHp = 0;
             long damage = 0, dealt = 0, nativeDmg = 0;
             float chance = 0;
+            // positions as floats: Create() must not touch the types of the game (the closure keeps them)
+            float summonX = 0, summonY = 0, castX = 0, castY = 0;
             return new Scenario { Id = "TB-03", Feature = "ForgeBattle", Title = "Forged martial arts in a battle: the shot replaced, damage, step effect, comprehension", Overlay = false }
                 .Step("prepare", c =>
                 {
@@ -60,7 +66,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     ForgePassives.Fires.TryGetValue(ForgeTriggerEnum.OnHit, out hitFires);
                     // a stance (semi-active) and a summon, cast directly in the battle
                     stanceBook = Forge(c, ForgeFormula.SKILL_RIGHT, EffectFor(ForgeFormula.ABILITY), ForgePatternEnum.Stance, s => { s.AttackPercent = 30; s.HealPercent = 10; s.LifeMs = 8000; });
-                    summonBook = Forge(c, ForgeFormula.ULTIMATE, TestEffect("summon"), ForgePatternEnum.Summon, s => { s.Count = 2; s.LifeMs = 10000; });
+                    summonBook = Forge(c, ForgeFormula.ULTIMATE, TestEffect("summon"), ForgePatternEnum.Summon, s => { s.Count = 2; s.LifeMs = 20000; s.SummonId = WILD_DOG; });
+                    // monsters that stay: each at a random spot within the radius around the caster
+                    stayBook = Forge(c, ForgeFormula.ULTIMATE, TestEffect("summon"), ForgePatternEnum.Summon, s => { s.Count = 2; s.LifeMs = 20000; s.SummonStay = true; s.Radius = 3f; });
+                    // a monster for a short while: it ends in the battle (the game removes it), the battle goes on
+                    shortBook = Forge(c, ForgeFormula.ULTIMATE, TestEffect("summon"), ForgePatternEnum.Summon, s => { s.Count = 1; s.LifeMs = 2000; });
                     var a = skillBook == null ? null : Learn(c, skillBook);
                     var s2 = stepBook == null ? null : Learn(c, stepBook);
                     if (a == null || s2 == null) return;
@@ -95,6 +105,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     _nativeTries = 0;
                     _stepTries = 0;
                     casts = ForgeBattle.CastCount;
+                    npcCasts = ForgeBattle.NpcCasts;
                     hits = ForgeBattle.HitCount;
                     damage = ForgeBattle.DamageDone;
                     played = ForgedSkill.PlayedCount;
@@ -186,9 +197,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     var mul = ForgeFormula.TypeDamage(ForgeFormula.SKILL_RIGHT) / ForgeFormula.TypeDamage(ForgeFormula.SKILL_LEFT);
                     c.Info($"forged casts {ForgeBattle.CastCount - casts} (last {ForgeBattle.LastSoleId} by {ForgeBattle.LastCaster}), hits {ForgeBattle.HitCount - hits}, damage given {ForgeBattle.DamageDone - damage}, dealt (game statistics) {forged}; opponent hp {enemyHp} -> {enemy?.data?.hp}");
                     c.Info($"forged spell / game attack = {(nativeDmg > 0 ? (double)forged / nativeDmg : 0):0.##} (the spell multiplier is {mul:0.##} x the attack one)");
-                    c.Info($"player casts {ForgeBattle.PlayerCasts}, NPC casts {ForgeBattle.NpcCasts}, refused by the cooldown {ForgeBattle.Refused}");
+                    c.Info($"player casts {ForgeBattle.PlayerCasts}, NPC casts {ForgeBattle.NpcCasts}, refused by the cooldown {ForgeBattle.Refused}, unpaid {ForgeBattle.Unpaid}, failed {ForgeBattle.Fizzled}; last attack of the player {ForgeBattle.LastPlayerSoleId}");
                     c.Assert(ForgeBattle.LastPlayerSoleId == skillId, "the forged attack replaced the shot of the game");
-                    c.Assert(ForgeBattle.NpcCasts <= 15, $"NPC forged attacks held by the cooldown ({ForgeBattle.NpcCasts})");
+                    // the opponent may have forged arts of its own (NPCs create some): at most one cast per cooldown of an attack (+ a margin)
+                    var elapsed = UnityEngine.Time.time - ForgeBattle.BattleStartTime;
+                    var most = (int)(elapsed / System.Math.Max(0.5f, ForgeFormula.Cfg.CooldownSkillLeft)) + 3;
+                    c.Assert(ForgeBattle.NpcCasts - npcCasts <= most, $"NPC forged attacks held by the cooldown ({ForgeBattle.NpcCasts - npcCasts} in {elapsed:0} s, at most {most})");
                     c.Assert(ForgeBattle.HitCount > hits && ForgeBattle.DamageDone > damage, "its projectiles hit the opponent");
                     c.Assert(forged > 0, $"the opponent lost hp ({enemyHp} -> {enemy?.data?.hp})");
                     if (nativeDmg > 0 && forged > 0)
@@ -251,7 +265,16 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     summons = ForgeBattle.SummonCount;
                     ForgeBattle.Cast(p, summonBook, p.transform.position, UnityEngine.Vector2.right);
                     c.Info($"monster {SummonCatalogHelper.NameOf(summonBook.Stages[0].SummonId)} ({summonBook.Stages[0].SummonId}) cast (it comes after its delay)");
-                }, 1500)
+                }, 100)
+                .Wait("monster called", c =>
+                {
+                    // the monster comes after the delay of the stage: its HP full (no NotDie state on it: see the backlog)
+                    var s = ForgeBattle.LastSummon;
+                    if (summonBook == null || !InBattle) return true;
+                    if (s == null || ForgeBattle.SummonCount <= summons) return false;
+                    if (!s.isDie) s.data.hp = s.data.maxHP.value;
+                    return true;
+                }, 5000, 100)
                 .Step("summon fights", c =>
                 {
                     var s = ForgeBattle.LastSummon;
@@ -262,7 +285,86 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Info($"summon: alive {!s.isDie}, enemy of the player {p.IsEnemy(s)}, hp {s.data?.hp}");
                     c.Assert(!s.isDie, "the monster is in the battle");
                     c.Assert(!p.IsEnemy(s), "the monster fights for the player");
+                    // a monster called to move: it can move, also one that stands still in the game (speed 0)
+                    var game = SummonCatalogHelper.All.FirstOrDefault(x => x.Id == summonBook.Stages[0].SummonId)?.MoveSpeed ?? -1;
+                    c.Info($"move speed in the game {game}, now {s.data?.moveSpeed?.value}; called at {ForgeBattle.LastSummonPos.x:0.0}, {ForgeBattle.LastSummonPos.y:0.0}, now {s.transform.position.x:0.0}, {s.transform.position.y:0.0}");
+                    c.Assert(!ForgeBattle.LastSummonStay && (s.data?.moveSpeed?.value ?? 0) > 0, "a monster called to move can move");
+                    summonX = s.transform.position.x; summonY = s.transform.position.y;
                 }, 1500)
+                .Step("summon moves", c =>
+                {
+                    var s = ForgeBattle.LastSummon;
+                    if (summonBook == null || s == null || !InBattle) return;
+                    // from where it was called (it may stand still once it reaches the opponent: it fights)
+                    var moved = ((UnityEngine.Vector2)s.transform.position - ForgeBattle.LastSummonPos).magnitude;
+                    c.Info($"the monster moved {moved:0.00} from where it was called ({ForgeBattle.LastSummonPos.x:0.0}, {ForgeBattle.LastSummonPos.y:0.0} -> {s.transform.position.x:0.0}, {s.transform.position.y:0.0})");
+                    c.Assert(moved > 0.5f, "the monster moves to fight");
+                }, 3000)
+                .Step("summon that stays", c =>
+                {
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (stayBook == null || p == null || !InBattle) return;
+                    summons = ForgeBattle.SummonCount;
+                    castX = p.transform.position.x; castY = p.transform.position.y;
+                    ForgeBattle.Cast(p, stayBook, p.transform.position, UnityEngine.Vector2.right);
+                }, 100)
+                .Wait("staying monster called", c =>
+                {
+                    var s = ForgeBattle.LastSummon;
+                    if (stayBook == null || !InBattle) return true;
+                    if (s == null || ForgeBattle.SummonCount <= summons) return false;
+                    if (!s.isDie) s.data.hp = s.data.maxHP.value;
+                    return true;
+                }, 5000, 100)
+                .Step("summon stays", c =>
+                {
+                    var s = ForgeBattle.LastSummon;
+                    if (stayBook == null || s == null || !InBattle) return;
+                    var spot = ForgeBattle.LastSummonPos;
+                    var at = (UnityEngine.Vector2)s.transform.position;
+                    var castFrom = new UnityEngine.Vector2(castX, castY);
+                    c.Info($"called at {spot.x:0.0}, {spot.y:0.0} ({(spot - castFrom).magnitude:0.00} from the caster), now at {at.x:0.0}, {at.y:0.0}, move speed {s.data?.moveSpeed?.value}");
+                    c.Assert(ForgeBattle.LastSummonStay && (s.data?.moveSpeed?.value ?? 1) == 0, "a monster that stays cannot move (speed 0)");
+                    c.Assert((spot - castFrom).magnitude <= stayBook.Stages[0].Radius + 0.05f, "called at a spot within the radius around the caster");
+                    c.Assert((at - spot).magnitude < 0.5f, "the monster stands at its spot");
+                    summonX = at.x; summonY = at.y;
+                }, 1500)
+                .Step("summon stayed", c =>
+                {
+                    var s = ForgeBattle.LastSummon;
+                    if (stayBook == null || s == null || !InBattle) return;
+                    var moved = ((UnityEngine.Vector2)s.transform.position - new UnityEngine.Vector2(summonX, summonY)).magnitude;
+                    c.Info($"the staying monster moved {moved:0.00} in 3 s");
+                    c.Assert(moved < 0.2f, "the monster stays where it was called");
+                }, 3000)
+                .Step("short summon", c =>
+                {
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (shortBook == null || p == null || !InBattle) return;
+                    summons = ForgeBattle.SummonCount;
+                    ForgeBattle.Cast(p, shortBook, p.transform.position, UnityEngine.Vector2.right);
+                }, 100)
+                .Wait("short summon called", c => shortBook == null || !InBattle || ForgeBattle.SummonCount > summons, 5000, 100)
+                .Step("short summon ended", c =>
+                {
+                    var s = ForgeBattle.LastSummon;
+                    if (shortBook == null || !InBattle) return;
+                    c.Info($"after its 2 s: dead {s == null || s.isDie}, in the battle {InBattle}, monsters ended {ForgeBattle.SummonsEnded}");
+                    c.Assert(s == null || s.isDie, "the monster is gone after its time");
+                    c.Assert(InBattle && ModBattleEvent.PlayerUnit != null && !ModBattleEvent.PlayerUnit.isDie, "the battle goes on");
+                }, 4000)
+                .Step("effect commands", c =>
+                {
+                    // an effect of the game with unit commands, spawned alone (a stage of a forged art): its components, then
+                    // the battle goes on (the game's timers keep running: the runner still steps)
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (p == null || !InBattle) return;
+                    var path = TestEffect("summon")?.Path;
+                    var removed = ForgeBattle.UnitPartsRemoved;
+                    ForgeBattle.SpawnEffect(path, (UnityEngine.Vector2)p.transform.position + new UnityEngine.Vector2(4f, 0f), 3f);
+                    c.Info($"{path}: {(ForgeBattle.SpawnedComponents.TryGetValue(path ?? "", out var names) ? names : "-")}; unit parts removed {ForgeBattle.UnitPartsRemoved - removed}");
+                }, 12000)
+                .Step("effect commands harmless", c => c.Assert(InBattle, "12 s later the steps still run in the battle"), 100)
                 .Step("step result", c =>
                 {
                     if (stepId == null) return;
