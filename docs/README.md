@@ -4,7 +4,7 @@ Dao of Creation (Workshop `3844723387`, mod id `rLvJjS`). Start with `00-Getting
 `DaoOfCreation/00-Overview.md`.
 
 How to make a mod with ModLib (`GuiGuBaHuang-ModLib/docs/guide/`), the ModLib internals and the shared tools are documented in
-the ModLib submodule; Taoist (https://github.com/4azuo/GuiGuBaHuang-Taoist) is the reference mod. Paths below are from the repository root.
+the ModLib submodule; Taoist (https://github.com/4azuo/GuiGuBaHuang-Taoist, submodule `GuiGuBaHuang-Taoist/`) is the reference mod. Paths below are from the repository root.
 
 ## Tree
 

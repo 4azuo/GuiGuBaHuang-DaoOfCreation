@@ -12,7 +12,7 @@ Steam Workshop id 3844723387, mod id (soleID) `rLvJjS`: namespace `MOD_rLvJjS`, 
   setup, the autotest runner `ModLib/AutoTest/`). ModLib is built and released in its own repository; a change there is
   committed and pushed in the submodule, then the new submodule commit is committed here (read `GuiGuBaHuang-ModLib/CLAUDE.md` first)
 - **3844723387/CodeArtifacts/** - third-party DLLs of ModLib (MonoMod, Mono.Cecil, Newtonsoft...: Git LFS) copied into our build
-- **Taoist** (`github.com/4azuo/GuiGuBaHuang-Taoist`, not in this repository) - the example mod to follow for features,
+- **GuiGuBaHuang-Taoist** - submodule (public repo `4azuo/GuiGuBaHuang-Taoist`, mod Taoist `3161035078`), read only here: the example mod to follow for features,
   configs, texts, autotest scenarios
 - **SampleConfs** (templates of all game config types): `GuiGuBaHuang-ModLib/3385996759/SampleConfs`
 
