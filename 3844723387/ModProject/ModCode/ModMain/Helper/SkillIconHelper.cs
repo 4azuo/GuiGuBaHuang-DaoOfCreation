@@ -32,12 +32,10 @@ namespace MOD_rLvJjS.Helper
             set => _tags = value;
         }
 
-        /// <summary>Elements of an effect that an icon can show ("water" and "frost" are one look; "none" is no element).</summary>
+        /// <summary>Attributes of an effect that an icon can show ("none" is no attribute).</summary>
         public static List<string> Wanted(EffectCatalogItem e)
         {
             var rs = (e?.Element ?? new List<string>()).Where(x => x != "none").ToList();
-            if (rs.Contains("water") && !rs.Contains("frost")) rs.Add("frost");
-            if (rs.Contains("frost") && !rs.Contains("water")) rs.Add("water");
             return rs;
         }
 

@@ -47,6 +47,34 @@ namespace MOD_rLvJjS.Mod
         public HashSet<string> Unlocked { get; set; } = new HashSet<string>();
         /// <summary>Comprehension points of the player (uses of forged martial arts in battle).</summary>
         public int Insight { get; set; }
+        /// <summary>
+        /// HP a target lost / hit value of the forged hits the player dealt (the game reduces a hit: defense, its own
+        /// formula), by the realm of the target minus the player's (-2..2): [sum of ratios, hits]. The estimate on a target.
+        /// </summary>
+        public Dictionary<int, double[]> Landed { get; set; } = new Dictionary<int, double[]>();
+
+        /// <summary>A forged hit of the player landed: the share of its value the target lost (a ratio kept per realm gap).</summary>
+        public void NoteLanded(int gradeGap, double ratio)
+        {
+            if (double.IsNaN(ratio) || ratio <= 0 || ratio > 10) return;
+            var k = Math.Max(-2, Math.Min(2, gradeGap));
+            if (!Landed.TryGetValue(k, out var v)) Landed[k] = v = new double[2];
+            // the last 200 hits weigh the most (an older measure fades)
+            if (v[1] >= 200) { v[0] *= 199.0 / v[1]; v[1] = 199; }
+            v[0] += ratio;
+            v[1] += 1;
+        }
+
+        /// <summary>The share of a hit value a target of this realm gap loses: measured (and how many hits), else the default.</summary>
+        public double LandedRatio(int gradeGap, out int hits)
+        {
+            var k = Math.Max(-2, Math.Min(2, gradeGap));
+            hits = 0;
+            if (Landed.TryGetValue(k, out var v) && v[1] >= 5) { hits = (int)v[1]; return v[0] / v[1]; }
+            var all = Landed.Values.Where(x => x[1] > 0).ToList();
+            if (all.Sum(x => x[1]) >= 5) { hits = (int)all.Sum(x => x[1]); return all.Sum(x => x[0]) / all.Sum(x => x[1]); }
+            return Cfg.DefaultLandedRatio;
+        }
         /// <summary>Arts Fusion opened (after its story).</summary>
         public bool FusionUnlocked { get; set; }
         /// <summary>Starter effects given to the save.</summary>
@@ -92,9 +120,19 @@ namespace MOD_rLvJjS.Mod
         /// <summary>A basis of a unit ("basisBlade"...).</summary>
         public static int Basis(WorldUnitBase w, string key)
         {
-            var e = EnumObject.GetEnumByVal<UnitDynPropertyEnum>(key);
+            // a fixed map: EnumObject.GetEnumByVal<UnitDynPropertyEnum>(key) finds none in the game (every basis read 0)
+            var e = key != null && BASIS_PROPERTY.TryGetValue(key, out var p) ? p : null;
             return e == null ? 0 : w?.GetDynProperty(e)?.value ?? 0;
         }
+
+        /// <summary>The basis keys of ForgeFormula.BASIS_OF -> their dynamic property.</summary>
+        public static readonly Dictionary<string, UnitDynPropertyEnum> BASIS_PROPERTY = new Dictionary<string, UnitDynPropertyEnum>
+        {
+            ["basisBlade"] = UnitDynPropertyEnum.BasisBlade, ["basisSpear"] = UnitDynPropertyEnum.BasisSpear, ["basisSword"] = UnitDynPropertyEnum.BasisSword,
+            ["basisFist"] = UnitDynPropertyEnum.BasisFist, ["basisPalm"] = UnitDynPropertyEnum.BasisPalm, ["basisFinger"] = UnitDynPropertyEnum.BasisFinger,
+            ["basisFire"] = UnitDynPropertyEnum.BasisFire, ["basisFroze"] = UnitDynPropertyEnum.BasisFroze, ["basisThunder"] = UnitDynPropertyEnum.BasisThunder,
+            ["basisWind"] = UnitDynPropertyEnum.BasisWind, ["basisEarth"] = UnitDynPropertyEnum.BasisEarth, ["basisWood"] = UnitDynPropertyEnum.BasisWood,
+        };
 
         /// <summary>Name of a basis (texts of the mod: doc_skillforge_basis_xxx).</summary>
         public static string BasisName(string key) => GameTool.LS($"doc_skillforge_{key.ToLowerInvariant()}");

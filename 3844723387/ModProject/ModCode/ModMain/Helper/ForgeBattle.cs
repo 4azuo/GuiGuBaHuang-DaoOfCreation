@@ -68,7 +68,7 @@ namespace MOD_rLvJjS.Helper
         /// of the game; its body would push the units around (destroyed, the effect commands throw on its colliders).
         /// Matched by type (base types included), not by name.
         /// </summary>
-        public static int RemoveUnitParts(GameObject go)
+        public static int RemoveUnitParts(GameObject go, bool monoOnly = false)
         {
             if (go == null) return 0;
             var n = 0;
@@ -79,14 +79,30 @@ namespace MOD_rLvJjS.Helper
                 {
                     // the unit mono removed; its body kept (the effect commands list its colliders) but turned off
                     if (comp.TryCast<UnitCtrlBaseMono>() != null) { UnityEngine.Object.DestroyImmediate(comp); n++; }
-                    else if (comp.TryCast<Collider2D>() is Collider2D col) { col.enabled = false; n++; }
-                    else if (comp.TryCast<Rigidbody2D>() is Rigidbody2D body) { body.simulated = false; n++; }
+                    else if (comp.TryCast<Collider2D>() is Collider2D col) { col.enabled = false; if (!monoOnly) n++; }
+                    else if (comp.TryCast<Rigidbody2D>() is Rigidbody2D body) { body.simulated = false; if (!monoOnly) n++; }
                 }
                 catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: effect part: {ex.Message}"); }
             }
             UnitPartsRemoved += n;
             return n;
         }
+
+        /// <summary>
+        /// An effect found to be a unit of a skill (a UnitCtrlBaseMono in it): taken out of Dao Insight for the session
+        /// (EffectCatalogHelper.UnitEffects) and reported once (BugSplat with the log: to be added to BannedEffects).
+        /// </summary>
+        public static void ReportUnitEffect(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !EffectCatalogHelper.UnitEffects.Add(path)) return;
+            var ex = new InvalidOperationException($"Dao Insight: the effect {path} is a unit of a skill (UnitCtrlBaseMono): shown alone it breaks the battle; taken out of Dao Insight, add it to SkillForge.BannedEffects");
+            DebugHelper.WriteLine(ex.Message);
+            try { CrashReportHelper.Report(ex, "ForgeBattle.SpawnEffect"); } catch { }
+            UnitEffectsReported++;
+        }
+
+        /// <summary>Effects reported as a unit of a skill (tests).</summary>
+        public static int UnitEffectsReported { get; private set; }
 
         /// <summary>Unit parts removed from the effects spawned (tests).</summary>
         public static int UnitPartsRemoved { get; private set; }
@@ -116,7 +132,7 @@ namespace MOD_rLvJjS.Helper
             if (go == null) return null;
             if (!SpawnedComponents.ContainsKey(path)) SpawnedComponents[path] = ComponentNames(go);
             BattleEffectHelper.Disarm(go);
-            RemoveUnitParts(go);
+            if (RemoveUnitParts(go, true) > 0) ReportUnitEffect(path);
             BattleEffectHelper.RemoveCameraControls(go);
             return go;
         }
@@ -215,7 +231,14 @@ namespace MOD_rLvJjS.Helper
             {
                 var u = target as UnitCtrlBase;
                 if (u == null || u.isDie || Caster == null) return;
+                var hp = u.data?.hp ?? 0;
                 MartialTool.HitDanagePow(HitDataOf(Caster, stage, damage, Skill), u);
+                // what the target lost (the estimate on a target): the player's hits that did not kill (an overkill tells nothing)
+                if (Caster.IsPlayer() && damage > 0 && !u.isDie && u.data != null && u.data.hp > 0)
+                {
+                    var lost = hp - u.data.hp;
+                    if (lost > 0) SkillForgeEvent.Instance?.NoteLanded(GradeOf(u) - GradeOf(Caster), lost / (double)damage);
+                }
                 HitCount++;
                 DamageDone += damage;
                 // flaw: the caster is hurt by a share of the damage it deals (never below 1 HP)
@@ -409,6 +432,16 @@ namespace MOD_rLvJjS.Helper
                 .OrderBy(t => (t.Value - aim).sqrMagnitude)
                 .Select(t => (Vector2?)t.Value).FirstOrDefault();
             return best ?? aim;
+        }
+
+        /// <summary>One forged hit of a stage on a target, at once (tests: measures).</summary>
+        public static void Hit(UnitCtrlBase caster, UnitCtrlBase target, ForgeStage stage, long damage) =>
+            new World { Caster = caster }.Hit(target, damage, stage);
+
+        /// <summary>The realm of a battle unit (its world unit's, else the grade of its data).</summary>
+        public static int GradeOf(UnitCtrlBase u)
+        {
+            try { return u.IsWorldUnit() ? u.GetWorldUnit().GetGradeLvl() : u.data.grade.value; } catch { return 1; }
         }
 
         /// <summary>Monsters called and when their time ends.</summary>

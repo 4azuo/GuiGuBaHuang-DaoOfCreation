@@ -1,24 +1,71 @@
-[h1]Dao of Creation — v0.0.1[/h1]
-[b]Work in progress.[/b] The features are added step by step; see the change notes.
+[h1]Dao of Creation — v1.0.00[/h1]
+[b]Create your own martial arts.[/b] Every effect you see in battle can be comprehended, and every comprehended effect can become a martial art of your own: its pattern, its numbers, its status, its flaws, its icon, its name. Then [b]fuse two of them[/b] into one art with several stages.
 Give me a like to let me know it is useful, thanks! If you want to support the work: [url=https://ko-fi.com/fouru]Ko-fi[/url]
 
 [h2]⚠ Requirements[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759]Fouru's ModLib[/url] v2.2.36 or newer
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759]Fouru's ModLib[/url] v2.2.39 or newer
 [*][b]Move ModLib to the TOP of your mod list[/b], then [b]restart the game[/b].
 [/list]
 
-[h2]Features[/h2]
+[h2]★ Dao Insight (Ngộ Pháp)[/h2]
+A button in the martial art tab of your character window, right of "Unlearn".
+[b]1. Effect[/b]
 [list]
-[*]...
+[*]The effects you have comprehended, filtered by the kind of martial art they suit: attack, spell, step, ultimate, heart art
+[*]Each effect plays on a small arena, with its attribute, the patterns it allows and the basis it needs
+[*]Effects are comprehended in battle: when a martial art shows an effect, you may grasp it (better chances from higher realms and qualities)
+[/list]
+[b]2. Settings[/b]
+[list]
+[*]Patterns: projectiles, strike, rain, aura, and for spells, ultimates and heart arts also stance, summon, trap and field
+[*]One slider per number of the pattern: count, spread, speed, range, radius, hits, interval, duration
+[*][b]Size[/b]: a larger effect covers a wider area but hits softer (its power is spread) and costs more MP; a small one hits harder
+[*]Summons: monsters of the game fight for you; choose whether they move to fight or stay where they are called
+[*]Heart arts cast by themselves: battle start, periodic, when hit, on a kill, low HP, low MP, after a martial art...
+[/list]
+[b]3. Trade-offs[/b]
+[list]
+[*][b]A status of its attribute[/b]: burn, poison, bleed, chill, freeze, paralyze, stun, armor break, weaken, knockback, seal. A damage status has its own tick rate and extra damage a tick
+[*][b]Power options[/b]: spend MP, sacrifice HP, cast longer, cool down longer, desperation
+[*][b]Flaws[/b] give insight back and raise the quality: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish, slow start, mana burn
+[/list]
+[b]4. Show[/b]
+[list]
+[*]The cast on the arena, the damage of a hit and of a cast, the estimate on a target of your realm, the reach, cooldown and MP
+[*]Pick the icon among the skill icons of the game that suit the effect, give it a name and a description
+[*]The book is made at your realm; its quality comes from your insight, luck and realm
+[/list]
+[b]Insight and Dao Essence[/b]
+[list]
+[*]Every option costs [b]insight[/b] (creation points): a martial art may need at most your insight. The insight you leave unused raises its quality
+[*]Making a book costs [b]Dao Essence[/b], which comes back every year with your insight
+[*]Drafts: keep up to 10 unfinished designs; when an NPC hits you with its own forged art, you may note its structure
+[/list]
+
+[h2]★ Arts Fusion (Hợp Pháp)[/h2]
+[list]
+[*]Opened by your comprehension of the Dao (uses of your forged arts in battle) and your realm, then a story
+[*]Two learnt forged arts of one kind, trained to their highest level, become one: both stages, played one after the other
+[*]A later stage can wait for a condition and hits harder when it is met: the previous stage hit, the target below half HP, the target has a status
+[*]Realm and quality the mean of the two, flaws and MP of both, the longest cooldown, at most 4 stages
+[/list]
+
+[h2]The world creates too[/h2]
+[list]
+[*]NPCs know every effect: some create, learn and use martial arts of their own every year
+[*]Forged arts can be taught and learnt like any martial art of the game; copies keep their book
 [/list]
 
 [h2]Compatibility[/h2]
 [list]
-[*]Works together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078]Taoist[/url].
+[*]Works together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078]Taoist[/url]: its damage pipeline counts forged hits by their attribute and as the martial art they replace; with Taoist, extra hits, projectiles and faster ticks cost more insight (Taoist adds to every hit)
+[*]With Taoist, the options of Dao of Creation show in [b]S&M Configs[/b]; without it, edit [i]globals\options.json[/i] in the mod's cache folder (the "Dao of Creation" button of the title screen opens that folder)
+[*]Only the 12 attributes of the game: blade, spear, sword, fist, palm, finger, fire, frost, thunder, wind, earth, wood
 [/list]
 
 [h2]Links[/h2]
 [list]
 [*]Source code: [url=https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation]GitHub[/url]
+[*]Errors are sent to the author (BugSplat, only when you allow it on the title screen) with the last lines of the mod log
 [/list]

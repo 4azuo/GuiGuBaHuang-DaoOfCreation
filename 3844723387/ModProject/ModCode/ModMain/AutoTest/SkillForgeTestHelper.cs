@@ -30,6 +30,34 @@ namespace MOD_rLvJjS.AutoTest
             EffectCatalogHelper.All.FirstOrDefault(x => x.Kind == "Skill" && EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x)[0] == type)
             ?? TestEffect();
 
+        /// <summary>
+        /// Every basis of the player at least <paramref name="min"/> (a new character has almost none: every effect has an
+        /// attribute of the game, most need some basis; large ones / ultimates still need more).
+        /// </summary>
+        public static void GiveBasis(int min)
+        {
+            // the property of the unit (UnitPropertyEnum: what the game keeps; its dyn value follows it)
+            foreach (var key in ForgeFormula.BASIS_OF.Values.Distinct())
+                RaiseBasis(key, min);
+        }
+
+        /// <summary>The player has the basis an effect needs for a kind (every effect has an attribute of the game: most need one).</summary>
+        public static void EnsureBasis(EffectCatalogItem e, int type)
+        {
+            if (!(ForgeFormula.Requirement(e, type) is KeyValuePair<string, int> r)) return;
+            var have = SkillForgeEvent.Basis(Player, r.Key);
+            if (have >= r.Value) return;
+            RaiseBasis(r.Key, r.Value);
+        }
+
+        /// <summary>A basis of the player ("basisThunder"...) at least <paramref name="min"/>.</summary>
+        private static void RaiseBasis(string key, int min)
+        {
+            var have = SkillForgeEvent.Basis(Player, key);
+            if (have >= min) return;
+            if (SkillForgeEvent.BASIS_PROPERTY.TryGetValue(key, out var p)) Player.GetDynProperty(p).baseValue += min - have;
+        }
+
         /// <summary>The player's Dao Essence at its most (tests that make books).</summary>
         public static void FillEssence() => SkillForgeEvent.Instance?.SetEssence(Player, ForgeFormula.Cfg.MaxEssence);
 

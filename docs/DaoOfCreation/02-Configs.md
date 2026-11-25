@@ -14,6 +14,9 @@ Keys starting with `__` are comments.
 | `SkillForge.CostPerExtra` | `1.5` | Dao Essence per hit / strike beyond the first |
 | `SkillForge.PointsPerExtraProjectile` / `CostPerExtraProjectile` | `4` / `2.5` | creation points / Dao Essence per projectile beyond the first (more than another hit) |
 | `SkillForge.TaoistExtraHitMul` | `2.5` | with Taoist loaded (its damage pipeline adds basis, MP, SP, DP, mastery to every hit): extra hits, projectiles and faster ticks cost this many times more points / Dao Essence; shown next to the numbers of page 2 |
+| `SkillForge.TaoistPointsPerTickSec` / `TaoistEssencePerTickSec` | `3` / `1.5` | with Taoist (each tick gets its flat additions: about x3.6 a tick, TB-05): points / Dao Essence per tick a second of a damage status, x the share of the status |
+| `SkillForge.BannedEffects` | heluoyuciji, heluoyuciji2 | effects never offered to Dao Insight: effects of the game that are a unit of a skill (shown alone they break the battle). An effect found to be one when shown is taken out for the session and reported (BugSplat) |
+| `SkillForge.DefaultLandedRatio` | `0.1` | share of the hit value of a forged hit a target loses (the game reduces a hit), for the estimate on a target until the player's battles measured it |
 | `SkillForge.FusionCost` | `30` | least Dao Essence of an Arts Fusion (its price: `FusionEssenceFactor`) |
 | `SkillForge.ReqSmall` / `ReqMedium` / `ReqLarge` / `ReqUnknown` / `ReqUltimateFactor` | `5` / `15` / `30` / `10` / `2` | basis of the element of an effect the player needs to use it (blade, spear, sword, fist, palm, finger, fire, water, thunder, wind, earth, wood), by its size, x for an ultimate |
 | `SkillForge.DamageSkillLeft` / `DamageSkillRight` / `DamageUltimate` | `0.06` / `0.13` / `0.36` | hit power of a cast = attack in battle x this (about the damage of an attack of the game, measured by TB-03) |
@@ -24,7 +27,7 @@ Keys starting with `__` are comments.
 | `SkillForge.PointsPerTriggerChance10` / `PointsPerFastTrigger` | `1` / `1` | heart art: + per 10 % of trigger chance, per second of trigger cooldown under 10 |
 | `SkillForge.Statuses` | burn, poison... | per status: `Points`, `Essence` (for 100 % and `DefaultSec`, less for a smaller chance / time), `DamageCut` of the stage, `MpPercent` per cast, `Value` (damage per second as a share of the hit, or %, or distance), `DefaultSec`, `MaxSec`, `Effect` shown on the target |
 | `SkillForge.DotTickMs` / `DotTickMinMs` / `DotTickMaxMs` | `500` / `250` / `2000` | ticks of a damage status (burn, poison, bleed): default / shortest / longest time between two (the damage per second stays: a faster rate = more, smaller ticks) |
-| `SkillForge.PointsDotTickRate` / `EssenceDotTickRate` | `6` / `3` | points / Dao Essence per x1 of ticks above the default rate (x Taoist; a slower rate gives them back), x the share of the status |
+| `SkillForge.PointsDotTickRate` / `EssenceDotTickRate` | `10` / `5` | points / Dao Essence per x1 of ticks above the default rate (x Taoist; a slower rate gives them back), x the share of the status |
 | `SkillForge.DotFlatMin` / `DotFlatMax`, `DotAtkPercentMin` / `DotAtkPercentMax` | `-100` / `300`, `-1` / `3` | damage added to each tick: flat, % of the caster's attack (a tick does at least 1) |
 | `SkillForge.PointsPerDotFlat100` / `EssencePerDotFlat100`, `PointsPerDotAtkPercent` / `EssencePerDotAtkPercent` | `3` / `1.5`, `4` / `2` | their points / Dao Essence (per +100 flat, per +1 %; less than 0 gives back), x the share of the status |
 | `SkillForge.QualityPerLeftoverPoint` | `0.2` | quality score per creation point left unused (insight not put in the art) |
@@ -55,6 +58,9 @@ Keys starting with `__` are comments.
 | `ui_localText.json` | texts of the title screen (ids `-1200000000`..) |
 | `skillforge_localText.json` | texts of Dao Insight / Arts Fusion (ids `-1200001000`..) |
 | `skillforge_effectcatalog.json` | visual effects of the game (name, path, note, element, usage, tags, skill ideas, duration, size, coverage): `3844723387/scripts/update-effect-catalog.py` from `GuiGuBaHuang-ModLib/docs/Effects` |
+| `doc_options.json` | the options a player may change (ModLib `ModOptionsHelper`: Taoist S&M Configs shows them; values in `globals\options.json` of the cache folder of the mod) |
+| `skillforge_summons.json`, `skillforge_icontags.json` | monsters a summon may call (`update-summon-list.py`), attributes of the skill icons of the game (`update-icon-tags.py`, the 12 attributes of the game) |
+| `crash_reports.json` | BugSplat database of the errors of the mod (`daoofcreation-ggbh`, ModLib `CrashReportHelper`: sent only when the player allows it, with the last 200 lines of the mod log) |
 | `vi/*.json` ... | translations: same ids/keys, one text in `"en|ch|tc|kr"` |
 
 Game config overrides: `<feature>_<configName>.json`, from `<steamapps>/workshop/content/1468810/3385996759/SampleConfs/<ConfigName>.json`

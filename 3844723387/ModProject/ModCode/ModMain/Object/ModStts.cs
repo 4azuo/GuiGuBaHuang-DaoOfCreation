@@ -132,6 +132,12 @@ namespace MOD_rLvJjS.Object
             public float PointsUltimate { get; set; } = 25f;
             public float PointsAbility { get; set; } = 15f;
             public float PointsPerExtra { get; set; } = 2f;
+            /// <summary>Share of the hit value of a forged hit the target loses (the game reduces it: measured ~0.1 by TB-05),
+            /// used for the estimate on the target until the player's own battles measured it (SkillForgeEvent.LandedRatio).</summary>
+            public float DefaultLandedRatio { get; set; } = 0.1f;
+            /// <summary>Effects never offered to Dao Insight (paths): effects of the game that are a unit of a skill
+            /// (heluoyuciji: a tentacle of a boss), they break the battle when shown alone.</summary>
+            public List<string> BannedEffects { get; set; } = new List<string> { "Effect\\Battle\\Skill\\heluoyuciji", "Effect\\Battle\\Skill\\heluoyuciji2" };
             /// <summary>An extra projectile (Count of a Projectile stage): creation points / Dao Essence (more than another hit).</summary>
             public float PointsPerExtraProjectile { get; set; } = 4f;
             public float CostPerExtraProjectile { get; set; } = 2.5f;
@@ -143,8 +149,12 @@ namespace MOD_rLvJjS.Object
             public int DotTickMs { get; set; } = 500;
             public int DotTickMinMs { get; set; } = 250;
             public int DotTickMaxMs { get; set; } = 2000;
-            public float PointsDotTickRate { get; set; } = 6f;
-            public float EssenceDotTickRate { get; set; } = 3f;
+            public float PointsDotTickRate { get; set; } = 10f;
+            public float EssenceDotTickRate { get; set; } = 5f;
+            /// <summary>With Taoist (each tick gets its flat additions: x3.6 a tick in TB-05): creation points / Dao Essence per
+            /// tick a second of a damage status at its default rate, x the share of the status.</summary>
+            public float TaoistPointsPerTickSec { get; set; } = 3f;
+            public float TaoistEssencePerTickSec { get; set; } = 1.5f;
             /// <summary>Damage added to each tick: flat (most / least) and % of the caster's attack (most / least); creation
             /// points / Dao Essence per +100 flat, per +1 %.</summary>
             public int DotFlatMax { get; set; } = 300;

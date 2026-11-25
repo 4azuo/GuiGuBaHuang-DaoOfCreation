@@ -1525,6 +1525,7 @@ namespace MOD_rLvJjS.Mod
                 combat.Add(Line("gongji", GameTool.LS("doc_skillforge_attack"), PlayerAttack()));
                 combat.Add(Line("shanghaiweili", GameTool.LS("doc_skillforge_breakdown"), DamageBreakdown(level, attack)));
                 combat.Add(damageLine);
+                combat.Add(EstimateLine(perHit, budget));
                 if (Preview != null && Preview.SimRuns > 0)
                     combat.Add(Line("zhijieshanghai", GameTool.LS("doc_skillforge_on_target"), ModTextHelper.LSF("doc_skillforge_on_target_value", Preview.LastRunHits, Draft.ExpectedHits, Preview.LastRunDamage)));
                 combat.Add(Line("fanwei", GameTool.LS("doc_skillforge_area"), AreaText(Draft)));
@@ -1547,6 +1548,22 @@ namespace MOD_rLvJjS.Mod
         }
 
         /// <summary>How the damage of a cast is made: attack x kind x quality x options (x fusion) = the cast.</summary>
+        /// <summary>
+        /// The estimate on a target of the player's realm: the hit value x the share a target loses (measured in the
+        /// player's battles, else the default), before the mods that add to every hit (Taoist).
+        /// </summary>
+        public static string EstimateLine(long perHit, long budget)
+        {
+            var n = 0;
+            var ratio = Instance != null ? Instance.LandedRatio(0, out n) : ForgeFormula.Cfg.DefaultLandedRatio;
+            var from = n > 0 ? ModTextHelper.LSF("doc_skillforge_estimate_measured", n) : GameTool.LS("doc_skillforge_estimate_default");
+            return Line("zhijieshanghai", GameTool.LS("doc_skillforge_estimate"),
+                ModTextHelper.LSF("doc_skillforge_estimate_value", Math.Max(1, (long)Math.Round(perHit * ratio)), Math.Max(1, (long)Math.Round(budget * ratio)), from));
+        }
+
+        /// <summary>The estimate of a hit of the draft (tests).</summary>
+        public static long EstimateOfHit(long perHit) => Math.Max(1, (long)Math.Round(perHit * (Instance?.LandedRatio(0, out _) ?? ForgeFormula.Cfg.DefaultLandedRatio)));
+
         private static string DamageBreakdown(int level, bool attack)
         {
             var c = Cfg;

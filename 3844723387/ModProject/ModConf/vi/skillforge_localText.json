@@ -310,19 +310,9 @@
 		"en|ch|tc|kr": "Liệt Hỏa"
 	},
 	{
-		"id": "-1200001086",
-		"key": "doc_skillforge_el_light",
-		"en|ch|tc|kr": "Quang Minh"
-	},
-	{
 		"id": "-1200001087",
 		"key": "doc_skillforge_el_frost",
 		"en|ch|tc|kr": "Hàn Băng"
-	},
-	{
-		"id": "-1200001088",
-		"key": "doc_skillforge_el_spirit",
-		"en|ch|tc|kr": "Linh"
 	},
 	{
 		"id": "-1200001089",
@@ -340,21 +330,6 @@
 		"en|ch|tc|kr": "Thanh Mộc"
 	},
 	{
-		"id": "-1200001092",
-		"key": "doc_skillforge_el_dark",
-		"en|ch|tc|kr": "U Minh"
-	},
-	{
-		"id": "-1200001093",
-		"key": "doc_skillforge_el_water",
-		"en|ch|tc|kr": "Lưu Thủy"
-	},
-	{
-		"id": "-1200001094",
-		"key": "doc_skillforge_el_blood",
-		"en|ch|tc|kr": "Huyết Sát"
-	},
-	{
 		"id": "-1200001095",
 		"key": "doc_skillforge_el_wind",
 		"en|ch|tc|kr": "Tật Phong"
@@ -363,11 +338,6 @@
 		"id": "-1200001096",
 		"key": "doc_skillforge_el_sword",
 		"en|ch|tc|kr": "Kiếm"
-	},
-	{
-		"id": "-1200001097",
-		"key": "doc_skillforge_el_poison",
-		"en|ch|tc|kr": "Độc"
 	},
 	{
 		"id": "-1200001098",
@@ -1533,5 +1503,25 @@
 		"id": "-1200001332",
 		"key": "doc_opt_dot_atk",
 		"en|ch|tc|kr": "% công mỗi tick tối đa"
+	},
+	{
+		"id": "-1200001333",
+		"key": "doc_skillforge_estimate",
+		"en|ch|tc|kr": "Lên mục tiêu cùng cảnh giới"
+	},
+	{
+		"id": "-1200001334",
+		"key": "doc_skillforge_estimate_value",
+		"en|ch|tc|kr": "≈ {0} mỗi đòn, {1} mỗi lần thi triển ({2})"
+	},
+	{
+		"id": "-1200001335",
+		"key": "doc_skillforge_estimate_measured",
+		"en|ch|tc|kr": "từ {0} đòn trong các trận của bạn"
+	},
+	{
+		"id": "-1200001336",
+		"key": "doc_skillforge_estimate_default",
+		"en|ch|tc|kr": "ước tính, chưa tính Taoist"
 	}
 ]

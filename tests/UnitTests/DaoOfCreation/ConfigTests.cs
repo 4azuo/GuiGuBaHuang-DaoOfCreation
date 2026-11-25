@@ -167,6 +167,24 @@ namespace UnitTests.DaoOfCreation
             }
         }
 
+        [TestMethod, Description("The effects and the skill icons have only the 12 attributes of the game (blade, spear, sword, fist, palm, finger, fire, frost, thunder, wind, earth, wood); each attribute has its statuses")]
+        public void Effects_OnlyGameAttributes()
+        {
+            var game = new HashSet<string> { "blade", "spear", "sword", "fist", "palm", "finger", "fire", "frost", "thunder", "wind", "earth", "wood" };
+            var problems = new List<string>();
+            var effects = JArray.Parse(File.ReadAllText(Path.Combine(ModConf, "skillforge_effectcatalog.json")));
+            foreach (var e in effects)
+                foreach (var el in e["Element"] ?? new JArray())
+                    if (!game.Contains((string)el)) problems.Add($"{e["Path"]}: {el}");
+            var icons = JObject.Parse(File.ReadAllText(Path.Combine(ModConf, "skillforge_icontags.json")));
+            foreach (var p in icons.Properties())
+                foreach (var t in p.Value)
+                    if (!game.Contains((string)t)) problems.Add($"icon {p.Name}: {t}");
+            foreach (var g in game)
+                if (!MOD_rLvJjS.Helper.ForgeFormula.STATUS_OF.ContainsKey(g)) problems.Add($"{g}: no status");
+            Check.None(problems, "attributes of the effects and icons", effects.Count);
+        }
+
         [TestMethod, Description("doc_options.json (options of the player, Taoist S&M Configs): every Key a property of ModStts, its default within its bounds, its texts in localText; ModOptionsHelper applies the values within the bounds")]
         public void Options_SchemaMatchesSettings()
         {

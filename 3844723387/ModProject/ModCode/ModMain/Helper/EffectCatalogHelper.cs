@@ -79,7 +79,14 @@ namespace MOD_rLvJjS.Helper
         /// MAX_COVERAGE of the screen (they would hide the battle).
         /// </summary>
         public static bool IsForgeable(EffectCatalogItem e) =>
-            e != null && e.Kind != "Scenes" && e.Size != "huge" && e.Coverage <= MAX_COVERAGE;
+            e != null && e.Kind != "Scenes" && e.Size != "huge" && e.Coverage <= MAX_COVERAGE && !IsBanned(e.Path);
+
+        /// <summary>Effects found to be a unit of a skill when shown (this session): taken out of Dao Insight at once.</summary>
+        public static readonly HashSet<string> UnitEffects = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>An effect never offered: banned in the settings (SkillForge.BannedEffects) or found to be a unit of a skill.</summary>
+        public static bool IsBanned(string path) =>
+            !string.IsNullOrEmpty(path) && (UnitEffects.Contains(path) || (ForgeFormula.Cfg.BannedEffects?.Any(x => string.Equals(x, path, StringComparison.OrdinalIgnoreCase)) ?? false));
 
         /// <summary>How long the effect is shown in a battle (seconds): its measured duration, 2 s when looping/unknown.</summary>
         public static float GetEffectSec(EffectCatalogItem e)

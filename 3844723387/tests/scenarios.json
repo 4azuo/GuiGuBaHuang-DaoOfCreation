@@ -182,6 +182,22 @@
       ]
     },
     {
+      "id": "TB-06",
+      "kind": "auto",
+      "feature": "ForgeBattle",
+      "title": "Damage of a forged hit realm by realm",
+      "description": "Measures, realm by realm (1..10, the realms with 2+ NPCs): a duel with an NPC of the realm; the player takes the realm and the numbers of another NPC of it (attack, MP, basis) and deals one forged hit (fire) with three builds: as that NPC, MP empty, no basis. Reported: the value of the hit, what the game passes on, after Taoist (when loaded), what the target lost (the ratio lost / value: the estimate on a target).",
+      "preconditions": "Test save loaded (world map); NPCs of several realms",
+      "steps": [
+        "Make a fire spell of one projectile",
+        "For each realm: duel an NPC of the realm, take the numbers of another, hit with three builds, win"
+      ],
+      "expected": [
+        "A forged hit lands at every realm and build",
+        "The numbers of each realm are reported (game, Taoist, HP lost)"
+      ]
+    },
+    {
       "id": "TG-04",
       "kind": "auto",
       "feature": "SkillForgeEvent",

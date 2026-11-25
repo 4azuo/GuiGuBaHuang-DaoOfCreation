@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using static MOD_rLvJjS.AutoTest.AutoTestHelper;
 using static MOD_rLvJjS.AutoTest.TownTestHelper;
+using static MOD_rLvJjS.AutoTest.SkillForgeTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
 {
@@ -57,6 +58,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     CloseAll(UIType.TextInfo, UIType.TextInfoLong);
                     c.Assert(SkillForgeEvent.Instance != null, "SkillForgeEvent loaded in the save");
                     SkillForgeEvent.Instance.GiveStarterEffects();
+                    // some basis of every attribute (small and medium effects; large ones / ultimates still refused)
+                    GiveBasis(ForgeFormula.Cfg.ReqMedium);
+                    var thunder = ModLib.Object.EnumObject.GetEnumByVal<ModLib.Enum.UnitPropertyEnum>("basisThunder");
+                    c.Info($"basis after GiveBasis: thunder {SkillForgeEvent.Basis(Player, "basisThunder")} (property {(thunder == null ? "?" : Player.GetProperty<int>(thunder).ToString())}, dyn base {Player.GetDynProperty(ModLib.Enum.UnitDynPropertyEnum.BasisThunder).baseValue}), fire {SkillForgeEvent.Basis(Player, "basisFire")}");
                     c.Info($"catalog {EffectCatalogHelper.All.Count} effects, forgeable {EffectCatalogHelper.All.Count(EffectCatalogHelper.IsForgeable)}; comprehended {SkillForgeEvent.Instance.Unlocked.Count}");
                     foreach (var t in ForgeFormula.TYPES)
                         c.Info($"suit {SkillForgeEvent.TypeName(t)}: {EffectCatalogHelper.All.Count(x => EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x).Contains(t))} effects");
@@ -232,9 +237,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                         && (!(ForgeFormula.Requirement(x, ForgeFormula.SKILL_RIGHT) is KeyValuePair<string, int> r) || SkillForgeEvent.Basis(Player, r.Key) >= r.Value));
                     if (both < 0)
                     {
-                        // a spell effect whose basis the player has
-                        var e = EffectCatalogHelper.All.First(x => x.Kind == "Skill" && EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_RIGHT)
-                            && (!(ForgeFormula.Requirement(x, ForgeFormula.SKILL_RIGHT) is KeyValuePair<string, int> r2) || SkillForgeEvent.Basis(Player, r2.Key) >= r2.Value));
+                        // a spell effect, the player given the basis it needs (every effect has an attribute of the game)
+                        var e = EffectCatalogHelper.All.First(x => x.Kind == "Skill" && EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x).Contains(ForgeFormula.SKILL_RIGHT));
+                        EnsureBasis(e, ForgeFormula.SKILL_RIGHT);
                         SkillForgeEvent.Instance.Unlock(e.Path);
                         SkillForgeEvent.SearchFor(0, e.Name);
                         both = 0;

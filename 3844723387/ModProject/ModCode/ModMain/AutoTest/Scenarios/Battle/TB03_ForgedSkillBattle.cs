@@ -359,10 +359,16 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     // the battle goes on (the game's timers keep running: the runner still steps)
                     var p = ModBattleEvent.PlayerUnit;
                     if (p == null || !InBattle) return;
-                    var path = TestEffect("summon")?.Path;
+                    // heluoyuciji: a tentacle of a boss (a unit of a skill), banned from Dao Insight; a book made of it before
+                    // still shows it: its unit taken out, reported once
+                    var path = @"Effect\Battle\Skill\heluoyuciji";
+                    c.Assert(!EffectCatalogHelper.IsForgeable(EffectCatalogHelper.Find(path)), "a unit of a skill is not offered to Dao Insight");
                     var removed = ForgeBattle.UnitPartsRemoved;
+                    var reported = ForgeBattle.UnitEffectsReported;
                     ForgeBattle.SpawnEffect(path, (UnityEngine.Vector2)p.transform.position + new UnityEngine.Vector2(4f, 0f), 3f);
-                    c.Info($"{path}: {(ForgeBattle.SpawnedComponents.TryGetValue(path ?? "", out var names) ? names : "-")}; unit parts removed {ForgeBattle.UnitPartsRemoved - removed}");
+                    c.Info($"{path}: {(ForgeBattle.SpawnedComponents.TryGetValue(path, out var names) ? names : "-")}; unit parts removed {ForgeBattle.UnitPartsRemoved - removed}, reported {ForgeBattle.UnitEffectsReported - reported}");
+                    c.Assert(ForgeBattle.UnitPartsRemoved > removed, "its unit taken out when shown");
+                    c.Assert(ForgeBattle.UnitEffectsReported > reported || EffectCatalogHelper.UnitEffects.Contains(path), "reported (once a session)");
                 }, 12000)
                 .Step("effect commands harmless", c => c.Assert(InBattle, "12 s later the steps still run in the battle"), 100)
                 .Step("step result", c =>

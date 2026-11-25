@@ -496,28 +496,12 @@
     "kr": "열화"
   },
   {
-    "id": -1200001086,
-    "key": "doc_skillforge_el_light",
-    "en": "Radiant",
-    "ch": "光明",
-    "tc": "光明",
-    "kr": "광명"
-  },
-  {
     "id": -1200001087,
     "key": "doc_skillforge_el_frost",
     "en": "Frost",
     "ch": "寒冰",
     "tc": "寒冰",
     "kr": "한빙"
-  },
-  {
-    "id": -1200001088,
-    "key": "doc_skillforge_el_spirit",
-    "en": "Spirit",
-    "ch": "灵",
-    "tc": "靈",
-    "kr": "영"
   },
   {
     "id": -1200001089,
@@ -544,30 +528,6 @@
     "kr": "청목"
   },
   {
-    "id": -1200001092,
-    "key": "doc_skillforge_el_dark",
-    "en": "Shadow",
-    "ch": "幽冥",
-    "tc": "幽冥",
-    "kr": "유명"
-  },
-  {
-    "id": -1200001093,
-    "key": "doc_skillforge_el_water",
-    "en": "Flowing",
-    "ch": "流水",
-    "tc": "流水",
-    "kr": "유수"
-  },
-  {
-    "id": -1200001094,
-    "key": "doc_skillforge_el_blood",
-    "en": "Crimson",
-    "ch": "血煞",
-    "tc": "血煞",
-    "kr": "혈살"
-  },
-  {
     "id": -1200001095,
     "key": "doc_skillforge_el_wind",
     "en": "Gale",
@@ -582,14 +542,6 @@
     "ch": "剑",
     "tc": "劍",
     "kr": "검"
-  },
-  {
-    "id": -1200001097,
-    "key": "doc_skillforge_el_poison",
-    "en": "Venom",
-    "ch": "毒",
-    "tc": "毒",
-    "kr": "독"
   },
   {
     "id": -1200001098,
@@ -2454,5 +2406,37 @@
     "ch": "每跳攻击%上限",
     "tc": "每跳攻擊%上限",
     "kr": "틱 공격력 % 최대"
+  },
+  {
+    "id": -1200001333,
+    "key": "doc_skillforge_estimate",
+    "en": "On a target of your realm",
+    "ch": "同境界目标",
+    "tc": "同境界目標",
+    "kr": "같은 경지의 대상"
+  },
+  {
+    "id": -1200001334,
+    "key": "doc_skillforge_estimate_value",
+    "en": "≈ {0} a hit, {1} a cast ({2})",
+    "ch": "≈ 每击 {0}，每次 {1}（{2}）",
+    "tc": "≈ 每擊 {0}，每次 {1}（{2}）",
+    "kr": "≈ 타격당 {0}, 시전당 {1} ({2})"
+  },
+  {
+    "id": -1200001335,
+    "key": "doc_skillforge_estimate_measured",
+    "en": "from {0} hits of your battles",
+    "ch": "来自你战斗中的 {0} 次命中",
+    "tc": "來自你戰鬥中的 {0} 次命中",
+    "kr": "전투 중 {0}회 타격 기준"
+  },
+  {
+    "id": -1200001336,
+    "key": "doc_skillforge_estimate_default",
+    "en": "estimate, before Taoist",
+    "ch": "估计，未计 Taoist",
+    "tc": "估計，未計 Taoist",
+    "kr": "추정, Taoist 제외"
   }
 ]

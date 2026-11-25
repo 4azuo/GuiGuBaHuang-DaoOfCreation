@@ -125,7 +125,7 @@ namespace MOD_rLvJjS.Helper
             switch (el)
             {
                 case "fire": return "huolinggen";
-                case "frost": case "water": return "shuilinggen";
+                case "frost": return "shuilinggen";
                 case "thunder": return "leilinggen";
                 case "wind": return "fenglinggen";
                 case "earth": return "tulinggen";

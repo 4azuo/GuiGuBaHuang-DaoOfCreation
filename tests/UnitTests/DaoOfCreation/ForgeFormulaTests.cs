@@ -105,7 +105,7 @@ namespace UnitTests.DaoOfCreation
             Check.Seq(new[] { ForgeFlawEnum.Wild, ForgeFlawEnum.Rooted }, SkillForgeEvent.FusedFlaws(a, b), "flaws of both, once");
         }
 
-        [TestMethod, Description("Icons of page 4: only those whose tags share an element of the effect (water = frost), the best first; all when none")]
+        [TestMethod, Description("Icons of page 4: only those whose tags share an attribute of the effect, the best first; all when none")]
         public void SkillIcons_SuitedToTheEffect()
         {
             SkillIconHelper.Tags = new Dictionary<string, List<string>>
@@ -115,7 +115,7 @@ namespace UnitTests.DaoOfCreation
             var icon = new Dictionary<int, string> { [1] = "a", [2] = "b", [3] = "c", [4] = "d" };
             var bases = new List<int> { 1, 2, 3, 4 };
             Check.Seq(new[] { 1, 2 }, SkillIconHelper.Suited(bases, Effect("fire", "blade"), b => icon[b]), "fire + blade: 'a' (2 tags) then 'b'");
-            Check.Seq(new[] { 3 }, SkillIconHelper.Suited(bases, Effect("water"), b => icon[b]), "water shows the frost icons");
+            Check.Seq(new[] { 3 }, SkillIconHelper.Suited(bases, Effect("frost"), b => icon[b]), "frost: the frost icons");
             Check.Seq(new[] { 1, 2, 3, 4 }, SkillIconHelper.Suited(bases, Effect("none"), b => icon[b]), "no element: every icon");
             SkillIconHelper.Tags = null;
         }
@@ -188,13 +188,13 @@ namespace UnitTests.DaoOfCreation
             Check.Eq(1, d.Flaws.Count, "the flaws of the draft are its own");
         }
 
-        [TestMethod, Description("Kind of a hit: the first weapon / root element of the effect (game weaponType / magicType 1..6); light, dark, none: 0 / 0")]
+        [TestMethod, Description("Kind of a hit: the first weapon / root of the effect (game weaponType / magicType 1..6); a word that is no attribute of the game: 0 / 0")]
         public void HitTypes_ByElement()
         {
             Check.Eq(3, ForgeFormula.HitTypes(new[] { "sword", "fire" }).Key, "sword: weapon 3");
             Check.Eq(0, ForgeFormula.HitTypes(new[] { "sword", "fire" }).Value, "a weapon hit has no element");
             Check.Eq(1, ForgeFormula.HitTypes(new[] { "light", "fire" }).Value, "light skipped, fire: element 1");
-            Check.Eq(2, ForgeFormula.HitTypes(new[] { "water" }).Value, "water: frost (2)");
+            Check.Eq(2, ForgeFormula.HitTypes(new[] { "frost" }).Value, "frost 2");
             Check.Eq(3, ForgeFormula.HitTypes(new[] { "thunder" }).Value, "thunder 3");
             Check.Eq(6, ForgeFormula.HitTypes(new[] { "wood" }).Value, "wood 6");
             var none = ForgeFormula.HitTypes(new[] { "light", "dark" });

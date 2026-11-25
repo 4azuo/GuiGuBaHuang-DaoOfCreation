@@ -6,6 +6,7 @@ using ModLib.Helper;
 using ModLib.Mod;
 using ModLib.Object;
 using System.Diagnostics;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -36,8 +37,10 @@ namespace MOD_rLvJjS.Mod
                 var parentTransform = ui.UI.btnSet.transform.parent;
                 VersionButton = ui.AddButton(ui.MidCol, ui.FirstRow + 3, () => Process.Start("explorer.exe", CacheHelper.GetCacheFolderName(ModId)), VersionText, ui.UI.btnPaperChange);
                 VersionButton.Align(TextAnchor.MiddleCenter)
-                    .Format(Color.white, 22)
+                    .Format(Color.white, 18)
                     .SetParentTransform(parentTransform);
+                VersionButton.Size(280f, 40f);
+                PlaceOverMenu(VersionButton, ui.UI.btnSet, ui.UI);
 
                 if (!CompareVersion(ModConst.MODLIB_REQUIRED_VERSION, ModMaster.ModObj.Version))
                 {
@@ -45,6 +48,29 @@ namespace MOD_rLvJjS.Mod
                     uiWarning.InitData(GameTool.LS("doc_ui_warning"), ModTextHelper.LSF("doc_ui_modlib_too_old", ModConst.DAO_OF_CREATION_VERSION, ModMaster.ModObj.Version, ModConst.MODLIB_REQUIRED_VERSION));
                 }
             }
+        }
+
+        /// <summary>
+        /// The version button one row above the menu of the game (the column of Settings: Enter World, Achievements, Mod,
+        /// Settings, Quit), away from the version of Taoist (top centre); left where it is when the menu is not found.
+        /// </summary>
+        private static void PlaceOverMenu(UIItemButton button, UnityEngine.UI.Button menuButton, Component root)
+        {
+            try
+            {
+                var own = ((Component)button.Component).transform;
+                if (menuButton == null || root == null) return;
+                var x = menuButton.transform.position.x;
+                // the buttons of the menu: the same column (world x) as Settings, top first
+                var column = root.GetComponentsInChildren<UnityEngine.UI.Button>(false)
+                    .Where(b => b != null && b.transform != own && b.gameObject.activeInHierarchy && Mathf.Abs(b.transform.position.x - x) < 0.05f * Mathf.Max(1f, Mathf.Abs(x)) + 0.1f)
+                    .OrderByDescending(b => b.transform.position.y).ToList();
+                DebugHelper.WriteLine($"Dao of Creation: menu column {column.Count}: {string.Join(", ", column.Select(b => $"{b.name} {b.transform.position.y:0.00}"))}");
+                if (column.Count < 2) return;
+                var step = column[0].transform.position.y - column[1].transform.position.y;
+                own.position = new Vector3(column[0].transform.position.x, column[0].transform.position.y + step, own.position.z);
+            }
+            catch (System.Exception ex) { DebugHelper.WriteLine($"Dao of Creation: version button: {ex.Message}"); }
         }
 
         /// <summary>The label of the button is set again when the title screen shows (after the character creation).</summary>

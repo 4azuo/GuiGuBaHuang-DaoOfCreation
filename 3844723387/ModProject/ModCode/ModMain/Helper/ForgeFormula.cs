@@ -187,6 +187,9 @@ namespace MOD_rLvJjS.Helper
         public static int DotFlat(ForgeStage s) => s == null ? 0 : Math.Max(Cfg.DotFlatMin, Math.Min(Cfg.DotFlatMax, s.StatusFlat));
         public static float DotAtkPercent(ForgeStage s) => s == null ? 0f : Math.Max(Cfg.DotAtkPercentMin, Math.Min(Cfg.DotAtkPercentMax, s.StatusAtkPercent));
 
+        /// <summary>Ticks a second of a damage status.</summary>
+        public static float DotTicksPerSec(ForgeStage s) => 1000f / Math.Max(1, DotTickMs(s));
+
         /// <summary>Ticks of the status above the default rate (x1 = twice as often; less than 0: slower).</summary>
         public static float DotRateUp(ForgeStage s) => Cfg.DotTickMs / (float)Math.Max(1, DotTickMs(s)) - 1f;
 
@@ -209,7 +212,8 @@ namespace MOD_rLvJjS.Helper
             var c = Cfg;
             var rate = DotRateUp(s);
             var share = StatusShare(s);
-            return share * (c.PointsDotTickRate * rate * (rate > 0 ? ExtraHitMul : 1f) + c.PointsPerDotFlat100 * DotFlat(s) / 100f + c.PointsPerDotAtkPercent * DotAtkPercent(s));
+            return share * (c.PointsDotTickRate * rate * (rate > 0 ? ExtraHitMul : 1f) + c.PointsPerDotFlat100 * DotFlat(s) / 100f + c.PointsPerDotAtkPercent * DotAtkPercent(s)
+                + (TaoistLoaded ? c.TaoistPointsPerTickSec * DotTicksPerSec(s) : 0f));
         }
 
         /// <summary>Dao Essence of the ticks of a damage status (as DotPoints).</summary>
@@ -219,7 +223,8 @@ namespace MOD_rLvJjS.Helper
             var c = Cfg;
             var rate = DotRateUp(s);
             var share = StatusShare(s);
-            return share * (c.EssenceDotTickRate * rate * (rate > 0 ? ExtraHitMul : 1f) + c.EssencePerDotFlat100 * DotFlat(s) / 100f + c.EssencePerDotAtkPercent * DotAtkPercent(s));
+            return share * (c.EssenceDotTickRate * rate * (rate > 0 ? ExtraHitMul : 1f) + c.EssencePerDotFlat100 * DotFlat(s) / 100f + c.EssencePerDotAtkPercent * DotAtkPercent(s)
+                + (TaoistLoaded ? c.TaoistEssencePerTickSec * DotTicksPerSec(s) : 0f));
         }
 
         // ------------------------------------------------------------------ creation points (insight)
@@ -276,27 +281,24 @@ namespace MOD_rLvJjS.Helper
         public static ModStts._Status StatusCfg(ForgeStatusEnum s) =>
             s == ForgeStatusEnum.None ? null : Cfg.Statuses != null && Cfg.Statuses.TryGetValue(s.ToString(), out var v) ? v : null;
 
-        /// <summary>Statuses each element allows.</summary>
+        /// <summary>
+        /// Statuses each attribute of the game allows (the effects have only the 12 attributes of the game: weapons blade,
+        /// spear, sword, fist, palm, finger; roots fire, frost, thunder, wind, earth, wood).
+        /// </summary>
         public static readonly Dictionary<string, ForgeStatusEnum[]> STATUS_OF = new Dictionary<string, ForgeStatusEnum[]>
         {
             ["fire"] = new[] { ForgeStatusEnum.Burn },
-            ["poison"] = new[] { ForgeStatusEnum.Poison, ForgeStatusEnum.Weaken },
-            ["wood"] = new[] { ForgeStatusEnum.Poison, ForgeStatusEnum.Chill },
+            ["wood"] = new[] { ForgeStatusEnum.Poison, ForgeStatusEnum.Weaken },
             ["frost"] = new[] { ForgeStatusEnum.Chill, ForgeStatusEnum.Freeze },
-            ["water"] = new[] { ForgeStatusEnum.Chill, ForgeStatusEnum.Freeze },
             ["thunder"] = new[] { ForgeStatusEnum.Paralyze, ForgeStatusEnum.Seal },
             ["earth"] = new[] { ForgeStatusEnum.ArmorBreak, ForgeStatusEnum.Stun },
             ["wind"] = new[] { ForgeStatusEnum.Knockback, ForgeStatusEnum.Chill },
             ["sword"] = new[] { ForgeStatusEnum.Bleed },
             ["blade"] = new[] { ForgeStatusEnum.Bleed },
             ["spear"] = new[] { ForgeStatusEnum.Bleed, ForgeStatusEnum.ArmorBreak },
-            ["blood"] = new[] { ForgeStatusEnum.Bleed, ForgeStatusEnum.Weaken },
             ["fist"] = new[] { ForgeStatusEnum.Stun, ForgeStatusEnum.Knockback },
-            ["palm"] = new[] { ForgeStatusEnum.Stun, ForgeStatusEnum.Knockback },
+            ["palm"] = new[] { ForgeStatusEnum.Stun, ForgeStatusEnum.Weaken },
             ["finger"] = new[] { ForgeStatusEnum.Seal, ForgeStatusEnum.Bleed },
-            ["light"] = new[] { ForgeStatusEnum.Seal, ForgeStatusEnum.Weaken },
-            ["dark"] = new[] { ForgeStatusEnum.Weaken, ForgeStatusEnum.Seal },
-            ["spirit"] = new[] { ForgeStatusEnum.Weaken, ForgeStatusEnum.Seal },
         };
 
         /// <summary>Statuses the effect allows (by its elements; Weaken when none), set in the settings.</summary>
@@ -428,7 +430,7 @@ namespace MOD_rLvJjS.Helper
         {
             ["blade"] = "basisBlade", ["spear"] = "basisSpear", ["sword"] = "basisSword", ["fist"] = "basisFist",
             ["palm"] = "basisPalm", ["finger"] = "basisFinger", ["fire"] = "basisFire", ["frost"] = "basisFroze",
-            ["water"] = "basisFroze", ["thunder"] = "basisThunder", ["wind"] = "basisWind", ["earth"] = "basisEarth", ["wood"] = "basisWood",
+            ["thunder"] = "basisThunder", ["wind"] = "basisWind", ["earth"] = "basisEarth", ["wood"] = "basisWood",
         };
 
         /// <summary>The monsters of a summon stay where they are called: chosen so, or a monster that stands still in the game.</summary>
@@ -442,7 +444,7 @@ namespace MOD_rLvJjS.Helper
         };
         public static readonly Dictionary<string, int> MAGIC_OF = new Dictionary<string, int>
         {
-            ["fire"] = 1, ["frost"] = 2, ["water"] = 2, ["thunder"] = 3, ["wind"] = 4, ["earth"] = 5, ["wood"] = 6,
+            ["fire"] = 1, ["frost"] = 2, ["thunder"] = 3, ["wind"] = 4, ["earth"] = 5, ["wood"] = 6,
         };
 
         /// <summary>
@@ -557,7 +559,7 @@ namespace MOD_rLvJjS.Helper
         public static float NpcChance(float talent) => Cfg.NpcYearlyChance * (1 + Math.Max(0, talent) / 100f);
 
         /// <summary>Elements with a word for names (the others: none).</summary>
-        public static readonly string[] NAME_ELEMENTS = { "fire", "light", "frost", "spirit", "earth", "thunder", "wood", "dark", "water", "blood", "wind", "sword", "poison", "blade", "spear", "fist", "palm", "finger", "none" };
+        public static readonly string[] NAME_ELEMENTS = { "fire", "frost", "earth", "thunder", "wood", "wind", "sword", "blade", "spear", "fist", "palm", "finger", "none" };
 
         /// <summary>Text keys of the default name: element word, pattern word, kind word.</summary>
         public static string[] NameKeys(EffectCatalogItem e, ForgePatternEnum pattern, int type)
