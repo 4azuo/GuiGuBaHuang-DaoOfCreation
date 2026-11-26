@@ -1577,7 +1577,7 @@
   {
     "id": "-1200001347",
     "key": "doc_help_drafts",
-    "en|ch|tc|kr": "Bản nháp giữ công pháp đang làm dở (hiệu ứng, số liệu, tùy chọn, tên), không tốn gì. Bị công pháp tự sáng tạo của NPC đánh trúng có thể ghi lại cấu trúc của nó thành bản nháp; muốn viết vẫn phải lĩnh ngộ hiệu ứng."
+    "en|ch|tc|kr": "Bản nháp giữ công pháp đang làm dở (hiệu ứng, số liệu, tùy chọn, tên), không tốn gì; 'Chép mã' / 'Dán mã' để chia sẻ bản nháp với người chơi khác. Bị công pháp tự sáng tạo của NPC đánh trúng có thể ghi lại cấu trúc của nó thành bản nháp; muốn viết vẫn phải lĩnh ngộ hiệu ứng."
   },
   {
     "id": "-1200001348",
@@ -2593,5 +2593,70 @@
     "id": "-1200001550",
     "key": "doc_form_cannot",
     "en|ch|tc|kr": "Chưa thể học {0}: cần {1}"
+  },
+  {
+    "id": "-1200001551",
+    "key": "doc_opt_g_stats",
+    "en|ch|tc|kr": "Số liệu cân bằng"
+  },
+  {
+    "id": "-1200001552",
+    "key": "doc_opt_stats",
+    "en|ch|tc|kr": "Ghi số liệu cân bằng"
+  },
+  {
+    "id": "-1200001553",
+    "key": "doc_opt_stats_desc",
+    "en|ch|tc|kr": "chỉ lưu trên máy; gửi kèm khi góp ý cân bằng"
+  },
+  {
+    "id": "-1200001554",
+    "key": "doc_skillforge_draft_copy",
+    "en|ch|tc|kr": "Chép mã"
+  },
+  {
+    "id": "-1200001555",
+    "key": "doc_skillforge_draft_paste",
+    "en|ch|tc|kr": "Dán mã"
+  },
+  {
+    "id": "-1200001556",
+    "key": "doc_skillforge_draft_copied",
+    "en|ch|tc|kr": "Đã chép mã của '{0}': người chơi khác dán vào bản nháp của họ bằng nút Dán mã"
+  },
+  {
+    "id": "-1200001557",
+    "key": "doc_skillforge_draft_imported",
+    "en|ch|tc|kr": "Đã thêm bản nháp '{0}' từ mã"
+  },
+  {
+    "id": "-1200001558",
+    "key": "doc_skillforge_draft_bad_code",
+    "en|ch|tc|kr": "Bộ nhớ tạm không có mã bản nháp của Dao of Creation"
+  },
+  {
+    "id": "-1200001559",
+    "key": "doc_skillforge_draft_unknown",
+    "en|ch|tc|kr": "Bản nháp này dùng loại hoặc hiệu ứng mà phiên bản này không có"
+  },
+  {
+    "id": "-1200001560",
+    "key": "doc_npcart_title",
+    "en|ch|tc|kr": "Công pháp do tu sĩ tự sáng tạo (mỗi năm một bản chép mỗi bộ)"
+  },
+  {
+    "id": "-1200001561",
+    "key": "doc_npcart_desc",
+    "en|ch|tc|kr": "{0}, cảnh giới {1}, phẩm chất {2}; của {3}"
+  },
+  {
+    "id": "-1200001562",
+    "key": "doc_npcart_bought",
+    "en|ch|tc|kr": "Đã mua bản chép '{0}': trong túi đồ"
+  },
+  {
+    "id": "-1200001563",
+    "key": "doc_npcart_sold",
+    "en|ch|tc|kr": "Năm nay đã mua"
   }
 ]

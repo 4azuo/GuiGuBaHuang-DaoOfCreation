@@ -237,6 +237,28 @@ namespace MOD_rLvJjS.Mod
             return d;
         }
 
+        /// <summary>
+        /// A draft from a code of another player (ForgeDraft.ToCode) added to the drafts; null and the reason when it is
+        /// not a code, its kind or effect is unknown here, or the drafts are full. Its effect, forms and insight are checked
+        /// when it is written, as for any draft.
+        /// </summary>
+        public ForgeDraft ImportDraft(string code, out string error)
+        {
+            error = null;
+            var d = ForgeDraft.FromCode(code);
+            if (d == null) { error = GameTool.LS("doc_skillforge_draft_bad_code"); return null; }
+            if (!ForgeFormula.TYPES.Contains(d.MartialType) || EffectCatalogHelper.Find(d.Stage.EffectPath) == null)
+            {
+                error = GameTool.LS("doc_skillforge_draft_unknown");
+                return null;
+            }
+            // never over a draft of the player with the same name
+            var name = string.IsNullOrWhiteSpace(d.Name) ? "?" : d.Name.Trim();
+            for (var i = 2; Drafts.Any(x => x.Name == name); i++) name = $"{d.Name} ({i})";
+            d.Name = name;
+            return SaveDraft(d, out error);
+        }
+
         public bool DeleteDraft(int index)
         {
             if (index < 0 || index >= Drafts.Count) return false;
@@ -283,15 +305,18 @@ namespace MOD_rLvJjS.Mod
             ForgeStatuses.Clear();
             ForgeBattle.Clear();
             ForgeBattle.BattleStartTime = Time.time;
+            _castsAtStart = ForgeBattle.PlayerCasts;
             _auraAt = Time.realtimeSinceStartup + AURA_DELAY;
         }
 
         /// <summary>Passive martial arts show their effects this long after the battle starts (the units are placed).</summary>
         public const float AURA_DELAY = 1.5f;
         private static float _auraAt = -1f;
+        private static int _castsAtStart;
         public override void OnBattleEnd(BattleEnd e)
         {
             base.OnBattleEnd(e);
+            DocStats.BattleEnd(Time.time - ForgeBattle.BattleStartTime, ForgeBattle.PlayerCasts - _castsAtStart);
             ForgeBattle.Clear();
             ForgePassives.Clear();
             ForgeStatuses.Clear();
@@ -450,6 +475,7 @@ namespace MOD_rLvJjS.Mod
                 CreatorId = w.GetUnitId(),
             };
             Books[book.SoleId] = book;
+            DocStats.Created(book, w.IsPlayer(), points, ForgeFormula.PointsLimit(Talent(w)));
             DebugHelper.WriteLine($"Dao Insight: {w.GetName()} made '{book.Name}' ({(MartialType)type}, grade {grade}, level {level}, {stages.Count} stage(s)) {book.SoleId}");
             return book;
         }

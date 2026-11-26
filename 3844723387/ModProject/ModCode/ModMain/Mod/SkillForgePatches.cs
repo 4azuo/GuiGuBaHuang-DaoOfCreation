@@ -53,10 +53,18 @@ namespace MOD_rLvJjS.Mod
                 return Patched;
             }
 
+            /// <summary>Shots seen by the patch, the last one: soleID of its martial art, cast by the player (tests: a cast not made).</summary>
+            public static int Calls { get; private set; }
+            public static string LastSoleId { get; private set; }
+            public static bool LastByPlayer { get; private set; }
+
             public static bool Prefix(SkillAttack __instance, object[] __args)
             {
                 try
                 {
+                    Calls++;
+                    LastSoleId = __instance?.skillData?.data?.soleID;
+                    LastByPlayer = __instance?.unit != null && __instance.unit.IsPlayer();
                     var posi = __args != null && __args.Length > 0 && __args[0] is Vector2 p0 ? p0 : Vector2.zero;
                     var dire = __args != null && __args.Length > 1 && __args[1] is Vector2 p1 ? p1 : Vector2.right;
                     var onOneShotCall = __args != null && __args.Length > 2 ? __args[2] as Il2CppSystem.Action : null;

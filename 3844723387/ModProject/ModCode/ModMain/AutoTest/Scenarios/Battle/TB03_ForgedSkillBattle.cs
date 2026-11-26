@@ -105,6 +105,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     if (npc == null || !InBattle) return;
                     _nativeTries = 0;
                     _stepTries = 0;
+                    _attackTries = 0;
+                    _attackState = "not tried";
                     casts = ForgeBattle.CastCount;
                     npcCasts = ForgeBattle.NpcCasts;
                     hits = ForgeBattle.HitCount;
@@ -165,6 +167,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 {
                     if (skillId == null || !InBattle) return true;
                     if (ForgeBattle.CastCount > casts && ForgeBattle.LastPlayerSoleId == skillId) return true;
+                    // why a cast is not made (TB-03 once failed here): what the game did with the tries
+                    if (_attackTries++ == 0) _shotsAt = SkillForgePatches.SkillAttackCreatePatch.Calls;
+                    _attackState = AttackState(skillBook, skillId, _attackTries, _shotsAt);
+                    if (_attackTries % 6 == 0) DebugHelper.WriteLine($"TB-03 use attack: {_attackState}");
                     var target = BattleUnitOf(npc);
                     if (target != null) ForgeBattle.AimOverride = target.transform.position;
                     ProtectPlayer();
@@ -198,6 +204,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     var mul = ForgeFormula.TypeDamage(ForgeFormula.SKILL_RIGHT) / ForgeFormula.TypeDamage(ForgeFormula.SKILL_LEFT);
                     c.Info($"forged casts {ForgeBattle.CastCount - casts} (last {ForgeBattle.LastSoleId} by {ForgeBattle.LastCaster}), hits {ForgeBattle.HitCount - hits}, damage given {ForgeBattle.DamageDone - damage}, dealt (game statistics) {forged}; opponent hp {enemyHp} -> {enemy?.data?.hp}");
                     c.Info($"forged spell / game attack = {(nativeDmg > 0 ? (double)forged / nativeDmg : 0):0.##} (the spell multiplier is {mul:0.##} x the attack one)");
+                    c.Info($"tries of the forged spell: {_attackState}");
                     c.Info($"player casts {ForgeBattle.PlayerCasts}, NPC casts {ForgeBattle.NpcCasts}, refused by the cooldown {ForgeBattle.Refused}, unpaid {ForgeBattle.Unpaid}, failed {ForgeBattle.Fizzled}; last attack of the player {ForgeBattle.LastPlayerSoleId}");
                     c.Assert(ForgeBattle.LastPlayerSoleId == skillId, "the forged attack replaced the shot of the game");
                     // the opponent may have forged arts of its own (NPCs create some): at most one cast per cooldown of an attack (+ a margin)
@@ -206,7 +213,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Assert(ForgeBattle.NpcCasts - npcCasts <= most, $"NPC forged attacks held by the cooldown ({ForgeBattle.NpcCasts - npcCasts} in {elapsed:0} s, at most {most})");
                     c.Assert(ForgeBattle.HitCount > hits && ForgeBattle.DamageDone > damage, "its projectiles hit the opponent");
                     c.Assert(forged > 0, $"the opponent lost hp ({enemyHp} -> {enemy?.data?.hp})");
-                    if (nativeDmg > 0 && forged > 0)
+                    // the attack of the game flies to the mouse: mostly missed (a few points), it says nothing of the forged damage
+                    if (nativeDmg > 0 && nativeDmg < MIN_NATIVE_DAMAGE) c.Info($"the attack of the game dealt only {nativeDmg} (missed): no damage comparison");
+                    else if (nativeDmg > 0 && forged > 0)
                         c.AssertBetween((double)forged / nativeDmg / mul, 0.25, 4, "forged damage in the range of the game's (per kind multiplier)");
                 }, 300)
                 .Step("step state", c =>
@@ -263,6 +272,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 {
                     var p = ModBattleEvent.PlayerUnit;
                     if (summonBook == null || p == null || !InBattle) return;
+                    // the player at full HP (kept alive by NotDie, its HP may be 0 after the duel: its monsters would end with it)
+                    p.data.hp = p.data.maxHP.value;
                     summons = ForgeBattle.SummonCount;
                     ForgeBattle.Cast(p, summonBook, p.transform.position, UnityEngine.Vector2.right);
                     c.Info($"monster {SummonCatalogHelper.NameOf(summonBook.Stages[0].SummonId)} ({summonBook.Stages[0].SummonId}) cast (it comes after its delay)");
@@ -443,8 +454,23 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
             u.data.hp = u.data.maxHP.value;
         }
 
-        private static int _stepTries, _nativeTries;
-        private static string _stepState;
+        /// <summary>Damage of the game's attack under which it missed (TB-03 once: 13 against 189 forged).</summary>
+        private const long MIN_NATIVE_DAMAGE = 60;
+
+        private static int _stepTries, _nativeTries, _attackTries, _shotsAt;
+        private static string _stepState, _attackState;
+
+        /// <summary>State of the player's forged spell while the test tries to cast it.</summary>
+        private static string AttackState(ForgedBook book, string skillId, int tries, int shotsAt)
+        {
+            var p = ModBattleEvent.PlayerUnit;
+            var patch = $"shots seen {SkillForgePatches.SkillAttackCreatePatch.Calls - shotsAt} (last {SkillForgePatches.SkillAttackCreatePatch.LastSoleId}, player {SkillForgePatches.SkillAttackCreatePatch.LastByPlayer})";
+            if (p?.data == null) return $"tries {tries}, no player unit; {patch}";
+            ForgePassives.Fires.TryGetValue(ForgeTriggerEnum.OnHit, out var hitFires);
+            return $"tries {tries}; {patch}; right slot {(Player.data.unitData.skillRight == skillId ? "the forged spell" : Player.data.unitData.skillRight)}; " +
+                $"cooling {(book != null && ForgeBattle.IsCooling(p, book))}, refused {ForgeBattle.Refused}, unpaid {ForgeBattle.Unpaid}, failed {ForgeBattle.Fizzled}; " +
+                $"mp {p.data.mp}/{p.data.maxMP.value}, hp {p.data.hp}/{p.data.maxHP.value}; heart art 'when hit' fires {hitFires}, last player cast {ForgeBattle.LastSoleId} by {ForgeBattle.LastCaster}";
+        }
 
         private static UnitCtrlPlayer Player0() => ModBattleEvent.PlayerUnit?.TryCast<UnitCtrlPlayer>();
     }

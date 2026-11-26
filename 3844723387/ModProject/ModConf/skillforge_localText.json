@@ -2522,10 +2522,10 @@
   {
     "id": -1200001347,
     "key": "doc_help_drafts",
-    "en": "A draft keeps an unfinished martial art (effect, numbers, options, name) without any cost. Being hit by the created art of an NPC may note its structure as a draft: you still need its effect to write it.",
-    "ch": "草稿保存未完成的功法（特效、数值、选项、名称），不消耗任何东西。被 NPC 的自创功法击中时，可能记下其结构作为草稿；仍需领悟其特效才能写成。",
-    "tc": "草稿保存未完成的功法（特效、數值、選項、名稱），不消耗任何東西。被 NPC 的自創功法擊中時，可能記下其結構作為草稿；仍需領悟其特效才能寫成。",
-    "kr": "초안은 미완성 공법(이펙트, 수치, 옵션, 이름)을 비용 없이 보관합니다. NPC가 만든 공법에 맞으면 그 구조가 초안으로 기록될 수 있으며, 쓰려면 그 이펙트를 깨달아야 합니다."
+    "en": "A draft keeps an unfinished martial art (effect, numbers, options, name) without any cost; 'Copy code' / 'Paste code' share a draft with other players. Being hit by the created art of an NPC may note its structure as a draft: you still need its effect to write it.",
+    "ch": "草稿保存未完成的功法（特效、数值、选项、名称），不消耗任何东西；可用「复制代码」/「粘贴代码」与其他玩家分享草稿。被 NPC 的自创功法击中时，可能记下其结构作为草稿；仍需领悟其特效才能写成。",
+    "tc": "草稿保存未完成的功法（特效、數值、選項、名稱），不消耗任何東西；可用「複製代碼」/「貼上代碼」與其他玩家分享草稿。被 NPC 的自創功法擊中時，可能記下其結構作為草稿；仍需領悟其特效才能寫成。",
+    "kr": "초안은 미완성 공법(이펙트, 수치, 옵션, 이름)을 비용 없이 보관합니다. '코드 복사' / '코드 붙여넣기'로 다른 플레이어와 초안을 공유할 수 있습니다. NPC가 만든 공법에 맞으면 그 구조가 초안으로 기록될 수 있으며, 쓰려면 그 이펙트를 깨달아야 합니다."
   },
   {
     "id": -1200001348,
@@ -4150,5 +4150,109 @@
     "ch": "尚无法研读{0}：需{1}",
     "tc": "尚無法研讀{0}：需{1}",
     "kr": "아직 {0}을(를) 연구할 수 없음: {1}"
+  },
+  {
+    "id": -1200001551,
+    "key": "doc_opt_g_stats",
+    "en": "Balance numbers",
+    "ch": "平衡数据",
+    "tc": "平衡數據",
+    "kr": "밸런스 수치"
+  },
+  {
+    "id": -1200001552,
+    "key": "doc_opt_stats",
+    "en": "Keep balance numbers",
+    "ch": "记录平衡数据",
+    "tc": "記錄平衡數據",
+    "kr": "밸런스 수치 기록"
+  },
+  {
+    "id": -1200001553,
+    "key": "doc_opt_stats_desc",
+    "en": "only on this PC; send it with a balance report",
+    "ch": "仅存本机；反馈平衡时附上",
+    "tc": "僅存本機；回報平衡時附上",
+    "kr": "이 PC에만 저장; 밸런스 제보 시 첨부"
+  },
+  {
+    "id": -1200001554,
+    "key": "doc_skillforge_draft_copy",
+    "en": "Copy code",
+    "ch": "复制代码",
+    "tc": "複製代碼",
+    "kr": "코드 복사"
+  },
+  {
+    "id": -1200001555,
+    "key": "doc_skillforge_draft_paste",
+    "en": "Paste code",
+    "ch": "粘贴代码",
+    "tc": "貼上代碼",
+    "kr": "코드 붙여넣기"
+  },
+  {
+    "id": -1200001556,
+    "key": "doc_skillforge_draft_copied",
+    "en": "Code of '{0}' copied: another player adds it to their drafts with Paste code",
+    "ch": "已复制「{0}」的代码：其他玩家可用「粘贴代码」加入草稿",
+    "tc": "已複製「{0}」的代碼：其他玩家可用「貼上代碼」加入草稿",
+    "kr": "'{0}'의 코드를 복사했습니다: 다른 플레이어가 '코드 붙여넣기'로 초안에 추가할 수 있습니다"
+  },
+  {
+    "id": -1200001557,
+    "key": "doc_skillforge_draft_imported",
+    "en": "Draft '{0}' added from a code",
+    "ch": "已从代码添加草稿「{0}」",
+    "tc": "已從代碼新增草稿「{0}」",
+    "kr": "코드로 초안 '{0}'을(를) 추가했습니다"
+  },
+  {
+    "id": -1200001558,
+    "key": "doc_skillforge_draft_bad_code",
+    "en": "The clipboard holds no draft code of Dao of Creation",
+    "ch": "剪贴板中没有造化之道的草稿代码",
+    "tc": "剪貼簿中沒有造化之道的草稿代碼",
+    "kr": "클립보드에 Dao of Creation 초안 코드가 없습니다"
+  },
+  {
+    "id": -1200001559,
+    "key": "doc_skillforge_draft_unknown",
+    "en": "This draft uses a kind or an effect this version does not have",
+    "ch": "此草稿使用了当前版本没有的类型或特效",
+    "tc": "此草稿使用了目前版本沒有的類型或特效",
+    "kr": "이 초안은 현재 버전에 없는 종류나 이펙트를 사용합니다"
+  },
+  {
+    "id": -1200001560,
+    "key": "doc_npcart_title",
+    "en": "Martial arts created by cultivators (a copy each, once a year)",
+    "ch": "修士自创功法（每年每部一本抄本）",
+    "tc": "修士自創功法（每年每部一本抄本）",
+    "kr": "수사들이 만든 공법 (매년 각 1권의 사본)"
+  },
+  {
+    "id": -1200001561,
+    "key": "doc_npcart_desc",
+    "en": "{0}, realm {1}, quality {2}; by {3}",
+    "ch": "{0}，境界 {1}，品质 {2}；{3} 所创",
+    "tc": "{0}，境界 {1}，品質 {2}；{3} 所創",
+    "kr": "{0}, 경지 {1}, 품질 {2}; {3} 창작"
+  },
+  {
+    "id": -1200001562,
+    "key": "doc_npcart_bought",
+    "en": "A copy of '{0}' bought: in your bag",
+    "ch": "已购得「{0}」的抄本：已放入背包",
+    "tc": "已購得「{0}」的抄本：已放入背包",
+    "kr": "'{0}'의 사본을 구매했습니다: 가방에 있습니다"
+  },
+  {
+    "id": -1200001563,
+    "key": "doc_npcart_sold",
+    "en": "Bought this year",
+    "ch": "今年已购",
+    "tc": "今年已購",
+    "kr": "올해 구매함"
   }
 ]

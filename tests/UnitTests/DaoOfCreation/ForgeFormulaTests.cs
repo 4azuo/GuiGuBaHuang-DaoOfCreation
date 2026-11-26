@@ -375,5 +375,20 @@ namespace UnitTests.DaoOfCreation
             }
             finally { ForgeFormula.TaoistOverride = null; }
         }
+        [TestMethod, Description("NPC arts of a city: the same all the year, another the next year; price by realm and quality")]
+        public void NpcArtStock_AndPrice()
+        {
+            var books = Enumerable.Range(0, 10).Select(i => new ForgedBook { SoleId = "b" + i }).ToList();
+            var a = ForgeFormula.NpcArtStock(books, "town1", 3, 2).Select(x => x.SoleId).ToList();
+            var again = ForgeFormula.NpcArtStock(books.AsEnumerable().Reverse(), "town1", 3, 2).Select(x => x.SoleId).ToList();
+            Check.Eq(2, a.Count, "count");
+            Check.True(a.SequenceEqual(again), "same stock all the year, whatever the order of the books", string.Join(",", a) + " / " + string.Join(",", again));
+            var years = Enumerable.Range(4, 6).Select(y => string.Join(",", ForgeFormula.NpcArtStock(books, "town1", y, 2).Select(x => x.SoleId))).Distinct().Count();
+            Check.True(years > 1, "changes with the years", years);
+            Check.Eq(0, ForgeFormula.NpcArtStock(null, "t", 1, 2).Count, "no candidate");
+            var cfg = ForgeFormula.Cfg;
+            Check.Eq(cfg.NpcArtPricePerGrade * 2, ForgeFormula.NpcArtPrice(2, 1), "realm 2, quality 1");
+            Check.True(ForgeFormula.NpcArtPrice(2, 3) > ForgeFormula.NpcArtPrice(2, 1), "a better quality costs more");
+        }
     }
 }

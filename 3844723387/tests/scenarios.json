@@ -86,7 +86,7 @@
         "The book is in the bag with its name, description, kind, realm, quality, chosen base, power options; Dao Essence paid",
         "No Dao Essence: Create disabled with the reason",
         "Page 3 (trade-offs): statuses of the element of the effect; a status needs insight, costs Dao Essence and cuts the damage; flaws give insight back; more than the insight is refused with its reason",
-        "Drafts: saved (at most MaxDrafts), listed on page 1, loaded on page 2 with all settings, deleted",
+        "Drafts: saved (at most MaxDrafts), listed on page 1, loaded on page 2 with all settings, deleted", "Copy code puts the code of the selected draft in the clipboard; Paste code adds it back as a new draft (renamed, the player's own kept); a text that is not a code is refused",
         "'?' buttons: those of the rows shown, each with its explanation",
         "Page 2: path and rhythm of projectiles; damage given up makes the extra ones cheaper and allows up to 15; page 3: marks"
       ]
@@ -198,6 +198,25 @@
       ]
     },
     {
+      "id": "TB-07",
+      "kind": "auto",
+      "feature": "ForgeStatuses",
+      "title": "A real boss of the game: forged hits, control, manual drop",
+      "description": "In a duel, a boss of the game config (BattleUnitBase type 3: Snow Woman, else the next of the list that the game makes a BOSS) is called on the enemy side - a real boss, not a monster taken as one (TB-04). A forged spell hits it, a stun is applied, the player kills it.",
+      "preconditions": "Test save loaded (world map); an NPC to duel",
+      "steps": [
+        "Make a strike spell (explosion effect)",
+        "Duel the weakest NPC; call a boss of the game",
+        "Hit it with the forged spell, stun it, kill it"
+      ],
+      "expected": [
+        "The game makes the called monster a BOSS",
+        "A forged hit on it is not under the cap of the cultivators (its HP lost is reported, not checked: a hit made by a test is taken off by its defense)",
+        "The stun lasts less (BossControlFactor), or a boss protected by the game is slowed instead",
+        "Killed by the player, it leaves a manual (chance 100 % for the test)"
+      ]
+    },
+    {
       "id": "TG-04",
       "kind": "auto",
       "feature": "SkillForgeEvent",
@@ -217,7 +236,7 @@
         "The NPCs learnt and may equip their martial art (their realm); few NPCs a year",
         "Heart arts of NPCs draw their trigger",
         "A book whose creator is dead and that nobody has is forgotten after ForgetBooksYears",
-        "The copy of a lotus seed keeps the book",
+        "The copy of a lotus seed keeps the book", "A Red Lotus Seed used by the game's own CopyMartial: every copy of a forged art it makes (to any unit) has its book",
         "A homing projectile hits a target off its way; a piercing one goes through, weaker",
         "Paths (pincer, boomerang, bounce), rhythms, fuse of a trap, pulling and helping fields, marks play as described"
       ]
@@ -301,7 +320,7 @@
       "expected": [
         "Every form has an item with its texts",
         "Refused until studied, then allowed; the manual is used",
-        "The city sells ManualStock basic manuals; paid; not twice; no advanced one",
+        "The city sells ManualStock basic manuals; paid; not twice; no advanced one", "The city sells a copy of NPC arts (at most NpcArtStock, created by NPCs, at most a realm above the player): paid, the book in the bag keeps the art, once a year",
         "The Manuals button studies those of the bag and lists what is missing",
         "Not enough insight / realm: refused, the manual kept; with UnlockAllForms every form is known"
       ]

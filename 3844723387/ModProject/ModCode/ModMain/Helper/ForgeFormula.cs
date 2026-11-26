@@ -344,6 +344,20 @@ namespace MOD_rLvJjS.Helper
         }
 
         /// <summary>Quality score of the insight left unused by a martial art (points under the limit).</summary>
+        /// <summary>Price of a copy of an NPC's martial art in a city (NpcArtPricePerGrade x realm x quality).</summary>
+        public static int NpcArtPrice(int grade, int level) =>
+            Math.Max(1, (int)Math.Round(Cfg.NpcArtPricePerGrade * Math.Max(1, grade) * (1f + Cfg.NpcArtPriceQuality * Math.Max(0, level - 1))));
+
+        /// <summary>The NPC arts a city sells in a year: <paramref name="count"/> of the candidates, the same all the year.</summary>
+        public static List<ForgedBook> NpcArtStock(IEnumerable<ForgedBook> candidates, string townId, int year, int count)
+        {
+            var seed = 23;
+            foreach (var ch in townId ?? "") seed = unchecked(seed * 31 + ch);
+            var rnd = new Random(unchecked(seed * 31 + year));
+            return (candidates ?? Enumerable.Empty<ForgedBook>()).OrderBy(b => b.SoleId, StringComparer.Ordinal).Select(b => new { b, k = rnd.Next() })
+                .OrderBy(x => x.k).Take(Math.Max(0, count)).Select(x => x.b).ToList();
+        }
+
         public static float LeftoverQuality(float points, float limit) => Math.Max(0f, limit - points) * Cfg.QualityPerLeftoverPoint;
 
         /// <summary>

@@ -187,8 +187,11 @@ namespace MOD_rLvJjS.Helper
                     : ForgeFormula.HitCap(Book.MartialType, Book.Level, Book.Fused, Book.Boosts, Caster.GetGradeLvl() - u.GetGradeLvl());
                 _taken.TryGetValue(u.Pointer, out var taken);
                 var max = cap <= 0f ? 0L : Math.Max(1L, (long)(u.data.maxHP.value * cap) - taken);
-                HitCapped(HitDataOf(Caster, stage, damage, Skill), u, max);
+                HitCapped(HitDataOf(Caster, stage, damage, Skill), u, max, Book);
                 if (u.data != null && hp > u.data.hp) _taken[u.Pointer] = taken + hp - u.data.hp;
+                if (u.data != null)
+                    DocStats.Hit(Book, Caster.IsPlayer(), u.IsPlayer(), CUnitHelper.IsBoss(u) ? "boss" : u.data.TryCast<UnitDataHuman>() != null ? "cultivator" : "monster",
+                        u.GetGradeLvl() - Caster.GetGradeLvl(), hp - u.data.hp, u.data.maxHP.value);
                 // what the target lost (the estimate on a target): the player's hits that did not kill (an overkill tells nothing)
                 if (Caster.IsPlayer() && damage > 0 && !u.isDie && u.data != null && u.data.hp > 0)
                 {
@@ -259,18 +262,20 @@ namespace MOD_rLvJjS.Helper
         /// <summary>The most the hit being made now may take (0: no cap), its target; read by ForgeHitEvent at the end of the pipeline.</summary>
         private static long _hitMax;
         private static IntPtr _hitTarget;
+        private static ForgedBook _hitBook;
         /// <summary>Hits cut by the cap, the last cut: before -> after (tests).</summary>
         public static int CappedHits { get; private set; }
         public static long LastCapFrom { get; private set; }
         public static long LastCapTo { get; private set; }
 
         /// <summary>A hit of the game whose damage, after every mod, is at most <paramref name="max"/> (0: no cap).</summary>
-        public static void HitCapped(MartialTool.HitData hit, UnitCtrlBase target, long max)
+        public static void HitCapped(MartialTool.HitData hit, UnitCtrlBase target, long max, ForgedBook book = null)
         {
             _hitMax = max;
             _hitTarget = target.Pointer;
+            _hitBook = book;
             try { MartialTool.HitDanagePow(hit, target); }
-            finally { _hitMax = 0; _hitTarget = IntPtr.Zero; }
+            finally { _hitMax = 0; _hitTarget = IntPtr.Zero; _hitBook = null; }
         }
 
         /// <summary>The last handler of the damage of a hit (ForgeHitEvent): the hit of a forged art is cut to its cap.</summary>
@@ -283,6 +288,7 @@ namespace MOD_rLvJjS.Helper
             LastCapFrom = v;
             LastCapTo = _hitMax;
             e.dynV.baseValue = (int)_hitMax;
+            DocStats.Capped(_hitBook, v, _hitMax);
         }
 
         /// <summary>Casts refused because their price (MP, HP, desperation) could not be paid (tests).</summary>

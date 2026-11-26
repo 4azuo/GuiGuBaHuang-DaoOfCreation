@@ -84,7 +84,9 @@
     <Compile Include="AutoTest\Scenarios\Battle\TB04_ForgeStatusesFlaws.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB05_TaoistDamage.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB06_DamageByRealm.cs" />
+    <Compile Include="AutoTest\Scenarios\Battle\TB07_RealBoss.cs" />
     <Compile Include="Helper\DocApi.cs" />
+    <Compile Include="Helper\DocStats.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

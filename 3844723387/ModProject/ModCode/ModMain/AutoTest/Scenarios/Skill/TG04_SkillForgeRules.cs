@@ -18,6 +18,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
         /// <summary>Scenario id (see 3844723387/tests/scenarios.json).</summary>
         public string Id => "TG-04";
 
+        /// <summary>Red Lotus Seed (ItemLotusSeed className 1001: LotusSwordSeed1001).</summary>
+        private const int RED_LOTUS_SEED = 8104201;
+
         /// <summary>A place with fixed targets, no effect (flight of the projectiles).</summary>
         private class Range : IForgeWorld
         {
@@ -208,6 +211,43 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.AssertEqual(1, SkillForgePatches.LotusCopyPatch.RegisterNew(from, to, before), "the new copy gets a book");
                     c.AssertEqual(src.EffectPath, SkillForgeEvent.GetBook(copy.soleID)?.EffectPath, "the book of its source");
                     c.AssertEqual(0, SkillForgePatches.LotusCopyPatch.RegisterNew(from, to, SkillForgePatches.LotusCopyPatch.MartialsOf(to)), "nothing new: nothing registered");
+                })
+                .Step("lotus seed of the game", c =>
+                {
+                    // a real seed (Red Lotus Seed: LotusSwordSeed1001) used by the game's own CopyMartial (patched): the copy
+                    // of a forged art (to any unit) keeps its book
+                    var ev = SkillForgeEvent.Instance;
+                    var from = Npcs.FirstOrDefault(x => !x.isDie && x.GetAllMartialProps().Keys.Any(k => SkillForgeEvent.GetBook(k) != null));
+                    var to = Npcs.FirstOrDefault(x => !x.isDie && x != from);
+                    if (!c.Assert(from != null && to != null, "an NPC with a forged art, another NPC")) return;
+                    from.AddUnitProp(RED_LOTUS_SEED, 1);
+                    var seed = from.GetUnitProps().FirstOrDefault(x => x.propsID == RED_LOTUS_SEED);
+                    if (!c.Assert(seed != null, "a Red Lotus Seed")) return;
+                    // what each unit gets (the seed of the game copies with RewardPropItem; a copy may keep the soleID of its source)
+                    var units = new[] { from, to, Player };
+                    var before = units.Select(u => SkillForgePatches.LotusCopyPatch.MartialsOf(u)).ToList();
+                    try { LotusSwordSeed1001.CopyMartial(from, to, seed); }
+                    catch (Exception ex) { c.Info($"CopyMartial: {ex.Message}"); }
+                    from.RemoveUnitProp(seed.soleID);
+                    var forgedOfFrom = new System.Collections.Generic.HashSet<string>(before[0].Where(k => SkillForgeEvent.GetBook(k) != null));
+                    var copies = 0;
+                    var lost = new System.Collections.Generic.List<string>();
+                    for (var u = 0; u < units.Length; u++)
+                    {
+                        var added = SkillForgePatches.LotusCopyPatch.MartialsOf(units[u]).Where(k => !before[u].Contains(k)).ToList();
+                        copies += added.Count;
+                        c.Info($"{(u == 0 ? "from" : u == 1 ? "to" : "player")} {units[u].GetName()}: {added.Count} new ({string.Join(", ", added.Select(k => $"{k}{(SkillForgeEvent.GetBook(k) != null ? " (book)" : "")}"))})");
+                        // a new martial art that copies a forged one of the source and has no book: lost
+                        foreach (var k in added.Where(k => SkillForgeEvent.GetBook(k) == null))
+                        {
+                            var prop = units[u].GetAllMartialProps().Where(x => x.Key == k).Select(x => x.Value).FirstOrDefault();
+                            if (prop != null && from.GetAllMartialProps().Any(f => forgedOfFrom.Contains(f.Key) && SkillHelper.IsSameMartial(f.Value, prop))) lost.Add(k);
+                        }
+                    }
+                    var same = to.GetAllMartialProps().Keys.Count(k => forgedOfFrom.Contains(k));
+                    c.Info($"seed used by the game: {copies} new martial art(s); forged arts of the source held by the target with the same soleID: {same}");
+                    if (copies == 0 && same == 0) { c.Skip("the game's seed copied nothing here (it needs the data of a grown seed)"); return; }
+                    c.Assert(lost.Count == 0, $"every copy of a forged art made by the game's seed has its book (lost: {string.Join(", ", lost)})");
                 });
         }
     }

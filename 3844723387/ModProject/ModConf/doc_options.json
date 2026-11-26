@@ -232,6 +232,13 @@
    "Step": 0.5,
    "Label": "doc_opt_dot_atk",
    "Group": "doc_opt_g_dot"
+  },
+  {
+   "Key": "SkillForge.BalanceStats",
+   "Type": "bool",
+   "Label": "doc_opt_stats",
+   "Group": "doc_opt_g_stats",
+   "Desc": "doc_opt_stats_desc"
   }
  ]
 }

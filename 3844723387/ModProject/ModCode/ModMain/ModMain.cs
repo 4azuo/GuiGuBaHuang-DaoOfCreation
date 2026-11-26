@@ -46,6 +46,8 @@ namespace MOD_rLvJjS
             // a ModLib without ModOptionsHelper (an older one loaded by another mod): the options are left out, the mod runs
             try { DebugHelper.WriteLine($"DaoOfCreation-Options: {ApplyOptions(modId)}"); }
             catch (System.Exception ex) { DebugHelper.WriteLine($"DaoOfCreation-Options: not applied ({ex.GetType().Name}: {ex.Message})"); }
+            // balance numbers of the play (option SkillForge.BalanceStats; nothing kept with an older ModLib)
+            Helper.DocStats.Init(modId, ModConst.DAO_OF_CREATION_VERSION, ModSettings.SkillForge.BalanceStats);
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]

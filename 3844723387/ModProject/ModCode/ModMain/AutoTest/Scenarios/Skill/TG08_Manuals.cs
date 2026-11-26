@@ -30,6 +30,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
         {
             HashSet<string> saved = null;
             string bought = null;
+            ForgedBook npcArt = null;
             var dlgOk = false;
             return new Scenario { Id = "TG-08", Feature = "SkillForgeEvent", Title = "Manuals: forms learnt from items, city shop, boss drops" }
                 .Step("items", c =>
@@ -98,6 +99,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 .Step("shop", c =>
                 {
                     Player.AddUnitMoney(Math.Max(0, ForgeFormula.Cfg.ManualPrice * 3 - Player.GetUnitMoney()));
+                    // an NPC of the player's realm creates an art: the city sells a copy of it
+                    var npc = Npcs.Where(x => !x.isDie && x.GetGradeLvl() <= Player.GetGradeLvl() + 1).OrderBy(x => x.GetGradeLvl()).FirstOrDefault();
+                    npcArt = npc == null ? null : SkillForgeEvent.Instance.NpcCreate(npc, false);
+                    c.Info($"NPC art: {npcArt?.Name} ({npcArt?.SoleId}) by {npc?.GetName()}, grade {npcArt?.Grade}, quality {npcArt?.Level}");
+                    if (npcArt != null) Player.AddUnitMoney(ForgeFormula.NpcArtPrice(npcArt.Grade, npcArt.Level) * 2);
                     SkillForgeEvent.OpenManualShop(BagTown(c));
                 }, 1200)
                 .Wait("shop open", c => SkillForgeEvent.ManualShop != null, 8000, 300)
@@ -113,6 +119,24 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.AssertEqual(1, Player.GetUnitPropCount(ForgeForms.ItemOf(bought)), "in the bag");
                     c.Assert(!SkillForgeEvent.BuyManual(bought), "not twice");
                     c.Assert(!SkillForgeEvent.BuyManual("Summon"), "an advanced one is not sold");
+                }, 900)
+                .Step("NPC arts", c =>
+                {
+                    var town = BagTown(c);
+                    c.Info($"NPC arts sold: {string.Join(", ", SkillForgeEvent.ShopArts.Select(x => $"{x.Name} ({x.SoleId}, grade {x.Grade}, {ForgeFormula.NpcArtPrice(x.Grade, x.Level)})"))}");
+                    c.Assert(SkillForgeEvent.ShopArts.Count > 0 && SkillForgeEvent.ShopArts.Count <= ForgeFormula.Cfg.NpcArtStock, $"at most {ForgeFormula.Cfg.NpcArtStock} NPC arts a year");
+                    c.Assert(SkillForgeEvent.ShopArts.All(x => x.SourceId == null && x.CreatorId != SkillForgeEvent.PlayerId && x.Grade <= Player.GetGradeLvl() + 1), "arts created by NPCs, at most a realm above the player");
+                    var art = SkillForgeEvent.ShopArts.FirstOrDefault();
+                    if (art == null) return;
+                    var money = Player.GetUnitMoney();
+                    var copy = SkillForgeEvent.BuyNpcArt(town, art);
+                    c.Assert(copy != null, $"a copy of '{art.Name}' bought");
+                    c.AssertEqual(money - ForgeFormula.NpcArtPrice(art.Grade, art.Level), Player.GetUnitMoney(), "paid");
+                    c.Assert(Player.GetUnitProps().Any(x => x.soleID == copy), "the book in the bag");
+                    c.AssertEqual(art.SoleId, SkillForgeEvent.GetBook(copy)?.SourceId, "the copy keeps the art (its book)");
+                    c.Assert(SkillForgeEvent.BuyNpcArt(town, art) == null, "once a year");
+                    if (copy != null) Player.RemoveUnitProp(copy);
+                    SkillForgeEvent.Instance.NpcArtsBought.Clear();
                 }, 900)
                 .Step("manuals button", c =>
                 {

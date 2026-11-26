@@ -1,6 +1,11 @@
 using MOD_rLvJjS.Enum;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Text;
 
 namespace MOD_rLvJjS.Object
 {
@@ -37,6 +42,51 @@ namespace MOD_rLvJjS.Object
             d.Boosts = (Boosts ?? new ForgeBoosts()).Clone();
             d.Flaws = (Flaws ?? new List<ForgeFlawEnum>()).ToList();
             return d;
+        }
+
+        /// <summary>Prefix of a draft code (version of its format).</summary>
+        public const string CODE_PREFIX = "DOC1:";
+
+        /// <summary>
+        /// The draft as a text a player can share (Dao Insight, page 1: "Copy code"): CODE_PREFIX + base64 of the gzip of
+        /// its JSON, without where it comes from (FromNpc, Source, SavedAt).
+        /// </summary>
+        public string ToCode()
+        {
+            var d = Clone();
+            d.FromNpc = false;
+            d.Source = null;
+            d.SavedAt = null;
+            var json = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(d, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+            using (var ms = new MemoryStream())
+            {
+                using (var gz = new GZipStream(ms, CompressionLevel.Optimal, true)) gz.Write(json, 0, json.Length);
+                return CODE_PREFIX + Convert.ToBase64String(ms.ToArray());
+            }
+        }
+
+        /// <summary>A draft read from a code of ToCode (spaces and line breaks ignored); null: not a draft code.</summary>
+        public static ForgeDraft FromCode(string code)
+        {
+            try
+            {
+                var s = new string((code ?? "").Where(c => !char.IsWhiteSpace(c)).ToArray());
+                var at = s.IndexOf(CODE_PREFIX, StringComparison.Ordinal);
+                if (at < 0) return null;
+                var bytes = Convert.FromBase64String(s.Substring(at + CODE_PREFIX.Length));
+                using (var gz = new GZipStream(new MemoryStream(bytes), CompressionMode.Decompress))
+                using (var r = new StreamReader(gz, Encoding.UTF8))
+                {
+                    var d = JsonConvert.DeserializeObject<ForgeDraft>(r.ReadToEnd());
+                    if (d?.Stage == null || string.IsNullOrEmpty(d.Stage.EffectPath)) return null;
+                    d.FromNpc = false;
+                    d.Source = null;
+                    d.Boosts = d.Boosts ?? new ForgeBoosts();
+                    d.Flaws = d.Flaws ?? new List<ForgeFlawEnum>();
+                    return d;
+                }
+            }
+            catch { return null; }
         }
 
         /// <summary>The structure of a forged book (its first stage) as a draft.</summary>

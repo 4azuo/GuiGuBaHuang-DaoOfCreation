@@ -133,6 +133,9 @@ namespace MOD_rLvJjS.Object
             public float PointsPerPierce { get; set; } = 3f;
             public float EssencePerPierce { get; set; } = 1.5f;
             public float PierceDamageMul { get; set; } = 0.7f;
+            /// <summary>Balance numbers of the play kept in balance-stats.json of the global cache folder (Helper/DocStats, ModLib
+            /// BalanceStatsHelper; only on the player's computer): an option of the player.</summary>
+            public bool BalanceStats { get; set; } = true;
             /// <summary>Manuals: forms (kinds, patterns, paths...) are learnt from a manual, unless UnlockAllForms; chance of one on a boss (any
             /// of them, a known one too); price of a basic one in a city, how many a city sells a year.</summary>
             public bool UnlockAllForms { get; set; } = false;
@@ -146,6 +149,11 @@ namespace MOD_rLvJjS.Object
             public int ManualRealmMaster { get; set; } = 4;
             public int ManualPrice { get; set; } = 2000;
             public int ManualStock { get; set; } = 4;
+            /// <summary>Martial arts created by NPCs sold as a copy in the manual shop of a city: how many a year (of NPCs alive,
+            /// at most one realm above the player's), price per realm (x 1 + NpcArtPriceQuality per quality above 1).</summary>
+            public int NpcArtStock { get; set; } = 2;
+            public int NpcArtPricePerGrade { get; set; } = 3000;
+            public float NpcArtPriceQuality { get; set; } = 0.5f;
             /// <summary>Damage given up (Scatter, at most ScatterMax %): an extra projectile / strike / trap costs ScatterDiscount less per
             /// 1 % (at least ScatterMinPrice of its price, ScatterMinPriceTaoist with Taoist: it adds to every hit), and one more
             /// is allowed per ScatterPerExtra %.</summary>

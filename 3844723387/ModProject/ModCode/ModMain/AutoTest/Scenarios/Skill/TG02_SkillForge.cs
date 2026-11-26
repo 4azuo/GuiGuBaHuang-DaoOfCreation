@@ -4,6 +4,7 @@ using MOD_rLvJjS.Helper;
 using MOD_rLvJjS.Mod;
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using static MOD_rLvJjS.AutoTest.AutoTestHelper;
@@ -109,7 +110,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     ResetWatch();
                 }, 300)
                 .Wait("preview drawn", c => Watch() >= MIN_LIT_PIXELS, 8000, 100, 0)
-                .Step("preview check", c => c.Assert(_watchMax >= MIN_LIT_PIXELS, $"the effect is drawn outside the battle ({_watchMax} lit pixels)"), 0)
+                .Step("preview check", c =>
+                {
+                    c.Assert(_watchMax >= MIN_LIT_PIXELS, $"the effect is drawn outside the battle ({_watchMax} lit pixels)");
+                    // what the preview does not replay (scripts of the battle removed from the effects shown so far)
+                    c.Info($"scripts removed by the preview: {string.Join(", ", ModLib.Object.EffectStage.RemovedScripts.OrderByDescending(x => x.Value).Select(x => $"{x.Key} x{x.Value}"))}");
+                }, 0)
                 .Step("kind filter", c =>
                 {
                     for (var i = 1; i <= ForgeFormula.TYPES.Length; i++)
@@ -453,8 +459,25 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.AssertEqual("Thunder Test Spell", SkillForgeEvent.DraftName, "name loaded");
                     SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_EFFECT);
                     SkillForgeEvent.ShowDrafts(true);
+                }, 1000)
+                .Step("draft code", c =>
+                {
+                    // shared as a code: copied, pasted back (a second draft, renamed: never over the player's own)
+                    var code = SkillForgeEvent.ClickCopyCode();
+                    c.Info($"code ({code?.Length} chars): {code?.Substring(0, Math.Min(40, code?.Length ?? 0))}...");
+                    c.Assert(code != null && code.StartsWith(ForgeDraft.CODE_PREFIX), "the code of the selected draft");
+                    c.AssertEqual(code, UnityEngine.GUIUtility.systemCopyBuffer, "the code is in the clipboard");
+                    var d = SkillForgeEvent.ClickPasteCode();
+                    c.Assert(d != null && SkillForgeEvent.Instance.Drafts.Count == 2, "a draft pasted from the clipboard");
+                    c.AssertEqual("Thunder Test Spell (2)", d?.Name, "renamed: the player's draft is kept");
+                    c.AssertEqual(5, d?.Stage?.Count, "its numbers");
+                    c.Assert(SkillForgeEvent.ClickPasteCode("not a code") == null && SkillForgeEvent.Instance.Drafts.Count == 2, "not a code: refused");
+                    g.ui.CloseUI(UIType.CheckPopup);
+                    SkillForgeEvent.ShowDrafts(true);
                     SkillForgeEvent.ClickDeleteDraft();
-                    c.AssertEqual(0, SkillForgeEvent.Instance.Drafts.Count, "draft deleted");
+                    SkillForgeEvent.ShowDrafts(true);
+                    SkillForgeEvent.ClickDeleteDraft();
+                    c.AssertEqual(0, SkillForgeEvent.Instance.Drafts.Count, "drafts deleted");
                     SkillForgeEvent.ShowDrafts(false);
                 }, 1000)
                 .Step("no essence", c =>

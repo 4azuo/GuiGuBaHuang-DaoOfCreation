@@ -27,14 +27,11 @@ namespace UnitTests.DaoOfCreation
         private static string ModConf => TestSetup.Repo("3844723387", "ModProject", "ModConf");
         private static string ModCode => TestSetup.Repo("3844723387", "ModProject", "ModCode", "ModMain");
         /// <summary>
-        /// The ModLib mod (ModConf, SampleConfs) as installed from the Steam Workshop (3385996759):
-        /// &lt;steamapps&gt;/workshop/content/1468810/3385996759, found from &lt;steamapps&gt;/common/&lt;game&gt;/MelonLoader/Managed.
+        /// The ModLib project (ModConf, SampleConfs) of the submodule GuiGuBaHuang-ModLib/3385996759: the Workshop folder
+        /// holds only the build output (no SampleConfs).
         /// </summary>
-        private static string ModLibProject(params string[] parts)
-        {
-            var steamApps = Path.GetFullPath(Path.Combine(TestSetup.GameManaged, "..", "..", "..", ".."));
-            return Path.Combine(new[] { steamApps, "workshop", "content", "1468810", "3385996759" }.Concat(parts).ToArray());
-        }
+        private static string ModLibProject(params string[] parts) =>
+            TestSetup.Repo(new[] { "GuiGuBaHuang-ModLib", "3385996759" }.Concat(parts).ToArray());
         private static Assembly Mod => typeof(ModMain).Assembly;
 
         private static List<(Type Type, CacheAttribute Attr)> CacheTypes() =>
@@ -101,7 +98,7 @@ namespace UnitTests.DaoOfCreation
             var keys = new HashSet<string>();
             var libConf = ModLibProject("ModProject", "ModConf");
             var gameTexts = ModLibProject("SampleConfs", "LocalText.json");
-            Check.True(Directory.Exists(libConf) && File.Exists(gameTexts), "ModLib (Workshop 3385996759) installed: its texts and the game's texts are checked too", libConf);
+            Check.True(Directory.Exists(libConf) && File.Exists(gameTexts), "ModLib submodule (3385996759): its texts and the game's texts are checked too", libConf);
             foreach (var f in Directory.GetFiles(ModConf, "*localText.json", SearchOption.TopDirectoryOnly)
                          .Concat(Directory.Exists(libConf) ? Directory.GetFiles(libConf, "*localText.json", SearchOption.TopDirectoryOnly) : new string[0]))
                 foreach (var t in JArray.Parse(File.ReadAllText(f)))

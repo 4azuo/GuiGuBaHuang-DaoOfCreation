@@ -1,5 +1,5 @@
 """Summons of Dao Insight (pattern Summon): monsters of the game that can be called (named, plain - no transformation,
-skill sign or object), from the SampleConfs of ModLib (BattleUnitAttr + BattleUnitBase + LocalText) ->
+skill sign or object), from the SampleConfs of the ModLib submodule (BattleUnitAttr + BattleUnitBase + LocalText) ->
 3844723387/ModProject/ModConf/skillforge_summons.json (id, base, model, hp, atk, move speed - 0: it stands still -, en name for the docs). Spread over the
 hp range, one per name.
 
@@ -9,7 +9,8 @@ import json, os, glob
 
 here = os.path.dirname(os.path.abspath(__file__))
 out = os.path.abspath(os.path.join(here, "..", "ModProject", "ModConf", "skillforge_summons.json"))
-confs = glob.glob(r"C:\Program Files (x86)\Steam\steamapps\workshop\content\1468810\3385996759\SampleConfs")[0]
+# the SampleConfs of the ModLib submodule (the Workshop folder holds only the build output)
+confs = os.path.abspath(os.path.join(here, "..", "..", "GuiGuBaHuang-ModLib", "3385996759", "SampleConfs"))
 load = lambda n: json.load(open(os.path.join(confs, n + ".json"), encoding="utf-8-sig"))
 attrs, bases = load("BattleUnitAttr"), {b["id"]: b for b in load("BattleUnitBase")}
 texts = {t["key"]: t.get("en") for t in load("LocalText")}

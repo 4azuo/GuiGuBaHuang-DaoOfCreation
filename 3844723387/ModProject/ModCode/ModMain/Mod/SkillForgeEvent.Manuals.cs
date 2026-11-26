@@ -136,7 +136,8 @@ namespace MOD_rLvJjS.Mod
         /// <summary>The Manuals button of the book shop, and of the market of a city.</summary>
         private static void AddShopButton(OpenUIEnd e)
         {
-            if (Cfg.UnlockAllForms) return;
+            // no manuals to sell (every form known) and no NPC art: no button
+            if (Cfg.UnlockAllForms && Cfg.NpcArtStock <= 0) return;
             try
             {
                 MapBuildTown town = null;
@@ -169,7 +170,7 @@ namespace MOD_rLvJjS.Mod
             UICustom1.WhenFree(() =>
             {
                 var ui = ManualShop = new UICustom1(GameTool.LS("doc_form_manuals"), GameTool.LS("doc_skillforge_close"), () => ManualShop = null);
-                ShopForms = ForgeForms.Stock(town.buildData.id, g.world.run.roundMonth / 12, Cfg.ManualStock);
+                ShopForms = Cfg.UnlockAllForms ? new List<string>() : ForgeForms.Stock(town.buildData.id, g.world.run.roundMonth / 12, Cfg.ManualStock);
                 _shopButtons.Clear();
                 var left = ui.Columns[ui.FirstCol] + 60f;
                 var y = ui.Rows[ui.FirstRow] - 40f;
@@ -198,6 +199,35 @@ namespace MOD_rLvJjS.Mod
                     _shopButtons.Add(buy);
                     y -= 52f;
                 }
+                // martial arts created by the NPCs: a copy of each, once a year
+                ShopArts = NpcArtsFor(town);
+                if (ShopArts.Count > 0)
+                {
+                    y -= 10f;
+                    var title = ui.AddText(left + 400f, y, GameTool.LS("doc_npcart_title"));
+                    title.Align(TextAnchor.MiddleLeft).Format(Color.black, 16, FontStyle.Bold);
+                    title.Item.Size(800f, 34f);
+                    y -= 48f;
+                    foreach (var art in ShopArts)
+                    {
+                        var b = art;
+                        var name = ui.AddText(left + 170f, y, b.Name ?? "-");
+                        name.Align(TextAnchor.MiddleLeft).Format(Color.black, 16, FontStyle.Bold);
+                        name.Item.Size(340f, 34f);
+                        var desc = ui.AddText(left + 560f, y, LocalTextHelper.LSF("doc_npcart_desc", TypeName(b.MartialType), b.Grade, b.Level, CreatorName(b)));
+                        desc.Align(TextAnchor.MiddleLeft).Format(new Color(0.35f, 0.24f, 0.13f), 14);
+                        desc.Item.Size(420f, 44f);
+                        var key = ArtKey(town, b);
+                        var buy = ui.AddButton(left + 900f, y, () => BuyNpcArt(town, b), "").Size(200f, 38f).Align(TextAnchor.MiddleCenter);
+                        buy.SetWork(new UIItemWork
+                        {
+                            UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x => ((UIItemButton)x).Set(Instance.NpcArtsBought.Contains(key) ? GameTool.LS("doc_npcart_sold") : $"{ForgeFormula.NpcArtPrice(b.Grade, b.Level):#,##0}")),
+                            EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => CanBuyNpcArt(town, b)),
+                        });
+                        _shopButtons.Add(buy);
+                        y -= 52f;
+                    }
+                }
                 ui.IsAutoUpdate = true;
             });
         }
@@ -213,6 +243,58 @@ namespace MOD_rLvJjS.Mod
             g.world.playerUnit.AddUnitProp(ForgeForms.ItemOf(form), 1);
             UITipItem.AddTip(LocalTextHelper.LSF("doc_form_bought", FormName(form)));
             return true;
+        }
+
+        // ------------------------------------------------------------------ NPC arts in the city shop
+
+        /// <summary>Copies of NPC arts bought (town:year:soleID: one copy of each a year in a city).</summary>
+        public HashSet<string> NpcArtsBought { get; set; } = new HashSet<string>();
+        /// <summary>The NPC arts the shop sells now (tests).</summary>
+        public static List<ForgedBook> ShopArts { get; private set; } = new List<ForgedBook>();
+
+        private static int Year => g.world.run.roundMonth / 12;
+        private static string ArtKey(MapBuildTown town, ForgedBook b) => $"{town?.buildData?.id}:{Year}:{b.SoleId}";
+
+        private static string CreatorName(ForgedBook b)
+        {
+            try { return g.world.unit.GetUnit(b.CreatorId)?.GetName() ?? "?"; } catch { return "?"; }
+        }
+
+        /// <summary>
+        /// What a city sells this year: arts created (not copies, not fused) by NPCs alive, at most one realm above the
+        /// player's, the player has no copy of (NpcArtStock of them).
+        /// </summary>
+        public static List<ForgedBook> NpcArtsFor(MapBuildTown town)
+        {
+            if (Instance == null || town == null || Cfg.NpcArtStock <= 0) return new List<ForgedBook>();
+            var player = g.world.playerUnit;
+            var grade = player.GetGradeLvl();
+            var owned = new HashSet<string>(Instance.Books.Values.Where(x => x.SourceId != null && OwnedByPlayer(x.SoleId)).Select(x => x.SourceId));
+            var candidates = Instance.Books.Values.Where(b => b.SourceId == null && !b.Fused && b.CreatorId != PlayerId && b.Grade <= grade + 1 && !owned.Contains(b.SoleId))
+                .Where(b => { try { var w = g.world.unit.GetUnit(b.CreatorId); return w != null && !w.isDie; } catch { return false; } });
+            return ForgeFormula.NpcArtStock(candidates, town.buildData.id, Year, Cfg.NpcArtStock);
+        }
+
+        private static bool OwnedByPlayer(string soleId)
+        {
+            var w = g.world.playerUnit;
+            return w.data.unitData.GetActionMartial(soleId) != null || w.GetUnitProps().Any(x => x.soleID == soleId);
+        }
+
+        public static bool CanBuyNpcArt(MapBuildTown town, ForgedBook b) => Instance != null && b != null && !Instance.NpcArtsBought.Contains(ArtKey(town, b))
+            && g.world.playerUnit.GetUnitMoney() >= ForgeFormula.NpcArtPrice(b.Grade, b.Level);
+
+        /// <summary>A copy of an NPC's art bought: paid, the book in the bag (it keeps the stages). Returns its soleID.</summary>
+        public static string BuyNpcArt(MapBuildTown town, ForgedBook b)
+        {
+            if (!CanBuyNpcArt(town, b)) return null;
+            var copy = DocApi.GiveCopy(b.SoleId, g.world.playerUnit.GetUnitId(), false);
+            if (copy == null) return null;
+            g.world.playerUnit.AddUnitMoney(-ForgeFormula.NpcArtPrice(b.Grade, b.Level));
+            Instance.NpcArtsBought.Add(ArtKey(town, b));
+            UITipItem.AddTip(LocalTextHelper.LSF("doc_npcart_bought", b.Name ?? "-"));
+            DebugHelper.WriteLine($"Dao Insight: copy {copy} of {b.SoleId} ('{b.Name}' by {b.CreatorId}) bought in {town?.buildData?.id}");
+            return copy;
         }
 
         /// <summary>The option "Study" of a manual (item window of the player's bag).</summary>

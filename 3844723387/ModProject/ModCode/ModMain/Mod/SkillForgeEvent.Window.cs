@@ -39,7 +39,7 @@ namespace MOD_rLvJjS.Mod
         public static bool DraftsMode { get; private set; }
         public static int SelectedDraft { get; private set; } = -1;
         private static UIItemButton _manualsButton;
-        private static UIItemButton _draftsButton, _deleteDraftButton, _searchButton;
+        private static UIItemButton _draftsButton, _deleteDraftButton, _searchButton, _copyCodeButton, _pasteCodeButton;
 
         /// <summary>The open window (null: closed), its preview, the page shown (1-4).</summary>
         public static UICustom1 Window { get; private set; }
@@ -434,6 +434,8 @@ namespace MOD_rLvJjS.Mod
                 _searchInput.Active(!DraftsMode);
                 _searchButton.Active(!DraftsMode);
                 _deleteDraftButton.Active(DraftsMode);
+                _copyCodeButton.Active(DraftsMode);
+                _pasteCodeButton.Active(DraftsMode);
                 ShowPage(Page);
             }
             else
@@ -508,6 +510,45 @@ namespace MOD_rLvJjS.Mod
             Help(ui, TAB_EFFECT, "manuals", _left + 728f, _bottom + 40f);
             _deleteDraftButton = P1(ui.AddButton(_left + 350f, _bottom + 40f, () => DeleteSelectedDraft(), GameTool.LS("doc_skillforge_draft_delete")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
             _deleteDraftButton.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => DraftsMode && SelectedDraft >= 0) });
+            // draft codes, in the place of the filter and the search (hidden while the drafts are listed)
+            _copyCodeButton = P1(ui.AddButton(listX - 78f, _top - 40f, () => ClickCopyCode(), GameTool.LS("doc_skillforge_draft_copy")).Size(146f, 32f).Align(TextAnchor.MiddleCenter));
+            _copyCodeButton.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => DraftsMode && SelectedDraft >= 0) });
+            _pasteCodeButton = P1(ui.AddButton(listX + 78f, _top - 40f, () => ClickPasteCode(), GameTool.LS("doc_skillforge_draft_paste")).Size(146f, 32f).Align(TextAnchor.MiddleCenter));
+            _copyCodeButton.Active(false);
+            _pasteCodeButton.Active(false);
+        }
+
+        /// <summary>The code copied / pasted last (tests).</summary>
+        public static string LastCode { get; private set; }
+
+        /// <summary>"Copy code" of page 1: the code of the selected draft in the clipboard (tests: LastCode).</summary>
+        public static string ClickCopyCode()
+        {
+            var d = SelectedDraft >= 0 && SelectedDraft < (Instance?.Drafts.Count ?? 0) ? Instance.Drafts[SelectedDraft] : null;
+            if (d == null) return null;
+            LastCode = d.ToCode();
+            try { GUIUtility.systemCopyBuffer = LastCode; } catch (Exception ex) { DebugHelper.WriteLine(ex); }
+            UITipItem.AddTip(LocalTextHelper.LSF("doc_skillforge_draft_copied", d.Name ?? "-"));
+            return LastCode;
+        }
+
+        /// <summary>"Paste code" of page 1: a draft from the code in the clipboard (<paramref name="code"/>: that code instead, tests).</summary>
+        public static ForgeDraft ClickPasteCode(string code = null)
+        {
+            if (Instance == null) return null;
+            if (code == null) try { code = GUIUtility.systemCopyBuffer; } catch (Exception ex) { DebugHelper.WriteLine(ex); }
+            LastCode = code;
+            var d = Instance.ImportDraft(code, out var error);
+            if (d == null)
+            {
+                g.ui.MsgBox(GameTool.LS("doc_ui_warning"), error ?? GameTool.LS("doc_skillforge_draft_bad_code"));
+                return null;
+            }
+            UITipItem.AddTip(LocalTextHelper.LSF("doc_skillforge_draft_imported", d.Name));
+            ShowDrafts(true);
+            var i = Instance.Drafts.FindIndex(x => x.Name == d.Name);
+            if (i >= 0) Select(i);
+            return d;
         }
 
         private static string DraftsButtonText() => DraftsMode
@@ -524,6 +565,8 @@ namespace MOD_rLvJjS.Mod
             _searchInput.Active(!on && Tab == TAB_EFFECT);
             _searchButton.Active(!on && Tab == TAB_EFFECT);
             _deleteDraftButton.Active(on && Tab == TAB_EFFECT);
+            _copyCodeButton.Active(on && Tab == TAB_EFFECT);
+            _pasteCodeButton.Active(on && Tab == TAB_EFFECT);
             if (on)
             {
                 Preview?.Clear();
