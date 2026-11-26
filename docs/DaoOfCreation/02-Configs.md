@@ -16,11 +16,28 @@ Keys starting with `__` are comments.
 | `SkillForge.TaoistExtraHitMul` | `2.5` | with Taoist loaded (its damage pipeline adds basis, MP, SP, DP, mastery to every hit): extra hits, projectiles and faster ticks cost this many times more points / Dao Essence; shown next to the numbers of page 2 |
 | `SkillForge.TaoistPointsPerTickSec` / `TaoistEssencePerTickSec` | `3` / `1.5` | with Taoist (each tick gets its flat additions: about x3.6 a tick, TB-05): points / Dao Essence per tick a second of a damage status, x the share of the status |
 | `SkillForge.BannedEffects` | heluoyuciji, heluoyuciji2 | effects never offered to Dao Insight: effects of the game that are a unit of a skill (shown alone they break the battle). An effect found to be one when shown is taken out for the session and reported (BugSplat) |
-| `SkillForge.DefaultLandedRatio` | `0.1` | share of the hit value of a forged hit a target loses (the game reduces a hit), for the estimate on a target until the player's battles measured it |
+| `SkillForge.DefaultLandedRatio` | `0.5` | share of power x attack a target loses (its defense, its resistance take the rest), for the estimate on a target until the player's battles measured it |
 | `SkillForge.FusionCost` | `30` | least Dao Essence of an Arts Fusion (its price: `FusionEssenceFactor`) |
 | `SkillForge.ReqSmall` / `ReqMedium` / `ReqLarge` / `ReqUnknown` / `ReqUltimateFactor` | `5` / `15` / `30` / `10` / `2` | basis of the element of an effect the player needs to use it (blade, spear, sword, fist, palm, finger, fire, water, thunder, wind, earth, wood), by its size, x for an ultimate |
-| `SkillForge.DamageSkillLeft` / `DamageSkillRight` / `DamageUltimate` | `0.06` / `0.13` / `0.36` | hit power of a cast = attack in battle x this (about the damage of an attack of the game, measured by TB-03) |
-| `SkillForge.DamageAbility` | `0.05` | hit power of a heart art cast by its trigger = attack in battle x this |
+| `SkillForge.PowerByRealm` | `95, 150, 220 ... 3200` | power of an attack of the game by realm (median of `BattleSkillValue`). The game makes the damage: power x (attack - defense) / 10000 (the defense takes at most 70 %), / (1 + resistance / 30), x crit (TB-05): a power never holds the attack |
+| `SkillForge.PowerSkillLeft` / `PowerSkillRight` / `PowerUltimate` / `PowerAbility` | `1` / `2.2` / `6` / `0.85` | power of a cast by kind (heart art: by its trigger) = power of the realm of the art x this |
+| `SkillForge.HitCapMul` | `1` | most HP one cast takes from a cultivator (not a monster), after every mod: the caps below x this (0: no cap) |
+| `SkillForge.HitCapSkillLeft` / `HitCapSkillRight` / `HitCapUltimate` / `HitCapAbility` / `HitCapTick` | `0.12` / `0.25` / `0.5` / `0.12` / `0.015` | share of the max HP by kind (x the square root of quality, fusion, options), of one tick (0.5 s) of a damage status |
+| `SkillForge.HitCapPerGrade` / `HitCapMinGap` | `0.5` / `0.4` | caps x (1 + this x realms above the target), at least |
+| `SkillForge.PointsPerHoming30` / `EssencePerHoming30`, `PointsPerPierce` / `EssencePerPierce`, `PierceDamageMul` | `2` / `1`, `3` / `1.5`, `0.7` | homing projectiles (per 30 degrees a second), piercing ones (per target; weaker on each next one) |
+| `SkillForge.ScatterMax` / `ScatterDiscount` / `ScatterMinPrice` / `ScatterMinPriceTaoist` / `ScatterPerExtra` | `60` / `0.012` / `0.3` / `0.6` / `10` | damage given up (%): most, price cut of the extras per %, least price (with Taoist), one more allowed per this % |
+| `SkillForge.PointsPathWave` / `Arc` / `Boomerang` / `Bounce`, `PointsRhythm`, `PointsFieldShape` / `FieldPull` / `FieldSupport`, `PointsMark`, `EssenceShapeFactor` | `2` / `3` / `4` / `8`, `2`, `3` / `8` / `12`, `6`, `0.5` | creation points of the shapes; Dao Essence = points x the factor |
+| `SkillForge.HoverSec`, `BounceCount` / `BounceRange` | `0.8`, `3` / `6` | gathering before the release; bounces and how far another target is found (each weaker: `PierceDamageMul`) |
+| `SkillForge.FuseMaxMs` / `FuseDamagePerSec` / `PointsPerFuseSec` | `3000` / `0.15` / `2` | fuse of traps touched and fields |
+| `SkillForge.FieldSmall` / `FieldLarge` / `FieldPull` / `FieldHealPercent` / `FieldBuffPercent` | `0.5` / `1.4` / `1` / `2` / `15` | arrays: radius at the ends of a growing / closing one, pull of each hit, help of each interval |
+| `SkillForge.MarkMax` / `MarkSec` / `MarkDamage` / `MarkApplyMul` / `MarkDetonateMul` | `5` / `8` / `0.2` / `0.9` / `0.85` | marks on a target, how long, damage of the burst per mark, damage of the stages that put / burst |
+| `SkillForge.Reactions` / `ReactionRadius` / `ReactionCooldown` / `ReactionSec` / `ReactionBurst` | `true` / `3.5` / `3` / `1.5` / `0.5` | reactions of two statuses on a target |
+| `SkillForge.ManualInsightBasic` / `Advanced` / `Master`, `ManualRealmBasic` / `Advanced` / `Master` | `60` / `85` / `110`, `1` / `2` / `4` | insight and realm needed to study a manual (master: ultimate, guardian arrays, summoning, bounce, marks) |
+| `SkillForge.UnlockAllForms` / `ManualBossChance` / `ManualPrice` / `ManualStock` | `false` / `0.05` / `2000` / `4` | manuals: every form open without them, chance on a boss, price of a basic one in a city, how many a city sells a year |
+| `SkillForge.SummonLeash` | `10` | a moving monster farther than this from its caster, with no enemy within half of it, comes back (0: never) |
+| `SkillForge.BossControlFactor` | `0.5` | control statuses on a boss last this share; a boss the game protects (Stoic) is slowed instead |
+| `SkillForge.ForgetBooksYears` | `5` | a book of a dead creator is forgotten after this many years without an owner |
+| `SkillForge.NpcHeartShare` | `0.15` | share of the NPC creations that are heart arts (trigger drawn) |
 | `SkillForge.CostPerSummon` / `CostPerStance10` | `6` / `2` | Dao Essence per monster called / per 10 % of a stance (heal + attack + defense) |
 | `SkillForge.PointsSkillLeft` / `PointsSkillRight` / `PointsStep` / `PointsUltimate` / `PointsAbility` | `10` / `15` / `5` / `25` / `15` | creation points of a martial art by kind (the creator's insight x `PointsInsightFactor` (`1`) is the most) |
 | `SkillForge.PointsPerExtra` / `PointsPerSummon` / `PointsPerStance10` / `PointsPerBoost` | `2` / `8` / `3` / `40` | + points per hit beyond the first, per monster, per 10 % of a stance, per x1 of damage of the power options |
@@ -28,7 +45,7 @@ Keys starting with `__` are comments.
 | `SkillForge.Statuses` | burn, poison... | per status: `Points`, `Essence` (for 100 % and `DefaultSec`, less for a smaller chance / time), `DamageCut` of the stage, `MpPercent` per cast, `Value` (damage per second as a share of the hit, or %, or distance), `DefaultSec`, `MaxSec`, `Effect` shown on the target |
 | `SkillForge.DotTickMs` / `DotTickMinMs` / `DotTickMaxMs` | `500` / `250` / `2000` | ticks of a damage status (burn, poison, bleed): default / shortest / longest time between two (the damage per second stays: a faster rate = more, smaller ticks) |
 | `SkillForge.PointsDotTickRate` / `EssenceDotTickRate` | `10` / `5` | points / Dao Essence per x1 of ticks above the default rate (x Taoist; a slower rate gives them back), x the share of the status |
-| `SkillForge.DotFlatMin` / `DotFlatMax`, `DotAtkPercentMin` / `DotAtkPercentMax` | `-100` / `300`, `-1` / `3` | damage added to each tick: flat, % of the caster's attack (a tick does at least 1) |
+| `SkillForge.DotFlatMin` / `DotFlatMax`, `DotAtkPercentMin` / `DotAtkPercentMax` | `-100` / `300`, `-1` / `3` | added to each tick: 1/10000 of the power of the realm (shown as %), % of the caster's attack (a tick does at least 1) |
 | `SkillForge.PointsPerDotFlat100` / `EssencePerDotFlat100`, `PointsPerDotAtkPercent` / `EssencePerDotAtkPercent` | `3` / `1.5`, `4` / `2` | their points / Dao Essence (per +100 flat, per +1 %; less than 0 gives back), x the share of the status |
 | `SkillForge.QualityPerLeftoverPoint` | `0.2` | quality score per creation point left unused (insight not put in the art) |
 | `SkillForge.Flaws` / `FlawMinEssence` | backlash... / `0.4` | per flaw: `Points` given back, `EssenceCut`, `Quality` (score added), `Value` (%, degrees), `Sec`; the price is at least `FlawMinEssence` of the price without flaws |
@@ -58,9 +75,11 @@ Keys starting with `__` are comments.
 | `ui_localText.json` | texts of the title screen (ids `-1200000000`..) |
 | `skillforge_localText.json` | texts of Dao Insight / Arts Fusion (ids `-1200001000`..) |
 | `skillforge_effectcatalog.json` | visual effects of the game (name, path, note, element, usage, tags, skill ideas, duration, size, coverage): `3844723387/scripts/update-effect-catalog.py` from `GuiGuBaHuang-ModLib/docs/Effects` |
-| `doc_options.json` | the options a player may change (ModLib `ModOptionsHelper`: Taoist S&M Configs shows them; values in `globals\options.json` of the cache folder of the mod) |
+| `manual_itemProps.json` | the items of the manuals (ids 384472301.., in the order of `ForgeForms.ALL`) |
+| `doc_options.json` | the options a player may change (ModLib `ModOptionsHelper`: Taoist S&M Configs shows them; only the changed values are kept in `globals\options.json` of the cache folder of the mod: a new default reaches every player; `FormerDefaults`: earlier defaults dropped from the files written before ModLib 2.3.01) |
 | `skillforge_summons.json`, `skillforge_icontags.json` | monsters a summon may call (`update-summon-list.py`), attributes of the skill icons of the game (`update-icon-tags.py`, the 12 attributes of the game) |
 | `crash_reports.json` | BugSplat database of the errors of the mod (`daoofcreation-ggbh`, ModLib `CrashReportHelper`: sent only when the player allows it, with the last 200 lines of the mod log) |
+| `private_mod.json` | Private mod (ModLib `PrivateModHelper`, ModLib 2.3.01): no Workshop button / upload window in the game's mod editor; the mod is published from this repository (`rebuild-and-deploy`, release tag) |
 | `vi/*.json` ... | translations: same ids/keys, one text in `"en|ch|tc|kr"` |
 
 Game config overrides: `<feature>_<configName>.json`, from `<steamapps>/workshop/content/1468810/3385996759/SampleConfs/<ConfigName>.json`

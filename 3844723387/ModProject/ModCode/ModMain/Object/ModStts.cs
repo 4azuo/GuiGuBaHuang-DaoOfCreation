@@ -64,12 +64,18 @@ namespace MOD_rLvJjS.Object
             public float FusionCost { get; set; } = 30f;
 
             /// <summary>
-            /// Hit power of one cast (all hits, before the defense of the target) = attack in battle x multiplier of the kind
-            /// x (1 + DamagePerLevel x (quality - 1)). Measured (TB-03, realm 1): about the damage of an attack of the game.
+            /// Power of one cast (all hits) = power of the realm of the art (PowerByRealm) x multiplier of the kind
+            /// x (1 + DamagePerLevel x (quality - 1)) x options.
             /// </summary>
-            public float DamageSkillLeft { get; set; } = 0.06f;
-            public float DamageSkillRight { get; set; } = 0.13f;
-            public float DamageUltimate { get; set; } = 0.36f;
+            public float PowerSkillLeft { get; set; } = 1f;
+            public float PowerSkillRight { get; set; } = 2.2f;
+            public float PowerUltimate { get; set; } = 6f;
+            /// <summary>
+            /// Power of an attack of the game by realm (median of its attack martial arts, BattleSkillValue). The game makes the
+            /// damage itself: power x (attack - defense) / 10000 (the defense takes at most 70 %), / (1 + resistance / 30),
+            /// x crit (measured by TB-05): a power must not hold the attack.
+            /// </summary>
+            public float[] PowerByRealm { get; set; } = { 95, 150, 220, 300, 430, 590, 800, 1250, 2000, 3200 };
             /// <summary>
             /// Cooldown of a forged attack by kind (seconds, for each unit): the shot of the game is replaced, so is its
             /// cooldown (without it the AI of an NPC casts every frame).
@@ -104,8 +110,99 @@ namespace MOD_rLvJjS.Object
             public int MaxExtraDelayMs { get; set; } = 3000;
             public float MaxCooldownMul { get; set; } = 3f;
 
-            /// <summary>Hit power of a heart art cast by its trigger = attack in battle x this.</summary>
-            public float DamageAbility { get; set; } = 0.05f;
+            /// <summary>Power of a heart art cast by its trigger: x the power of its realm.</summary>
+            public float PowerAbility { get; set; } = 0.85f;
+            /// <summary>
+            /// Most HP one cast takes from a cultivator (player or NPC; not a monster) of the caster's realm, as a share of its
+            /// max HP, after every mod (Taoist adds 1-3 x attack to each hit, whatever its value): x HitCapMul (0: no cap), x
+            /// the square root of the quality, fusion and power options, x (1 + HitCapPerGrade x realms above the target),
+            /// at least HitCapMinGap. HitCapTick: most of one tick of a damage status (0.5 s).
+            /// </summary>
+            public float HitCapMul { get; set; } = 1f;
+            public float HitCapSkillLeft { get; set; } = 0.12f;
+            public float HitCapSkillRight { get; set; } = 0.25f;
+            public float HitCapUltimate { get; set; } = 0.5f;
+            public float HitCapAbility { get; set; } = 0.12f;
+            public float HitCapTick { get; set; } = 0.015f;
+            public float HitCapPerGrade { get; set; } = 0.5f;
+            public float HitCapMinGap { get; set; } = 0.4f;
+            /// <summary>Homing projectiles (degrees a second) and piercing ones (more targets): creation points / Dao Essence per
+            /// 30 degrees, per target; a piercing projectile deals x PierceDamageMul less to each next target.</summary>
+            public float PointsPerHoming30 { get; set; } = 2f;
+            public float EssencePerHoming30 { get; set; } = 1f;
+            public float PointsPerPierce { get; set; } = 3f;
+            public float EssencePerPierce { get; set; } = 1.5f;
+            public float PierceDamageMul { get; set; } = 0.7f;
+            /// <summary>Manuals: forms (kinds, patterns, paths...) are learnt from a manual, unless UnlockAllForms; chance of one on a boss (any
+            /// of them, a known one too); price of a basic one in a city, how many a city sells a year.</summary>
+            public bool UnlockAllForms { get; set; } = false;
+            public float ManualBossChance { get; set; } = 0.05f;
+            /// <summary>Insight / realm needed to study a manual: basic, advanced, master ones (ForgeForms.MASTER).</summary>
+            public int ManualInsightBasic { get; set; } = 60;
+            public int ManualInsightAdvanced { get; set; } = 85;
+            public int ManualInsightMaster { get; set; } = 110;
+            public int ManualRealmBasic { get; set; } = 1;
+            public int ManualRealmAdvanced { get; set; } = 2;
+            public int ManualRealmMaster { get; set; } = 4;
+            public int ManualPrice { get; set; } = 2000;
+            public int ManualStock { get; set; } = 4;
+            /// <summary>Damage given up (Scatter, at most ScatterMax %): an extra projectile / strike / trap costs ScatterDiscount less per
+            /// 1 % (at least ScatterMinPrice of its price, ScatterMinPriceTaoist with Taoist: it adds to every hit), and one more
+            /// is allowed per ScatterPerExtra %.</summary>
+            public int ScatterMax { get; set; } = 60;
+            public float ScatterDiscount { get; set; } = 0.012f;
+            public float ScatterMinPrice { get; set; } = 0.3f;
+            public float ScatterMinPriceTaoist { get; set; } = 0.6f;
+            public int ScatterPerExtra { get; set; } = 10;
+            /// <summary>Points / Dao Essence of the paths (ForgePathEnum), the rhythms, a field that helps, of marks; seconds a hover
+            /// gathers; bounces of a bouncing projectile and how far it finds another target.</summary>
+            public float PointsPathWave { get; set; } = 2f;
+            public float PointsPathArc { get; set; } = 3f;
+            public float PointsPathBoomerang { get; set; } = 4f;
+            public float PointsPathBounce { get; set; } = 8f;
+            public float PointsRhythm { get; set; } = 2f;
+            public float PointsFieldShape { get; set; } = 3f;
+            public float PointsFieldPull { get; set; } = 8f;
+            public float PointsFieldSupport { get; set; } = 12f;
+            public float PointsMark { get; set; } = 6f;
+            public float EssenceShapeFactor { get; set; } = 0.5f;
+            public float HoverSec { get; set; } = 0.8f;
+            public int BounceCount { get; set; } = 3;
+            public float BounceRange { get; set; } = 6f;
+            /// <summary>A fuse (traps touched, fields): most ms, damage + per second, points per second.</summary>
+            public int FuseMaxMs { get; set; } = 3000;
+            public float FuseDamagePerSec { get; set; } = 0.15f;
+            public float PointsPerFuseSec { get; set; } = 2f;
+            /// <summary>Fields: radius at the ends of a growing / shrinking one, pull of each hit, help of each interval (% of the max
+            /// HP, % of attack / defense).</summary>
+            public float FieldSmall { get; set; } = 0.5f;
+            public float FieldLarge { get; set; } = 1.4f;
+            public float FieldPull { get; set; } = 1f;
+            public int FieldHealPercent { get; set; } = 2;
+            public int FieldBuffPercent { get; set; } = 15;
+            /// <summary>Marks: most on a target, how long they stay (s), damage of the burst + per mark, damage factor of the stages that
+            /// put / burst them.</summary>
+            public int MarkMax { get; set; } = 5;
+            public float MarkSec { get; set; } = 8f;
+            public float MarkDamage { get; set; } = 0.2f;
+            public float MarkApplyMul { get; set; } = 0.9f;
+            public float MarkDetonateMul { get; set; } = 0.85f;
+            /// <summary>Reactions of two statuses on one target: on, radius, time before the same target reacts again (s), seconds of the
+            /// status spread, damage of the fire burst (x the hit).</summary>
+            public bool Reactions { get; set; } = true;
+            public float ReactionRadius { get; set; } = 3.5f;
+            public float ReactionCooldown { get; set; } = 3f;
+            public float ReactionSec { get; set; } = 1.5f;
+            public float ReactionBurst { get; set; } = 0.5f;
+            /// <summary>A moving monster called comes back beside its caster when farther than this and no enemy is within half of it.</summary>
+            public float SummonLeash { get; set; } = 10f;
+            /// <summary>A status that takes the control of the target lasts this share on a boss; a boss the game protects (Stoic)
+            /// is slowed for that time instead.</summary>
+            public float BossControlFactor { get; set; } = 0.5f;
+            /// <summary>Books of a dead creator are forgotten after this many years without an owner.</summary>
+            public int ForgetBooksYears { get; set; } = 5;
+            /// <summary>Share of the NPC creations that are heart arts (their trigger drawn).</summary>
+            public float NpcHeartShare { get; set; } = 0.15f;
             /// <summary>Dao Essence of a summon / stance stage: per monster called, per 10% of heal / attack / defense.</summary>
             public float CostPerSummon { get; set; } = 6f;
             public float CostPerStance10 { get; set; } = 2f;
@@ -132,9 +229,9 @@ namespace MOD_rLvJjS.Object
             public float PointsUltimate { get; set; } = 25f;
             public float PointsAbility { get; set; } = 15f;
             public float PointsPerExtra { get; set; } = 2f;
-            /// <summary>Share of the hit value of a forged hit the target loses (the game reduces it: measured ~0.1 by TB-05),
-            /// used for the estimate on the target until the player's own battles measured it (SkillForgeEvent.LandedRatio).</summary>
-            public float DefaultLandedRatio { get; set; } = 0.1f;
+            /// <summary>Share of power x attack a target of the player's realm loses (the rest: its defense, resistance), used for the
+            /// estimate on the target until the player's own battles measured it (SkillForgeEvent.LandedRatio).</summary>
+            public float DefaultLandedRatio { get; set; } = 0.5f;
             /// <summary>Effects never offered to Dao Insight (paths): effects of the game that are a unit of a skill
             /// (heluoyuciji: a tentacle of a boss), they break the battle when shown alone.</summary>
             public List<string> BannedEffects { get; set; } = new List<string> { "Effect\\Battle\\Skill\\heluoyuciji", "Effect\\Battle\\Skill\\heluoyuciji2" };
@@ -180,9 +277,9 @@ namespace MOD_rLvJjS.Object
             /// </summary>
             public Dictionary<string, _Status> Statuses { get; set; } = new Dictionary<string, _Status>
             {
-                ["Burn"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, Value = 0.3f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\huoyan" },
-                ["Poison"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, Value = 0.2f, DefaultSec = 6, MaxSec = 10, Effect = "Effect\\Battle\\Unit\\zhongdu" },
-                ["Bleed"] = new _Status { Points = 10, Essence = 7, DamageCut = 0.12f, Value = 0.2f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\liuxue" },
+                ["Burn"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, Value = 0.12f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\huoyan" },
+                ["Poison"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, Value = 0.09f, DefaultSec = 6, MaxSec = 10, Effect = "Effect\\Battle\\Unit\\zhongdu" },
+                ["Bleed"] = new _Status { Points = 10, Essence = 7, DamageCut = 0.12f, Value = 0.09f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\liuxue" },
                 ["Chill"] = new _Status { Points = 8, Essence = 6, DamageCut = 0.1f, Value = 40f, DefaultSec = 3, MaxSec = 6, Effect = "Effect\\Battle\\Unit\\jiansubing" },
                 ["Freeze"] = new _Status { Points = 20, Essence = 14, DamageCut = 0.3f, MpPercent = 5, DefaultSec = 1, MaxSec = 2, Effect = "Effect\\Battle\\Unit\\bingdong" },
                 ["Paralyze"] = new _Status { Points = 18, Essence = 12, DamageCut = 0.25f, MpPercent = 4, DefaultSec = 1, MaxSec = 2, Effect = "Effect\\Battle\\Unit\\mabi" },

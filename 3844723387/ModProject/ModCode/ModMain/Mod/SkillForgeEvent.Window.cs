@@ -38,6 +38,7 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Page 1: the drafts are listed instead of the effects; the selected draft (-1: none).</summary>
         public static bool DraftsMode { get; private set; }
         public static int SelectedDraft { get; private set; } = -1;
+        private static UIItemButton _manualsButton;
         private static UIItemButton _draftsButton, _deleteDraftButton, _searchButton;
 
         /// <summary>The open window (null: closed), its preview, the page shown (1-4).</summary>
@@ -90,6 +91,106 @@ namespace MOD_rLvJjS.Mod
             new object[] { "ExtraDelayMs", "doc_skillforge_b_delay", 0f, (float)Cfg.MaxExtraDelayMs },
             new object[] { "CooldownMul", "doc_skillforge_b_cooldown", 1f, Cfg.MaxCooldownMul },
         };
+        /// <summary>"?" buttons of the window by subject (texts doc_help_xxx); those of the rows follow their row (HelpX).</summary>
+        private static readonly Dictionary<string, UIItemButton> _help = new Dictionary<string, UIItemButton>();
+        private static float HelpX => FormCtrlX + 375f;
+        /// <summary>Numbers of page 2 explained by a "?".</summary>
+        private static readonly string[] HELP_PARAMS = { "DelayMs", "Scale", "LifeMs", "Count", "Scatter", "HomingDeg", "Pierce", "IntervalMs", "FuseMs" };
+
+        /// <summary>The "?" of a subject (page 0: on every page).</summary>
+        private static UIItemButton Help(UICustom1 ui, int page, string subject, float x, float y)
+        {
+            var b = ForgeUIHelper.AddHelp(ui, subject, x, y);
+            if (page > 0) _pages[page - 1].Add(b);
+            _help[subject] = b;
+            return b;
+        }
+
+        /// <summary>Selects of the shape of a stage (enum properties of ForgeStage): property, icon, patterns, page.</summary>
+        private class ShapeSelect { public string Key, Icon; public Type Type; public ForgePatternEnum[] Patterns; public int Page; public UIItemText Label, Points; public UIItemSelect Select; }
+        private static readonly List<ShapeSelect> _shapes = new List<ShapeSelect>();
+
+        private static string ShapeText(string key, int v, Type t) => GameTool.LS($"doc_skillforge_{key.ToLowerInvariant()}_{System.Enum.GetName(t, v).ToLowerInvariant()}");
+
+        private static void AddShape(UICustom1 ui, int page, string key, string icon, Type type, params ForgePatternEnum[] patterns)
+        {
+            var s = new ShapeSelect { Key = key, Icon = icon, Type = type, Patterns = patterns, Page = page };
+            s.Label = FormLabel(ui, $"{Icon(icon)} {GameTool.LS($"doc_skillforge_{key.ToLowerInvariant()}")}", page);
+            s.Select = ui.AddSelect(FormCtrlX + 100f, _top, System.Enum.GetValues(type).Cast<int>().Select(v => ShapeText(key, v, type)).ToArray(), 0).Size(200f, 30f);
+            s.Points = ui.AddText(ValueX + 40f, _top, "");
+            s.Points.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
+            s.Points.Item.Size(60f, 30f);
+            _pages[page - 1].Add(s.Select);
+            _pages[page - 1].Add(s.Points);
+            s.Select.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetShape(key, (int)v)) });
+            _shapes.Add(s);
+            Help(ui, page, key, HelpX, _top);
+        }
+
+        /// <summary>A shape of the draft chosen (path, rhythm, layout, field, marks), by its value (tests).</summary>
+        public static void SetShape(string key, int value)
+        {
+            if (_loading || Draft == null) return;
+            var prop = typeof(ForgeStage).GetProperty(key);
+            if (!System.Enum.IsDefined(prop.PropertyType, value)) return;
+            prop.SetValue(Draft, System.Enum.ToObject(prop.PropertyType, value));
+            if (key == "Rhythm" && Draft.Rhythm == ForgeRhythmEnum.Sequence) Draft.IntervalMs = 150;
+            LoadDraft();
+            Changed();
+        }
+
+        private static bool ShapeShown(ShapeSelect s) => Draft != null && ForgeFormula.CastsStages(DraftType) && (s.Key == "Mark" ? Draft.DoesHit : s.Patterns.Contains(Draft.Pattern));
+
+        /// <summary>Shapes shown now (tests).</summary>
+        public static List<string> ShapesShown => _shapes.Where(x => x.Select.IsActive()).Select(x => x.Key).ToList();
+
+        private static float ShapePoints(string key)
+        {
+            switch (key)
+            {
+                case "Path": return ForgeFormula.PathPoints(Draft) - ForgeFormula.RhythmPoints(Draft);
+                case "Rhythm": return ForgeFormula.RhythmPoints(Draft);
+                case "Field": return ForgeFormula.FieldPoints(Draft);
+                case "Mark": return ForgeFormula.MarkPoints(Draft);
+                default: return 0f;
+            }
+        }
+
+        /// <summary>Rows of the shapes of a page placed from y; the next y.</summary>
+        private static float PlaceShapes(int page, float y, float row)
+        {
+            foreach (var s in _shapes.Where(x => x.Page == page))
+            {
+                var show = ShapeShown(s);
+                s.Label.Active(show);
+                s.Select.Active(show);
+                s.Points.Active(show);
+                PlaceHelp(s.Key, show, y);
+                if (!show) continue;
+                s.Label.Pos(FormLabelX - 95f, y);
+                s.Select.Pos(FormCtrlX + 100f, y);
+                s.Points.Pos(ValueX, y);
+                y -= row;
+            }
+            return y;
+        }
+
+        private static void PlaceHelp(string subject, bool show, float y)
+        {
+            if (!_help.TryGetValue(subject, out var b)) return;
+            b.Active(show);
+            if (show) b.Pos(HelpX, y);
+        }
+
+        /// <summary>Subjects of the "?" shown now (tests); a click on one.</summary>
+        public static List<string> HelpShown => _help.Where(x => x.Value.IsActive()).Select(x => x.Key).ToList();
+        public static bool ClickHelp(string subject)
+        {
+            if (!_help.TryGetValue(subject, out var b) || !b.IsActive()) return false;
+            b.Item.onClick.Invoke();
+            return true;
+        }
+
         private static readonly List<UIItemButton> _listButtons = new List<UIItemButton>();
         private static UIItemImage _listGlow;
         private static readonly List<UIItemButton> _tabButtons = new List<UIItemButton>();
@@ -106,14 +207,18 @@ namespace MOD_rLvJjS.Mod
             new object[] { "DelayMs", "doc_skillforge_p_delay", 0f, 1500f, null },
             new object[] { "Scale", "doc_skillforge_p_scale", ForgeFormula.MIN_SCALE, ForgeFormula.MAX_SCALE, null },
             new object[] { "LifeMs", "doc_skillforge_p_life", 300f, 20000f, null },
-            new object[] { "Count", "doc_skillforge_p_count", 1f, 9f, new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Rain, ForgePatternEnum.Summon, ForgePatternEnum.Trap } },
+            new object[] { "Count", "doc_skillforge_p_count", 1f, 15f, new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Rain, ForgePatternEnum.Summon, ForgePatternEnum.Trap } },
+            new object[] { "Scatter", "doc_skillforge_p_scatter", 0f, 60f, new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Rain, ForgePatternEnum.Trap } },
             new object[] { "SpreadDeg", "doc_skillforge_p_spread", 0f, 120f, new[] { ForgePatternEnum.Projectile } },
             new object[] { "Speed", "doc_skillforge_p_speed", 4f, 20f, new[] { ForgePatternEnum.Projectile } },
             new object[] { "Range", "doc_skillforge_p_range", 4f, 16f, new[] { ForgePatternEnum.Projectile } },
+            new object[] { "HomingDeg", "doc_skillforge_p_homing", 0f, ForgeFormula.MAX_HOMING, new[] { ForgePatternEnum.Projectile } },
+            new object[] { "Pierce", "doc_skillforge_p_pierce", 0f, (float)ForgeFormula.MAX_PIERCE, new[] { ForgePatternEnum.Projectile } },
             // a summon: only when its monsters stay (the radius they are spread in)
             new object[] { "Radius", "doc_skillforge_p_radius", 1f, 6f, new[] { ForgePatternEnum.Strike, ForgePatternEnum.Rain, ForgePatternEnum.Area, ForgePatternEnum.Trap, ForgePatternEnum.Field, ForgePatternEnum.Summon } },
             new object[] { "Hits", "doc_skillforge_p_hits", 1f, 8f, new[] { ForgePatternEnum.Strike, ForgePatternEnum.Area } },
-            new object[] { "IntervalMs", "doc_skillforge_p_interval", 50f, 2000f, new[] { ForgePatternEnum.Strike, ForgePatternEnum.Rain, ForgePatternEnum.Area, ForgePatternEnum.Field } },
+            new object[] { "IntervalMs", "doc_skillforge_p_interval", 50f, 2000f, new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Strike, ForgePatternEnum.Rain, ForgePatternEnum.Area, ForgePatternEnum.Field } },
+            new object[] { "FuseMs", "doc_skillforge_p_fuse", 0f, 3000f, new[] { ForgePatternEnum.Trap, ForgePatternEnum.Field } },
             new object[] { "HealPercent", "doc_skillforge_p_heal", 0f, 30f, new[] { ForgePatternEnum.Stance } },
             new object[] { "AttackPercent", "doc_skillforge_p_attack", 0f, 50f, new[] { ForgePatternEnum.Stance } },
             new object[] { "DefensePercent", "doc_skillforge_p_defense", 0f, 50f, new[] { ForgePatternEnum.Stance } },
@@ -202,7 +307,7 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>The label of the icon picker: the page shown, how many icons suit the effects (random when none is chosen).</summary>
         public static string IconPickText(bool chosen, int page, int pages, int count) =>
-            ModTextHelper.LSF(chosen ? "doc_skillforge_icon_pick" : "doc_skillforge_icon_pick_random", page + 1, Math.Max(1, pages), count);
+            LocalTextHelper.LSF(chosen ? "doc_skillforge_icon_pick" : "doc_skillforge_icon_pick_random", page + 1, Math.Max(1, pages), count);
 
         /// <summary>A text block of a panel: top-left anchored at (left, top), wrapped.</summary>
         public static UIItemText AddPanelText(UICustom1 ui, float left, float top, float width, float height, int size = 13)
@@ -243,6 +348,8 @@ namespace MOD_rLvJjS.Mod
             _iconFrame.Clear();
             _flawLabels.Clear();
             _flawToggles.Clear();
+            _help.Clear();
+            _shapes.Clear();
             DraftsMode = false;
             SelectedDraft = -1;
             Draft = null;
@@ -258,7 +365,8 @@ namespace MOD_rLvJjS.Mod
                 var tab = i + 1;
                 _tabButtons.Add(ui.AddButton(_left + 85f + i * 145f, _top + 4f, () => ShowTab(tab), GameTool.LS($"doc_skillforge_tab{tab}")).Size(138f, 34f).Align(TextAnchor.MiddleCenter).Format(Color.black, 14));
             }
-            _essenceText = ui.AddText(_right - 230f, _top + 4f, "");
+            Help(ui, 0, "essence", _right + 2f, _top + 4f);
+            _essenceText = ui.AddText(_right - 250f, _top + 4f, "");
             _essenceText.Align(TextAnchor.MiddleRight).Format(Color.black, 15);
             _essenceText.Item.Size(460f, 34f);
 
@@ -361,6 +469,8 @@ namespace MOD_rLvJjS.Mod
             var filters = new[] { GameTool.LS("doc_skillforge_kind_all") }.Concat(ForgeFormula.TYPES.Select(TypeName)).ToArray();
             _filterSelect = P1(ui.AddSelect(listX, _top - 40f, filters, 0).Size(300f, 30f));
             _filterSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((item, v) => { TypeFilter = (int)v; Search(); }) });
+            Help(ui, TAB_EFFECT, "effects", listX + 172f, _top - 40f);
+            Help(ui, TAB_EFFECT, "drafts", _left + 226f, _bottom + 40f);
             _searchInput = P1(ui.AddInput(listX - 45f, _top - 76f, "").Size(210f, 30f));
             _searchButton = P1(ui.AddButton(listX + 108f, _top - 76f, Search, GameTool.LS("doc_skillforge_search")).Size(84f, 32f).Align(TextAnchor.MiddleCenter));
 
@@ -393,13 +503,16 @@ namespace MOD_rLvJjS.Mod
             // drafts: listed instead of the effects, loaded on page 2, deleted
             _draftsButton = P1(ui.AddButton(_left + 110f, _bottom + 40f, () => ShowDrafts(!DraftsMode), "").Size(200f, 38f).Align(TextAnchor.MiddleCenter));
             _draftsButton.SetWork(new UIItemWork { UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x => ((UIItemButton)x).Set(DraftsButtonText())) });
-            _deleteDraftButton = P1(ui.AddButton(_left + 330f, _bottom + 40f, () => DeleteSelectedDraft(), GameTool.LS("doc_skillforge_draft_delete")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
+            _manualsButton = P1(ui.AddButton(_left + 600f, _bottom + 40f, () => ClickManuals(), "").Size(220f, 38f).Align(TextAnchor.MiddleCenter));
+            _manualsButton.SetWork(new UIItemWork { UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x => ((UIItemButton)x).Set(ManualsButtonText())) });
+            Help(ui, TAB_EFFECT, "manuals", _left + 728f, _bottom + 40f);
+            _deleteDraftButton = P1(ui.AddButton(_left + 350f, _bottom + 40f, () => DeleteSelectedDraft(), GameTool.LS("doc_skillforge_draft_delete")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
             _deleteDraftButton.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => DraftsMode && SelectedDraft >= 0) });
         }
 
         private static string DraftsButtonText() => DraftsMode
             ? GameTool.LS("doc_skillforge_draft_back")
-            : ModTextHelper.LSF("doc_skillforge_drafts", Instance?.Drafts.Count ?? 0, Cfg.MaxDrafts);
+            : LocalTextHelper.LSF("doc_skillforge_drafts", Instance?.Drafts.Count ?? 0, Cfg.MaxDrafts);
 
         /// <summary>Page 1 lists the drafts (true) or the effects (false) (tests).</summary>
         public static void ShowDrafts(bool on)
@@ -449,7 +562,7 @@ namespace MOD_rLvJjS.Mod
             {
                 $"{Icon(TypeIcon(d.MartialType))} <size=120%><b>{Paint(TITLE, d.Name ?? "-")}</b></size>",
             };
-            if (d.FromNpc) lines.Add(Paint(GOLD, ModTextHelper.LSF("doc_skillforge_draft_from", d.Source ?? "?")));
+            if (d.FromNpc) lines.Add(Paint(GOLD, LocalTextHelper.LSF("doc_skillforge_draft_from", d.Source ?? "?")));
             if (!string.IsNullOrEmpty(d.Desc)) lines.Add($"<i>{d.Desc}</i>");
             lines.Add("");
             lines.Add(Line("jineng", GameTool.LS("doc_skillforge_martial_type"), TypeName(d.MartialType)));
@@ -523,7 +636,7 @@ namespace MOD_rLvJjS.Mod
             }
             // the chosen effect / draft glows (when it is on this page)
             UIGlowHelper.Place(_listGlow, glowAt >= 0 ? _listButtons[glowAt] : null, glowAt >= 0 && Tab == 1);
-            _pageText.Set(ModTextHelper.LSF("doc_skillforge_page", Page + 1, PageCount, ListCount));
+            _pageText.Set(LocalTextHelper.LSF("doc_skillforge_page", Page + 1, PageCount, ListCount));
         }
 
         /// <summary>Clicks row <paramref name="index"/> of the list (tests).</summary>
@@ -611,6 +724,11 @@ namespace MOD_rLvJjS.Mod
             FormLabel(ui, $"{Icon("jineng")} {GameTool.LS("doc_skillforge_martial_type")}").Pos(FormLabelX - 95f, _top - 40f);
             _typeSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top - 40f, new[] { "-" }, 0).Size(200f, 30f));
             _typeSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetType((int)v)) });
+            Help(ui, TAB_SETTINGS, "type", HelpX, _top - 40f);
+            Help(ui, TAB_SETTINGS, "pattern", HelpX, _top - 40f - ROW);
+            Help(ui, TAB_SETTINGS, "trigger", HelpX, _top);
+            Help(ui, TAB_SETTINGS, "summon", HelpX, _top);
+            foreach (var k in HELP_PARAMS) Help(ui, TAB_SETTINGS, k, HelpX, _top);
             _patternLabel = FormLabel(ui, $"{Icon("shifafangshi")} {GameTool.LS("doc_skillforge_pattern")}");
             _patternLabel.Pos(FormLabelX - 95f, _top - 40f - ROW);
             _patternSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top - 40f - ROW, new[] { "-" }, 0).Size(200f, 30f));
@@ -630,6 +748,10 @@ namespace MOD_rLvJjS.Mod
             _summonMoveLabel = FormLabel(ui, $"{Icon("shenfa")} {GameTool.LS("doc_skillforge_summon_move")}");
             _summonMoveSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, new[] { GameTool.LS("doc_skillforge_summon_moves"), GameTool.LS("doc_skillforge_summon_stays") }, 0).Size(200f, 30f));
             _summonMoveSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetSummonStay((int)v == 1)) });
+            AddShape(ui, TAB_SETTINGS, "Path", "dandaosudu", typeof(ForgePathEnum), ForgePatternEnum.Projectile);
+            AddShape(ui, TAB_SETTINGS, "Rhythm", "gongsu", typeof(ForgeRhythmEnum), ForgePatternEnum.Projectile);
+            AddShape(ui, TAB_SETTINGS, "Layout", "fengshui", typeof(ForgeLayoutEnum), ForgePatternEnum.Trap);
+            AddShape(ui, TAB_SETTINGS, "Field", "fanwei", typeof(ForgeFieldEnum), ForgePatternEnum.Field);
             foreach (var p in PARAMS)
             {
                 var key = (string)p[0];
@@ -797,7 +919,7 @@ namespace MOD_rLvJjS.Mod
             if (Instance == null || Draft == null) return null;
             var d = Instance.SaveDraft(CurrentDraft(), out var error);
             if (d == null) g.ui.MsgBox(GameTool.LS("doc_ui_warning"), error ?? GameTool.LS("doc_skillforge_failed"));
-            else UITipItem.AddTip(ModTextHelper.LSF("doc_skillforge_draft_saved", d.Name, Instance.Drafts.Count, Cfg.MaxDrafts));
+            else UITipItem.AddTip(LocalTextHelper.LSF("doc_skillforge_draft_saved", d.Name, Instance.Drafts.Count, Cfg.MaxDrafts));
             return d;
         }
 
@@ -807,9 +929,9 @@ namespace MOD_rLvJjS.Mod
             _loading = true;
             try
             {
-                _typeSelect.SetSelections(DraftTypes.Select(TypeName).ToArray());
+                _typeSelect.SetSelections(DraftTypes.Select(x => TypeName(x) + LockedMark(ForgeForms.OfType(x))).ToArray());
                 _typeSelect.SelectIndex(Math.Max(0, DraftTypes.IndexOf(DraftType)), true);
-                _patternSelect.SetSelections(DraftPatterns.Select(PatternText).ToArray());
+                _patternSelect.SetSelections(DraftPatterns.Select(x => PatternText(x) + LockedMark(ForgeForms.OfPattern(x))).ToArray());
                 _patternSelect.SelectIndex(Math.Max(0, DraftPatterns.IndexOf(Draft.Pattern)), true);
                 foreach (var p in PARAMS)
                 {
@@ -845,6 +967,8 @@ namespace MOD_rLvJjS.Mod
                 RefreshTriggerTexts();
                 var si = SummonCatalogHelper.All.FindIndex(x => x.Id == Draft.SummonId);
                 if (si >= 0) _summonSelect.SelectIndex(si, true);
+                foreach (var s in _shapes) s.Select.SetSelections(System.Enum.GetValues(s.Type).Cast<int>().Select(v => ShapeText(s.Key, v, s.Type) + LockedMark(ForgeForms.OfShape(s.Key, v))).ToArray());
+                foreach (var s in _shapes) s.Select.SelectIndex(Convert.ToInt32(typeof(ForgeStage).GetProperty(s.Key).GetValue(Draft)), true);
                 RefreshSummonMove();
                 _nameInput?.Set(DraftName ?? "");
                 _descInput?.Set(DraftDesc ?? "");
@@ -860,8 +984,17 @@ namespace MOD_rLvJjS.Mod
             if (Draft == null) return false;
             if (!ForgeFormula.CastsStages(DraftType)) return LOOK_PARAMS.Contains(key);
             var pats = (ForgePatternEnum[])PARAMS.First(p => (string)p[0] == key)[4];
+            if (key == "IntervalMs" && Draft.Pattern == ForgePatternEnum.Projectile) return Draft.Rhythm == ForgeRhythmEnum.Sequence;
             if (key == "Radius" && Draft.Pattern == ForgePatternEnum.Summon) return ForgeFormula.SummonStays(Draft);
             return pats == null || pats.Contains(Draft.Pattern);
+        }
+
+        /// <summary>A manual studied while the window is open: the choices without their lock.</summary>
+        private static void RefreshAfterStudy()
+        {
+            if (Window == null || Draft == null || Tab == TAB_EFFECT) return;
+            LoadDraft();
+            Changed();
         }
 
         /// <summary>The rows of page 2, one under the other: kind, pattern (attacks), numbers, name.</summary>
@@ -870,8 +1003,14 @@ namespace MOD_rLvJjS.Mod
             if (Draft == null || Tab != 2) return;
             var casts = ForgeFormula.CastsStages(DraftType);
             var heart = DraftType == ForgeFormula.ABILITY;
+            // the rows fit above the buttons: closer when there are many
+            var rowsShown = 2 + (heart ? 4 : 0) + (Draft.Pattern == ForgePatternEnum.Summon ? 2 : 0) + _shapes.Count(x => x.Page == TAB_SETTINGS && ShapeShown(x)) + PARAMS.Count(p => ShowsParam((string)p[0]));
+            var ROW = Math.Min(SkillForgeEvent.ROW, (_top - 40f - (_bottom + 85f)) / Math.Max(1, rowsShown));
             _patternLabel.Active(casts);
             _patternSelect.Active(casts);
+            PlaceHelp("pattern", casts, _top - 40f - ROW);
+            _patternLabel.Pos(FormLabelX - 95f, _top - 40f - ROW);
+            _patternSelect.Pos(FormCtrlX + 100f, _top - 40f - ROW);
             var y = _top - 40f - ROW * (casts ? 2 : 1);
             // heart art: trigger, chance, cooldown, value
             var range = TriggerRange(DraftTrigger);
@@ -884,6 +1023,7 @@ namespace MOD_rLvJjS.Mod
                 r.Slider.Active(show);
                 r.Value.Active(show);
             }
+            PlaceHelp("trigger", heart, y);
             if (heart)
             {
                 _triggerLabel.Pos(FormLabelX - 95f, y);
@@ -904,6 +1044,7 @@ namespace MOD_rLvJjS.Mod
             _summonSelect.Active(summon);
             _summonMoveLabel.Active(summon);
             _summonMoveSelect.Active(summon);
+            PlaceHelp("summon", summon, y);
             if (summon)
             {
                 _summonLabel.Pos(FormLabelX - 95f, y);
@@ -913,6 +1054,7 @@ namespace MOD_rLvJjS.Mod
                 _summonMoveSelect.Pos(FormCtrlX + 100f, y);
                 y -= ROW;
             }
+            y = PlaceShapes(TAB_SETTINGS, y, ROW);
             y -= 8f;
             foreach (var p in PARAMS)
             {
@@ -922,6 +1064,7 @@ namespace MOD_rLvJjS.Mod
                 row.Label.Active(show);
                 row.Slider.Active(show);
                 row.Value.Active(show);
+                PlaceHelp(key, show, y);
                 if (!show) continue;
                 row.Label.Pos(FormLabelX - 95f, y);
                 row.Slider.Pos(FormCtrlX + 95f, y);
@@ -950,6 +1093,8 @@ namespace MOD_rLvJjS.Mod
         private static void BuildPage3(UICustom1 ui)
         {
             _statusLabel = FormLabel(ui, $"{Icon("zhandouxiaoguo")} {GameTool.LS("doc_skillforge_status")}", TAB_TRADE);
+            foreach (var k in new[] { "status", "dot", "boosts", "flaws" }) Help(ui, TAB_TRADE, k, HelpX, _top);
+            AddShape(ui, TAB_TRADE, "Mark", "huixin", typeof(ForgeMarkEnum));
             _statusSelect = P3(ui.AddSelect(FormCtrlX + 100f, _top, new[] { "-" }, 0).Size(200f, 30f));
             _statusSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetStatus((int)v)) });
             _statusPoints = P3(ui.AddText(ValueX, _top, ""));
@@ -1020,6 +1165,8 @@ namespace MOD_rLvJjS.Mod
             var hits = ForgeFormula.CastsStages(DraftType) && Draft.DoesHit;
             var attack = ForgeFormula.IsAttack(DraftType) && Draft.DoesHit;
             var flaws = ForgeFormula.FlawsFor(DraftType);
+            // the rows of the ticks of a damage status: the others closer (the flaws stay above the buttons)
+            var ROW = hits && ForgeFormula.IsDot(Draft.Status) ? 27.5f : 33f;
             var y = _top - 40f;
             void Row(ParamRow r, bool show)
             {
@@ -1035,6 +1182,7 @@ namespace MOD_rLvJjS.Mod
             _statusLabel.Active(hits);
             _statusSelect.Active(hits);
             _statusPoints.Active(hits);
+            PlaceHelp("status", hits, y);
             if (hits)
             {
                 _statusLabel.Pos(FormLabelX - 95f, y);
@@ -1046,9 +1194,11 @@ namespace MOD_rLvJjS.Mod
             Row(_statusChanceRow, status);
             Row(_statusSecRow, status);
             var dot = status && ForgeFormula.IsDot(Draft.Status);
+            PlaceHelp("dot", dot, y);
             Row(_dotTickRow, dot);
             Row(_dotFlatRow, dot);
             Row(_dotAtkRow, dot);
+            y = PlaceShapes(TAB_TRADE, y, ROW);
             // power options (attacks)
             _boostTitle.Active(attack);
             _desperateLabel.Active(attack);
@@ -1061,6 +1211,7 @@ namespace MOD_rLvJjS.Mod
                 row.Slider.Active(attack);
                 row.Value.Active(attack);
             }
+            PlaceHelp("boosts", attack, y - 6f);
             if (attack)
             {
                 y -= 6f;
@@ -1081,6 +1232,7 @@ namespace MOD_rLvJjS.Mod
             }
             // flaws: two columns
             _flawTitle.Active(flaws.Count > 0);
+            PlaceHelp("flaws", flaws.Count > 0, y - 6f);
             if (flaws.Count > 0)
             {
                 y -= 6f;
@@ -1137,7 +1289,7 @@ namespace MOD_rLvJjS.Mod
             _statusSecRow.Value.Set($"{ForgeFormula.StatusSec(Draft):0.#} s");
             var rate = ForgeFormula.DotRateUp(Draft);
             _dotTickRow.Value.Set($"{ForgeFormula.DotTickMs(Draft)} ms ({(rate >= 0 ? "+" : "")}{rate * 100f:0}%)");
-            _dotFlatRow.Value.Set($"{(ForgeFormula.DotFlat(Draft) >= 0 ? "+" : "")}{ForgeFormula.DotFlat(Draft)}");
+            _dotFlatRow.Value.Set($"{(ForgeFormula.DotFlat(Draft) >= 0 ? "+" : "")}{ForgeFormula.DotFlat(Draft) / 100f:0.0}%");
             _dotAtkRow.Value.Set($"{(ForgeFormula.DotAtkPercent(Draft) >= 0 ? "+" : "")}{ForgeFormula.DotAtkPercent(Draft):0.##}%");
         }
 
@@ -1255,6 +1407,7 @@ namespace MOD_rLvJjS.Mod
             Draft.StatusTickMs = old.StatusTickMs;
             Draft.StatusFlat = old.StatusFlat;
             Draft.StatusAtkPercent = old.StatusAtkPercent;
+            Draft.Mark = old.Mark;
             DraftName = DefaultName(Selected, Draft.Pattern, DraftType);
             LoadDraft();
             Changed();
@@ -1268,7 +1421,9 @@ namespace MOD_rLvJjS.Mod
             if (_loading || Draft == null) return;
             var prop = typeof(ForgeStage).GetProperty(key);
             if (key == "Count" && Draft.Pattern == ForgePatternEnum.Summon) value = Math.Min(value, MAX_SUMMONS);
-            if (key == "Count" && Draft.Pattern == ForgePatternEnum.Trap) value = Math.Min(value, MAX_TRAPS);
+            if (key == "Count" && Draft.Pattern == ForgePatternEnum.Trap) value = Math.Min(value, ForgeFormula.MaxCount(Draft, MAX_TRAPS));
+            if (key == "Count" && Draft.Pattern != ForgePatternEnum.Trap) value = Math.Min(value, ForgeFormula.MaxCount(Draft, ForgeFormula.MAX_COUNT));
+            if (key == "Scatter") value = (float)Math.Round(Math.Min(value, Cfg.ScatterMax) / 5f) * 5f;
             if (prop.PropertyType == typeof(int)) prop.SetValue(Draft, (int)Math.Round(value));
             else prop.SetValue(Draft, (float)Math.Round(value, 2));
             if (_rows.TryGetValue(key, out var row))
@@ -1276,6 +1431,12 @@ namespace MOD_rLvJjS.Mod
                 _loading = true;
                 try { row.Slider.Set(GetParam(key)); row.Value.Set(ParamText(key)); }
                 finally { _loading = false; }
+            }
+            // less damage given up: fewer allowed
+            if (key == "Scatter" && ForgeFormula.CanScatter(Draft.Pattern))
+            {
+                var most = ForgeFormula.MaxCount(Draft, Draft.Pattern == ForgePatternEnum.Trap ? MAX_TRAPS : ForgeFormula.MAX_COUNT);
+                if (Draft.Count > most) SetParam("Count", most);
             }
             Changed();
         }
@@ -1291,8 +1452,9 @@ namespace MOD_rLvJjS.Mod
                 return $"x{v:0.00} ({(dmg >= 0 ? "+" : "")}{dmg:0}% {GameTool.LS("doc_skillforge_dmg_short")}{(mp > 0 ? $", +{mp}% MP" : "")})";
             }
             if (ForgeFormula.TaoistLoaded && Draft != null && ForgeFormula.CastsStages(DraftType) && (key == "Count" || key == "Hits" || (key == "IntervalMs" && Draft.Pattern == ForgePatternEnum.Field)))
-                return $"{(key.EndsWith("Ms") ? $"{v:0} ms" : v.ToString("0.#"))} {ModTextHelper.LSF("doc_skillforge_taoist_mul", ForgeFormula.ExtraHitMul)}";
-            return key == "Scale" ? $"x{v:0.00}" : key.EndsWith("Ms") ? $"{v:0} ms" : key == "SpreadDeg" ? $"{v:0}°" : key.EndsWith("Percent") ? $"{v:0}%" : v.ToString("0.#");
+                return $"{(key.EndsWith("Ms") ? $"{v:0} ms" : v.ToString("0.#"))} {LocalTextHelper.LSF("doc_skillforge_taoist_mul", ForgeFormula.ExtraHitMul)}";
+            return key == "Scale" ? $"x{v:0.00}" : key.EndsWith("Ms") ? $"{v:0} ms" : key == "SpreadDeg" ? $"{v:0}°" : key == "HomingDeg" ? $"{v:0}°/s" : key == "Scatter" ? (v <= 0 ? "0%" : $"-{v:0}% {GameTool.LS("doc_skillforge_dmg_short")}, x{ForgeFormula.ScatterPrice(Draft):0.0#}") :
+                key == "FuseMs" && v > 0 ? $"{v / 1000f:0.0} s (+{Cfg.FuseDamagePerSec * v / 10f:0}% {GameTool.LS("doc_skillforge_dmg_short")})" : key.EndsWith("Percent") ? $"{v:0}%" : v.ToString("0.#");
         }
 
         /// <summary>Kind / pattern of the draft as the player sets them on page 2 (tests).</summary>
@@ -1323,7 +1485,10 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Attack of the player in a battle (attack of the world unit x BattleAttackScale).</summary>
         public static long PlayerAttack() => (long)Math.Round((g.world.playerUnit?.GetDynProperty(UnitDynPropertyEnum.Attack)?.value ?? 0) * Cfg.BattleAttackScale);
 
-        public static long PlayerBudget(int type, int level, bool fused, ForgeBoosts boosts = null) => ForgeFormula.Budget(PlayerAttack(), type, level, fused, boosts);
+        public static long PlayerBudget(int type, int level, bool fused, ForgeBoosts boosts = null, int grade = 0) => ForgeFormula.Budget(grade > 0 ? grade : Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit?.GetGradeLvl() ?? 1)), type, level, fused, boosts);
+
+        /// <summary>Damage before the defense of the target: power x attack of the player.</summary>
+        public static double BareDamage(long power) => power * (double)PlayerAttack() / 10000.0;
 
         /// <summary>Quality score of the draft: the player's, + its flaws, + the insight it leaves unused.</summary>
         public static float DraftQualityScore()
@@ -1364,12 +1529,15 @@ namespace MOD_rLvJjS.Mod
             _descInput.Item.lineType = InputField.LineType.MultiLineNewline;
             _descInput.Item.characterLimit = 300;
             _descInput.Item.textComponent.alignment = TextAnchor.UpperLeft;
+            _descInput.Item.textComponent.horizontalOverflow = HorizontalWrapMode.Wrap;
             if (_descInput.Item.placeholder is Text ph) ph.alignment = TextAnchor.UpperLeft;
             _descInput.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => { if (!_loading) DraftDesc = v?.ToString(); }) });
 
             // column B: what the martial art is (name, kind, realm, quality, insight, Dao Essence)
             P4(AddPanelTitle(ui, _left + COL_B, _top + PANEL_TOP, COL_B_W, "huafu", "doc_skillforge_panel_overview"));
             _showText = P4(AddPanelText(ui, _left + COL_B, _top + PANEL_TOP - 20f, COL_B_W, PANEL_H));
+            Help(ui, TAB_SHOW, "overview", _left + COL_B + COL_B_W - 20f, _top + PANEL_TOP);
+            Help(ui, TAB_SHOW, "combat", _right - 12f, _top + PANEL_TOP);
             // column C: how it fights (damage, cooldown, MP, status, flaws, the cast of the preview)
             var widthC = _right - _left - COL_C;
             P4(AddPanelTitle(ui, _left + COL_C, _top + PANEL_TOP, widthC, "shanghaiweili", "doc_skillforge_panel_combat"));
@@ -1382,6 +1550,7 @@ namespace MOD_rLvJjS.Mod
             _iconText = P4(ui.AddText(_left + COL_B + 300f, _top + BAND_Y, ""));
             _iconText.Align(TextAnchor.MiddleLeft).Format(brown, 14);
             _iconText.Item.Size(600f, 26f);
+            Help(ui, TAB_SHOW, "icon", _left + COL_B + 70f + ICONS * 62f + 48f, _top + BAND_Y);
             var iconsY = _top + BAND_Y - 42f;
             _iconPrev = P4(ui.AddButton(_left + COL_B + 20f, iconsY, () => ShowIcons(_iconPage - 1), "<").Size(32f, 52f).Align(TextAnchor.MiddleCenter));
             for (var i = 0; i < ICONS; i++)
@@ -1418,6 +1587,7 @@ namespace MOD_rLvJjS.Mod
             var odds = ForgeFormula.QualityOdds(DraftQualityScore());
             var oddsText = string.Join("  ", odds.Select((p, i) => p >= 0.005 ? $"{i + 1}:{Paint(i >= 4 ? GOLD : LABEL, $"{p * 100:0}%")}" : null).Where(x => x != null));
             var level = ExpectedLevel();
+            var realm0 = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, w.GetGradeLvl()));
             var attack = ForgeFormula.IsAttack(DraftType);
             var hits = ForgeFormula.CastsStages(DraftType) && Draft.DoesHit;
             var budget = PlayerBudget(DraftType, level, false, attack ? DraftBoosts : null);
@@ -1425,24 +1595,24 @@ namespace MOD_rLvJjS.Mod
             var error = DraftError();
             var costLine = Line("daodian", GameTool.LS("doc_skillforge_cost"), $"{Paint(error != null && essence < cost ? BAD : GOOD, cost.ToString("0.0"))} / {essence:0.0}");
             var damageLine = Draft.Pattern == ForgePatternEnum.Summon && ForgeFormula.CastsStages(DraftType)
-                ? Line("zhaohuanwu", GameTool.LS("doc_skillforge_summon_line"), ModTextHelper.LSF("doc_skillforge_summon_value", SummonCatalogHelper.NameOf(Draft.SummonId), Math.Max(1, Draft.Count), Draft.LifeMs / 1000f)
-                    + " · " + (ForgeFormula.SummonStays(Draft) ? ModTextHelper.LSF("doc_skillforge_summon_stay_line", Draft.Radius) : GameTool.LS("doc_skillforge_summon_moves")))
+                ? Line("zhaohuanwu", GameTool.LS("doc_skillforge_summon_line"), LocalTextHelper.LSF("doc_skillforge_summon_value", SummonCatalogHelper.NameOf(Draft.SummonId), Math.Max(1, Draft.Count), Draft.LifeMs / 1000f)
+                    + " · " + (ForgeFormula.SummonStays(Draft) ? LocalTextHelper.LSF("doc_skillforge_summon_stay_line", Draft.Radius) : GameTool.LS("doc_skillforge_summon_moves")))
                 : Draft.Pattern == ForgePatternEnum.Stance && ForgeFormula.CastsStages(DraftType)
-                ? Line("hudun", GameTool.LS("doc_skillforge_stance_line"), ModTextHelper.LSF("doc_skillforge_stance_value", Draft.HealPercent, Draft.AttackPercent, Draft.DefensePercent, Draft.LifeMs / 1000f))
+                ? Line("hudun", GameTool.LS("doc_skillforge_stance_line"), LocalTextHelper.LSF("doc_skillforge_stance_value", Draft.HealPercent, Draft.AttackPercent, Draft.DefensePercent, Draft.LifeMs / 1000f))
                 : hits
-                ? Line("shanghaiweili", GameTool.LS("doc_skillforge_hit_power"), ModTextHelper.LSF("doc_skillforge_hit_power_value", perHit, Draft.ExpectedHits, budget))
+                ? Line("shanghaiweili", GameTool.LS("doc_skillforge_hit_power"), LocalTextHelper.LSF("doc_skillforge_hit_power_value", perHit, Draft.ExpectedHits, budget))
                 : Line("huxin", GameTool.LS("doc_skillforge_effect_kind"), GameTool.LS("doc_skillforge_step_note"));
             var triggerLine = DraftType == ForgeFormula.ABILITY
-                ? Line("zhandouxiaoguo", GameTool.LS("doc_skillforge_trigger"), ModTextHelper.LSF("doc_skillforge_trigger_value", TriggerName(DraftTrigger), DraftTriggerChance, DraftTriggerCooldown))
+                ? Line("zhandouxiaoguo", GameTool.LS("doc_skillforge_trigger"), LocalTextHelper.LSF("doc_skillforge_trigger_value", TriggerName(DraftTrigger), DraftTriggerChance, DraftTriggerCooldown))
                 : "";
             var boostLine = attack && hits ? Line("shanghaiweili", GameTool.LS("doc_skillforge_boost_power"), $"x{ForgeFormula.BoostMul(DraftBoosts):0.00}") : "";
             var priceLine = hits ? PriceLine() : "";
             var statusLine = hits && Draft.Status != ForgeStatusEnum.None
-                ? Line(ForgeUIHelper.StatusIcon(Draft.Status), GameTool.LS("doc_skillforge_status"), ModTextHelper.LSF("doc_skillforge_status_value", ForgeUIHelper.StatusText(Draft.Status), Draft.StatusChance, ForgeFormula.StatusSec(Draft), $"{(1f - ForgeFormula.StageMul(Draft)) * 100f:0}")
-                    + (ForgeFormula.IsDot(Draft.Status) ? "; " + ModTextHelper.LSF("doc_skillforge_dot_line", ForgeFormula.DotTickDamage(Draft, ForgeFormula.PerHit(budget, new List<ForgeStage> { Draft }, Draft), PlayerAttack()), ForgeFormula.DotTickMs(Draft) / 1000f) : ""))
+                ? Line(ForgeUIHelper.StatusIcon(Draft.Status), GameTool.LS("doc_skillforge_status"), LocalTextHelper.LSF("doc_skillforge_status_value", ForgeUIHelper.StatusText(Draft.Status), Draft.StatusChance, ForgeFormula.StatusSec(Draft), $"{(1f - ForgeFormula.StageMul(Draft)) * 100f:0}")
+                    + (ForgeFormula.IsDot(Draft.Status) ? "; " + LocalTextHelper.LSF("doc_skillforge_dot_line", ForgeFormula.DotTickDamage(Draft, ForgeFormula.PerHit(budget, new List<ForgeStage> { Draft }, Draft), realm0), ForgeFormula.DotTickMs(Draft) / 1000f) : ""))
                 : "";
             var left = Math.Max(0f, limit - points);
-            var leftLine = Line("huafu", GameTool.LS("doc_skillforge_leftover"), ModTextHelper.LSF("doc_skillforge_leftover_value", left.ToString("0.#"), ForgeFormula.LeftoverQuality(points, limit).ToString("0.#"), ForgeFormula.FlawQuality(DraftFlaws).ToString("0.#")));
+            var leftLine = Line("huafu", GameTool.LS("doc_skillforge_leftover"), LocalTextHelper.LSF("doc_skillforge_leftover_value", left.ToString("0.#"), ForgeFormula.LeftoverQuality(points, limit).ToString("0.#"), ForgeFormula.FlawQuality(DraftFlaws).ToString("0.#")));
             var flawLine = DraftFlaws.Count > 0 ? Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", DraftFlaws.Select(ForgeUIHelper.FlawText))) : "";
             // the insight used is at the top of the window
             _settingsText?.Set(string.Join("\n", new[] { costLine, damageLine, triggerLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
@@ -1476,12 +1646,14 @@ namespace MOD_rLvJjS.Mod
                 combat.Add(damageLine);
                 combat.Add(EstimateLine(perHit, budget));
                 if (Preview != null && Preview.SimRuns > 0)
-                    combat.Add(Line("zhijieshanghai", GameTool.LS("doc_skillforge_on_target"), ModTextHelper.LSF("doc_skillforge_on_target_value", Preview.LastRunHits, Draft.ExpectedHits, Preview.LastRunDamage)));
+                    combat.Add(Line("zhijieshanghai", GameTool.LS("doc_skillforge_on_target"), LocalTextHelper.LSF("doc_skillforge_on_target_value", Preview.LastRunHits, Draft.ExpectedHits, Preview.LastRunDamage)));
+                var cap = ForgeFormula.HitCap(DraftType, level, false, attack ? DraftBoosts : null, 0);
+                if (cap > 0f) combat.Add($"   {Paint(LABEL, LocalTextHelper.LSF("doc_skillforge_hit_cap", $"{cap * 100f:0}"))}");
                 combat.Add(Line("fanwei", GameTool.LS("doc_skillforge_area"), AreaText(Draft)));
                 combat.Add(Line("jinenglengque", GameTool.LS("doc_skillforge_cooldown"), $"{ForgeFormula.Cooldown(DraftType, stages, DraftBoosts):0.#} s"));
                 if (!string.IsNullOrEmpty(priceLine)) combat.Add(priceLine);
                 var mpNow = MpNow();
-                if (mpNow > 0) combat.Add($"   {Paint(LABEL, ModTextHelper.LSF("doc_skillforge_mp_now", mpNow))}");
+                if (mpNow > 0) combat.Add($"   {Paint(LABEL, LocalTextHelper.LSF("doc_skillforge_mp_now", mpNow))}");
             }
             else combat.Add(damageLine);
             if (!string.IsNullOrEmpty(statusLine)) combat.Add(statusLine);
@@ -1491,6 +1663,7 @@ namespace MOD_rLvJjS.Mod
                 foreach (var f in DraftFlaws) combat.Add($"   · {Paint(LABEL, FlawDetail(f))}");
             }
             _showText?.Set(string.Join("\n", overview));
+            _combatText?.Format(Color.black, combat.Count > 13 ? 11 : 13);
             _combatText?.Set(string.Join("\n", combat));
             // the notice band: why it cannot be made, else what happens
             _noticeText?.Set(error != null ? Paint(BAD, $"{Icon("huixin")} {error}") : Paint(GOOD, GameTool.LS("doc_skillforge_ready")));
@@ -1504,14 +1677,14 @@ namespace MOD_rLvJjS.Mod
         public static string EstimateLine(long perHit, long budget)
         {
             var n = 0;
-            var ratio = Instance != null ? Instance.LandedRatio(0, out n) : ForgeFormula.Cfg.DefaultLandedRatio;
-            var from = n > 0 ? ModTextHelper.LSF("doc_skillforge_estimate_measured", n) : GameTool.LS("doc_skillforge_estimate_default");
+            var ratio = (Instance != null ? Instance.LandedRatio(0, out n) : ForgeFormula.Cfg.DefaultLandedRatio) * PlayerAttack() / 10000.0;
+            var from = n > 0 ? LocalTextHelper.LSF("doc_skillforge_estimate_measured", n) : GameTool.LS("doc_skillforge_estimate_default");
             return Line("zhijieshanghai", GameTool.LS("doc_skillforge_estimate"),
-                ModTextHelper.LSF("doc_skillforge_estimate_value", Math.Max(1, (long)Math.Round(perHit * ratio)), Math.Max(1, (long)Math.Round(budget * ratio)), from));
+                LocalTextHelper.LSF("doc_skillforge_estimate_value", Math.Max(1, (long)Math.Round(perHit * ratio)), Math.Max(1, (long)Math.Round(budget * ratio)), from));
         }
 
         /// <summary>The estimate of a hit of the draft (tests).</summary>
-        public static long EstimateOfHit(long perHit) => Math.Max(1, (long)Math.Round(perHit * (Instance?.LandedRatio(0, out _) ?? ForgeFormula.Cfg.DefaultLandedRatio)));
+        public static long EstimateOfHit(long perHit) => Math.Max(1, (long)Math.Round(BareDamage(perHit) * (Instance?.LandedRatio(0, out _) ?? ForgeFormula.Cfg.DefaultLandedRatio)));
 
         private static string DamageBreakdown(int level, bool attack)
         {
@@ -1519,7 +1692,7 @@ namespace MOD_rLvJjS.Mod
             var quality = 1 + c.DamagePerLevel * (Math.Max(1, level) - 1);
             var boost = attack ? ForgeFormula.BoostMul(DraftBoosts) : 1f;
             var budget = PlayerBudget(DraftType, level, false, attack ? DraftBoosts : null);
-            return $"{PlayerAttack()} x{ForgeFormula.TypeDamage(DraftType):0.##} x{quality:0.##}{(boost != 1f ? $" x{boost:0.##}" : "")} = {budget}" +
+            return $"{ForgeFormula.RealmPower(g.world.playerUnit?.GetGradeLvl() ?? 1):0} x{ForgeFormula.TypeDamage(DraftType):0.##} x{quality:0.##}{(boost != 1f ? $" x{boost:0.##}" : "")} = {budget}" +
                 (Math.Abs(ForgeFormula.StageMul(Draft) - 1f) > 0.005f ? $" ({GameTool.LS("doc_skillforge_stage_mul")} x{ForgeFormula.StageMul(Draft):0.##})" : "");
         }
 
@@ -1527,8 +1700,8 @@ namespace MOD_rLvJjS.Mod
         public static string AreaText(ForgeStage s)
         {
             if (s == null) return "-";
-            if (s.Pattern == ForgePatternEnum.Projectile) return ModTextHelper.LSF("doc_skillforge_area_projectile", s.Range.ToString("0.#"), (ForgeSim.BODY_RADIUS + 0.4f * s.Scale).ToString("0.#"));
-            return ModTextHelper.LSF("doc_skillforge_area_radius", s.AreaRadius.ToString("0.#"), s.Scale.ToString("0.##"));
+            if (s.Pattern == ForgePatternEnum.Projectile) return LocalTextHelper.LSF("doc_skillforge_area_projectile", s.Range.ToString("0.#"), (ForgeSim.BODY_RADIUS + 0.4f * s.Scale).ToString("0.#"));
+            return LocalTextHelper.LSF("doc_skillforge_area_radius", s.AreaRadius.ToString("0.#"), s.Scale.ToString("0.##"));
         }
 
         /// <summary>MP a cast takes now from the player (the % of max MP of the options, statuses and size).</summary>
@@ -1540,7 +1713,7 @@ namespace MOD_rLvJjS.Mod
         }
 
         /// <summary>What a flaw does (its text with its value).</summary>
-        public static string FlawDetail(ForgeFlawEnum f) => ModTextHelper.LSF($"doc_skillforge_flawd_{f.ToString().ToLowerInvariant()}", ForgeFormula.FlawValue(f).ToString("0.#"), (ForgeFormula.FlawCfg(f)?.Sec ?? 0f).ToString("0.#"));
+        public static string FlawDetail(ForgeFlawEnum f) => LocalTextHelper.LSF($"doc_skillforge_flawd_{f.ToString().ToLowerInvariant()}", ForgeFormula.FlawValue(f).ToString("0.#"), (ForgeFormula.FlawCfg(f)?.Sec ?? 0f).ToString("0.#"));
 
         /// <summary>"+6" (needs insight, red) / "-6" (gives it back, green); empty when about 0.</summary>
         public static string PointsTag(float delta) =>
@@ -1555,7 +1728,7 @@ namespace MOD_rLvJjS.Mod
             {
                 case "Count":
                     if (Draft.Pattern == ForgePatternEnum.Summon) return c.PointsPerSummon * Math.Max(1, Draft.Count);
-                    return Draft.Pattern == ForgePatternEnum.Projectile || Draft.Pattern == ForgePatternEnum.Rain || Draft.Pattern == ForgePatternEnum.Trap ? c.PointsPerExtra * Math.Max(0, Draft.Count - 1) : 0f;
+                    return ForgeFormula.CanScatter(Draft.Pattern) ? ForgeFormula.ExtraPoints(Draft) : 0f;
                 case "IntervalMs":
                 case "LifeMs":
                     // the hits of a field: its duration / its interval
@@ -1563,6 +1736,9 @@ namespace MOD_rLvJjS.Mod
                 case "Hits":
                     return Draft.Pattern == ForgePatternEnum.Strike || Draft.Pattern == ForgePatternEnum.Area ? c.PointsPerExtra * Math.Max(0, Draft.Hits - 1) : 0f;
                 case "Scale": return ForgeFormula.ScalePoints(Draft);
+                case "HomingDeg": return ForgeFormula.HomingPoints(Draft);
+                case "FuseMs": return ForgeFormula.FusePoints(Draft);
+                case "Pierce": return ForgeFormula.PiercePoints(Draft);
                 case "HealPercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.HealPercent / 10f : 0f;
                 case "AttackPercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.AttackPercent / 10f : 0f;
                 case "DefensePercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.DefensePercent / 10f : 0f;
@@ -1594,6 +1770,7 @@ namespace MOD_rLvJjS.Mod
                 var key = (string)b[0];
                 if (_rows.TryGetValue(key, out var r)) r.Value.Set($"{BoostText(key)}  {PointsTag(BoostPoints(key))}");
             }
+            foreach (var s in _shapes) s.Points.Set(PointsTag(ShapePoints(s.Key)));
             _desperatePoints?.Set(PointsTag(BoostPoints("Desperate")));
             _statusPoints?.Set(PointsTag(ForgeFormula.StatusPoints(Draft)));
             foreach (var f in _flawLabels)
@@ -1638,7 +1815,7 @@ namespace MOD_rLvJjS.Mod
         {
             var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit.GetGradeLvl()));
             // only the icons that suit the effect (their pictures: SkillIconHelper), all when none does
-            IconBases = SkillIconHelper.Suited(GetBaseIds((MartialType)DraftType, grade), Selected, b => IconName(b, DraftType));
+            IconBases = EffectCatalogHelper.Icons.Suited(SkillHelper.GetMartialBaseIds((MartialType)DraftType, grade), Selected?.Attributes(), b => IconName(b, DraftType));
             if (!IconBases.Contains(DraftBaseId)) DraftBaseId = 0;
             ShowIcons(DraftBaseId > 0 ? IconBases.IndexOf(DraftBaseId) / ICONS : 0);
         }
@@ -1755,8 +1932,7 @@ namespace MOD_rLvJjS.Mod
         /// <summary>The top / bottom of an item on screen (world y of its rect).</summary>
         public static Vector2 EdgesY(UIItemBase item)
         {
-            var c = new Vector3[4];
-            ((Component)item.Component).GetComponent<RectTransform>().GetWorldCorners(c);
+            var c = UIHelper.GetWorldCorners(((Component)item.Component).GetComponent<RectTransform>());
             return new Vector2(c[1].y, c[0].y);
         }
 
@@ -1798,7 +1974,7 @@ namespace MOD_rLvJjS.Mod
             if (book == null)
                 g.ui.MsgBox(GameTool.LS("doc_ui_warning"), error ?? GameTool.LS("doc_skillforge_failed"));
             else
-                g.ui.MsgBox(GameTool.LS("doc_skillforge_title"), ModTextHelper.LSF("doc_skillforge_created", book.Name, TypeName(book.MartialType), book.Grade, book.Level));
+                g.ui.MsgBox(GameTool.LS("doc_skillforge_title"), LocalTextHelper.LSF("doc_skillforge_created", book.Name, TypeName(book.MartialType), book.Grade, book.Level));
             RefreshTexts();
             return book;
         }

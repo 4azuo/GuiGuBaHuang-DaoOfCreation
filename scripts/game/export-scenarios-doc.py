@@ -11,7 +11,7 @@ import os, re
 base = repo + r'\3844723387\ModProject\ModCode\ModMain\AutoTest\Scenarios'
 for r, _, fs in os.walk(base):
     for f in fs:
-        m = re.match(r'(T[TPGBXZ])(\d\d)_', f)
+        m = re.match(r'(T[TPGBXZR])(\d\d)_', f)
         if m:
             files[f'{m.group(1)}-{m.group(2)}'] = os.path.relpath(os.path.join(r, f), base).replace('\\', '/')
 
@@ -38,11 +38,12 @@ out = ['# Dao of Creation - Test scenarios', '',
        '| `TB-03+` | auto, battle | `AutoTestEvent` starts the battle by code, hits/kills units, ends it and goes back to the map |',
        '| `TX-nn` | auto, time-changing | `AutoTestEvent` last (skip time, currency reform, rebirth); the save is restored after the run |',
        '| `TZ-nn` | auto, very last | ends the character (one-life); the save is restored after the run |',
+       '| `TR-nn` | tool | promotion pictures (`run-promo.ps1`), only when asked by id |',
        '',
        'Each automatic check also gets an id `<scenario id>-<nn>` (e.g. `TG-04-02`) in `results.json`, the report and the status file, so a NG can be traced to the exact assertion.',
        'Automatic scenario code: `3844723387/ModProject/ModCode/ModMain/AutoTest/Scenarios/<Group>/<Id>_<Feature>.cs` (one file per id).', '',
        '**Test data**: use a dedicated copy of a save (mid game, in or near a town, a few NPCs around, some items in storage). The scenarios call mod functions on it (most changes are reverted, NPC exp is not).', '']
-for kind, title in (('auto', 'Automatic scenarios'), ('watch', 'Battle watch scenarios'), ('manual', 'Manual scenarios')):
+for kind, title in (('auto', 'Automatic scenarios'), ('watch', 'Battle watch scenarios'), ('manual', 'Manual scenarios'), ('tool', 'Tools (run only when asked)')):
     rows = [x for x in d if x['kind'] == kind]
     if not rows:
         continue  # no empty section (all former manual scenarios are automated)

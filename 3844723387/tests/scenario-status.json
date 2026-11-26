@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-25T17:52:36",
+  "updatedAt": "2026-11-26T11:15:47",
   "counts": {
-    "OK": 10,
+    "OK": 14,
     "NG": 0,
-    "SKIP": 1,
+    "SKIP": 0,
     "NOT RUN": 0,
-    "-": 0
+    "-": 1
   },
   "scenarios": [
     {
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -33,12 +33,27 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "SKIP",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "result": "OK",
+      "lastRun": "2026-11-26T11:15:46",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-105906-s2",
       "tester": "autotest",
       "note": null,
-      "checks": {}
+      "checks": {
+        "TP-01-01": "OK",
+        "TP-01-02": "OK",
+        "TP-01-03": "OK",
+        "TP-01-04": "OK",
+        "TP-01-05": "OK",
+        "TP-01-06": "OK",
+        "TP-01-07": "OK",
+        "TP-01-08": "OK",
+        "TP-01-09": "OK",
+        "TP-01-10": "OK",
+        "TP-01-11": "OK",
+        "TP-01-12": "OK",
+        "TP-01-13": "OK",
+        "TP-01-14": "OK"
+      }
     },
     {
       "id": "TG-01",
@@ -46,8 +61,8 @@
       "feature": "ModMain",
       "title": "Dao of Creation settings and events are loaded in the save",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -63,8 +78,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T07:55:47",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-075026",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -182,7 +197,19 @@
         "TG-02-112": "OK",
         "TG-02-113": "OK",
         "TG-02-114": "OK",
-        "TG-02-115": "OK"
+        "TG-02-115": "OK",
+        "TG-02-116": "OK",
+        "TG-02-117": "OK",
+        "TG-02-118": "OK",
+        "TG-02-119": "OK",
+        "TG-02-120": "OK",
+        "TG-02-121": "OK",
+        "TG-02-122": "OK",
+        "TG-02-123": "OK",
+        "TG-02-124": "OK",
+        "TG-02-125": "OK",
+        "TG-02-126": "OK",
+        "TG-02-127": "OK"
       }
     },
     {
@@ -191,8 +218,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: learnt and taught martial arts keep their book",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -236,8 +263,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T07:55:47",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-075026",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -304,7 +331,8 @@
         "TB-03-61": "OK",
         "TB-03-62": "OK",
         "TB-03-63": "OK",
-        "TB-03-64": "OK"
+        "TB-03-64": "OK",
+        "TB-03-65": "OK"
       }
     },
     {
@@ -313,8 +341,8 @@
       "feature": "ForgeStatuses",
       "title": "Statuses, flaws and noted techniques in a battle",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T01:43:26",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-013745",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -353,7 +381,16 @@
         "TB-04-33": "OK",
         "TB-04-34": "OK",
         "TB-04-35": "OK",
-        "TB-04-36": "OK"
+        "TB-04-36": "OK",
+        "TB-04-37": "OK",
+        "TB-04-38": "OK",
+        "TB-04-39": "OK",
+        "TB-04-40": "OK",
+        "TB-04-41": "OK",
+        "TB-04-42": "OK",
+        "TB-04-43": "OK",
+        "TB-04-44": "OK",
+        "TB-04-45": "OK"
       }
     },
     {
@@ -362,8 +399,8 @@
       "feature": "ForgeBattle",
       "title": "Forged hits through the damage pipeline of Taoist",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -381,7 +418,8 @@
         "TB-05-12": "OK",
         "TB-05-13": "OK",
         "TB-05-14": "OK",
-        "TB-05-15": "OK"
+        "TB-05-15": "OK",
+        "TB-05-16": "OK"
       }
     },
     {
@@ -390,8 +428,8 @@
       "feature": "ForgeBattle",
       "title": "Damage of a forged hit realm by realm",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -427,7 +465,25 @@
         "TB-06-30": "OK",
         "TB-06-31": "OK",
         "TB-06-32": "OK",
-        "TB-06-33": "OK"
+        "TB-06-33": "OK",
+        "TB-06-34": "OK",
+        "TB-06-35": "OK",
+        "TB-06-36": "OK",
+        "TB-06-37": "OK",
+        "TB-06-38": "OK",
+        "TB-06-39": "OK",
+        "TB-06-40": "OK",
+        "TB-06-41": "OK",
+        "TB-06-42": "OK",
+        "TB-06-43": "OK",
+        "TB-06-44": "OK",
+        "TB-06-45": "OK",
+        "TB-06-46": "OK",
+        "TB-06-47": "OK",
+        "TB-06-48": "OK",
+        "TB-06-49": "OK",
+        "TB-06-50": "OK",
+        "TB-06-51": "OK"
       }
     },
     {
@@ -436,8 +492,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight rules: Dao Essence, quality, comprehension chance, NPC martial arts",
       "result": "OK",
-      "lastRun": "2026-11-25T11:04:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-105302",
+      "lastRun": "2026-11-26T07:55:47",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-075026",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -466,7 +522,43 @@
         "TG-04-23": "OK",
         "TG-04-24": "OK",
         "TG-04-25": "OK",
-        "TG-04-26": "OK"
+        "TG-04-26": "OK",
+        "TG-04-27": "OK",
+        "TG-04-28": "OK",
+        "TG-04-29": "OK",
+        "TG-04-30": "OK",
+        "TG-04-31": "OK",
+        "TG-04-32": "OK",
+        "TG-04-33": "OK",
+        "TG-04-34": "OK",
+        "TG-04-35": "OK",
+        "TG-04-36": "OK",
+        "TG-04-37": "OK",
+        "TG-04-38": "OK",
+        "TG-04-39": "OK",
+        "TG-04-40": "OK",
+        "TG-04-41": "OK",
+        "TG-04-42": "OK",
+        "TG-04-43": "OK",
+        "TG-04-44": "OK",
+        "TG-04-45": "OK",
+        "TG-04-46": "OK",
+        "TG-04-47": "OK",
+        "TG-04-48": "OK",
+        "TG-04-49": "OK",
+        "TG-04-50": "OK",
+        "TG-04-51": "OK",
+        "TG-04-52": "OK",
+        "TG-04-53": "OK",
+        "TG-04-54": "OK",
+        "TG-04-55": "OK",
+        "TG-04-56": "OK",
+        "TG-04-57": "OK",
+        "TG-04-58": "OK",
+        "TG-04-59": "OK",
+        "TG-04-60": "OK",
+        "TG-04-61": "OK",
+        "TG-04-62": "OK"
       }
     },
     {
@@ -475,8 +567,8 @@
       "feature": "SkillForgeEvent",
       "title": "Arts Fusion: locked, story, fuse two martial arts with their stages",
       "result": "OK",
-      "lastRun": "2026-11-25T17:52:36",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261125-174519",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -534,8 +626,126 @@
         "TG-05-52": "OK",
         "TG-05-53": "OK",
         "TG-05-54": "OK",
-        "TG-05-55": "OK"
+        "TG-05-55": "OK",
+        "TG-05-56": "OK"
       }
+    },
+    {
+      "id": "TG-06",
+      "kind": "auto",
+      "feature": "ModOptions",
+      "title": "Options of the mod: written by a settings window, applied, only the changes kept",
+      "result": "OK",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-06-01": "OK",
+        "TG-06-02": "OK",
+        "TG-06-03": "OK",
+        "TG-06-04": "OK",
+        "TG-06-05": "OK",
+        "TG-06-06": "OK",
+        "TG-06-07": "OK",
+        "TG-06-08": "OK",
+        "TG-06-09": "OK",
+        "TG-06-10": "OK"
+      }
+    },
+    {
+      "id": "TG-07",
+      "kind": "auto",
+      "feature": "DocApi",
+      "title": "Dao of Creation as Taoist sees it (its DocHelper)",
+      "result": "OK",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-07-01": "OK",
+        "TG-07-02": "OK",
+        "TG-07-03": "OK",
+        "TG-07-04": "OK",
+        "TG-07-05": "OK",
+        "TG-07-06": "OK",
+        "TG-07-07": "OK",
+        "TG-07-08": "OK",
+        "TG-07-09": "OK",
+        "TG-07-10": "OK",
+        "TG-07-11": "OK"
+      }
+    },
+    {
+      "id": "TG-08",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Manuals: forms learnt from items, city shop, boss drops",
+      "result": "OK",
+      "lastRun": "2026-11-26T01:20:30",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-08-01": "OK",
+        "TG-08-02": "OK",
+        "TG-08-03": "OK",
+        "TG-08-04": "OK",
+        "TG-08-05": "OK",
+        "TG-08-06": "OK",
+        "TG-08-07": "OK",
+        "TG-08-08": "OK",
+        "TG-08-09": "OK",
+        "TG-08-10": "OK",
+        "TG-08-11": "OK",
+        "TG-08-12": "OK",
+        "TG-08-13": "OK",
+        "TG-08-14": "OK",
+        "TG-08-15": "OK",
+        "TG-08-16": "OK",
+        "TG-08-17": "OK",
+        "TG-08-18": "OK",
+        "TG-08-19": "OK",
+        "TG-08-20": "OK",
+        "TG-08-21": "OK",
+        "TG-08-22": "OK",
+        "TG-08-23": "OK",
+        "TG-08-24": "OK",
+        "TG-08-25": "OK",
+        "TG-08-26": "OK",
+        "TG-08-27": "OK",
+        "TG-08-28": "OK",
+        "TG-08-29": "OK",
+        "TG-08-30": "OK",
+        "TG-08-31": "OK",
+        "TG-08-32": "OK",
+        "TG-08-33": "OK",
+        "TG-08-34": "OK",
+        "TG-08-35": "OK",
+        "TG-08-36": "OK",
+        "TG-08-37": "OK",
+        "TG-08-38": "OK",
+        "TG-08-39": "OK",
+        "TG-08-40": "OK",
+        "TG-08-41": "OK",
+        "TG-08-42": "OK",
+        "TG-08-43": "OK",
+        "TG-08-44": "OK",
+        "TG-08-45": "OK"
+      }
+    },
+    {
+      "id": "TR-01",
+      "kind": "tool",
+      "feature": "Promo",
+      "title": "Promotion pictures: Dao of Creation 1.0",
+      "result": "-",
+      "lastRun": null,
+      "evidence": null,
+      "tester": null,
+      "note": null,
+      "checks": {}
     }
   ]
 }

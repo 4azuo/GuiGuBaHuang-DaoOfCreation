@@ -24,6 +24,22 @@ namespace MOD_rLvJjS.Object
         /// <summary>Projectile speed and range (world units).</summary>
         public float Speed { get; set; } = 10f;
         public float Range { get; set; } = 10f;
+        /// <summary>Projectiles: how fast they turn to the nearest enemy in front (degrees a second, 0: straight), targets they go
+        /// through beyond the first.</summary>
+        public float HomingDeg { get; set; }
+        public int Pierce { get; set; }
+        /// <summary>Projectiles: how they fly, when they leave.</summary>
+        public ForgePathEnum Path { get; set; }
+        public ForgeRhythmEnum Rhythm { get; set; }
+        /// <summary>Damage given up (%) for cheaper and more projectiles / strikes / traps.</summary>
+        public int Scatter { get; set; }
+        /// <summary>Traps: where they are laid; a trap touched / a field laid waits this long (ms), then hits harder.</summary>
+        public ForgeLayoutEnum Layout { get; set; }
+        public int FuseMs { get; set; }
+        /// <summary>What a field does.</summary>
+        public ForgeFieldEnum Field { get; set; }
+        /// <summary>Marks put / burst by the hits.</summary>
+        public ForgeMarkEnum Mark { get; set; }
         /// <summary>Radius of a strike / rain / area.</summary>
         public float Radius { get; set; } = 2.5f;
         /// <summary>Hits of a strike / area.</summary>
@@ -54,7 +70,8 @@ namespace MOD_rLvJjS.Object
         public int ConditionValue { get; set; } = 50;
         /// <summary>Hits this stage gives on one target that stands in all of it.</summary>
         [Newtonsoft.Json.JsonIgnore]
-        public int ExpectedHits => Pattern == ForgePatternEnum.Projectile || Pattern == ForgePatternEnum.Rain ? System.Math.Max(1, Count)
+        public int ExpectedHits => Pattern == ForgePatternEnum.Projectile && Path == ForgePathEnum.Boomerang ? 2 * System.Math.Max(1, Count)
+            : Pattern == ForgePatternEnum.Projectile || Pattern == ForgePatternEnum.Rain ? System.Math.Max(1, Count)
             : Pattern == ForgePatternEnum.Summon || Pattern == ForgePatternEnum.Stance || Pattern == ForgePatternEnum.Trap ? 1
             : Pattern == ForgePatternEnum.Field ? FieldTicks : System.Math.Max(1, Hits);
         /// <summary>Hits of a field: its duration / its interval.</summary>
@@ -70,7 +87,11 @@ namespace MOD_rLvJjS.Object
 
         /// <summary>A stage that hits (not a summon / stance).</summary>
         [Newtonsoft.Json.JsonIgnore]
-        public bool DoesHit => Pattern != ForgePatternEnum.Summon && Pattern != ForgePatternEnum.Stance;
+        public bool DoesHit => Pattern != ForgePatternEnum.Summon && Pattern != ForgePatternEnum.Stance && !IsSupport;
+
+        /// <summary>A field that helps instead of hitting.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public bool IsSupport => Pattern == ForgePatternEnum.Field && Field >= ForgeFieldEnum.Heal;
 
         /// <summary>A copy (fusion, page 2 edits).</summary>
         public ForgeStage Clone() => (ForgeStage)MemberwiseClone();

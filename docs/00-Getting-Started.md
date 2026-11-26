@@ -45,7 +45,7 @@ Setting up a new machine: [INSTALLATION.md](../INSTALLATION.md).
 2. **Settings**: a section of `mod_configs.json` + the same properties in `Object/ModStts.cs`, or an own config file
    (`<feature>_configs.json`, see Taoist's `JsonConfig<T>`).
 3. **Texts**: `ModConf/<feature>_localText.json` (`en`, `ch`, `tc`, `kr`) and the locale folders (`vi/`...): `GuiGuBaHuang-ModLib/Translate/run.py`
-   or by hand. Code: `GameTool.LS("doc_...")` / `ModTextHelper.LSF("doc_...", args)`.
+   or by hand. Code: `GameTool.LS("doc_...")` / `LocalTextHelper.LSF("doc_...", args)` (ModLib).
 4. **Game configs**: start from `GuiGuBaHuang-ModLib/3385996759/SampleConfs/<Config>.json`, file `<feature>_<config>.json`.
 5. **Tests**: a scenario class in `AutoTest/Scenarios/<Group>/` (`IScenarioDefinition`) + its entry in
    `3844723387/tests/scenarios.json` (`"promo"` for a Workshop picture); unit tests in `tests/UnitTests/DaoOfCreation/`

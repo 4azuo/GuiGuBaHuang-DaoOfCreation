@@ -18,7 +18,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
     /// <summary>
     /// TB-06 (ForgeBattle, measures): the damage of a forged hit realm by realm (1..10, the realms that have NPCs). At each
     /// realm, a duel with an NPC of that realm; the player takes the realm and the numbers of another NPC of it (attack, MP,
-    /// basis) and casts a fire spell of one projectile with three builds: as that NPC, MP empty, no basis. Reported per hit:
+    /// basis) and casts a fire spell of one projectile with five builds: as that NPC, MP empty, no basis of the player, a hit of
+    /// value 1 (what the mods add to any hit), as that NPC with the cap of a cast. Each build: the median of 3 hits that took HP. Reported per hit:
     /// the value of the forged hit, what the game passes on, after Taoist (when loaded), what the target lost. The ratio
     /// lost / value is the estimate on a target (SkillForgeEvent.LandedRatio).
     /// </summary>
@@ -27,7 +28,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
         /// <summary>Scenario id (see 3844723387/tests/scenarios.json).</summary>
         public string Id => "TB-06";
 
-        private static readonly string[] BUILDS = { "as an NPC", "MP empty", "no basis" };
+        private static readonly string[] BUILDS = { "as an NPC", "MP empty", "no basis", "value 1", "capped" };
+        /// <summary>Hits that took HP wanted for each build, most tries for them.</summary>
+        private const int WANTED = 3, TRIES = 25;
 
         /// <summary>Builds the scenario and its steps.</summary>
         public Scenario Create()
@@ -66,36 +69,54 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                         var f = foe == null ? null : BattleUnitOf(foe);
                         if (foe == null || !InBattle || p == null || f == null) return;
                         var line = new List<string>();
-                        // the opponent never dies (NotDie: a hit may take all its HP); the hits nullified first by Taoist
-                        // (its Nullify charges) spent before the measures
+                        // the opponent never dies (NotDie: a hit may take all its HP)
                         BattleHelper.KeepAlive(f);
-                        var perHit0 = ForgeFormula.PerHit(ForgeFormula.Budget(p.data.attack.value, book.MartialType, book.Level, book.Fused), book.Stages, book.Stages[0]);
-                        for (var w = 0; w < 5; w++)
-                        {
-                            var hp0 = f.data.hp;
-                            ForgeBattle.Hit(p, f, book.Stages[0], perHit0);
-                            if (f.data.hp < hp0) break;
-                        }
                         var maxHp = f.data.maxHP.value;
+                        var mul = ForgeFormula.Cfg.HitCapMul;
+                        // the builds in turn, again and again, until each has WANTED hits that took HP (a hit evaded or nullified by
+                        // the mods is counted apart); the median of them is the measure. No crit of the player (random)
+                        var got = BUILDS.Select(_ => new List<int[]>()).ToArray();
+                        var missed = new int[BUILDS.Length];
+                        var crit = p.data.crit.baseValue;
+                        p.data.crit.baseValue = 0;
+                        for (var t = 0; t < TRIES && got.Any(x => x.Count < WANTED); t++)
+                            for (var i = 0; i < BUILDS.Length; i++)
+                            {
+                                var b = (i + t) % BUILDS.Length;
+                                if (got[b].Count >= WANTED) continue;
+                                Build(p, model, b);
+                                f.data.hp = f.data.maxHP.value;
+                                f.data.mp = f.data.maxMP.value;
+                                f.MoveUnit((UnityEngine.Vector2)p.transform.position + new UnityEngine.Vector2(2.5f, 0f));
+                                var hp = f.data.hp;
+                                var value = b == 3 ? 1 : ForgeFormula.PerHit(ForgeFormula.Budget(realm, book.MartialType, book.Level, book.Fused), book.Stages, book.Stages[0]);
+                                ForgeFormula.Cfg.HitCapMul = b == 4 ? mul : 0f;
+                                try { ForgeBattle.Hit(p, f, book.Stages[0], value, book); }
+                                finally { ForgeFormula.Cfg.HitCapMul = mul; }
+                                var lost = hp - f.data.hp;
+                                var steps = TaoistLastDealt();
+                                if (lost <= 0) { missed[b]++; continue; }
+                                got[b].Add(new[] { (int)value, steps?.FirstOrDefault().Value ?? lost, steps?.LastOrDefault().Value ?? lost, lost });
+                            }
+                        p.data.crit.baseValue = crit;
+                        if (got.All(x => x.Count == 0))
+                        {
+                            // a target no hit gets through (the mods nullify every one): no measure at this realm, not a fault of the hits
+                            var last = TaoistLastDealt();
+                            c.Info($"realm {realm}: {foe.GetName()} takes no hit ({missed.Sum()} nullified / evaded; last steps {(last == null ? "-" : string.Join(" -> ", last.Select(x => $"{x.Key} {x.Value}")))}; invincible {f.IsState(UnitStateType.Invincible)}): no measure");
+                            return;
+                        }
                         for (var b = 0; b < BUILDS.Length; b++)
                         {
-                            Build(p, model, b);
-                            f.data.hp = f.data.maxHP.value;
-                            f.MoveUnit((UnityEngine.Vector2)p.transform.position + new UnityEngine.Vector2(2.5f, 0f));
-                            var hp = f.data.hp;
-                            var dealt = ForgeBattle.DamageDone;
-                            var hits = ForgeBattle.HitCount;
-                            // the hit by code at once: a strike on the target would not miss; a projectile flies (see the next step)
-                            ForgeBattle.Hit(p, f, book.Stages[0], ForgeFormula.PerHit(ForgeFormula.Budget(p.data.attack.value, book.MartialType, book.Level, book.Fused), book.Stages, book.Stages[0]));
-                            var value = ForgeBattle.DamageDone - dealt;
-                            var lost = hp - f.data.hp;
-                            var steps = TaoistLastDealt();
-                            var game = steps?.FirstOrDefault().Value ?? lost;
-                            var taoist = steps?.LastOrDefault().Value ?? lost;
-                            var toKill = lost > 0 ? (int)Math.Ceiling(maxHp / (double)lost) : 0;
-                            line.Add($"{BUILDS[b]}: value {value} -> game {game} (x{(value > 0 ? game / (double)value : 0):0.00}) -> Taoist {taoist}, lost {lost}{(lost >= maxHp ? " (all its HP)" : "")}, {toKill} hit(s) to kill");
-                            if (b == 0) table.Add($"realm {realm}: attack {p.data.attack.value}, MP {p.data.mp}/{p.data.maxMP.value}; foe def {f.data.defense.value}, max HP {maxHp}; value {value} -> game {game} -> Taoist {taoist}; lost {lost}, {toKill} hit(s) to kill");
-                            c.Assert(ForgeBattle.HitCount > hits, $"realm {realm}, {BUILDS[b]}: the hit landed");
+                            if (!c.Assert(got[b].Count > 0, $"realm {realm}, {BUILDS[b]}: a hit took HP ({got[b].Count} hits, {missed[b]} evaded / nullified)")) continue;
+                            var m = got[b].OrderBy(x => x[3]).ElementAt(got[b].Count / 2);
+                            line.Add($"{BUILDS[b]}: value {m[0]} -> game {m[1]} (x{(m[0] > 0 ? m[1] / (double)m[0] : 0):0.00}) -> Taoist {m[2]}, lost {m[3]}{(m[3] >= maxHp ? " (all its HP)" : "")}, {(int)Math.Ceiling(maxHp / (double)m[3])} hit(s) to kill; {missed[b]} missed");
+                            if (b == 0) table.Add($"realm {realm}: attack {p.data.attack.value}, foe attack {f.data.attack.value}, def {f.data.defense.value}, resistance {f.data.magicFree.value}, max HP {maxHp}; value {m[0]} -> game {m[1]} -> Taoist {m[2]}; lost {m[3]}, {(int)Math.Ceiling(maxHp / (double)m[3])} hit(s) to kill");
+                            if (b == 4)
+                            {
+                                var cap = maxHp * ForgeFormula.HitCap(book.MartialType, book.Level, book.Fused, book.Boosts, p.GetGradeLvl() - f.GetGradeLvl());
+                                c.Assert(got[b].All(x => x[3] <= cap * 1.15 + 2), $"realm {realm}: capped, at most {cap:0} HP of {maxHp} ({string.Join(", ", got[b].Select(x => x[3]))}; realms {p.GetGradeLvl()} / {f.GetGradeLvl()})");
+                            }
                         }
                         c.Info($"realm {realm} ({model.GetName()} -> {foe.GetName()}): {string.Join(" | ", line)}");
                     }, 500)
@@ -106,7 +127,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 .Step("summary", c =>
                 {
                     foreach (var t in table) c.Info(t);
-                    c.Assert(table.Count > 0, "measured at one realm at least");
+                    c.Assert(table.Count >= 5, $"measured at {table.Count} realms (5 at least)");
                 })
                 .Step("restore", c => { if (grade0 > 0) Player.SetProperty<int>(UnitPropertyEnum.GradeID, grade0); }, 500);
         }

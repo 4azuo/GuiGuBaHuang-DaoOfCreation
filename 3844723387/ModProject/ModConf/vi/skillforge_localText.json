@@ -427,7 +427,7 @@
 	{
 		"id": "-1200001115",
 		"key": "doc_skillforge_hit_power",
-		"en|ch|tc|kr": "Lực đánh"
+		"en|ch|tc|kr": "Uy lực"
 	},
 	{
 		"id": "-1200001116",
@@ -1187,7 +1187,7 @@
 	{
 		"id": "-1200001269",
 		"key": "doc_skillforge_breakdown",
-		"en|ch|tc|kr": "Sát thương mỗi lần thi triển"
+		"en|ch|tc|kr": "Uy lực một lần"
 	},
 	{
 		"id": "-1200001270",
@@ -1337,7 +1337,7 @@
 	{
 		"id": "-1200001299",
 		"key": "doc_skillforge_dot_flat",
-		"en|ch|tc|kr": "ST cố định mỗi tick"
+		"en|ch|tc|kr": "Uy lực mỗi nhịp"
 	},
 	{
 		"id": "-1200001300",
@@ -1352,7 +1352,7 @@
 	{
 		"id": "-1200001302",
 		"key": "doc_skillforge_taoist_mul",
-		"en|ch|tc|kr": "(Taoist: đòn thêm x{0:0.#} ngộ tính / Dao Essence)"
+		"en|ch|tc|kr": "(Taoist x{0:0.#})"
 	},
 	{
 		"id": "-1200001303",
@@ -1392,7 +1392,7 @@
 	{
 		"id": "-1200001310",
 		"key": "doc_opt_x_attack",
-		"en|ch|tc|kr": "x công mỗi lần thi triển"
+		"en|ch|tc|kr": "x uy lực cảnh giới"
 	},
 	{
 		"id": "-1200001311",
@@ -1523,5 +1523,1075 @@
 		"id": "-1200001336",
 		"key": "doc_skillforge_estimate_default",
 		"en|ch|tc|kr": "ước tính, chưa tính Taoist"
-	}
+	},
+  {
+    "id": "-1200001337",
+    "key": "doc_skillforge_p_homing",
+    "en|ch|tc|kr": "Tự dẫn"
+  },
+  {
+    "id": "-1200001338",
+    "key": "doc_skillforge_p_pierce",
+    "en|ch|tc|kr": "Xuyên thấu"
+  },
+  {
+    "id": "-1200001339",
+    "key": "doc_skillforge_hit_cap",
+    "en|ch|tc|kr": "Tối đa {0}% HP của tu sĩ cùng cảnh giới"
+  },
+  {
+    "id": "-1200001340",
+    "key": "doc_opt_hit_cap",
+    "en|ch|tc|kr": "Sát thương tối đa mỗi lần"
+  },
+  {
+    "id": "-1200001341",
+    "key": "doc_opt_hit_cap_desc",
+    "en|ch|tc|kr": "x HP tu sĩ, 0: không giới hạn"
+  },
+  {
+    "id": "-1200001342",
+    "key": "doc_help_essence_t",
+    "en|ch|tc|kr": "Đạo Uẩn, ngộ tính"
+  },
+  {
+    "id": "-1200001343",
+    "key": "doc_help_essence",
+    "en|ch|tc|kr": "Viết công pháp tốn Đạo Uẩn; mỗi năm chỉ hồi ngộ tính/100, tu sĩ tính thời gian bằng chục năm.\n\nĐiểm ngộ tính: mọi thứ thêm vào công pháp đều tốn ngộ tính, tối đa bằng ngộ tính của bạn. Khuyết điểm trả lại một phần. Ngộ tính chưa dùng làm tăng khả năng ra phẩm chất cao."
+  },
+  {
+    "id": "-1200001344",
+    "key": "doc_help_effects_t",
+    "en|ch|tc|kr": "Hiệu ứng"
+  },
+  {
+    "id": "-1200001345",
+    "key": "doc_help_effects",
+    "en|ch|tc|kr": "Hiệu ứng của công pháp nhìn thấy trong trận có thể được lĩnh ngộ: tỉ lệ nhỏ, tăng theo ngộ tính, giảm với công pháp trên cảnh giới của bạn hoặc phẩm chất cao.\n\nHiệu ứng có thuộc tính (hỏa, kiếm...): muốn dùng phải đủ tư chất tương ứng, hiệu ứng lớn và tuyệt kỹ cần nhiều hơn. Bộ lọc chỉ giữ hiệu ứng hợp loại công pháp."
+  },
+  {
+    "id": "-1200001346",
+    "key": "doc_help_drafts_t",
+    "en|ch|tc|kr": "Bản nháp"
+  },
+  {
+    "id": "-1200001347",
+    "key": "doc_help_drafts",
+    "en|ch|tc|kr": "Bản nháp giữ công pháp đang làm dở (hiệu ứng, số liệu, tùy chọn, tên), không tốn gì. Bị công pháp tự sáng tạo của NPC đánh trúng có thể ghi lại cấu trúc của nó thành bản nháp; muốn viết vẫn phải lĩnh ngộ hiệu ứng."
+  },
+  {
+    "id": "-1200001348",
+    "key": "doc_help_type_t",
+    "en|ch|tc|kr": "Loại công pháp"
+  },
+  {
+    "id": "-1200001349",
+    "key": "doc_help_type",
+    "en|ch|tc|kr": "Võ kỹ: nhanh, rẻ. Linh kỹ: mạnh hơn, có thể triệu hồi, vào thế, đặt bẫy, lập vực. Tuyệt kỹ: mạnh nhất, hồi lâu. Thân pháp: chỉ đổi hình. Tâm pháp: tự thi triển khi đủ điều kiện kích hoạt.\n\nCác giai đoạn bạn đặt sẽ thay chiêu gốc của game."
+  },
+  {
+    "id": "-1200001350",
+    "key": "doc_help_pattern_t",
+    "en|ch|tc|kr": "Kiểu đánh"
+  },
+  {
+    "id": "-1200001351",
+    "key": "doc_help_pattern",
+    "en|ch|tc|kr": "Đạn bay theo hướng ngắm. Đánh điểm trúng điểm mục tiêu. Mưa rơi quanh đó. Vùng bám theo bạn. Bẫy chờ kẻ địch. Vực đánh kẻ đứng trong nó. Triệu hồi gọi yêu thú, thế cường hóa bản thân (không sát thương).\n\nSát thương một lần thi triển được chia cho các lần trúng: nhiều lần trúng không mạnh hơn, chỉ dễ trúng hơn."
+  },
+  {
+    "id": "-1200001352",
+    "key": "doc_help_trigger_t",
+    "en|ch|tc|kr": "Kích hoạt tâm pháp"
+  },
+  {
+    "id": "-1200001353",
+    "key": "doc_help_trigger",
+    "en|ch|tc|kr": "Khi đủ điều kiện, tâm pháp thi triển theo tỉ lệ rồi nghỉ theo thời gian hồi. Tỉ lệ cao, hồi ngắn thì tốn nhiều ngộ tính. HP thấp / MP thấp chỉ kích hoạt một lần mỗi trận."
+  },
+  {
+    "id": "-1200001354",
+    "key": "doc_help_summon_t",
+    "en|ch|tc|kr": "Triệu hồi"
+  },
+  {
+    "id": "-1200001355",
+    "key": "doc_help_summon",
+    "en|ch|tc|kr": "Yêu thú có một phần HP, công, thủ của bạn và rời đi khi hết giờ. Loại di chuyển đánh quanh bạn, đi quá xa sẽ quay về; loại đứng yên xuất hiện ngẫu nhiên trong bán kính. Có yêu thú không bao giờ di chuyển."
+  },
+  {
+    "id": "-1200001356",
+    "key": "doc_help_delayms_t",
+    "en|ch|tc|kr": "Thời gian thi triển"
+  },
+  {
+    "id": "-1200001357",
+    "key": "doc_help_delayms",
+    "en|ch|tc|kr": "Độ trễ trước khi giai đoạn này bắt đầu. Không tốn gì, nhưng kẻ địch có thời gian né."
+  },
+  {
+    "id": "-1200001358",
+    "key": "doc_help_scale_t",
+    "en|ch|tc|kr": "Kích thước"
+  },
+  {
+    "id": "-1200001359",
+    "key": "doc_help_scale",
+    "en|ch|tc|kr": "Hiệu ứng lớn trúng nhiều mục tiêu nhưng uy lực dàn trải: ít sát thương hơn, tốn MP hơn. Nhỏ thì dồn lực vào một điểm. Cả hai đều tốn ngộ tính."
+  },
+  {
+    "id": "-1200001360",
+    "key": "doc_help_lifems_t",
+    "en|ch|tc|kr": "Thời gian tồn tại"
+  },
+  {
+    "id": "-1200001361",
+    "key": "doc_help_lifems",
+    "en|ch|tc|kr": "Hiệu ứng ở lại bao lâu. Với vực, bẫy, triệu hồi, thế thì đó là thời gian tác dụng (vực trúng nhiều hơn, hồi chiêu ít nhất bằng vậy); còn lại chỉ là hình ảnh."
+  },
+  {
+    "id": "-1200001362",
+    "key": "doc_help_count_t",
+    "en|ch|tc|kr": "Số lượng"
+  },
+  {
+    "id": "-1200001363",
+    "key": "doc_help_count",
+    "en|ch|tc|kr": "Số đạn, đòn, bẫy hoặc yêu thú. Sát thương chia đều cho chúng, mỗi cái sau cái đầu tốn ngộ tính và Đạo Uẩn. Có Taoist thì đắt hơn vì Taoist cộng sát thương vào mỗi lần trúng."
+  },
+  {
+    "id": "-1200001364",
+    "key": "doc_help_homingdeg_t",
+    "en|ch|tc|kr": "Tự dẫn"
+  },
+  {
+    "id": "-1200001365",
+    "key": "doc_help_homingdeg",
+    "en|ch|tc|kr": "Số độ mỗi giây đạn quay về kẻ địch gần nhất phía trước. Đạn bay nhanh cần tự dẫn mạnh mới kịp quay."
+  },
+  {
+    "id": "-1200001366",
+    "key": "doc_help_pierce_t",
+    "en|ch|tc|kr": "Xuyên thấu"
+  },
+  {
+    "id": "-1200001367",
+    "key": "doc_help_pierce",
+    "en|ch|tc|kr": "Số mục tiêu đạn xuyên qua sau mục tiêu đầu; mỗi lần xuyên yếu đi. Cùng một viên chỉ trúng mỗi mục tiêu một lần."
+  },
+  {
+    "id": "-1200001368",
+    "key": "doc_help_intervalms_t",
+    "en|ch|tc|kr": "Khoảng cách"
+  },
+  {
+    "id": "-1200001369",
+    "key": "doc_help_intervalms",
+    "en|ch|tc|kr": "Thời gian giữa hai lần trúng. Với vực, càng ngắn càng trúng nhiều (tốn ngộ tính hơn, mỗi lần yếu hơn)."
+  },
+  {
+    "id": "-1200001370",
+    "key": "doc_help_status_t",
+    "en|ch|tc|kr": "Trạng thái"
+  },
+  {
+    "id": "-1200001371",
+    "key": "doc_help_status",
+    "en|ch|tc|kr": "Trạng thái mà thuộc tính hiệu ứng có thể gây: thiêu đốt (hỏa), trúng độc, đóng băng (băng), choáng... Làm giảm sát thương giai đoạn, tốn ngộ tính, Đạo Uẩn, đôi khi cả MP. Mỗi lần trúng đều tính tỉ lệ. Khống chế boss ngắn hơn; boss được bảo hộ chỉ bị làm chậm."
+  },
+  {
+    "id": "-1200001372",
+    "key": "doc_help_dot_t",
+    "en|ch|tc|kr": "Nhịp sát thương"
+  },
+  {
+    "id": "-1200001373",
+    "key": "doc_help_dot",
+    "en|ch|tc|kr": "Trạng thái gây sát thương theo nhịp. Nhịp nhanh không đổi sát thương mỗi giây, nhưng với mod cộng vào mỗi lần trúng (Taoist) thì lợi hơn nên đắt hơn. Uy lực mỗi nhịp (% uy lực cảnh giới) và % công cộng vào mỗi nhịp; dưới 0 thì trả lại ngộ tính."
+  },
+  {
+    "id": "-1200001374",
+    "key": "doc_help_boosts_t",
+    "en|ch|tc|kr": "Tùy chọn uy lực"
+  },
+  {
+    "id": "-1200001375",
+    "key": "doc_help_boosts",
+    "en|ch|tc|kr": "Tăng sát thương đổi lấy cái giá mỗi lần thi triển: MP, HP, thi triển lâu hơn, hồi lâu hơn, hoặc chỉ dùng được khi dưới nửa HP (liều mạng). Không trả nổi giá thì không thi triển được. Tốn ngộ tính."
+  },
+  {
+    "id": "-1200001376",
+    "key": "doc_help_flaws_t",
+    "en|ch|tc|kr": "Khuyết điểm"
+  },
+  {
+    "id": "-1200001377",
+    "key": "doc_help_flaws",
+    "en|ch|tc|kr": "Điểm yếu chấp nhận vĩnh viễn: trả lại ngộ tính, giảm giá Đạo Uẩn và tăng phẩm chất. Công pháp dung hợp giữ khuyết điểm của cả hai. Chi tiết từng khuyết điểm đã chọn ở trang 4."
+  },
+  {
+    "id": "-1200001378",
+    "key": "doc_help_overview_t",
+    "en|ch|tc|kr": "Phẩm chất"
+  },
+  {
+    "id": "-1200001379",
+    "key": "doc_help_overview",
+    "en|ch|tc|kr": "Phẩm chất (1-6) được bốc khi sáng tạo: quanh mức trung bình do ngộ tính, may mắn, cảnh giới quyết định, tăng nhờ khuyết điểm và ngộ tính chưa dùng. Mỗi bậc tăng sát thương. Cảnh giới của sách bằng của bạn."
+  },
+  {
+    "id": "-1200001380",
+    "key": "doc_help_combat_t",
+    "en|ch|tc|kr": "Sát thương"
+  },
+  {
+    "id": "-1200001381",
+    "key": "doc_help_combat",
+    "en|ch|tc|kr": "Uy lực = uy lực theo cảnh giới của công pháp x loại x phẩm chất x tùy chọn, chia cho các lần trúng. 100 bằng toàn bộ công của bạn; game trừ phòng thủ (tối đa 70%) và kháng của mục tiêu. Con số ước tính lấy từ các đòn bạn đã đánh.\n\nMột lần thi triển không lấy quá một phần HP của tu sĩ (cảnh giới thấp hơn bị nhiều hơn, cao hơn bị ít hơn); yêu thú không có giới hạn này."
+  },
+  {
+    "id": "-1200001382",
+    "key": "doc_help_icon_t",
+    "en|ch|tc|kr": "Biểu tượng"
+  },
+  {
+    "id": "-1200001383",
+    "key": "doc_help_icon",
+    "en|ch|tc|kr": "Biểu tượng lấy từ công pháp cùng loại, cùng cảnh giới của game, là nền của sách và cũng quyết định các dòng thuộc tính của game. Chỉ hiện những cái hợp thuộc tính hiệu ứng; không chọn thì lấy ngẫu nhiên."
+  },
+  {
+    "id": "-1200001384",
+    "key": "doc_help_fusion_t",
+    "en|ch|tc|kr": "Hợp Pháp"
+  },
+  {
+    "id": "-1200001385",
+    "key": "doc_help_fusion",
+    "en|ch|tc|kr": "Hai công pháp tự sáng tạo cùng loại, đã học và luyện đến cấp cao nhất, hợp thành một: cái đầu thi triển trước, cái sau nối tiếp. Cả hai bị quên. Tốn Đạo Uẩn, mỗi lần thi triển tốn MP hơn, hồi lâu hơn, đổi lại sát thương cao hơn và có thể tăng phẩm chất."
+  },
+  {
+    "id": "-1200001386",
+    "key": "doc_help_condition_t",
+    "en|ch|tc|kr": "Điều kiện"
+  },
+  {
+    "id": "-1200001387",
+    "key": "doc_help_condition",
+    "en|ch|tc|kr": "Giai đoạn sau giai đoạn đầu có thể đặt điều kiện: giai đoạn trước trúng, mục tiêu thấp HP, mục tiêu có trạng thái. Đúng điều kiện thì mạnh hơn, sai thì không có tác dụng. Gây trạng thái ở giai đoạn đầu rất hợp với điều kiện cuối."
+  },
+  {
+    "id": "-1200001388",
+    "key": "doc_help_fused_t",
+    "en|ch|tc|kr": "Công pháp sau dung hợp"
+  },
+  {
+    "id": "-1200001389",
+    "key": "doc_help_fused",
+    "en|ch|tc|kr": "Lấy cảnh giới và phẩm chất trung bình của hai bên (có tỉ lệ +1), giữ giai đoạn, khuyết điểm và tùy chọn uy lực của cả hai. Thời gian hồi lấy cái dài hơn rồi kéo dài thêm."
+  },
+  {
+    "id": "-1200001390",
+    "key": "doc_skillforge_p_scatter",
+    "en|ch|tc|kr": "Phân tán"
+  },
+  {
+    "id": "-1200001391",
+    "key": "doc_skillforge_p_fuse",
+    "en|ch|tc|kr": "Ngòi nổ"
+  },
+  {
+    "id": "-1200001392",
+    "key": "doc_skillforge_path",
+    "en|ch|tc|kr": "Đường bay"
+  },
+  {
+    "id": "-1200001393",
+    "key": "doc_skillforge_path_straight",
+    "en|ch|tc|kr": "Thẳng"
+  },
+  {
+    "id": "-1200001394",
+    "key": "doc_skillforge_path_wave",
+    "en|ch|tc|kr": "Lượn sóng"
+  },
+  {
+    "id": "-1200001395",
+    "key": "doc_skillforge_path_arc",
+    "en|ch|tc|kr": "Vòng chụm"
+  },
+  {
+    "id": "-1200001396",
+    "key": "doc_skillforge_path_boomerang",
+    "en|ch|tc|kr": "Boomerang"
+  },
+  {
+    "id": "-1200001397",
+    "key": "doc_skillforge_path_bounce",
+    "en|ch|tc|kr": "Nảy"
+  },
+  {
+    "id": "-1200001398",
+    "key": "doc_skillforge_rhythm",
+    "en|ch|tc|kr": "Nhịp bắn"
+  },
+  {
+    "id": "-1200001399",
+    "key": "doc_skillforge_rhythm_together",
+    "en|ch|tc|kr": "Cùng lúc"
+  },
+  {
+    "id": "-1200001400",
+    "key": "doc_skillforge_rhythm_sequence",
+    "en|ch|tc|kr": "Lần lượt"
+  },
+  {
+    "id": "-1200001401",
+    "key": "doc_skillforge_rhythm_hover",
+    "en|ch|tc|kr": "Treo rồi phóng"
+  },
+  {
+    "id": "-1200001402",
+    "key": "doc_skillforge_layout",
+    "en|ch|tc|kr": "Cách bày"
+  },
+  {
+    "id": "-1200001403",
+    "key": "doc_skillforge_layout_ring",
+    "en|ch|tc|kr": "Vòng quanh mục tiêu"
+  },
+  {
+    "id": "-1200001404",
+    "key": "doc_skillforge_layout_line",
+    "en|ch|tc|kr": "Hàng ngang"
+  },
+  {
+    "id": "-1200001405",
+    "key": "doc_skillforge_layout_path",
+    "en|ch|tc|kr": "Dọc đường"
+  },
+  {
+    "id": "-1200001406",
+    "key": "doc_skillforge_layout_caster",
+    "en|ch|tc|kr": "Quanh bản thân"
+  },
+  {
+    "id": "-1200001407",
+    "key": "doc_skillforge_field",
+    "en|ch|tc|kr": "Trận pháp"
+  },
+  {
+    "id": "-1200001408",
+    "key": "doc_skillforge_field_steady",
+    "en|ch|tc|kr": "Ổn định"
+  },
+  {
+    "id": "-1200001409",
+    "key": "doc_skillforge_field_grow",
+    "en|ch|tc|kr": "Lan rộng"
+  },
+  {
+    "id": "-1200001410",
+    "key": "doc_skillforge_field_shrink",
+    "en|ch|tc|kr": "Co lại"
+  },
+  {
+    "id": "-1200001411",
+    "key": "doc_skillforge_field_pull",
+    "en|ch|tc|kr": "Hút vào"
+  },
+  {
+    "id": "-1200001412",
+    "key": "doc_skillforge_field_heal",
+    "en|ch|tc|kr": "Hồi máu (phe ta)"
+  },
+  {
+    "id": "-1200001413",
+    "key": "doc_skillforge_field_might",
+    "en|ch|tc|kr": "Tăng công (phe ta)"
+  },
+  {
+    "id": "-1200001414",
+    "key": "doc_skillforge_field_guard",
+    "en|ch|tc|kr": "Tăng thủ (phe ta)"
+  },
+  {
+    "id": "-1200001415",
+    "key": "doc_skillforge_mark",
+    "en|ch|tc|kr": "Dấu ấn"
+  },
+  {
+    "id": "-1200001416",
+    "key": "doc_skillforge_mark_none",
+    "en|ch|tc|kr": "Không"
+  },
+  {
+    "id": "-1200001417",
+    "key": "doc_skillforge_mark_apply",
+    "en|ch|tc|kr": "Đánh dấu"
+  },
+  {
+    "id": "-1200001418",
+    "key": "doc_skillforge_mark_detonate",
+    "en|ch|tc|kr": "Kích nổ dấu"
+  },
+  {
+    "id": "-1200001419",
+    "key": "doc_skillforge_react_conduct",
+    "en|ch|tc|kr": "Dẫn lôi: băng lan tê liệt ra xung quanh"
+  },
+  {
+    "id": "-1200001420",
+    "key": "doc_skillforge_react_wildfire",
+    "en|ch|tc|kr": "Cháy lan: độc làm lửa lan ra"
+  },
+  {
+    "id": "-1200001421",
+    "key": "doc_skillforge_react_firestorm",
+    "en|ch|tc|kr": "Bão lửa: gió thổi bùng ngọn lửa"
+  },
+  {
+    "id": "-1200001422",
+    "key": "doc_help_scatter_t",
+    "en|ch|tc|kr": "Phân tán"
+  },
+  {
+    "id": "-1200001423",
+    "key": "doc_help_scatter",
+    "en|ch|tc|kr": "Bỏ bớt một phần sát thương: đạn, đòn hoặc bẫy thêm tốn ít ngộ tính và Đạo Uẩn hơn, và được dùng nhiều hơn (cứ 10% thêm một). Có Taoist thì giảm giá ít hơn, vì Taoist cộng sát thương vào mỗi lần trúng."
+  },
+  {
+    "id": "-1200001424",
+    "key": "doc_help_fusems_t",
+    "en|ch|tc|kr": "Ngòi nổ"
+  },
+  {
+    "id": "-1200001425",
+    "key": "doc_help_fusems",
+    "en|ch|tc|kr": "Bẫy bị chạm, hoặc vực vừa đặt, sẽ chờ rồi mới phát: kẻ địch kịp nhận ra có thể chạy, nhưng chờ càng lâu càng mạnh."
+  },
+  {
+    "id": "-1200001426",
+    "key": "doc_help_path_t",
+    "en|ch|tc|kr": "Đường bay"
+  },
+  {
+    "id": "-1200001427",
+    "key": "doc_help_path",
+    "en|ch|tc|kr": "Thẳng: theo hướng ngắm (có thể tự dẫn). Lượn sóng: lắc qua lại. Vòng chụm: tỏa hai bên rồi khép vào mục tiêu. Boomerang: xuyên qua kẻ địch rồi bay về, có thể trúng hai lần (sát thương chia đôi). Nảy: bật sang kẻ địch gần nhất, mỗi lần yếu đi."
+  },
+  {
+    "id": "-1200001428",
+    "key": "doc_help_rhythm_t",
+    "en|ch|tc|kr": "Nhịp bắn"
+  },
+  {
+    "id": "-1200001429",
+    "key": "doc_help_rhythm",
+    "en|ch|tc|kr": "Cùng lúc; lần lượt (đặt khoảng cách bên dưới, khó né hết); hoặc treo quanh người rồi cùng phóng về điểm đã ngắm."
+  },
+  {
+    "id": "-1200001430",
+    "key": "doc_help_layout_t",
+    "en|ch|tc|kr": "Cách bày"
+  },
+  {
+    "id": "-1200001431",
+    "key": "doc_help_layout",
+    "en|ch|tc|kr": "Nơi đặt bẫy: quanh điểm mục tiêu, hàng ngang chắn hướng ngắm, dọc đường tới đó, hoặc quanh bản thân (hộ thân)."
+  },
+  {
+    "id": "-1200001432",
+    "key": "doc_help_field_t",
+    "en|ch|tc|kr": "Trận pháp"
+  },
+  {
+    "id": "-1200001433",
+    "key": "doc_help_field",
+    "en|ch|tc|kr": "Ổn định, lan rộng, co lại, hoặc mỗi lần trúng hút kẻ địch vào tâm (trừ boss). Ba loại cuối không gây sát thương: ở quanh bạn và hồi máu, tăng công hoặc tăng thủ cho bạn và đồng minh đứng trong đó."
+  },
+  {
+    "id": "-1200001434",
+    "key": "doc_help_mark_t",
+    "en|ch|tc|kr": "Dấu ấn, phản ứng"
+  },
+  {
+    "id": "-1200001435",
+    "key": "doc_help_mark",
+    "en|ch|tc|kr": "Một giai đoạn có thể đánh dấu mục tiêu trúng đòn (yếu đi một chút); giai đoạn khác kích nổ: mỗi dấu thêm sát thương, rồi mất dấu. Hợp khi dùng luân phiên hai công pháp hoặc hai giai đoạn dung hợp.\n\nPhản ứng tự xảy ra khi hai trạng thái gặp nhau: băng + tê liệt lan tê liệt, thiêu đốt + trúng độc lan lửa, thiêu đốt + đẩy lùi gây bùng lửa."
+  },
+  {
+    "id": "-1200001436",
+    "key": "doc_form_ability",
+    "en|ch|tc|kr": "Tâm pháp"
+  },
+  {
+    "id": "-1200001437",
+    "key": "doc_formd_ability",
+    "en|ch|tc|kr": "Sáng tạo tâm pháp tự thi triển."
+  },
+  {
+    "id": "-1200001438",
+    "key": "item_name384472301",
+    "en|ch|tc|kr": "Sách: Tâm pháp"
+  },
+  {
+    "id": "-1200001439",
+    "key": "item_desc384472301",
+    "en|ch|tc|kr": "Sáng tạo tâm pháp tự thi triển. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001440",
+    "key": "doc_form_rain",
+    "en|ch|tc|kr": "Mưa rơi"
+  },
+  {
+    "id": "-1200001441",
+    "key": "doc_formd_rain",
+    "en|ch|tc|kr": "Đòn rơi quanh mục tiêu."
+  },
+  {
+    "id": "-1200001442",
+    "key": "item_name384472302",
+    "en|ch|tc|kr": "Sách: Mưa rơi"
+  },
+  {
+    "id": "-1200001443",
+    "key": "item_desc384472302",
+    "en|ch|tc|kr": "Đòn rơi quanh mục tiêu. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001444",
+    "key": "doc_form_area",
+    "en|ch|tc|kr": "Vùng quanh thân"
+  },
+  {
+    "id": "-1200001445",
+    "key": "doc_formd_area",
+    "en|ch|tc|kr": "Hiệu ứng bám theo bạn, đánh xung quanh."
+  },
+  {
+    "id": "-1200001446",
+    "key": "item_name384472303",
+    "en|ch|tc|kr": "Sách: Vùng quanh thân"
+  },
+  {
+    "id": "-1200001447",
+    "key": "item_desc384472303",
+    "en|ch|tc|kr": "Hiệu ứng bám theo bạn, đánh xung quanh. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001448",
+    "key": "doc_form_stance",
+    "en|ch|tc|kr": "Thế"
+  },
+  {
+    "id": "-1200001449",
+    "key": "doc_formd_stance",
+    "en|ch|tc|kr": "Thế hồi máu hoặc cường hóa bản thân."
+  },
+  {
+    "id": "-1200001450",
+    "key": "item_name384472304",
+    "en|ch|tc|kr": "Sách: Thế"
+  },
+  {
+    "id": "-1200001451",
+    "key": "item_desc384472304",
+    "en|ch|tc|kr": "Thế hồi máu hoặc cường hóa bản thân. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001452",
+    "key": "doc_form_trap",
+    "en|ch|tc|kr": "Bẫy"
+  },
+  {
+    "id": "-1200001453",
+    "key": "doc_formd_trap",
+    "en|ch|tc|kr": "Bẫy chờ kẻ địch."
+  },
+  {
+    "id": "-1200001454",
+    "key": "item_name384472305",
+    "en|ch|tc|kr": "Sách: Bẫy"
+  },
+  {
+    "id": "-1200001455",
+    "key": "item_desc384472305",
+    "en|ch|tc|kr": "Bẫy chờ kẻ địch. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001456",
+    "key": "doc_form_layout",
+    "en|ch|tc|kr": "Cách bày bẫy"
+  },
+  {
+    "id": "-1200001457",
+    "key": "doc_formd_layout",
+    "en|ch|tc|kr": "Bày bẫy theo hàng, dọc đường, quanh thân."
+  },
+  {
+    "id": "-1200001458",
+    "key": "item_name384472306",
+    "en|ch|tc|kr": "Sách: Cách bày bẫy"
+  },
+  {
+    "id": "-1200001459",
+    "key": "item_desc384472306",
+    "en|ch|tc|kr": "Bày bẫy theo hàng, dọc đường, quanh thân. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001460",
+    "key": "doc_form_wave",
+    "en|ch|tc|kr": "Đạn lượn sóng"
+  },
+  {
+    "id": "-1200001461",
+    "key": "doc_formd_wave",
+    "en|ch|tc|kr": "Đạn lắc qua lại."
+  },
+  {
+    "id": "-1200001462",
+    "key": "item_name384472307",
+    "en|ch|tc|kr": "Sách: Đạn lượn sóng"
+  },
+  {
+    "id": "-1200001463",
+    "key": "item_desc384472307",
+    "en|ch|tc|kr": "Đạn lắc qua lại. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001464",
+    "key": "doc_form_sequence",
+    "en|ch|tc|kr": "Bắn lần lượt"
+  },
+  {
+    "id": "-1200001465",
+    "key": "doc_formd_sequence",
+    "en|ch|tc|kr": "Đạn bắn lần lượt."
+  },
+  {
+    "id": "-1200001466",
+    "key": "item_name384472308",
+    "en|ch|tc|kr": "Sách: Bắn lần lượt"
+  },
+  {
+    "id": "-1200001467",
+    "key": "item_desc384472308",
+    "en|ch|tc|kr": "Đạn bắn lần lượt. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001468",
+    "key": "doc_form_homing",
+    "en|ch|tc|kr": "Tự dẫn"
+  },
+  {
+    "id": "-1200001469",
+    "key": "doc_formd_homing",
+    "en|ch|tc|kr": "Đạn tự quay về kẻ địch."
+  },
+  {
+    "id": "-1200001470",
+    "key": "item_name384472309",
+    "en|ch|tc|kr": "Sách: Tự dẫn"
+  },
+  {
+    "id": "-1200001471",
+    "key": "item_desc384472309",
+    "en|ch|tc|kr": "Đạn tự quay về kẻ địch. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001472",
+    "key": "doc_form_ultimate",
+    "en|ch|tc|kr": "Tuyệt kỹ"
+  },
+  {
+    "id": "-1200001473",
+    "key": "doc_formd_ultimate",
+    "en|ch|tc|kr": "Sáng tạo tuyệt kỹ."
+  },
+  {
+    "id": "-1200001474",
+    "key": "item_name384472310",
+    "en|ch|tc|kr": "Sách: Tuyệt kỹ"
+  },
+  {
+    "id": "-1200001475",
+    "key": "item_desc384472310",
+    "en|ch|tc|kr": "Sáng tạo tuyệt kỹ. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001476",
+    "key": "doc_form_field",
+    "en|ch|tc|kr": "Trận pháp"
+  },
+  {
+    "id": "-1200001477",
+    "key": "doc_formd_field",
+    "en|ch|tc|kr": "Trận pháp ở lại trên mặt đất."
+  },
+  {
+    "id": "-1200001478",
+    "key": "item_name384472311",
+    "en|ch|tc|kr": "Sách: Trận pháp"
+  },
+  {
+    "id": "-1200001479",
+    "key": "item_desc384472311",
+    "en|ch|tc|kr": "Trận pháp ở lại trên mặt đất. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001480",
+    "key": "doc_form_fieldshape",
+    "en|ch|tc|kr": "Trận pháp biến hóa"
+  },
+  {
+    "id": "-1200001481",
+    "key": "doc_formd_fieldshape",
+    "en|ch|tc|kr": "Trận pháp lan rộng hoặc co lại."
+  },
+  {
+    "id": "-1200001482",
+    "key": "item_name384472312",
+    "en|ch|tc|kr": "Sách: Trận pháp biến hóa"
+  },
+  {
+    "id": "-1200001483",
+    "key": "item_desc384472312",
+    "en|ch|tc|kr": "Trận pháp lan rộng hoặc co lại. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001484",
+    "key": "doc_form_fieldpull",
+    "en|ch|tc|kr": "Trận pháp hút"
+  },
+  {
+    "id": "-1200001485",
+    "key": "doc_formd_fieldpull",
+    "en|ch|tc|kr": "Trận pháp hút kẻ địch."
+  },
+  {
+    "id": "-1200001486",
+    "key": "item_name384472313",
+    "en|ch|tc|kr": "Sách: Trận pháp hút"
+  },
+  {
+    "id": "-1200001487",
+    "key": "item_desc384472313",
+    "en|ch|tc|kr": "Trận pháp hút kẻ địch. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001488",
+    "key": "doc_form_fieldsupport",
+    "en|ch|tc|kr": "Trận pháp hộ trợ"
+  },
+  {
+    "id": "-1200001489",
+    "key": "doc_formd_fieldsupport",
+    "en|ch|tc|kr": "Trận pháp hồi máu hoặc cường hóa phe ta."
+  },
+  {
+    "id": "-1200001490",
+    "key": "item_name384472314",
+    "en|ch|tc|kr": "Sách: Trận pháp hộ trợ"
+  },
+  {
+    "id": "-1200001491",
+    "key": "item_desc384472314",
+    "en|ch|tc|kr": "Trận pháp hồi máu hoặc cường hóa phe ta. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001492",
+    "key": "doc_form_summon",
+    "en|ch|tc|kr": "Triệu hồi"
+  },
+  {
+    "id": "-1200001493",
+    "key": "doc_formd_summon",
+    "en|ch|tc|kr": "Gọi yêu thú chiến đấu cho bạn."
+  },
+  {
+    "id": "-1200001494",
+    "key": "item_name384472315",
+    "en|ch|tc|kr": "Sách: Triệu hồi"
+  },
+  {
+    "id": "-1200001495",
+    "key": "item_desc384472315",
+    "en|ch|tc|kr": "Gọi yêu thú chiến đấu cho bạn. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001496",
+    "key": "doc_form_arc",
+    "en|ch|tc|kr": "Đạn vòng chụm"
+  },
+  {
+    "id": "-1200001497",
+    "key": "doc_formd_arc",
+    "en|ch|tc|kr": "Đạn tỏa hai bên rồi khép lại."
+  },
+  {
+    "id": "-1200001498",
+    "key": "item_name384472316",
+    "en|ch|tc|kr": "Sách: Đạn vòng chụm"
+  },
+  {
+    "id": "-1200001499",
+    "key": "item_desc384472316",
+    "en|ch|tc|kr": "Đạn tỏa hai bên rồi khép lại. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001500",
+    "key": "doc_form_boomerang",
+    "en|ch|tc|kr": "Đạn boomerang"
+  },
+  {
+    "id": "-1200001501",
+    "key": "doc_formd_boomerang",
+    "en|ch|tc|kr": "Đạn bay về."
+  },
+  {
+    "id": "-1200001502",
+    "key": "item_name384472317",
+    "en|ch|tc|kr": "Sách: Đạn boomerang"
+  },
+  {
+    "id": "-1200001503",
+    "key": "item_desc384472317",
+    "en|ch|tc|kr": "Đạn bay về. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001504",
+    "key": "doc_form_bounce",
+    "en|ch|tc|kr": "Đạn nảy"
+  },
+  {
+    "id": "-1200001505",
+    "key": "doc_formd_bounce",
+    "en|ch|tc|kr": "Đạn nảy sang kẻ địch khác."
+  },
+  {
+    "id": "-1200001506",
+    "key": "item_name384472318",
+    "en|ch|tc|kr": "Sách: Đạn nảy"
+  },
+  {
+    "id": "-1200001507",
+    "key": "item_desc384472318",
+    "en|ch|tc|kr": "Đạn nảy sang kẻ địch khác. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001508",
+    "key": "doc_form_hover",
+    "en|ch|tc|kr": "Treo rồi phóng"
+  },
+  {
+    "id": "-1200001509",
+    "key": "doc_formd_hover",
+    "en|ch|tc|kr": "Đạn treo quanh rồi cùng phóng."
+  },
+  {
+    "id": "-1200001510",
+    "key": "item_name384472319",
+    "en|ch|tc|kr": "Sách: Treo rồi phóng"
+  },
+  {
+    "id": "-1200001511",
+    "key": "item_desc384472319",
+    "en|ch|tc|kr": "Đạn treo quanh rồi cùng phóng. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001512",
+    "key": "doc_form_pierce",
+    "en|ch|tc|kr": "Xuyên thấu"
+  },
+  {
+    "id": "-1200001513",
+    "key": "doc_formd_pierce",
+    "en|ch|tc|kr": "Đạn xuyên qua kẻ địch."
+  },
+  {
+    "id": "-1200001514",
+    "key": "item_name384472320",
+    "en|ch|tc|kr": "Sách: Xuyên thấu"
+  },
+  {
+    "id": "-1200001515",
+    "key": "item_desc384472320",
+    "en|ch|tc|kr": "Đạn xuyên qua kẻ địch. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001516",
+    "key": "doc_form_scatter",
+    "en|ch|tc|kr": "Phân tán"
+  },
+  {
+    "id": "-1200001517",
+    "key": "doc_formd_scatter",
+    "en|ch|tc|kr": "Đổi sát thương lấy nhiều đạn hơn."
+  },
+  {
+    "id": "-1200001518",
+    "key": "item_name384472321",
+    "en|ch|tc|kr": "Sách: Phân tán"
+  },
+  {
+    "id": "-1200001519",
+    "key": "item_desc384472321",
+    "en|ch|tc|kr": "Đổi sát thương lấy nhiều đạn hơn. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001520",
+    "key": "doc_form_fuse",
+    "en|ch|tc|kr": "Ngòi nổ"
+  },
+  {
+    "id": "-1200001521",
+    "key": "doc_formd_fuse",
+    "en|ch|tc|kr": "Bẫy và trận pháp chờ rồi đánh mạnh hơn."
+  },
+  {
+    "id": "-1200001522",
+    "key": "item_name384472322",
+    "en|ch|tc|kr": "Sách: Ngòi nổ"
+  },
+  {
+    "id": "-1200001523",
+    "key": "item_desc384472322",
+    "en|ch|tc|kr": "Bẫy và trận pháp chờ rồi đánh mạnh hơn. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001524",
+    "key": "doc_form_mark",
+    "en|ch|tc|kr": "Dấu ấn"
+  },
+  {
+    "id": "-1200001525",
+    "key": "doc_formd_mark",
+    "en|ch|tc|kr": "Đánh dấu rồi kích nổ."
+  },
+  {
+    "id": "-1200001526",
+    "key": "item_name384472323",
+    "en|ch|tc|kr": "Sách: Dấu ấn"
+  },
+  {
+    "id": "-1200001527",
+    "key": "item_desc384472323",
+    "en|ch|tc|kr": "Đánh dấu rồi kích nổ. Học để dùng trong Ngộ Pháp."
+  },
+  {
+    "id": "-1200001528",
+    "key": "doc_form_locked",
+    "en|ch|tc|kr": "(cần sách)"
+  },
+  {
+    "id": "-1200001529",
+    "key": "doc_form_manuals",
+    "en|ch|tc|kr": "Sách Ngộ Pháp"
+  },
+  {
+    "id": "-1200001530",
+    "key": "doc_form_manuals_button",
+    "en|ch|tc|kr": "Sách ({0}/{1})"
+  },
+  {
+    "id": "-1200001531",
+    "key": "doc_form_study",
+    "en|ch|tc|kr": "Học"
+  },
+  {
+    "id": "-1200001532",
+    "key": "doc_form_known",
+    "en|ch|tc|kr": "Đã biết: {0}"
+  },
+  {
+    "id": "-1200001533",
+    "key": "doc_form_learnt",
+    "en|ch|tc|kr": "Đã học: {0}"
+  },
+  {
+    "id": "-1200001534",
+    "key": "doc_form_dropped",
+    "en|ch|tc|kr": "Boss để lại sách: {0}"
+  },
+  {
+    "id": "-1200001535",
+    "key": "doc_form_bought",
+    "en|ch|tc|kr": "Đã mua sách: {0}"
+  },
+  {
+    "id": "-1200001536",
+    "key": "doc_form_err",
+    "en|ch|tc|kr": "Cần học sách trước: {0}"
+  },
+  {
+    "id": "-1200001537",
+    "key": "doc_form_list_known",
+    "en|ch|tc|kr": "Đã biết: {0}"
+  },
+  {
+    "id": "-1200001538",
+    "key": "doc_form_list_basic",
+    "en|ch|tc|kr": "Bán ở thành phố (boss cũng rơi): {0}"
+  },
+  {
+    "id": "-1200001539",
+    "key": "doc_form_list_advanced",
+    "en|ch|tc|kr": "Chỉ rơi từ boss: {0}"
+  },
+  {
+    "id": "-1200001540",
+    "key": "doc_form_shop_head",
+    "en|ch|tc|kr": "Sách bán năm nay. Linh thạch của bạn: {0}"
+  },
+  {
+    "id": "-1200001541",
+    "key": "doc_form_shop_known",
+    "en|ch|tc|kr": "Đã biết"
+  },
+  {
+    "id": "-1200001542",
+    "key": "doc_help_manuals_t",
+    "en|ch|tc|kr": "Sách"
+  },
+  {
+    "id": "-1200001543",
+    "key": "doc_help_manuals",
+    "en|ch|tc|kr": "Võ kỹ, linh kỹ, thân pháp với đạn hoặc đòn đánh điểm thì ai cũng biết. Các kiểu khác phải học từ sách: sách cơ bản bán ở thành phố (tiệm sách, chợ; đổi mỗi năm), còn lại thỉnh thoảng do boss bạn hạ để lại. Học sách cần đủ ngộ tính, sách khó còn cần cảnh giới. Học từ túi đồ, hoặc bấm nút Sách để học hết những cuốn học được và xem còn thiếu gì.\n\nCó option khai mở toàn bộ mà không cần sách."
+  },
+  {
+    "id": "-1200001544",
+    "key": "doc_opt_g_manuals",
+    "en|ch|tc|kr": "Sách"
+  },
+  {
+    "id": "-1200001545",
+    "key": "doc_opt_manuals",
+    "en|ch|tc|kr": "Khai mở toàn bộ"
+  },
+  {
+    "id": "-1200001546",
+    "key": "doc_opt_manuals_desc",
+    "en|ch|tc|kr": "bật: không cần học sách"
+  },
+  {
+    "id": "-1200001547",
+    "key": "doc_opt_manual_boss",
+    "en|ch|tc|kr": "Tỉ lệ rơi từ boss"
+  },
+  {
+    "id": "-1200001548",
+    "key": "doc_opt_manual_price",
+    "en|ch|tc|kr": "Giá ở thành phố"
+  },
+  {
+    "id": "-1200001549",
+    "key": "doc_form_needs",
+    "en|ch|tc|kr": "ngộ tính {0}, cảnh giới {1}"
+  },
+  {
+    "id": "-1200001550",
+    "key": "doc_form_cannot",
+    "en|ch|tc|kr": "Chưa thể học {0}: cần {1}"
+  }
 ]

@@ -143,6 +143,52 @@ namespace MOD_rLvJjS.Mod
             }
         }
 
+        /// <summary>
+        /// The lotus sword seed copies a martial art of a unit to another (LotusSwordSeed1001.CopyMartial: the copy is a new
+        /// martial art of the second unit): the martial arts it gets that have the base, kind and realm of a forged one
+        /// the first unit has, and no book, get that book.
+        /// </summary>
+        [HarmonyPatch(typeof(LotusSwordSeed1001), nameof(LotusSwordSeed1001.CopyMartial))]
+        public static class LotusCopyPatch
+        {
+            public static void Prefix(WorldUnitBase toUnit, out HashSet<string> __state) => __state = MartialsOf(toUnit);
+
+            public static void Postfix(WorldUnitBase unit, WorldUnitBase toUnit, HashSet<string> __state)
+            {
+                try { RegisterNew(unit, toUnit, __state); }
+                catch (Exception ex) { DebugHelper.WriteLine(ex); }
+            }
+
+            /// <summary>soleIDs of the martial arts a unit has learnt or carries.</summary>
+            public static HashSet<string> MartialsOf(WorldUnitBase w)
+            {
+                var rs = new HashSet<string>();
+                try
+                {
+                    foreach (var id in w.GetAllMartialProps().Keys) rs.Add(id);
+                }
+                catch (Exception ex) { DebugHelper.WriteLine(ex); }
+                return rs;
+            }
+
+            /// <summary>The new martial arts of <paramref name="to"/> that copy a forged one of <paramref name="from"/>. Returns how many.</summary>
+            public static int RegisterNew(WorldUnitBase from, WorldUnitBase to, HashSet<string> before)
+            {
+                var ev = SkillForgeEvent.Instance;
+                if (ev == null || from == null || to == null || before == null) return 0;
+                var forged = from.GetAllMartialProps().Where(x => SkillForgeEvent.GetBook(x.Key) != null).ToList();
+                if (forged.Count == 0) return 0;
+                var n = 0;
+                foreach (var x in to.GetAllMartialProps())
+                {
+                    if (before.Contains(x.Key) || SkillForgeEvent.GetBook(x.Key) != null) continue;
+                    var src = forged.Where(f => SkillHelper.IsSameMartial(f.Value, x.Value)).Select(f => f.Key).FirstOrDefault();
+                    if (src != null && ev.RegisterCopy(src, x.Key, "lotus seed")) n++;
+                }
+                return n;
+            }
+        }
+
         /// <summary>The copy <paramref name="copyId"/> of a forged martial art <paramref name="sourceId"/> gets its book.</summary>
         public static void Register(string sourceId, string copyId, string how)
         {

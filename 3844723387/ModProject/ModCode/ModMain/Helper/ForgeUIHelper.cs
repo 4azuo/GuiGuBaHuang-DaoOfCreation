@@ -1,6 +1,7 @@
 using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
+using ModLib.Object;
 using System.Linq;
 
 namespace MOD_rLvJjS.Helper
@@ -53,6 +54,10 @@ namespace MOD_rLvJjS.Helper
             }
         }
 
+        /// <summary>A "?" button: the explanation of a subject (texts doc_help_xxx; the title: the subject's label).</summary>
+        public static UIItemButton AddHelp(UICustomBase ui, string subject, float x, float y) =>
+            ui.AddHelpButton(x, y, () => GameTool.LS($"doc_help_{subject.ToLowerInvariant()}_t"), () => GameTool.LS($"doc_help_{subject.ToLowerInvariant()}"));
+
         /// <summary>Icon of a number of a stage (page 2).</summary>
         public static string ParamIcon(string key)
         {
@@ -65,6 +70,10 @@ namespace MOD_rLvJjS.Helper
                 case "SpreadDeg": return "mubiaogeshu";
                 case "Speed": return "dandaosudu";
                 case "Range": return "jituijuli";
+                case "HomingDeg": return "qianyin";
+                case "Scatter": return "mubiaogeshu";
+                case "FuseMs": return "chixushijian";
+                case "Pierce": return "jituiqiangdu";
                 case "Radius": return "fanwei";
                 case "Hits": return "diejiacengshu";
                 case "IntervalMs": return "jinenglengque";

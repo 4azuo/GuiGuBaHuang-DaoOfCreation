@@ -3,6 +3,7 @@ using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Helper;
 using MOD_rLvJjS.Mod;
 using MOD_rLvJjS.Object;
+using ModLib.Object;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -43,6 +44,135 @@ namespace UnitTests.DaoOfCreation
             Check.Eq(plain - cfg.Flaws["Backlash"].Points - cfg.Flaws["Unstable"].Points, ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { Stage() }, null, flaws), 0.05, "flaws give points back");
             Check.Eq(1.0, ForgeFormula.Points(ForgeFormula.STEP, new[] { Stage() }, null, ForgeFormula.FLAWS), 0.05, "at least 1 point");
             Check.Eq(69.0, ForgeFormula.PointsLimit(69), 0.05, "the limit is the insight (factor 1)");
+        }
+
+        [TestMethod, Description("Cap of a cast: by kind, quality, realm gap; 0 = none; never a kill at the same realm for a plain quality 6 art; ticks too")]
+        public void HitCap_ByKindAndRealm()
+        {
+            var cfg = ForgeFormula.Cfg;
+            Check.Eq(cfg.HitCapSkillRight, ForgeFormula.HitCap(ForgeFormula.SKILL_RIGHT, 1, false, null, 0), 1e-5, "spell, quality 1, same realm");
+            Check.True(ForgeFormula.HitCap(ForgeFormula.ULTIMATE, 6, false, null, 0) < 1f, "an ultimate of quality 6 does not kill at once");
+            Check.True(ForgeFormula.HitCap(ForgeFormula.SKILL_LEFT, 1, false, null, 1) > ForgeFormula.HitCap(ForgeFormula.SKILL_LEFT, 1, false, null, 0), "more on a lower realm");
+            Check.Eq(cfg.HitCapSkillLeft * cfg.HitCapMinGap, ForgeFormula.HitCap(ForgeFormula.SKILL_LEFT, 1, false, null, -5), 1e-5, "far higher realm: the least");
+            Check.Eq(cfg.HitCapTick, ForgeFormula.TickCap(0.5f, 0), 1e-5, "a tick");
+            var mul = cfg.HitCapMul;
+            cfg.HitCapMul = 0f;
+            try { Check.Eq(0.0, ForgeFormula.HitCap(ForgeFormula.ULTIMATE, 6, true, null, 0), 1e-9, "0: no cap"); }
+            finally { cfg.HitCapMul = mul; }
+        }
+
+        [TestMethod, Description("Power of a cast: by the realm of the art (never by the attack: the game multiplies the power by it), kind, quality, fusion")]
+        public void Budget_ByRealm()
+        {
+            var cfg = ForgeFormula.Cfg;
+            Check.Eq(10, cfg.PowerByRealm.Length, "a power for each realm");
+            for (var r = 2; r <= 10; r++) Check.True(ForgeFormula.RealmPower(r) > ForgeFormula.RealmPower(r - 1), $"realm {r}: more than the one before");
+            Check.Eq(cfg.PowerByRealm[0] * cfg.PowerSkillLeft, ForgeFormula.Budget(1, ForgeFormula.SKILL_LEFT, 1, false), 1, "attack, realm 1, quality 1");
+            Check.Eq(cfg.PowerByRealm[9] * cfg.PowerUltimate * (1 + 5 * cfg.DamagePerLevel) * cfg.FusionDamageBonus, ForgeFormula.Budget(10, ForgeFormula.ULTIMATE, 6, true), 1, "fused ultimate, realm 10, quality 6");
+            Check.Eq(ForgeFormula.Budget(10, ForgeFormula.SKILL_LEFT, 1, false), ForgeFormula.Budget(99, ForgeFormula.SKILL_LEFT, 1, false), 0, "beyond the last realm: the last");
+        }
+
+        [TestMethod, Description("Shapes: damage given up makes the extras cheaper (a floor, higher with Taoist) and allows more; a boomerang counts two hits; a fuse hits harder; marks; a helping field hits nobody")]
+        public void Shapes_Priced()
+        {
+            var cfg = ForgeFormula.Cfg;
+            try
+            {
+                ForgeFormula.TaoistOverride = false;
+                var s = Stage(ForgePatternEnum.Projectile, 9);
+                var dear = ForgeFormula.ExtraPoints(s);
+                var mul = ForgeFormula.StageMul(s);
+                s.Scatter = 60;
+                Check.True(ForgeFormula.ExtraPoints(s) < dear * 0.5f, "60 % given up: less than half the price");
+                Check.Eq(mul * 0.4, ForgeFormula.StageMul(s), 0.01, "40 % of the damage left");
+                Check.Eq(15, ForgeFormula.MaxCount(s, ForgeFormula.MAX_COUNT), "15 projectiles");
+                var cheap = ForgeFormula.ScatterPrice(s);
+                ForgeFormula.TaoistOverride = true;
+                Check.True(ForgeFormula.ScatterPrice(s) > cheap, "with Taoist the discount is smaller");
+                ForgeFormula.TaoistOverride = false;
+                s.Scatter = 0; s.Count = 3; s.Path = ForgePathEnum.Boomerang;
+                Check.Eq(6, s.ExpectedHits, "a boomerang may hit twice");
+                var t = Stage(ForgePatternEnum.Trap, 1);
+                var now = ForgeFormula.StageMul(t);
+                t.FuseMs = 2000;
+                Check.Eq(now * (1 + 2 * cfg.FuseDamagePerSec), ForgeFormula.StageMul(t), 0.01, "a fuse of 2 s");
+                t.FuseMs = 99999;
+                Check.Eq(cfg.FuseMaxMs, ForgeFormula.FuseOf(t), "bounded");
+                var f = Stage(ForgePatternEnum.Field, 1);
+                f.Field = ForgeFieldEnum.Heal;
+                Check.True(!f.DoesHit && ForgeFormula.FieldPoints(f) > 0, "a helping field hits nobody and has a price");
+                Check.Eq(1f + cfg.MarkMax * cfg.MarkDamage, ForgeFormula.MarkBurst(99), 0.001, "marks: at most MarkMax");
+            }
+            finally { ForgeFormula.TaoistOverride = null; }
+        }
+
+        [TestMethod, Description("Reactions of two statuses, in both orders; none for the others")]
+        public void Reactions_ByPair()
+        {
+            string R(ForgeStatusEnum put, ForgeStatusEnum on) => ForgeStatuses.ReactionOf(put, s => s == on);
+            Check.Eq("conduct", R(ForgeStatusEnum.Paralyze, ForgeStatusEnum.Freeze), "paralysis on frozen");
+            Check.Eq("conduct", R(ForgeStatusEnum.Chill, ForgeStatusEnum.Paralyze), "chill on paralyzed");
+            Check.Eq("wildfire", R(ForgeStatusEnum.Poison, ForgeStatusEnum.Burn), "poison on burning");
+            Check.Eq("firestorm", R(ForgeStatusEnum.Knockback, ForgeStatusEnum.Burn), "knockback on burning");
+            Check.True(R(ForgeStatusEnum.Bleed, ForgeStatusEnum.Burn) == null, "no reaction");
+        }
+
+        [TestMethod, Description("Manuals: every form has its item and back, the needs of a martial art, the stock of a city (basic only, the same all year), the draw of a boss")]
+        public void Forms_ItemsAndNeeds()
+        {
+            Check.Eq(ForgeForms.ALL.Length, ForgeForms.ALL.Distinct().Count(), "forms unique");
+            foreach (var f in ForgeForms.ALL) Check.Eq(f, ForgeForms.FormOf(ForgeForms.ItemOf(f)), f);
+            Check.True(ForgeForms.FormOf(10001) == null, "another item is no manual");
+            Check.Eq(0, ForgeForms.Needed(ForgeFormula.SKILL_LEFT, new[] { Stage() }).Count, "attack, projectiles: nothing");
+            var s = Stage();
+            s.Path = ForgePathEnum.Bounce; s.Rhythm = ForgeRhythmEnum.Hover; s.Scatter = 10; s.Mark = ForgeMarkEnum.Apply; s.HomingDeg = 30;
+            Check.Seq(new[] { "Bounce", "Homing", "Hover", "Mark", "Scatter", "Ultimate" }, ForgeForms.Needed(ForgeFormula.ULTIMATE, new[] { s }).OrderBy(x => x, System.StringComparer.Ordinal).ToList(), "a bouncing ultimate");
+            var f2 = Stage(ForgePatternEnum.Field, 1);
+            f2.Field = ForgeFieldEnum.Guard; f2.FuseMs = 500;
+            Check.Seq(new[] { "Field", "FieldSupport", "Fuse" }, ForgeForms.Needed(ForgeFormula.SKILL_RIGHT, new[] { f2 }).OrderBy(x => x, System.StringComparer.Ordinal).ToList(), "a guarding array");
+            Check.Eq(0, ForgeForms.Needed(ForgeFormula.STEP, new[] { s }).Count, "a step needs none");
+            var stock = ForgeForms.Stock("town1", 5, 4);
+            Check.True(stock.Count == 4 && stock.All(ForgeForms.IsBasic), "a city sells basic manuals");
+            Check.Seq(stock, ForgeForms.Stock("town1", 5, 4), "the same all year");
+            Check.True(ForgeForms.ALL.Contains(ForgeForms.Draw(new System.Random(1))), "a boss leaves any of them");
+            Check.True(ForgeForms.MASTER.All(ForgeForms.ADVANCED.Contains), "the master ones are advanced");
+            Check.True(ForgeForms.CanStudy("Rain", ForgeFormula.Cfg.ManualInsightBasic, 1) && !ForgeForms.CanStudy("Rain", ForgeFormula.Cfg.ManualInsightBasic - 1, 10), "basic: its insight");
+            Check.True(!ForgeForms.CanStudy("Summon", 999, ForgeFormula.Cfg.ManualRealmMaster - 1) && ForgeForms.CanStudy("Summon", 999, ForgeFormula.Cfg.ManualRealmMaster), "master: its realm too");
+        }
+
+        [TestMethod, Description("Homing / piercing projectiles: points and Dao Essence, bounded, only for the Projectile pattern")]
+        public void Flight_Priced()
+        {
+            var cfg = ForgeFormula.Cfg;
+            var s = Stage(ForgePatternEnum.Projectile, 1);
+            var plain = ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { s });
+            s.HomingDeg = 60; s.Pierce = 2;
+            Check.Eq(plain + 2 * cfg.PointsPerHoming30 + 2 * cfg.PointsPerPierce, ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { s }), 0.05, "points");
+            Check.Eq(2 * cfg.EssencePerHoming30 + 2 * cfg.EssencePerPierce, ForgeFormula.FlightEssence(s), 0.01, "Dao Essence");
+            s.Pierce = 99;
+            Check.Eq(ForgeFormula.MAX_PIERCE, ForgeFormula.PierceOf(s), "bounded");
+            s.Pattern = ForgePatternEnum.Strike;
+            Check.Eq(0.0, ForgeFormula.FlightPoints(s), 1e-6, "no projectile: nothing");
+        }
+
+        [TestMethod, Description("Damage statuses are worth about what the power options give for the same points (never more than twice)")]
+        public void Dots_WorthTheirPoints()
+        {
+            var cfg = ForgeFormula.Cfg;
+            foreach (var st in new[] { ForgeStatusEnum.Burn, ForgeStatusEnum.Poison, ForgeStatusEnum.Bleed })
+            {
+                var c = cfg.Statuses[st.ToString()];
+                var s = Stage(ForgePatternEnum.Strike, 1);
+                s.Status = st; s.StatusChance = 100;
+                foreach (var sec in new[] { c.DefaultSec, c.MaxSec })
+                {
+                    s.StatusSec = sec;
+                    // damage added (share of a hit), less the cut of the hit, for its points; PointsPerBoost buys x1
+                    var gain = c.Value * sec - c.DamageCut;
+                    var worth = ForgeFormula.StatusPoints(s) / cfg.PointsPerBoost;
+                    Check.True(gain <= 2f * worth + 0.01f, $"{st} {sec} s: +{gain:0.00} for {worth:0.00}");
+                }
+            }
         }
 
         [TestMethod, Description("Statuses by the elements of the effect; Weaken when none; a step takes no flaw")]
@@ -103,21 +233,6 @@ namespace UnitTests.DaoOfCreation
             Check.Eq(ForgeConditionEnum.Always, stages[2].Condition, "third: none chosen");
             Check.Eq(ForgeConditionEnum.PrevHit, SkillForgeEvent.FusedStages(a, b)[1].Condition, "no choice: the condition the stage had");
             Check.Seq(new[] { ForgeFlawEnum.Wild, ForgeFlawEnum.Rooted }, SkillForgeEvent.FusedFlaws(a, b), "flaws of both, once");
-        }
-
-        [TestMethod, Description("Icons of page 4: only those whose tags share an attribute of the effect, the best first; all when none")]
-        public void SkillIcons_SuitedToTheEffect()
-        {
-            SkillIconHelper.Tags = new Dictionary<string, List<string>>
-            {
-                ["a"] = new List<string> { "blade", "fire" }, ["b"] = new List<string> { "fire" }, ["c"] = new List<string> { "frost" }, ["d"] = new List<string> { "sword" },
-            };
-            var icon = new Dictionary<int, string> { [1] = "a", [2] = "b", [3] = "c", [4] = "d" };
-            var bases = new List<int> { 1, 2, 3, 4 };
-            Check.Seq(new[] { 1, 2 }, SkillIconHelper.Suited(bases, Effect("fire", "blade"), b => icon[b]), "fire + blade: 'a' (2 tags) then 'b'");
-            Check.Seq(new[] { 3 }, SkillIconHelper.Suited(bases, Effect("frost"), b => icon[b]), "frost: the frost icons");
-            Check.Seq(new[] { 1, 2, 3, 4 }, SkillIconHelper.Suited(bases, Effect("none"), b => icon[b]), "no element: every icon");
-            SkillIconHelper.Tags = null;
         }
 
         [TestMethod, Description("Arts Fusion: realm / quality the mean, power options the higher of each, MP of both + FusionMpPercent, cooldown the longest x FusionCooldownMul, Dao Essence by the fused art")]
@@ -236,9 +351,9 @@ namespace UnitTests.DaoOfCreation
                 s.StatusChance = 100;
                 s.StatusSec = cfg.Statuses["Burn"].DefaultSec;
                 s.StatusTickMs = cfg.DotTickMs;
-                var normal = ForgeFormula.DotTickDamage(s, 1000, 0);
+                var normal = ForgeFormula.DotTickDamage(s, 1000, 10);
                 s.StatusTickMs = cfg.DotTickMs / 2;
-                var fast = ForgeFormula.DotTickDamage(s, 1000, 0);
+                var fast = ForgeFormula.DotTickDamage(s, 1000, 10);
                 Check.Eq(normal / 2.0, fast, 1, "twice as often: half a tick (the same damage a second)");
                 Check.True(ForgeFormula.DotPoints(s) > 0, "a faster rate needs points");
                 ForgeFormula.TaoistOverride = true;
@@ -250,12 +365,12 @@ namespace UnitTests.DaoOfCreation
                 s.StatusTickMs = cfg.DotTickMs;
                 s.StatusFlat = 100;
                 s.StatusAtkPercent = 1f;
-                Check.Eq(normal + 100 + 20, ForgeFormula.DotTickDamage(s, 1000, 2000), 1, "+100 flat, +1 % of 2000 attack");
+                Check.Eq(normal + ForgeFormula.RealmPower(10) / 100.0 + 1, ForgeFormula.DotTickDamage(s, 1000, 10), 1, "+1 % of the power of the realm, +1 % of the attack");
                 Check.True(ForgeFormula.DotPoints(s) > 0 && ForgeFormula.DotEssence(s) > 0, "flat / % of attack need points and Dao Essence");
                 s.StatusFlat = -100000;
-                Check.Eq(1, ForgeFormula.DotTickDamage(s, 10, 0), 0, "a tick does at least 1 (flat within its least)");
+                Check.Eq(1, ForgeFormula.DotTickDamage(s, 1, 10), 0, "a tick does at least 1 (flat within its least)");
                 s.Status = ForgeStatusEnum.Chill;
-                Check.Eq(0, ForgeFormula.DotTickDamage(s, 1000, 2000), 0, "a status that does no damage has no ticks");
+                Check.Eq(0, ForgeFormula.DotTickDamage(s, 1000, 10), 0, "a status that does no damage has no ticks");
                 Check.Eq(0, ForgeFormula.DotPoints(s), 0.001, "nor their points");
             }
             finally { ForgeFormula.TaoistOverride = null; }

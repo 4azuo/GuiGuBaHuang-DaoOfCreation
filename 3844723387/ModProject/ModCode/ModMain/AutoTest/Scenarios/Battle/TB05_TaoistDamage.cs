@@ -142,19 +142,51 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     BattleHelper.KeepAlive(foe);
                     var def = foe.data.defense.baseValue;
                     c.Info($"opponent defense {foe.data.defense.value} (base {def}), hp {foe.data.hp}/{foe.data.maxHP.value}; player attack {p.data.attack.value}");
-                    foreach (var noDef in new[] { false, true })
+                    // one by one: defense, resistance (magicFree / phycicalFree), the crit of the player; each measured on 3 values
+                    var free = foe.data.magicFree.baseValue;
+                    var crit = p.data.crit.baseValue;
+                    var rate = p.data.critRateAdd.baseValue;
+                    c.Info($"opponent magicFree {foe.data.magicFree.value}, phycicalFree {foe.data.phycicalFree.value}, guard {foe.data.guard.value}/{foe.data.guardValue.value}, basisFire {foe.data.basisFire.value}, grade {foe.data.grade.value}; player crit {p.data.crit.value}/{p.data.critValue.value}, critRateAdd {p.data.critRateAdd.value}, basisFire {p.data.basisFire.value}, skillDmg {p.data.skillDmg.value}, grade {p.data.grade.value}");
+                    double Ratio(string what)
                     {
-                        if (noDef) foe.data.defense.baseValue = 0;
                         var line = new List<string>();
-                        foreach (var v in new[] { 100, 1000, 10000 })
+                        var ratios = new List<double>();
+                        foreach (var v in new[] { 1000, 10000, 10000, 10000, 100000 })
                         {
                             foe.data.hp = foe.data.maxHP.value;
-                            MartialTool.HitDanagePow(new MartialTool.HitData(p, null, 0, 1, v), foe);
-                            var steps = TaoistLastDealt();
-                            line.Add($"{v} -> {(steps == null ? "?" : $"{steps.FirstOrDefault().Value} .. {steps.LastOrDefault().Value}")}");
+                            var hd = new MartialTool.HitData(p, null, 0, 1, v);
+                            MartialTool.HitDanagePow(hd, foe);
+                            var first = TaoistLastDealt()?.FirstOrDefault().Value ?? 0;
+                            if (first <= 0) continue;
+                            ratios.Add(first / (double)v);
+                            line.Add($"{v} -> {first}{(hd.isCrit ? " crit" : "")}{(hd.isDissolve ? " dissolve" : "")} (coefficient {hd.basCoefficient:0.##})");
                         }
-                        c.Info($"{(noDef ? "no defense" : "with defense")}: {string.Join(" | ", line)} (Taoist first .. last step)");
+                        var low = ratios.Count == 0 ? 0 : ratios.Min();
+                        c.Info($"{what}: {string.Join(" | ", line)}: at least x{low:0.000}");
+                        return low;
                     }
+                    var plainRatio = Ratio("as it is");
+                    p.data.crit.baseValue = 0;
+                    p.data.critRateAdd.baseValue = 0;
+                    Ratio("no crit");
+                    foe.data.defense.baseValue = 0;
+                    var noDefRatio = Ratio("no crit, no defense");
+                    foe.data.magicFree.baseValue = 0;
+                    var bareRatio = Ratio("no crit, no defense, no resistance");
+                    foe.data.defense.baseValue = def;
+                    Ratio("no crit, no resistance");
+                    foe.data.magicFree.baseValue = free;
+                    p.data.crit.baseValue = crit;
+                    p.data.critRateAdd.baseValue = rate;
+                    foreach (var fac in new[] { 0, 1, 10, 100 })
+                    {
+                        // the share the defense takes, by the attack of the player
+                        var atk = p.data.attack.baseValue;
+                        p.data.attack.baseValue = Math.Max(1, atk * fac);
+                        Ratio($"attack x{fac} ({p.data.attack.value})");
+                        p.data.attack.baseValue = atk;
+                    }
+                    c.Assert(plainRatio > 0 && bareRatio > 0, $"the game passes on x{plainRatio:0.000}; x{noDefRatio:0.000} without defense; x{bareRatio:0.000} without defense and resistance");
                     foe.data.defense.baseValue = def;
                 }, 500)
                 .Step("win", c => { ForgeBattle.AimOverride = null; if (InBattle) EndBattle(true); }, 1500)

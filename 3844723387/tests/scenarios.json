@@ -16,10 +16,10 @@
         "Button 'Dao of Creation <version>' exists",
         "No 'not supported in ModLib' warning (ModLib >= MODLIB_REQUIRED_VERSION)"
       ],
-      "promoVersion": "0.0.1",
+      "promoVersion": "1.0.00",
       "promo": [
         {
-          "step": "login",
+          "step": "title-buttons",
           "nth": 1,
           "name": "title-screen",
           "caption": "Dao of Creation on the title screen"
@@ -86,16 +86,9 @@
         "The book is in the bag with its name, description, kind, realm, quality, chosen base, power options; Dao Essence paid",
         "No Dao Essence: Create disabled with the reason",
         "Page 3 (trade-offs): statuses of the element of the effect; a status needs insight, costs Dao Essence and cuts the damage; flaws give insight back; more than the insight is refused with its reason",
-        "Drafts: saved (at most MaxDrafts), listed on page 1, loaded on page 2 with all settings, deleted"
-      ],
-      "promoVersion": "0.0.1",
-      "promo": [
-        {
-          "step": "damage-shown",
-          "nth": 1,
-          "name": "dao-insight",
-          "caption": "Dao Insight: shape a visual effect into your own martial art, see its damage before writing the book"
-        }
+        "Drafts: saved (at most MaxDrafts), listed on page 1, loaded on page 2 with all settings, deleted",
+        "'?' buttons: those of the rows shown, each with its explanation",
+        "Page 2: path and rhythm of projectiles; damage given up makes the extra ones cheaper and allows up to 15; page 3: marks"
       ]
     },
     {
@@ -138,7 +131,8 @@
         "Its damage is in the range of the game's attack (x the spell multiplier)",
         "The step plays its effect; comprehension points",
         "Summon: monsters called to move move to fight (also one that stands still in the game); monsters that stay are called within the radius around the caster and do not move",
-        "Effects of the battle comprehended; no cast left after the battle"
+        "Effects of the battle comprehended; no cast left after the battle",
+        "A moving monster that strays with no enemy near comes back beside its caster"
       ]
     },
     {
@@ -161,7 +155,11 @@
         "Freeze: the target cannot move",
         "Unstable: the cast fails; Bound: refused below half HP",
         "The structure of the NPC's art becomes a draft of the player",
-        "No status left after the battle"
+        "No status left after the battle",
+        "A boss is controlled for a shorter time; a protected one is slowed instead",
+        "The casts of an NPC are aimed at its nearest enemy",
+        "At most MarkMax marks, taken by their burst; frost + paralysis: conduct spreads the paralysis",
+        "A boss killed by the player leaves a manual"
       ]
     },
     {
@@ -178,7 +176,8 @@
       ],
       "expected": [
         "The hit is a fire hit and counts as the martial art of the game (Taoist adds the fire basis and its mastery)",
-        "Taoist's pipeline records the steps of a forged hit, a burn tick and one of 5 projectiles (reported)"
+        "Taoist's pipeline records the steps of a forged hit, a burn tick and one of 5 projectiles (reported)",
+        "What the game makes of a hit value (defense, resistance, crit, attack) is measured one factor at a time"
       ]
     },
     {
@@ -186,14 +185,15 @@
       "kind": "auto",
       "feature": "ForgeBattle",
       "title": "Damage of a forged hit realm by realm",
-      "description": "Measures, realm by realm (1..10, the realms with 2+ NPCs): a duel with an NPC of the realm; the player takes the realm and the numbers of another NPC of it (attack, MP, basis) and deals one forged hit (fire) with three builds: as that NPC, MP empty, no basis. Reported: the value of the hit, what the game passes on, after Taoist (when loaded), what the target lost (the ratio lost / value: the estimate on a target).",
+      "description": "Measures, realm by realm (1..10, the realms with 2+ NPCs): a duel with an NPC of the realm; the player takes the realm and the numbers of another NPC of it (attack, MP, basis) and deals forged hits (fire) with five builds in turn: as that NPC, MP empty, no basis (of the player), a hit of value 1 (what the mods add to any hit), as that NPC with the cap of a cast. Each build: the median of 3 hits that took HP (those evaded or nullified are counted apart). Reported: the value of the hit, what the game passes on, after Taoist (when loaded), what the target lost.",
       "preconditions": "Test save loaded (world map); NPCs of several realms",
       "steps": [
         "Make a fire spell of one projectile",
         "For each realm: duel an NPC of the realm, take the numbers of another, hit with three builds, win"
       ],
       "expected": [
-        "A forged hit lands at every realm and build",
+        "Each build has a hit that took HP at every realm",
+        "With the cap, a cast takes at most its share of the max HP of the target",
         "The numbers of each realm are reported (game, Taoist, HP lost)"
       ]
     },
@@ -214,7 +214,12 @@
         "Dao Essence +yearly, capped",
         "Odds add up to 100%, rolls around the mean, better with insight",
         "Small chance, lower for a higher realm / quality, none without a cast",
-        "The NPCs learnt and may equip their martial art (their realm); few NPCs a year"
+        "The NPCs learnt and may equip their martial art (their realm); few NPCs a year",
+        "Heart arts of NPCs draw their trigger",
+        "A book whose creator is dead and that nobody has is forgotten after ForgetBooksYears",
+        "The copy of a lotus seed keeps the book",
+        "A homing projectile hits a target off its way; a piercing one goes through, weaker",
+        "Paths (pincer, boomerang, bounce), rhythms, fuse of a trap, pulling and helping fields, marks play as described"
       ]
     },
     {
@@ -238,7 +243,158 @@
         "Not trained: refused with the reason",
         "Only learnt martial arts listed, with game icons, the picked one framed by a glow; the preview plays the 2 stages on the arena",
         "The fused martial art has both stages, the mean quality, is learnt; sources forgotten; Dao Essence paid",
-        "Step 3: a condition for the second stage, kept by the fused martial art; the chosen icon framed by a glow, its frame level with the name and description boxes"
+        "Step 3: a condition for the second stage, kept by the fused martial art; the chosen icon framed by a glow, its frame level with the name and description boxes",
+        "'?' buttons of the step"
+      ]
+    },
+    {
+      "id": "TG-06",
+      "kind": "auto",
+      "feature": "ModOptions",
+      "title": "Options of the mod: written by a settings window, applied, only the changes kept",
+      "description": "The options of Dao of Creation (doc_options.json) as Taoist's S&M Configs edits them: every value of the page written, applied at the next load, only the changed values kept in options.json, a file of an earlier version loses the former defaults. The player's file is restored.",
+      "preconditions": "Test save loaded",
+      "steps": [
+        "Write every value with one changed, load",
+        "Back to the default, load",
+        "A file of an earlier version, load",
+        "Restore"
+      ],
+      "expected": [
+        "The change is applied and kept, the rest is not written",
+        "A value back to its default leaves the file",
+        "Former defaults of an earlier file are dropped (Dao Essence a year = insight / 100), a value chosen is kept"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "TG-07",
+      "kind": "auto",
+      "feature": "DocApi",
+      "title": "Dao of Creation as Taoist sees it (its DocHelper)",
+      "description": "With Taoist loaded (skipped without it): Taoist's bridge (DocHelper, by reflection) with this build: ready, Dao Essence, an NPC creates an art, its name, the copy taught to the player; the options offered to S&M Configs have their texts. The storylines Q and R are Taoist's TS-17 / TS-18, its window TT-02.",
+      "preconditions": "Test save loaded; Taoist 6.2+ loaded",
+      "steps": [
+        "Call Taoist's DocHelper",
+        "Read the options offered to S&M Configs"
+      ],
+      "expected": [
+        "The API version Taoist needs is provided",
+        "An NPC creates an art, the player learns a copy through Taoist's bridge",
+        "Every text of the options page exists"
+      ]
+    },
+    {
+      "id": "TG-08",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Manuals: forms learnt from items, city shop, boss drops",
+      "description": "Kinds, patterns, paths... (forms) are learnt from manuals: a martial art of a form not learnt is refused with its name; a manual is studied from the item window (option Study) or with the Manuals button of Dao Insight; a city sells basic ones only, changed every year; bosses leave mostly advanced ones (any form); studying needs insight and realm; the option UnlockAllForms opens everything. The forms of the player are put back.",
+      "preconditions": "Test save loaded; a city on the map",
+      "steps": [
+        "Check the items; try a trap",
+        "Study a manual from the item window",
+        "City shop: buy one",
+        "Manuals button",
+        "Option off"
+      ],
+      "expected": [
+        "Every form has an item with its texts",
+        "Refused until studied, then allowed; the manual is used",
+        "The city sells ManualStock basic manuals; paid; not twice; no advanced one",
+        "The Manuals button studies those of the bag and lists what is missing",
+        "Not enough insight / realm: refused, the manual kept; with UnlockAllForms every form is known"
+      ]
+    },
+    {
+      "id": "TR-01",
+      "kind": "tool",
+      "feature": "Promo",
+      "title": "Promotion pictures: Dao of Creation 1.0",
+      "description": "Tool, not a test (run by GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1 -Scenario TR-01, only when confirmed): the pictures of the Workshop page and of the video (marketing/video-1.0.0): Dao Insight page by page, created arts in a battle, Arts Fusion. The save is restored after the run.",
+      "preconditions": "A save (a new character works)",
+      "steps": [
+        "Dao Insight: effects, settings, trade-offs, the art",
+        "A duel: volley, rain, field, summons, blades",
+        "Arts Fusion: pick, result"
+      ],
+      "expected": [
+        "SteamImg/promo-1.0.00/promo_TR-01_<name>.jpg for every picture"
+      ],
+      "promoVersion": "1.0.00",
+      "promo": [
+        {
+          "step": "promo-insight-effects",
+          "nth": 1,
+          "name": "insight-effects",
+          "caption": "Dao Insight: every effect you comprehend in battle becomes yours"
+        },
+        {
+          "step": "promo-insight-effect",
+          "nth": 1,
+          "name": "insight-effect",
+          "caption": "See an effect alive before you shape it"
+        },
+        {
+          "step": "promo-insight-settings",
+          "nth": 1,
+          "name": "insight-settings",
+          "caption": "Shape it: projectiles, rain, traps, fields, summons - homing and piercing"
+        },
+        {
+          "step": "promo-insight-tradeoffs",
+          "nth": 1,
+          "name": "insight-tradeoffs",
+          "caption": "Burn, freeze, stun... and the flaws you accept for more power"
+        },
+        {
+          "step": "promo-insight-create",
+          "nth": 1,
+          "name": "insight-create",
+          "caption": "Watch the cast, know its damage, name your own martial art"
+        },
+        {
+          "step": "promo-battle-volley",
+          "nth": 1,
+          "name": "battle-volley",
+          "caption": "Your own art in battle: a homing volley"
+        },
+        {
+          "step": "promo-battle-rain",
+          "nth": 1,
+          "name": "battle-rain",
+          "caption": "An ultimate of your own making"
+        },
+        {
+          "step": "promo-battle-field",
+          "nth": 1,
+          "name": "battle-field",
+          "caption": "Freeze the ground under their feet"
+        },
+        {
+          "step": "promo-battle-summon",
+          "nth": 1,
+          "name": "battle-summon",
+          "caption": "Call monsters to fight at your side"
+        },
+        {
+          "step": "promo-battle-blades",
+          "nth": 1,
+          "name": "battle-blades",
+          "caption": "Nine blades, one thought"
+        },
+        {
+          "step": "promo-fusion-pick",
+          "nth": 1,
+          "name": "fusion-pick",
+          "caption": "Arts Fusion: master two arts of your own"
+        },
+        {
+          "step": "promo-fusion-result",
+          "nth": 1,
+          "name": "fusion-result",
+          "caption": "Fuse them into one, with conditions between the stages"
+        }
       ]
     }
   ]

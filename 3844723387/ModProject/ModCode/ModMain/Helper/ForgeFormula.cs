@@ -3,6 +3,7 @@ using MOD_rLvJjS.Object;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ModLib.Object;
 
 namespace MOD_rLvJjS.Helper
 {
@@ -143,7 +144,8 @@ namespace MOD_rLvJjS.Helper
             var summons = stages.Where(s => s.Pattern == ForgePatternEnum.Summon).Sum(s => Math.Max(1, s.Count));
             var stance = stages.Where(s => s.Pattern == ForgePatternEnum.Stance).Sum(s => s.HealPercent + s.AttackPercent + s.DefensePercent);
             var statuses = CastsStages(type) ? stages.Sum(s => StatusShare(s) * (StatusCfg(s.Status)?.Essence ?? 0f) + DotEssence(s)) : 0f;
-            return (float)Math.Round(Math.Max(0f, baseCost + extra + c.CostPerSummon * summons + c.CostPerStance10 * stance / 10f + statuses), 1);
+            var flight = CastsStages(type) ? stages.Sum(FlightEssence) : 0f;
+            return (float)Math.Round(Math.Max(0f, baseCost + extra + c.CostPerSummon * summons + c.CostPerStance10 * stance / 10f + statuses + flight), 1);
         }
 
         // ------------------------------------------------------------------ extra hits (Taoist)
@@ -173,11 +175,97 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>Creation points of the hits of a stage beyond the first (an extra projectile costs more).</summary>
         public static float ExtraPoints(ForgeStage s) =>
-            s == null ? 0f : s.Extras * (s.Pattern == ForgePatternEnum.Projectile ? Cfg.PointsPerExtraProjectile : Cfg.PointsPerExtra) * ExtraHitMul;
+            s == null ? 0f : s.Extras * (s.Pattern == ForgePatternEnum.Projectile ? Cfg.PointsPerExtraProjectile : Cfg.PointsPerExtra) * ExtraHitMul * ScatterPrice(s);
 
         /// <summary>Dao Essence of the hits of a stage beyond the first.</summary>
         public static float ExtraCost(ForgeStage s) =>
-            s == null ? 0f : s.Extras * (s.Pattern == ForgePatternEnum.Projectile ? Cfg.CostPerExtraProjectile : Cfg.CostPerExtra) * ExtraHitMul;
+            s == null ? 0f : s.Extras * (s.Pattern == ForgePatternEnum.Projectile ? Cfg.CostPerExtraProjectile : Cfg.CostPerExtra) * ExtraHitMul * ScatterPrice(s);
+
+        // ------------------------------------------------------------------ scatter, paths, rhythm, fuse, fields, marks
+
+        /// <summary>Most projectiles / strikes without giving up damage.</summary>
+        public const int MAX_COUNT = 9;
+
+        /// <summary>Patterns whose number can be raised by giving up damage.</summary>
+        public static bool CanScatter(ForgePatternEnum p) => p == ForgePatternEnum.Projectile || p == ForgePatternEnum.Rain || p == ForgePatternEnum.Trap;
+
+        /// <summary>Damage given up by a stage (%), within its bounds.</summary>
+        public static int ScatterOf(ForgeStage s) => s == null || !CanScatter(s.Pattern) ? 0 : Math.Max(0, Math.Min(Cfg.ScatterMax, s.Scatter));
+
+        /// <summary>Price factor of the extra hits for the damage given up.</summary>
+        public static float ScatterPrice(ForgeStage s) =>
+            Math.Max(TaoistLoaded ? Cfg.ScatterMinPriceTaoist : Cfg.ScatterMinPrice, 1f - Cfg.ScatterDiscount * ScatterOf(s));
+
+        /// <summary>Most projectiles / strikes / traps of a stage (more when it gives up damage).</summary>
+        public static int MaxCount(ForgeStage s, int max) => max + (ScatterOf(s) > 0 ? ScatterOf(s) / Math.Max(1, Cfg.ScatterPerExtra) : 0);
+
+        public static float PathPoints(ForgeStage s)
+        {
+            if (s == null || s.Pattern != ForgePatternEnum.Projectile) return 0f;
+            var c = Cfg;
+            var p = s.Path == ForgePathEnum.Wave ? c.PointsPathWave : s.Path == ForgePathEnum.Arc ? c.PointsPathArc
+                : s.Path == ForgePathEnum.Boomerang ? c.PointsPathBoomerang : s.Path == ForgePathEnum.Bounce ? c.PointsPathBounce : 0f;
+            return p + RhythmPoints(s);
+        }
+
+        public static float RhythmPoints(ForgeStage s) => s == null || s.Pattern != ForgePatternEnum.Projectile || s.Rhythm == ForgeRhythmEnum.Together ? 0f : Cfg.PointsRhythm;
+
+        /// <summary>The fuse of a stage (ms): traps and fields that hit.</summary>
+        public static int FuseOf(ForgeStage s) =>
+            s == null || (s.Pattern != ForgePatternEnum.Trap && s.Pattern != ForgePatternEnum.Field) ? 0 : Math.Max(0, Math.Min(Cfg.FuseMaxMs, s.FuseMs));
+        public static float FusePoints(ForgeStage s) => s == null || !s.DoesHit ? 0f : Cfg.PointsPerFuseSec * FuseOf(s) / 1000f;
+
+        public static float FieldPoints(ForgeStage s) =>
+            s == null || s.Pattern != ForgePatternEnum.Field ? 0f : s.IsSupport ? Cfg.PointsFieldSupport + Cfg.PointsPerExtra * Math.Max(0, s.FieldTicks - 1)
+            : s.Field == ForgeFieldEnum.Pull ? Cfg.PointsFieldPull : s.Field == ForgeFieldEnum.Steady ? 0f : Cfg.PointsFieldShape;
+
+        public static float MarkPoints(ForgeStage s) => s == null || !s.DoesHit || s.Mark == ForgeMarkEnum.None ? 0f : Cfg.PointsMark;
+
+        /// <summary>Points / Dao Essence of the shape of a stage: path, rhythm, fuse, field, marks.</summary>
+        public static float ShapePoints(ForgeStage s) => PathPoints(s) + FusePoints(s) + FieldPoints(s) + MarkPoints(s);
+        public static float ShapeEssence(ForgeStage s) => ShapePoints(s) * Cfg.EssenceShapeFactor;
+
+        /// <summary>Damage factor of the shape: scatter, fuse, marks.</summary>
+        public static float ShapeMul(ForgeStage s) =>
+            s == null ? 1f : (1f - ScatterOf(s) / 100f) * (1f + Cfg.FuseDamagePerSec * FuseOf(s) / 1000f)
+            * (s.Mark == ForgeMarkEnum.Apply ? Cfg.MarkApplyMul : s.Mark == ForgeMarkEnum.Detonate ? Cfg.MarkDetonateMul : 1f);
+
+        /// <summary>Damage factor of a hit that bursts marks.</summary>
+        public static float MarkBurst(int marks) => 1f + Cfg.MarkDamage * Math.Max(0, Math.Min(Cfg.MarkMax, marks));
+
+        // ------------------------------------------------------------------ homing, piercing projectiles
+
+        /// <summary>Most degrees a second a projectile turns, most targets it goes through.</summary>
+        public const float MAX_HOMING = 180f;
+        public const int MAX_PIERCE = 5;
+
+        /// <summary>Degrees a second / targets gone through of the projectiles of a stage, within their bounds (0: other patterns).</summary>
+        public static float HomingOf(ForgeStage s) => s == null || s.Pattern != ForgePatternEnum.Projectile ? 0f : Math.Max(0f, Math.Min(MAX_HOMING, s.HomingDeg));
+        public static int PierceOf(ForgeStage s) => s == null || s.Pattern != ForgePatternEnum.Projectile ? 0 : Math.Max(0, Math.Min(MAX_PIERCE, s.Pierce));
+
+        public static float HomingPoints(ForgeStage s) => Cfg.PointsPerHoming30 * HomingOf(s) / 30f;
+        public static float PiercePoints(ForgeStage s) => Cfg.PointsPerPierce * PierceOf(s);
+        /// <summary>Creation points / Dao Essence of the flight of the projectiles of a stage (homing, piercing).</summary>
+        public static float FlightPoints(ForgeStage s) => HomingPoints(s) + PiercePoints(s) + ShapePoints(s);
+        public static float FlightEssence(ForgeStage s) => Cfg.EssencePerHoming30 * HomingOf(s) / 30f + Cfg.EssencePerPierce * PierceOf(s) + ShapeEssence(s);
+
+        // ------------------------------------------------------------------ most damage of a cast
+
+        /// <summary>The cap of the HP a cast takes from a cultivator, as a share of its max HP (0: no cap).</summary>
+        public static float HitCap(int type, int level, bool fused, ForgeBoosts boosts, int gradeGap)
+        {
+            var c = Cfg;
+            if (c.HitCapMul <= 0f) return 0f;
+            var share = type == SKILL_RIGHT ? c.HitCapSkillRight : type == ULTIMATE ? c.HitCapUltimate : type == ABILITY ? c.HitCapAbility : c.HitCapSkillLeft;
+            var power = (1 + c.DamagePerLevel * (Math.Max(1, level) - 1)) * (fused ? c.FusionDamageBonus : 1f) * BoostMul(boosts);
+            return c.HitCapMul * share * (float)Math.Sqrt(Math.Max(0.1f, power)) * HitCapGap(gradeGap);
+        }
+
+        /// <summary>The most of one tick of a damage status (share of the max HP; 0: no cap).</summary>
+        public static float TickCap(float tickSec, int gradeGap) => Math.Max(0f, Cfg.HitCapMul) * Cfg.HitCapTick * tickSec / 0.5f * HitCapGap(gradeGap);
+
+        /// <summary>Factor of the cap for the realm of the caster minus the target's.</summary>
+        public static float HitCapGap(int gradeGap) => Math.Max(Cfg.HitCapMinGap, 1f + Cfg.HitCapPerGrade * gradeGap);
 
         // ------------------------------------------------------------------ damage statuses (ticks)
 
@@ -197,11 +285,12 @@ namespace MOD_rLvJjS.Helper
         /// Damage of one tick: the share of the hit for the tick (the damage per second of the status stays the same at any
         /// rate) + flat + % of the caster's attack; at least 1.
         /// </summary>
-        public static long DotTickDamage(ForgeStage s, long hitDamage, long attack)
+        public static long DotTickDamage(ForgeStage s, long hitDamage, int grade)
         {
             var cfg = StatusCfg(s?.Status ?? ForgeStatusEnum.None);
             if (cfg == null || !IsDot(s.Status)) return 0;
-            var v = hitDamage * cfg.Value * DotTickMs(s) / 1000.0 + DotFlat(s) + attack * DotAtkPercent(s) / 100.0;
+            // flat: 1/10000 of the power of the realm; % of attack: a power of 1 is 1 % of the attack
+            var v = hitDamage * cfg.Value * DotTickMs(s) / 1000.0 + RealmPower(grade) * DotFlat(s) / 10000.0 + DotAtkPercent(s);
             return Math.Max(1, (long)Math.Round(v));
         }
 
@@ -245,7 +334,7 @@ namespace MOD_rLvJjS.Helper
                 p += c.PointsPerSummon * list.Where(s => s.Pattern == ForgePatternEnum.Summon).Sum(s => Math.Max(1, s.Count));
                 p += c.PointsPerStance10 * list.Where(s => s.Pattern == ForgePatternEnum.Stance).Sum(s => s.HealPercent + s.AttackPercent + s.DefensePercent) / 10f;
                 p += list.Sum(StatusPoints) + list.Sum(DotPoints);
-                p += list.Sum(ScalePoints);
+                p += list.Sum(ScalePoints) + list.Sum(FlightPoints);
             }
             if (IsAttack(type) && boosts != null) p += c.PointsPerBoost * (BoostMul(boosts) - 1f);
             if (type == ABILITY)
@@ -395,7 +484,7 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>Damage factor of a stage: its condition and size, less the cut of its status.</summary>
         public static float StageMul(ForgeStage s) =>
-            s == null ? 1f : ConditionMul(s.Condition) * ScaleMul(s) * (1f - Math.Max(0f, Math.Min(0.9f, StatusCfg(s.Status)?.DamageCut ?? 0f)));
+            s == null ? 1f : ConditionMul(s.Condition) * ScaleMul(s) * ShapeMul(s) * (1f - Math.Max(0f, Math.Min(0.9f, StatusCfg(s.Status)?.DamageCut ?? 0f)));
 
         /// <summary>Cooldown of a forged attack (seconds), at least the time the cast takes; x the cooldown option.</summary>
         public static float Cooldown(int type, IEnumerable<ForgeStage> stages, ForgeBoosts boosts = null)
@@ -448,7 +537,7 @@ namespace MOD_rLvJjS.Helper
         public static float TypeDamage(int type)
         {
             var c = Cfg;
-            return type == SKILL_RIGHT ? c.DamageSkillRight : type == ULTIMATE ? c.DamageUltimate : type == SKILL_LEFT ? c.DamageSkillLeft : type == ABILITY ? c.DamageAbility : 0f;
+            return type == SKILL_RIGHT ? c.PowerSkillRight : type == ULTIMATE ? c.PowerUltimate : type == SKILL_LEFT ? c.PowerSkillLeft : type == ABILITY ? c.PowerAbility : 0f;
         }
 
         /// <summary>Damage factor of the power options (1: none).</summary>
@@ -460,11 +549,22 @@ namespace MOD_rLvJjS.Helper
                 + c.BoostPerCooldown * Math.Max(0f, b.CooldownMul - 1f) + (b.Desperate ? c.BoostDesperation : 0f);
         }
 
-        /// <summary>Damage of one cast, all hits on one target together.</summary>
-        public static long Budget(long attack, int type, int level, bool fused, ForgeBoosts boosts = null)
+        /// <summary>Power of an attack of the game at a realm (1..10).</summary>
+        public static float RealmPower(int grade)
+        {
+            var p = Cfg.PowerByRealm;
+            if (p == null || p.Length == 0) return 100f;
+            return p[Math.Max(0, Math.Min(p.Length - 1, grade - 1))];
+        }
+
+        /// <summary>
+        /// Power of one cast, all hits on one target together (the unit of the skills of the game: 100 = the attack of the
+        /// caster, less the defense of the target); by the realm of the art, not by the attack of its caster.
+        /// </summary>
+        public static long Budget(int grade, int type, int level, bool fused, ForgeBoosts boosts = null)
         {
             var c = Cfg;
-            var v = attack * TypeDamage(type) * (1 + c.DamagePerLevel * (Math.Max(1, level) - 1)) * (fused ? c.FusionDamageBonus : 1f) * BoostMul(boosts);
+            var v = RealmPower(grade) * TypeDamage(type) * (1 + c.DamagePerLevel * (Math.Max(1, level) - 1)) * (fused ? c.FusionDamageBonus : 1f) * BoostMul(boosts);
             return Math.Max(CastsStages(type) ? 1 : 0, (long)Math.Round(v));
         }
 

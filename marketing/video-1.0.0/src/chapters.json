@@ -1,0 +1,103 @@
+{
+  "$comment": "Timing, music and chapters of the marketing videos, read by src/data.ts and scripts/prepare-assets.mjs (music cut to the same timeline). Lengths in beats of the song (112 BPM: 16.07 frames a beat at 30 fps; every cut lands on the nearest frame of a beat). glyph: the brush character of a chapter card (simplified Chinese: the brush font has no traditional forms). pictures: a name is a scene of one picture, a list of names a scene of several pictures of one feature (cards coming to the front in turn).",
+  "$version": "Dao of Creation 1.0: the pictures of the promotion scenario TR-01 (engine and music of the Taoist 5.5.45 video, jade theme).",
+  "extras": false,
+  "fps": 30,
+  "chapterBeats": 4,
+  "slideBeats": 4,
+  "music": {
+    "$comment": "Song beats counted from firstBeat (seconds; a downbeat of a phrase, found by onset analysis). sections: [start, end) beats. A video plays intro, then its body sections (cut to fit: each drop starts on a chapter card), then outro.",
+    "file": "ebunny-samurai-354083.mp3",
+    "credit": "Music: \"Samurai\" by eBunny (Pixabay)",
+    "bpm": 112,
+    "firstBeat": 1.367,
+    "sections": {
+      "intro": [
+        0,
+        16
+      ],
+      "build": [
+        16,
+        44
+      ],
+      "drop1": [
+        44,
+        88
+      ],
+      "break": [
+        88,
+        136
+      ],
+      "drop2": [
+        136,
+        232
+      ],
+      "end": [
+        232,
+        248
+      ]
+    },
+    "long": {
+      "intro": [
+        0,
+        16
+      ],
+      "body": [
+        "build",
+        "drop1"
+      ],
+      "outro": [
+        232,
+        248
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "title": "Dao Insight",
+      "subtitle": "See a martial art, comprehend its light, make it yours",
+      "glyph": "悟",
+      "pictures": [
+        "insight-effects",
+        "insight-effect"
+      ]
+    },
+    {
+      "title": "Shape your art",
+      "subtitle": "Volleys, rains, traps, fields, summons - and the flaws that pay for them",
+      "glyph": "创",
+      "pictures": [
+        "insight-settings",
+        "insight-tradeoffs",
+        "insight-create"
+      ]
+    },
+    {
+      "title": "Into battle",
+      "subtitle": "Your own martial arts replace those of the game",
+      "glyph": "战",
+      "pictures": [
+        "battle-volley",
+        "battle-rain",
+        "battle-field",
+        [
+          "battle-summon",
+          "battle-blades"
+        ]
+      ]
+    },
+    {
+      "title": "Arts Fusion",
+      "subtitle": "Master two arts, forge them into one",
+      "glyph": "合",
+      "pictures": [
+        "fusion-pick",
+        "fusion-result"
+      ]
+    }
+  ],
+  "scenarios": [
+    "TR-01",
+    "TT-01"
+  ]
+}

@@ -48,30 +48,31 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Comprehension points of the player (uses of forged martial arts in battle).</summary>
         public int Insight { get; set; }
         /// <summary>
-        /// HP a target lost / hit value of the forged hits the player dealt (the game reduces a hit: defense, its own
-        /// formula), by the realm of the target minus the player's (-2..2): [sum of ratios, hits]. The estimate on a target.
+        /// HP a target lost / (power x attack / 10000) of the forged hits the player dealt (the game takes off the defense and
+        /// the resistance, the mods add theirs), by the realm of the target minus the player's (-2..2): [sum of ratios, hits].
+        /// The estimate on a target.
         /// </summary>
-        public Dictionary<int, double[]> Landed { get; set; } = new Dictionary<int, double[]>();
+        public Dictionary<int, double[]> Passed { get; set; } = new Dictionary<int, double[]>();
 
-        /// <summary>A forged hit of the player landed: the share of its value the target lost (a ratio kept per realm gap).</summary>
+        /// <summary>A forged hit of the player landed: the share of power x attack the target lost (a ratio kept per realm gap).</summary>
         public void NoteLanded(int gradeGap, double ratio)
         {
             if (double.IsNaN(ratio) || ratio <= 0 || ratio > 10) return;
             var k = Math.Max(-2, Math.Min(2, gradeGap));
-            if (!Landed.TryGetValue(k, out var v)) Landed[k] = v = new double[2];
+            if (!Passed.TryGetValue(k, out var v)) Passed[k] = v = new double[2];
             // the last 200 hits weigh the most (an older measure fades)
             if (v[1] >= 200) { v[0] *= 199.0 / v[1]; v[1] = 199; }
             v[0] += ratio;
             v[1] += 1;
         }
 
-        /// <summary>The share of a hit value a target of this realm gap loses: measured (and how many hits), else the default.</summary>
+        /// <summary>The share of power x attack a target of this realm gap loses: measured (and how many hits), else the default.</summary>
         public double LandedRatio(int gradeGap, out int hits)
         {
             var k = Math.Max(-2, Math.Min(2, gradeGap));
             hits = 0;
-            if (Landed.TryGetValue(k, out var v) && v[1] >= 5) { hits = (int)v[1]; return v[0] / v[1]; }
-            var all = Landed.Values.Where(x => x[1] > 0).ToList();
+            if (Passed.TryGetValue(k, out var v) && v[1] >= 5) { hits = (int)v[1]; return v[0] / v[1]; }
+            var all = Passed.Values.Where(x => x[1] > 0).ToList();
             if (all.Sum(x => x[1]) >= 5) { hits = (int)all.Sum(x => x[1]); return all.Sum(x => x[0]) / all.Sum(x => x[1]); }
             return Cfg.DefaultLandedRatio;
         }
@@ -95,6 +96,7 @@ namespace MOD_rLvJjS.Mod
         {
             base.OnLoadGame();
             GiveStarterEffects();
+            PrepareForms();
         }
 
         // ------------------------------------------------------------------ units
@@ -205,7 +207,7 @@ namespace MOD_rLvJjS.Mod
             if (chance <= 0f || _random.NextDouble() >= chance) return;
             Unlocked.Add(path);
             LastComprehended = item.Name;
-            UITipItem.AddTip(ModTextHelper.LSF("doc_skillforge_comprehended", item.Name));
+            UITipItem.AddTip(LocalTextHelper.LSF("doc_skillforge_comprehended", item.Name));
             DebugHelper.WriteLine($"Dao Insight: comprehended {path}");
         }
 
@@ -228,7 +230,7 @@ namespace MOD_rLvJjS.Mod
             if (same >= 0) { Drafts[same] = d; return d; }
             if (Drafts.Count >= Math.Max(1, Cfg.MaxDrafts))
             {
-                error = ModTextHelper.LSF("doc_skillforge_draft_full", Cfg.MaxDrafts);
+                error = LocalTextHelper.LSF("doc_skillforge_draft_full", Cfg.MaxDrafts);
                 return null;
             }
             Drafts.Add(d);
@@ -268,7 +270,7 @@ namespace MOD_rLvJjS.Mod
             d.Source = caster?.GetWorldUnit()?.GetName();
             if (SaveDraft(d, out _) == null) return;
             LastTechnique = d.Name;
-            UITipItem.AddTip(ModTextHelper.LSF("doc_skillforge_technique_noted", d.Name, d.Source ?? "?"));
+            UITipItem.AddTip(LocalTextHelper.LSF("doc_skillforge_technique_noted", d.Name, d.Source ?? "?"));
             DebugHelper.WriteLine($"Dao Insight: noted the structure of '{d.Name}' ({book.SoleId})");
         }
 
@@ -307,6 +309,7 @@ namespace MOD_rLvJjS.Mod
         {
             base.OnBattleUnitDie(e);
             ForgePassives.OnDie(e);
+            try { DropManual(e?.unit, e?.hitData?.attackUnit); } catch (Exception ex) { DebugHelper.WriteLine(ex); }
         }
 
         /// <summary>Heart arts that fire after a martial art of the game.</summary>
@@ -388,15 +391,17 @@ namespace MOD_rLvJjS.Mod
                     if (req == null) continue;
                     var have = Basis(w, req.Value.Key);
                     if (have < req.Value.Value)
-                        return ModTextHelper.LSF("doc_skillforge_err_basis", BasisName(req.Value.Key), req.Value.Value, have);
+                        return LocalTextHelper.LSF("doc_skillforge_err_basis", BasisName(req.Value.Key), req.Value.Value, have);
                 }
+                var forms = MissingForms(type, stages);
+                if (forms.Count > 0) return LocalTextHelper.LSF("doc_form_err", string.Join(", ", forms.Select(FormName)));
             }
             if (flaws != null && flaws.Contains(ForgeFlawEnum.Bound) && (boosts?.Desperate ?? false)) return GameTool.LS("doc_skillforge_err_bound_desperate");
             var points = ForgeFormula.Points(type, stages, boosts, flaws, triggerChance, triggerCooldown);
             var limit = ForgeFormula.PointsLimit(Talent(w));
-            if (points > limit + 0.001f) return ModTextHelper.LSF("doc_skillforge_err_points", points.ToString("0.#"), limit.ToString("0.#"));
+            if (points > limit + 0.001f) return LocalTextHelper.LSF("doc_skillforge_err_points", points.ToString("0.#"), limit.ToString("0.#"));
             var cost = ForgeFormula.Cost(type, stages, flaws);
-            if (GetEssence(w) + 0.001f < cost) return ModTextHelper.LSF("doc_skillforge_err_essence", cost.ToString("0.0"), GetEssence(w).ToString("0.0"));
+            if (GetEssence(w) + 0.001f < cost) return LocalTextHelper.LSF("doc_skillforge_err_essence", cost.ToString("0.0"), GetEssence(w).ToString("0.0"));
             return null;
         }
 
@@ -418,12 +423,12 @@ namespace MOD_rLvJjS.Mod
             // flaws and the insight left unused: a better quality
             var points = ForgeFormula.Points(type, stages, keptBoosts, flaws, triggerChance, triggerCooldown);
             var level = ForgeFormula.RollQuality(QualityScore(w) + ForgeFormula.FlawQuality(flaws) + ForgeFormula.LeftoverQuality(points, ForgeFormula.PointsLimit(Talent(w))), _random);
-            var bases = GetBaseIds((MartialType)type, grade);
+            var bases = SkillHelper.GetMartialBaseIds((MartialType)type, grade);
             if (bases.Count == 0) { error = GameTool.LS("doc_skillforge_failed"); return null; }
             // the base chosen by the player (its icon), else a random one
             // the base chosen by the player (its icon), else a random one among those whose icon suits the effect
-            var suited = SkillIconHelper.Suited(bases, EffectCatalogHelper.Find(stages[0].EffectPath), b => IconName(b, type));
-            var prop = NewMartial((MartialType)type, bases.Contains(baseId) ? baseId : suited[_random.Next(suited.Count)], grade, level);
+            var suited = EffectCatalogHelper.Icons.Suited(bases, EffectCatalogHelper.Find(stages[0].EffectPath)?.Attributes(), b => IconName(b, type));
+            var prop = SkillHelper.NewMartial((MartialType)type, bases.Contains(baseId) ? baseId : suited[_random.Next(suited.Count)], grade, level);
             if (prop == null) { error = GameTool.LS("doc_skillforge_failed"); return null; }
             w.AddUnitProp(prop);
             SetEssence(w, GetEssence(w) - ForgeFormula.Cost(type, stages, flaws));
@@ -449,55 +454,11 @@ namespace MOD_rLvJjS.Mod
             return book;
         }
 
-        /// <summary>
-        /// A new martial art as the game makes its rewards: values [baseID, grade, prefix ids..., -1, prefix values...],
-        /// the prefixes drawn by the game for the quality <paramref name="level"/> (RewardTool.RandomPrefixLevel).
-        /// </summary>
-        public static DataProps.PropsData NewMartial(MartialType type, int baseId, int grade, int level)
-        {
-            var seed = new RandomSeedData();
-            seed.seed = _random.Next(1, int.MaxValue);
-            var prefixes = RewardTool.RandomPrefixLevel(type, 0, baseId, grade, level, seed);
-            var values = new List<int> { baseId, grade };
-            if (prefixes != null)
-                values.AddRange(prefixes.ToArray());
-            return DataProps.PropsData.NewMartial(type, values.ToArray());
-        }
-
-        /// <summary>
-        /// Ids of the martial arts of a type the player can get (BattleSkillAttack with a class: type 1/2 attack (left),
-        /// 3 spell (right), 4 ultimate; BattleStepBase for a step) that exist at the realm <paramref name="grade"/>.
-        /// </summary>
-        public static List<int> GetBaseIds(MartialType type, int grade)
-        {
-            if (type == MartialType.Ability)
-                return g.conf.battleAbilityBase._allConfList.ToArray()
-                    .Where(x => x.name != "0" && x.className != null && x.className.Length > 0 && x.className[0] > 0)
-                    .Where(x => x.gradeMin <= grade && grade <= x.gradeMax)
-                    .Select(x => x.id).ToList();
-            if (type == MartialType.Step)
-                return g.conf.battleStepBase._allConfList.ToArray()
-                    .Where(x => x.gradeMin <= grade && grade <= x.gradeMax)
-                    .Select(x => x.id).ToList();
-            int[] attackTypes;
-            switch (type)
-            {
-                case MartialType.SkillLeft: attackTypes = new[] { 1, 2 }; break;
-                case MartialType.SkillRight: attackTypes = new[] { 3 }; break;
-                case MartialType.Ultimate: attackTypes = new[] { 4 }; break;
-                default: return new List<int>();
-            }
-            return g.conf.battleSkillAttack._allConfList.ToArray()
-                .Where(x => x.className != "0" && x.name != "0" && attackTypes.Contains(x.type))
-                .Where(x => x.gradeMin <= grade && grade <= x.gradeMax)
-                .Select(x => x.id).ToList();
-        }
-
         /// <summary>The default name of a stage: element + pattern + kind words.</summary>
         public static string DefaultName(EffectCatalogItem e, ForgePatternEnum pattern, int type)
         {
             var k = ForgeFormula.NameKeys(e, pattern, type);
-            return ModTextHelper.LSF("doc_skillforge_name", GameTool.LS(k[0]), GameTool.LS(k[1]), GameTool.LS(k[2]));
+            return LocalTextHelper.LSF("doc_skillforge_name", GameTool.LS(k[0]), GameTool.LS(k[1]), GameTool.LS(k[2]));
         }
 
         // ------------------------------------------------------------------ yearly
@@ -512,7 +473,44 @@ namespace MOD_rLvJjS.Mod
                 if (w == null || w.isDie) { if (id != PlayerId) Essence.Remove(id); continue; }
                 SetEssence(w, Essence[id] + ForgeFormula.YearlyEssence(Talent(w)));
             }
+            ForgetUnownedBooks();
             NpcsCreate();
+        }
+
+        /// <summary>Books forgotten (tests).</summary>
+        public static int BooksForgotten { get; private set; }
+
+        /// <summary>
+        /// Once a year: the books (not the player's) whose creator is dead and that no living unit has learnt or carries count
+        /// a year without an owner; forgotten after ForgetBooksYears (a manual may lie in a shop or on the ground meanwhile).
+        /// </summary>
+        public int ForgetUnownedBooks()
+        {
+            var units = ModMain.Store?.WUnits;
+            if (units == null || Cfg.ForgetBooksYears <= 0) return 0;
+            var suspects = Books.Values.Where(b => b.CreatorId != PlayerId && (g.world.unit.GetUnit(b.CreatorId)?.isDie ?? true)).Select(b => b.SoleId).ToList();
+            if (suspects.Count == 0) return 0;
+            var owned = new HashSet<string>();
+            foreach (var w in units)
+            {
+                if (w == null || w.isDie || owned.Count == suspects.Count) continue;
+                var ud = w.data?.unitData;
+                if (ud == null) continue;
+                foreach (var id in suspects)
+                    if (!owned.Contains(id) && (ud.GetActionMartial(id) != null || w.GetUnitProp(id) != null)) owned.Add(id);
+            }
+            var n = 0;
+            foreach (var id in suspects)
+            {
+                var b = Books[id];
+                b.UnownedYears = owned.Contains(id) ? 0 : b.UnownedYears + 1;
+                if (b.UnownedYears < Cfg.ForgetBooksYears) continue;
+                Books.Remove(id);
+                n++;
+            }
+            BooksForgotten += n;
+            if (n > 0) DebugHelper.WriteLine($"Dao Insight: {n} book(s) of the dead forgotten, {Books.Count} left");
+            return n;
         }
 
         /// <summary>Martial arts created by NPCs this year (tests).</summary>
@@ -537,17 +535,40 @@ namespace MOD_rLvJjS.Mod
         }
 
         /// <summary>
-        /// An NPC creates an attack martial art from a random effect (NPCs know every effect), learns it and puts it in its slot.
+        /// An NPC creates a martial art from a random effect (NPCs know every effect), learns it and puts it in its slot: an
+        /// attack, a spell, or (NpcHeartShare) a heart art with a drawn trigger.
         /// </summary>
-        public ForgedBook NpcCreate(WorldUnitBase w)
+        public ForgedBook NpcCreate(WorldUnitBase w) => NpcCreate(w, _random.NextDouble() < Cfg.NpcHeartShare);
+
+        /// <summary>The trigger of an NPC's heart art, with a value and a chance it can pay (the insight of the NPC).</summary>
+        private static void DrawTrigger(WorldUnitBase w, ForgeStage stage, out ForgeTriggerEnum trigger, out int chance, out float cooldown, out int value)
+        {
+            trigger = TRIGGERS[_random.Next(TRIGGERS.Length)];
+            var range = TriggerRange(trigger);
+            value = range == null ? 0 : (int)Math.Round(range[0] + _random.NextDouble() * (range[1] - range[0]));
+            // once a battle: always; the others by chance
+            chance = trigger == ForgeTriggerEnum.BattleStart || trigger == ForgeTriggerEnum.LowHp || trigger == ForgeTriggerEnum.LowMp ? 100 : 30 + 10 * _random.Next(6);
+            cooldown = 5f + _random.Next(11);
+            while (chance > 10 && ForgeFormula.Points(ForgeFormula.ABILITY, new[] { stage }, null, null, chance, cooldown) > ForgeFormula.PointsLimit(Talent(w))) chance -= 10;
+        }
+
+        public ForgedBook NpcCreate(WorldUnitBase w, bool heart)
         {
             var pool = EffectCatalogHelper.All.Where(x => x.Kind == "Skill" && !x.Loop && x.DurationMs > 0 && EffectCatalogHelper.IsForgeable(x)
                 && x.Usage.Any(u => u == "projectile" || u == "hit" || u == "explosion" || u == "slash" || u == "aoe")).ToList();
             if (pool.Count == 0) return null;
             var e = pool[_random.Next(pool.Count)];
             var pattern = ForgeFormula.AllowedPatterns(e).First();
-            var type = _random.NextDouble() < 0.7 ? ForgeFormula.SKILL_LEFT : ForgeFormula.SKILL_RIGHT;
+            var type = heart ? ForgeFormula.ABILITY : _random.NextDouble() < 0.7 ? ForgeFormula.SKILL_LEFT : ForgeFormula.SKILL_RIGHT;
             var stage = ForgeFormula.DefaultStage(e, pattern);
+            // their projectiles fly in different ways now and then
+            if (pattern == ForgePatternEnum.Projectile && _random.NextDouble() < 0.5)
+            {
+                stage.Path = (ForgePathEnum)_random.Next(System.Enum.GetValues(typeof(ForgePathEnum)).Length);
+                stage.Rhythm = (ForgeRhythmEnum)_random.Next(System.Enum.GetValues(typeof(ForgeRhythmEnum)).Length);
+                if (stage.Rhythm == ForgeRhythmEnum.Sequence) stage.IntervalMs = 150;
+                if (ForgeFormula.Points(type, new[] { stage }) > ForgeFormula.PointsLimit(Talent(w))) { stage.Path = ForgePathEnum.Straight; stage.Rhythm = ForgeRhythmEnum.Together; }
+            }
             // sometimes a status of its element (when the NPC's insight allows it)
             var statuses = ForgeFormula.StatusesFor(e);
             if (statuses.Count > 0 && _random.NextDouble() < 0.4)
@@ -556,7 +577,11 @@ namespace MOD_rLvJjS.Mod
                 stage.StatusSec = ForgeFormula.StatusCfg(stage.Status)?.DefaultSec ?? 3f;
                 if (ForgeFormula.Points(type, new[] { stage }) > ForgeFormula.PointsLimit(Talent(w))) stage.Status = ForgeStatusEnum.None;
             }
-            var book = Forge(w, type, new List<ForgeStage> { stage }, DefaultName(e, pattern, type), out _, false);
+            ForgeTriggerEnum trigger = ForgeTriggerEnum.BattleStart;
+            int chance = 100, value = 0;
+            var cooldown = 5f;
+            if (heart) DrawTrigger(w, stage, out trigger, out chance, out cooldown, out value);
+            var book = Forge(w, type, new List<ForgeStage> { stage }, DefaultName(e, pattern, type), out _, false, null, null, 0, trigger, chance, cooldown, value);
             if (book == null) return null;
             var prop = w.GetUnitProps().FirstOrDefault(x => x.soleID == book.SoleId);
             var learnt = prop == null ? null : w.data.unitData.StudyActionMartialProp(prop);
@@ -566,6 +591,18 @@ namespace MOD_rLvJjS.Mod
                     w.data.unitData.skillLeft = learnt.data.soleID;
                 if (type == ForgeFormula.SKILL_RIGHT && (string.IsNullOrEmpty(w.data.unitData.skillRight) || _random.NextDouble() < 0.5))
                     w.data.unitData.skillRight = learnt.data.soleID;
+                if (heart)
+                {
+                    // a free slot of heart art, else now and then the last one
+                    var slots = w.data.unitData.abilitys;
+                    if (slots != null && slots.Length > 0)
+                    {
+                        var i = 0;
+                        while (i < slots.Length && !string.IsNullOrEmpty(slots[i])) i++;
+                        if (i == slots.Length && _random.NextDouble() < 0.3) i = slots.Length - 1;
+                        if (i < slots.Length) slots[i] = learnt.data.soleID;
+                    }
+                }
             }
             return book;
         }
@@ -581,6 +618,7 @@ namespace MOD_rLvJjS.Mod
         public override void OnOpenUIEnd(OpenUIEnd e)
         {
             base.OnOpenUIEnd(e);
+            if (e.uiType.uiName == UIType.TownMarketBook.uiName || e.uiType.uiName == UIType.TownMarket.uiName) AddShopButton(e);
             if (e.uiType.uiName != UIType.PlayerInfo.uiName) return;
             var info = e.ui.TryCast<UIPlayerInfo>();
             // right of "Unlearn", after "Filter by Type" (left of "Upgrade Skill" is under the menu of the window)
@@ -613,11 +651,11 @@ namespace MOD_rLvJjS.Mod
                 var row = tab?.tglOpenSelect?.transform;
                 if (list == null || row == null || InsightButton == null || FusionButton == null) return;
                 // the right edge of the frame of the list: its last tab (Ultimate) ends there
-                var right = Math.Max(Corners(list)[2].x, tab.tglUltimate != null ? Corners(tab.tglUltimate.GetComponent<RectTransform>())[2].x : 0f);
+                var right = Math.Max(UIHelper.GetWorldCorners(list)[2].x, tab.tglUltimate != null ? UIHelper.GetWorldCorners(tab.tglUltimate.GetComponent<RectTransform>())[2].x : 0f);
                 var fusion = FusionButton.Item.GetComponent<RectTransform>();
                 var insight = InsightButton.Item.GetComponent<RectTransform>();
-                var fw = Corners(fusion)[2].x - Corners(fusion)[0].x;
-                var iw = Corners(insight)[2].x - Corners(insight)[0].x;
+                var fw = UIHelper.GetWorldCorners(fusion)[2].x - UIHelper.GetWorldCorners(fusion)[0].x;
+                var iw = UIHelper.GetWorldCorners(insight)[2].x - UIHelper.GetWorldCorners(insight)[0].x;
                 var gap = fw * 0.12f;
                 var y = row.position.y;
                 fusion.position = new Vector3(right - fw / 2f, y, fusion.position.z);
@@ -626,15 +664,8 @@ namespace MOD_rLvJjS.Mod
             catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: buttons: {ex.Message}"); }
         }
 
-        private static Vector3[] Corners(RectTransform rt)
-        {
-            var c = new UnhollowerBaseLib.Il2CppStructArray<Vector3>(4);
-            rt.GetWorldCorners(c);
-            return new[] { c[0], c[1], c[2], c[3] };
-        }
-
         /// <summary>"Arts Fusion" or "Arts Fusion (63/100)" while it is locked.</summary>
         public string FusionLabel() => FusionUnlocked ? GameTool.LS("doc_skillforge_fusion_button")
-            : ModTextHelper.LSF("doc_skillforge_fusion_locked_button", Math.Min(Insight, Cfg.FusionInsightNeeded), Cfg.FusionInsightNeeded);
+            : LocalTextHelper.LSF("doc_skillforge_fusion_locked_button", Math.Min(Insight, Cfg.FusionInsightNeeded), Cfg.FusionInsightNeeded);
     }
 }

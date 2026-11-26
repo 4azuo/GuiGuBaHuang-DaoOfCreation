@@ -682,10 +682,10 @@
   {
     "id": -1200001115,
     "key": "doc_skillforge_hit_power",
-    "en": "Hit power",
-    "ch": "攻势",
-    "tc": "攻勢",
-    "kr": "공세"
+    "en": "Power",
+    "ch": "威力",
+    "tc": "威力",
+    "kr": "위력"
   },
   {
     "id": -1200001116,
@@ -1898,10 +1898,10 @@
   {
     "id": -1200001269,
     "key": "doc_skillforge_breakdown",
-    "en": "Damage of a cast",
-    "ch": "一次施放伤害",
-    "tc": "一次施放傷害",
-    "kr": "1회 시전 피해"
+    "en": "Power of a cast",
+    "ch": "一次施放威力",
+    "tc": "一次施放威力",
+    "kr": "시전 위력"
   },
   {
     "id": -1200001270,
@@ -2138,10 +2138,10 @@
   {
     "id": -1200001299,
     "key": "doc_skillforge_dot_flat",
-    "en": "Tick damage",
-    "ch": "每跳固定伤害",
-    "tc": "每跳固定傷害",
-    "kr": "틱 고정 피해"
+    "en": "Tick power",
+    "ch": "每跳威力",
+    "tc": "每跳威力",
+    "kr": "틱 위력"
   },
   {
     "id": -1200001300,
@@ -2162,10 +2162,10 @@
   {
     "id": -1200001302,
     "key": "doc_skillforge_taoist_mul",
-    "en": "(Taoist: extra hits x{0:0.#} insight / Dao Essence)",
-    "ch": "（Taoist：额外命中 x{0:0.#} 悟性/道韵）",
-    "tc": "（Taoist：額外命中 x{0:0.#} 悟性/道韻）",
-    "kr": "(Taoist: 추가 타격 x{0:0.#} 깨달음 / 도운)"
+    "en": "(Taoist x{0:0.#})",
+    "ch": "（Taoist x{0:0.#}）",
+    "tc": "（Taoist x{0:0.#}）",
+    "kr": "(Taoist x{0:0.#})"
   },
   {
     "id": -1200001303,
@@ -2226,10 +2226,10 @@
   {
     "id": -1200001310,
     "key": "doc_opt_x_attack",
-    "en": "x attack a cast",
-    "ch": "x 攻击/次",
-    "tc": "x 攻擊/次",
-    "kr": "x 공격력 / 시전"
+    "en": "x power of the realm",
+    "ch": "x 境界威力",
+    "tc": "x 境界威力",
+    "kr": "x 경지 위력"
   },
   {
     "id": -1200001311,
@@ -2438,5 +2438,1717 @@
     "ch": "估计，未计 Taoist",
     "tc": "估計，未計 Taoist",
     "kr": "추정, Taoist 제외"
+  },
+  {
+    "id": -1200001337,
+    "key": "doc_skillforge_p_homing",
+    "en": "Homing",
+    "ch": "追踪",
+    "tc": "追蹤",
+    "kr": "유도"
+  },
+  {
+    "id": -1200001338,
+    "key": "doc_skillforge_p_pierce",
+    "en": "Piercing",
+    "ch": "穿透",
+    "tc": "穿透",
+    "kr": "관통"
+  },
+  {
+    "id": -1200001339,
+    "key": "doc_skillforge_hit_cap",
+    "en": "At most {0}% of the HP of a cultivator of your realm",
+    "ch": "对同境界修士最多造成 {0}% 生命",
+    "tc": "對同境界修士最多造成 {0}% 生命",
+    "kr": "같은 경지 수련자 HP의 최대 {0}%"
+  },
+  {
+    "id": -1200001340,
+    "key": "doc_opt_hit_cap",
+    "en": "Most damage a cast",
+    "ch": "单次施放伤害上限",
+    "tc": "單次施放傷害上限",
+    "kr": "시전당 최대 피해"
+  },
+  {
+    "id": -1200001341,
+    "key": "doc_opt_hit_cap_desc",
+    "en": "x HP of a cultivator, 0: no limit",
+    "ch": "x 修士生命，0：不限",
+    "tc": "x 修士生命，0：不限",
+    "kr": "x 수련자 HP, 0: 제한 없음"
+  },
+  {
+    "id": -1200001342,
+    "key": "doc_help_essence_t",
+    "en": "Dao Essence, insight",
+    "ch": "道蕴与悟性",
+    "tc": "道蘊與悟性",
+    "kr": "도온과 오성"
+  },
+  {
+    "id": -1200001343,
+    "key": "doc_help_essence",
+    "en": "Dao Essence is spent to write a martial art; it comes back slowly, by insight / 100 a year. A cultivator counts in decades.\n\nInsight points: everything you add to an art needs insight, and it may use at most your insight. Flaws give some back. The insight left unused makes a better quality more likely.",
+    "ch": "创作功法要消耗道蕴；每年只按 悟性/100 缓慢恢复，修士以数十年计。\n\n悟性点：加在功法上的一切都要占用悟性，上限为你的悟性。缺陷会返还一部分。未用完的悟性会提高品质。",
+    "tc": "創作功法要消耗道蘊；每年只按 悟性/100 緩慢恢復，修士以數十年計。\n\n悟性點：加在功法上的一切都要佔用悟性，上限為你的悟性。缺陷會返還一部分。未用完的悟性會提高品質。",
+    "kr": "공법을 쓰려면 도온이 필요하며, 매년 오성/100만큼 천천히 회복됩니다. 수련자의 시간은 수십 년 단위입니다.\n\n오성 점수: 공법에 더하는 모든 것이 오성을 쓰고, 자신의 오성까지만 쓸 수 있습니다. 결함은 일부를 돌려줍니다. 남은 오성은 품질을 높입니다."
+  },
+  {
+    "id": -1200001344,
+    "key": "doc_help_effects_t",
+    "en": "Effects",
+    "ch": "特效",
+    "tc": "特效",
+    "kr": "이펙트"
+  },
+  {
+    "id": -1200001345,
+    "key": "doc_help_effects",
+    "en": "Every visual effect of a martial art seen in battle may be comprehended: a small chance, better with insight, worse for a martial art above your realm or of a high quality.\n\nAn effect has attributes (fire, sword...): making a martial art of it needs some of that basis, more for a large effect and for an ultimate. The filter keeps the effects that suit a kind of martial art.",
+    "ch": "战斗中看到的功法特效都有机会领悟：几率很小，悟性越高越好，高于自身境界或高品质的功法更难。\n\n特效带有属性（火、剑……）：用它创作需要相应的资质，大型特效和绝技需要更多。筛选只显示适合该类功法的特效。",
+    "tc": "戰鬥中看到的功法特效都有機會領悟：機率很小，悟性越高越好，高於自身境界或高品質的功法更難。\n\n特效帶有屬性（火、劍……）：用它創作需要相應的資質，大型特效和絕技需要更多。篩選只顯示適合該類功法的特效。",
+    "kr": "전투에서 본 공법의 이펙트는 깨달을 수 있습니다. 확률은 낮고 오성이 높을수록 오르며, 자신보다 높은 경지나 높은 품질의 공법은 더 어렵습니다.\n\n이펙트에는 속성(불, 검...)이 있어 공법을 만들려면 해당 자질이 필요합니다. 큰 이펙트와 필살기는 더 많이 필요합니다. 필터는 그 종류에 맞는 이펙트만 보여 줍니다."
+  },
+  {
+    "id": -1200001346,
+    "key": "doc_help_drafts_t",
+    "en": "Drafts",
+    "ch": "草稿",
+    "tc": "草稿",
+    "kr": "초안"
+  },
+  {
+    "id": -1200001347,
+    "key": "doc_help_drafts",
+    "en": "A draft keeps an unfinished martial art (effect, numbers, options, name) without any cost. Being hit by the created art of an NPC may note its structure as a draft: you still need its effect to write it.",
+    "ch": "草稿保存未完成的功法（特效、数值、选项、名称），不消耗任何东西。被 NPC 的自创功法击中时，可能记下其结构作为草稿；仍需领悟其特效才能写成。",
+    "tc": "草稿保存未完成的功法（特效、數值、選項、名稱），不消耗任何東西。被 NPC 的自創功法擊中時，可能記下其結構作為草稿；仍需領悟其特效才能寫成。",
+    "kr": "초안은 미완성 공법(이펙트, 수치, 옵션, 이름)을 비용 없이 보관합니다. NPC가 만든 공법에 맞으면 그 구조가 초안으로 기록될 수 있으며, 쓰려면 그 이펙트를 깨달아야 합니다."
+  },
+  {
+    "id": -1200001348,
+    "key": "doc_help_type_t",
+    "en": "Kind of martial art",
+    "ch": "功法类别",
+    "tc": "功法類別",
+    "kr": "공법 종류"
+  },
+  {
+    "id": -1200001349,
+    "key": "doc_help_type",
+    "en": "Attack: quick and cheap. Spell: stronger, may also summon, take a stance, lay traps or a field. Ultimate: the strongest, long cooldown. Step: only its looks change. Heart art: casts by itself when its trigger happens.\n\nThe stages you set replace the shot of the game.",
+    "ch": "武技：快而便宜。灵技：更强，还能召唤、架势、陷阱、领域。绝技：最强，冷却长。身法：只改变外观。心法：触发条件满足时自动施放。\n\n你设定的阶段会取代游戏原来的招式。",
+    "tc": "武技：快而便宜。靈技：更強，還能召喚、架勢、陷阱、領域。絕技：最強，冷卻長。身法：只改變外觀。心法：觸發條件滿足時自動施放。\n\n你設定的階段會取代遊戲原來的招式。",
+    "kr": "무기: 빠르고 저렴. 영기: 더 강하고 소환, 자세, 함정, 영역 가능. 필살기: 가장 강하고 재사용이 김. 신법: 외형만 변경. 심법: 조건이 되면 스스로 시전.\n\n설정한 단계가 게임의 기술을 대신합니다."
+  },
+  {
+    "id": -1200001350,
+    "key": "doc_help_pattern_t",
+    "en": "How it hits",
+    "ch": "攻击方式",
+    "tc": "攻擊方式",
+    "kr": "공격 방식"
+  },
+  {
+    "id": -1200001351,
+    "key": "doc_help_pattern",
+    "en": "Projectile flies along your aim. Strike hits the target point. Rain falls around it. Area stays on you. Trap waits for an enemy. Field hits what stands in it. Summon calls monsters, stance strengthens you (no damage).\n\nThe damage of a cast is shared by its hits: more hits are not more damage, only a better chance to land some.",
+    "ch": "弹道：沿瞄准方向飞行。打击：命中目标点。雨落：落在周围。范围：跟随自身。陷阱：等待敌人。领域：伤害站在其中的敌人。召唤：召来妖兽；架势：强化自身（无伤害）。\n\n一次施放的伤害由各次命中分摊：命中次数多不代表伤害更高，只是更容易命中。",
+    "tc": "彈道：沿瞄準方向飛行。打擊：命中目標點。雨落：落在周圍。範圍：跟隨自身。陷阱：等待敵人。領域：傷害站在其中的敵人。召喚：召來妖獸；架勢：強化自身（無傷害）。\n\n一次施放的傷害由各次命中分攤：命中次數多不代表傷害更高，只是更容易命中。",
+    "kr": "투사체: 조준 방향으로 날아감. 타격: 목표 지점. 비: 주변에 떨어짐. 범위: 자신을 따라감. 함정: 적을 기다림. 영역: 안에 있는 적을 공격. 소환: 요괴를 부름, 자세: 자신을 강화(피해 없음).\n\n한 번의 피해는 타격 수로 나뉩니다. 타격이 많다고 더 강한 것이 아니라 맞히기 쉬울 뿐입니다."
+  },
+  {
+    "id": -1200001352,
+    "key": "doc_help_trigger_t",
+    "en": "Trigger of a heart art",
+    "ch": "心法触发",
+    "tc": "心法觸發",
+    "kr": "심법 발동"
+  },
+  {
+    "id": -1200001353,
+    "key": "doc_help_trigger",
+    "en": "When the trigger happens, the heart art casts by its chance, then rests for its cooldown. A higher chance and a short cooldown need more insight. Low HP / low MP fire once a battle.",
+    "ch": "触发条件满足时，心法按几率施放，然后进入冷却。几率越高、冷却越短，占用悟性越多。低生命、低灵力每场战斗只触发一次。",
+    "tc": "觸發條件滿足時，心法按機率施放，然後進入冷卻。機率越高、冷卻越短，佔用悟性越多。低生命、低靈力每場戰鬥只觸發一次。",
+    "kr": "조건이 되면 확률에 따라 시전하고 재사용 대기에 들어갑니다. 확률이 높고 대기가 짧을수록 오성이 더 듭니다. 낮은 HP / MP는 전투당 한 번입니다."
+  },
+  {
+    "id": -1200001354,
+    "key": "doc_help_summon_t",
+    "en": "Summon",
+    "ch": "召唤",
+    "tc": "召喚",
+    "kr": "소환"
+  },
+  {
+    "id": -1200001355,
+    "key": "doc_help_summon",
+    "en": "The monsters have a share of your HP, attack and defense and leave when their time ends. Moving monsters fight near you and come back when they stray too far; those that stay appear at random spots within the radius. Some monsters never move.",
+    "ch": "妖兽拥有你一部分生命、攻击、防御，时间到即离开。会移动的在你附近作战，走远会回到身边；驻守的出现在半径内的随机位置。有些妖兽不会移动。",
+    "tc": "妖獸擁有你一部分生命、攻擊、防禦，時間到即離開。會移動的在你附近作戰，走遠會回到身邊；駐守的出現在半徑內的隨機位置。有些妖獸不會移動。",
+    "kr": "요괴는 당신의 HP, 공격, 방어의 일부를 가지며 시간이 지나면 떠납니다. 움직이는 요괴는 가까이서 싸우고 멀어지면 돌아오며, 머무는 요괴는 반경 안 무작위 위치에 나타납니다. 움직이지 않는 요괴도 있습니다."
+  },
+  {
+    "id": -1200001356,
+    "key": "doc_help_delayms_t",
+    "en": "Casting time",
+    "ch": "施法时间",
+    "tc": "施法時間",
+    "kr": "시전 시간"
+  },
+  {
+    "id": -1200001357,
+    "key": "doc_help_delayms",
+    "en": "Delay before this stage starts. It costs nothing, but the enemy has time to move away.",
+    "ch": "本阶段开始前的延迟。不消耗任何东西，但敌人有时间躲开。",
+    "tc": "本階段開始前的延遲。不消耗任何東西，但敵人有時間躲開。",
+    "kr": "이 단계가 시작되기 전의 지연. 비용은 없지만 적이 피할 시간이 생깁니다."
+  },
+  {
+    "id": -1200001358,
+    "key": "doc_help_scale_t",
+    "en": "Size",
+    "ch": "大小",
+    "tc": "大小",
+    "kr": "크기"
+  },
+  {
+    "id": -1200001359,
+    "key": "doc_help_scale",
+    "en": "A larger effect reaches more targets but its power is spread: less damage, more MP. A smaller one hits harder on a small spot. Both need insight.",
+    "ch": "特效越大覆盖越多目标，但威力分散：伤害降低、灵力消耗增加；越小则威力集中。两者都占用悟性。",
+    "tc": "特效越大覆蓋越多目標，但威力分散：傷害降低、靈力消耗增加；越小則威力集中。兩者都佔用悟性。",
+    "kr": "클수록 많은 적에 닿지만 위력이 분산되어 피해가 줄고 MP가 늘어납니다. 작으면 좁은 곳에 강합니다. 둘 다 오성이 필요합니다."
+  },
+  {
+    "id": -1200001360,
+    "key": "doc_help_lifems_t",
+    "en": "Duration",
+    "ch": "持续时间",
+    "tc": "持續時間",
+    "kr": "지속 시간"
+  },
+  {
+    "id": -1200001361,
+    "key": "doc_help_lifems",
+    "en": "How long the effect stays. For a field, a trap, a summon or a stance it is how long it acts (a field hits more often, the cooldown is at least as long); for the others it is only what you see.",
+    "ch": "特效停留的时间。对领域、陷阱、召唤、架势是其作用时间（领域命中更多，冷却不短于此）；其余只影响外观。",
+    "tc": "特效停留的時間。對領域、陷阱、召喚、架勢是其作用時間（領域命中更多，冷卻不短於此）；其餘只影響外觀。",
+    "kr": "이펙트가 남는 시간. 영역, 함정, 소환, 자세는 작용 시간이며(영역은 더 자주 타격, 재사용은 그 이상), 나머지는 외형만 바뀝니다."
+  },
+  {
+    "id": -1200001362,
+    "key": "doc_help_count_t",
+    "en": "Number",
+    "ch": "数量",
+    "tc": "數量",
+    "kr": "개수"
+  },
+  {
+    "id": -1200001363,
+    "key": "doc_help_count",
+    "en": "Projectiles, strikes, traps or monsters. The damage of the cast is shared between them, and each beyond the first needs insight and Dao Essence. With Taoist they cost more: it adds its own damage to every hit.",
+    "ch": "弹道、打击、陷阱或妖兽的数量。伤害由它们分摊，第一个之后每个都占用悟性和道蕴。装有 Taoist 时更贵：它会给每次命中附加伤害。",
+    "tc": "彈道、打擊、陷阱或妖獸的數量。傷害由它們分攤，第一個之後每個都佔用悟性和道蘊。裝有 Taoist 時更貴：它會給每次命中附加傷害。",
+    "kr": "투사체, 타격, 함정, 요괴의 수. 피해는 나뉘며 첫 번째 이후는 오성과 도온이 듭니다. Taoist가 있으면 타격마다 피해를 더하므로 더 비쌉니다."
+  },
+  {
+    "id": -1200001364,
+    "key": "doc_help_homingdeg_t",
+    "en": "Homing",
+    "ch": "追踪",
+    "tc": "追蹤",
+    "kr": "유도"
+  },
+  {
+    "id": -1200001365,
+    "key": "doc_help_homingdeg",
+    "en": "Degrees a second the projectiles turn to the nearest enemy in front of them. A fast projectile needs a strong homing to turn in time.",
+    "ch": "弹道每秒转向前方最近敌人的角度。弹速快时需要更强的追踪才来得及转向。",
+    "tc": "彈道每秒轉向前方最近敵人的角度。彈速快時需要更強的追蹤才來得及轉向。",
+    "kr": "투사체가 앞쪽 가장 가까운 적을 향해 초당 도는 각도. 빠른 투사체는 강한 유도가 필요합니다."
+  },
+  {
+    "id": -1200001366,
+    "key": "doc_help_pierce_t",
+    "en": "Piercing",
+    "ch": "穿透",
+    "tc": "穿透",
+    "kr": "관통"
+  },
+  {
+    "id": -1200001367,
+    "key": "doc_help_pierce",
+    "en": "Targets a projectile goes through after the first; it is weaker after each one. A target is hit once by the same projectile.",
+    "ch": "弹道穿过第一个目标后还能穿过的目标数；每穿过一个威力减弱。同一弹道对同一目标只命中一次。",
+    "tc": "彈道穿過第一個目標後還能穿過的目標數；每穿過一個威力減弱。同一彈道對同一目標只命中一次。",
+    "kr": "첫 목표 이후 더 뚫고 지나가는 목표 수. 하나 지날 때마다 약해지며 같은 투사체는 같은 적을 한 번만 맞힙니다."
+  },
+  {
+    "id": -1200001368,
+    "key": "doc_help_intervalms_t",
+    "en": "Interval",
+    "ch": "间隔",
+    "tc": "間隔",
+    "kr": "간격"
+  },
+  {
+    "id": -1200001369,
+    "key": "doc_help_intervalms",
+    "en": "Time between two hits. For a field, a shorter interval means more hits in its time (more insight, each hit weaker).",
+    "ch": "两次命中之间的时间。领域的间隔越短命中越多（占用更多悟性，每次更弱）。",
+    "tc": "兩次命中之間的時間。領域的間隔越短命中越多（佔用更多悟性，每次更弱）。",
+    "kr": "두 타격 사이의 시간. 영역은 간격이 짧을수록 더 많이 타격합니다(오성이 더 들고 각 타격은 약해짐)."
+  },
+  {
+    "id": -1200001370,
+    "key": "doc_help_status_t",
+    "en": "Status",
+    "ch": "状态",
+    "tc": "狀態",
+    "kr": "상태"
+  },
+  {
+    "id": -1200001371,
+    "key": "doc_help_status",
+    "en": "What the attributes of the effect may put on a target: burn (fire), poison, freeze (frost), stun... It lowers the damage of the stage and needs insight, Dao Essence, sometimes MP. The chance is rolled for every hit. Control lasts less on a boss; a protected boss is slowed instead.",
+    "ch": "特效属性可施加的状态：灼烧（火）、中毒、冰冻（冰）、眩晕……会降低该阶段伤害，占用悟性、道蕴，有时还有灵力。每次命中都判定几率。对首领控制时间更短；受保护的首领改为减速。",
+    "tc": "特效屬性可施加的狀態：灼燒（火）、中毒、冰凍（冰）、眩暈……會降低該階段傷害，佔用悟性、道蘊，有時還有靈力。每次命中都判定機率。對首領控制時間更短；受保護的首領改為減速。",
+    "kr": "이펙트 속성에 따라 거는 상태: 화상(불), 중독, 빙결(얼음), 기절... 단계 피해가 줄고 오성, 도온, 때로 MP가 듭니다. 타격마다 확률을 굴립니다. 보스에게는 짧고, 보호된 보스는 느려지기만 합니다."
+  },
+  {
+    "id": -1200001372,
+    "key": "doc_help_dot_t",
+    "en": "Damage ticks",
+    "ch": "持续伤害",
+    "tc": "持續傷害",
+    "kr": "지속 피해"
+  },
+  {
+    "id": -1200001373,
+    "key": "doc_help_dot",
+    "en": "The status deals its damage in ticks. A faster rate does not change its damage a second, but with the mods that add to every hit (Taoist) it counts more often: it costs more. Tick power (% of the power of the realm) and % of attack are added to each tick; below 0 they give insight back.",
+    "ch": "状态按跳造成伤害。加快频率不改变每秒伤害，但遇到会给每次命中加伤害的模组（Taoist）时更划算，因此更贵。每跳威力（境界威力的百分比）和攻击百分比加到每一跳；低于 0 返还悟性。",
+    "tc": "狀態按跳造成傷害。加快頻率不改變每秒傷害，但遇到會給每次命中加傷害的模組（Taoist）時更划算，因此更貴。每跳威力（境界威力的百分比）和攻擊百分比加到每一跳；低於 0 返還悟性。",
+    "kr": "상태는 틱으로 피해를 줍니다. 빠르게 해도 초당 피해는 같지만 타격마다 더하는 모드(Taoist)에서는 더 유리해 비쌉니다. 틱 위력(경지 위력의 %)과 공격 %는 틱마다 더해지며 0 미만이면 오성을 돌려받습니다."
+  },
+  {
+    "id": -1200001374,
+    "key": "doc_help_boosts_t",
+    "en": "Power options",
+    "ch": "威力选项",
+    "tc": "威力選項",
+    "kr": "위력 옵션"
+  },
+  {
+    "id": -1200001375,
+    "key": "doc_help_boosts",
+    "en": "More damage for a price paid at every cast: MP, HP, a longer casting, a longer cooldown, or only when you are below half HP (desperate). When the price cannot be paid, nothing is cast. They need insight.",
+    "ch": "以每次施放的代价换取更高伤害：灵力、生命、更长施法、更长冷却，或只能在半血以下使用（背水）。付不起代价则无法施放。占用悟性。",
+    "tc": "以每次施放的代價換取更高傷害：靈力、生命、更長施法、更長冷卻，或只能在半血以下使用（背水）。付不起代價則無法施放。佔用悟性。",
+    "kr": "시전할 때마다 대가를 치르고 피해를 높입니다: MP, HP, 긴 시전, 긴 재사용, 또는 HP 절반 이하에서만(결사). 대가를 못 치르면 시전되지 않습니다. 오성이 필요합니다."
+  },
+  {
+    "id": -1200001376,
+    "key": "doc_help_flaws_t",
+    "en": "Flaws",
+    "ch": "缺陷",
+    "tc": "缺陷",
+    "kr": "결함"
+  },
+  {
+    "id": -1200001377,
+    "key": "doc_help_flaws",
+    "en": "A drawback you accept for good: it gives insight back, lowers the price in Dao Essence and improves the quality. A fused martial art keeps the flaws of both. The details of each chosen flaw are on page 4.",
+    "ch": "永久接受的弱点：返还悟性、降低道蕴消耗、提升品质。融合的功法保留双方缺陷。所选缺陷的说明见第 4 页。",
+    "tc": "永久接受的弱點：返還悟性、降低道蘊消耗、提升品質。融合的功法保留雙方缺陷。所選缺陷的說明見第 4 頁。",
+    "kr": "영구히 받아들이는 약점: 오성을 돌려받고 도온 비용이 줄며 품질이 오릅니다. 융합 공법은 양쪽 결함을 유지합니다. 선택한 결함의 설명은 4쪽에 있습니다."
+  },
+  {
+    "id": -1200001378,
+    "key": "doc_help_overview_t",
+    "en": "Quality",
+    "ch": "品质",
+    "tc": "品質",
+    "kr": "품질"
+  },
+  {
+    "id": -1200001379,
+    "key": "doc_help_overview",
+    "en": "The quality (1-6) is drawn when you create: around a mean set by your insight, luck and realm, better with flaws and with insight left unused. Each quality adds damage. The realm of the book is yours.",
+    "ch": "创作时抽取品质（1-6）：均值由悟性、幸运、境界决定，缺陷和未用完的悟性会提高。每级品质增加伤害。书的境界与你相同。",
+    "tc": "創作時抽取品質（1-6）：均值由悟性、幸運、境界決定，缺陷和未用完的悟性會提高。每級品質增加傷害。書的境界與你相同。",
+    "kr": "만들 때 품질(1-6)을 뽑습니다. 평균은 오성, 행운, 경지로 정해지고 결함과 남은 오성이 높입니다. 품질마다 피해가 늘어납니다. 책의 경지는 자신과 같습니다."
+  },
+  {
+    "id": -1200001380,
+    "key": "doc_help_combat_t",
+    "en": "Damage",
+    "ch": "伤害",
+    "tc": "傷害",
+    "kr": "피해"
+  },
+  {
+    "id": -1200001381,
+    "key": "doc_help_combat",
+    "en": "Power = power of the realm of the art x kind x quality x options, shared by the hits. 100 is your whole attack; the game takes off the defense (70% at most) and the resistance of the target. The estimate uses what your own hits did so far.\n\nOne cast never takes more than a share of the HP of a cultivator (more on a lower realm, less on a higher one); monsters have no such limit.",
+    "ch": "威力 = 功法境界威力 x 类别 x 品质 x 选项，由各次命中分摊。100 即你的全部攻击；游戏再扣除目标防御（最多 70%）和抗性。估计值取自你此前的实际命中。\n\n一次施放对修士造成的伤害不超过其生命的一定比例（对低境界更高，对高境界更低）；妖兽没有此限制。",
+    "tc": "威力 = 功法境界威力 x 類別 x 品質 x 選項，由各次命中分攤。100 即你的全部攻擊；遊戲再扣除目標防禦（最多 70%）和抗性。估計值取自你此前的實際命中。\n\n一次施放對修士造成的傷害不超過其生命的一定比例（對低境界更高，對高境界更低）；妖獸沒有此限制。",
+    "kr": "위력 = 공법 경지의 위력 x 종류 x 품질 x 옵션, 타격 수로 나뉩니다. 100은 공격력 전체이며, 게임이 대상의 방어(최대 70%)와 저항을 뺍니다. 추정치는 지금까지의 실제 타격에서 나옵니다.\n\n한 번의 시전은 수련자 HP의 일정 비율을 넘지 않습니다(낮은 경지엔 더, 높은 경지엔 덜). 요괴에는 제한이 없습니다."
+  },
+  {
+    "id": -1200001382,
+    "key": "doc_help_icon_t",
+    "en": "Icon",
+    "ch": "图标",
+    "tc": "圖示",
+    "kr": "아이콘"
+  },
+  {
+    "id": -1200001383,
+    "key": "doc_help_icon",
+    "en": "The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random.",
+    "ch": "图标来自游戏中同类别、同境界的功法，即你的书的基础，也决定游戏词条。只显示与特效属性相符的；不选则随机。",
+    "tc": "圖示來自遊戲中同類別、同境界的功法，即你的書的基礎，也決定遊戲詞條。只顯示與特效屬性相符的；不選則隨機。",
+    "kr": "아이콘은 게임의 같은 종류와 경지 공법, 즉 책의 바탕이며 게임의 접사도 정합니다. 이펙트 속성에 맞는 것만 보이고, 고르지 않으면 무작위입니다."
+  },
+  {
+    "id": -1200001384,
+    "key": "doc_help_fusion_t",
+    "en": "Arts Fusion",
+    "ch": "合法",
+    "tc": "合法",
+    "kr": "합법"
+  },
+  {
+    "id": -1200001385,
+    "key": "doc_help_fusion",
+    "en": "Two created martial arts of the same kind, learnt and trained to the highest level, become one: the first plays, then the second. Both are forgotten. It costs Dao Essence, more MP at each cast and a longer cooldown, for a higher damage and perhaps a better quality.",
+    "ch": "两门同类的自创功法，学会并修炼到最高等级后可合为一门：先施放第一门，再施放第二门。原功法会被遗忘。消耗道蕴，每次施放耗灵更多、冷却更长，换来更高伤害，品质也可能提升。",
+    "tc": "兩門同類的自創功法，學會並修煉到最高等級後可合為一門：先施放第一門，再施放第二門。原功法會被遺忘。消耗道蘊，每次施放耗靈更多、冷卻更長，換來更高傷害，品質也可能提升。",
+    "kr": "같은 종류의 자작 공법 두 개를 배우고 최고 단계까지 수련하면 하나로 합칩니다. 첫째 다음 둘째가 시전됩니다. 원래 공법은 잊습니다. 도온, 더 많은 MP, 긴 재사용이 들지만 피해가 높아지고 품질이 오를 수 있습니다."
+  },
+  {
+    "id": -1200001386,
+    "key": "doc_help_condition_t",
+    "en": "Conditions",
+    "ch": "条件",
+    "tc": "條件",
+    "kr": "조건"
+  },
+  {
+    "id": -1200001387,
+    "key": "doc_help_condition",
+    "en": "A stage after the first may wait for a condition: the stage before hit, a target is low on HP, a target has a status. It deals more damage, but does nothing when the condition fails. A status in the first stage goes well with the last one.",
+    "ch": "第一阶段之后的阶段可设条件：前一阶段命中、目标低血、目标有状态。满足时伤害更高，不满足则无效。第一阶段带状态可与“目标有状态”配合。",
+    "tc": "第一階段之後的階段可設條件：前一階段命中、目標低血、目標有狀態。滿足時傷害更高，不滿足則無效。第一階段帶狀態可與「目標有狀態」配合。",
+    "kr": "첫 단계 이후는 조건을 걸 수 있습니다: 앞 단계 명중, 대상의 낮은 HP, 대상의 상태. 피해가 커지지만 조건이 안 되면 아무것도 하지 않습니다. 첫 단계의 상태와 잘 어울립니다."
+  },
+  {
+    "id": -1200001388,
+    "key": "doc_help_fused_t",
+    "en": "The fused martial art",
+    "ch": "融合后的功法",
+    "tc": "融合後的功法",
+    "kr": "융합된 공법"
+  },
+  {
+    "id": -1200001389,
+    "key": "doc_help_fused",
+    "en": "It takes the mean realm and the mean quality of the two (a chance of +1), the stages, flaws and power options of both. The cooldown is the longer of the two, lengthened.",
+    "ch": "取两者的平均境界、平均品质（有几率 +1），并保留双方的阶段、缺陷和威力选项。冷却取较长者并再延长。",
+    "tc": "取兩者的平均境界、平均品質（有機率 +1），並保留雙方的階段、缺陷和威力選項。冷卻取較長者並再延長。",
+    "kr": "둘의 평균 경지, 평균 품질(+1 확률), 양쪽의 단계, 결함, 위력 옵션을 가집니다. 재사용은 둘 중 긴 쪽이 더 늘어납니다."
+  },
+  {
+    "id": -1200001390,
+    "key": "doc_skillforge_p_scatter",
+    "en": "Scatter",
+    "ch": "分散",
+    "tc": "分散",
+    "kr": "분산"
+  },
+  {
+    "id": -1200001391,
+    "key": "doc_skillforge_p_fuse",
+    "en": "Fuse",
+    "ch": "引信",
+    "tc": "引信",
+    "kr": "지연 폭발"
+  },
+  {
+    "id": -1200001392,
+    "key": "doc_skillforge_path",
+    "en": "Path",
+    "ch": "弹道",
+    "tc": "彈道",
+    "kr": "경로"
+  },
+  {
+    "id": -1200001393,
+    "key": "doc_skillforge_path_straight",
+    "en": "Straight",
+    "ch": "直线",
+    "tc": "直線",
+    "kr": "직선"
+  },
+  {
+    "id": -1200001394,
+    "key": "doc_skillforge_path_wave",
+    "en": "Wave",
+    "ch": "波浪",
+    "tc": "波浪",
+    "kr": "물결"
+  },
+  {
+    "id": -1200001395,
+    "key": "doc_skillforge_path_arc",
+    "en": "Pincer",
+    "ch": "合围",
+    "tc": "合圍",
+    "kr": "협공"
+  },
+  {
+    "id": -1200001396,
+    "key": "doc_skillforge_path_boomerang",
+    "en": "Boomerang",
+    "ch": "回旋",
+    "tc": "迴旋",
+    "kr": "부메랑"
+  },
+  {
+    "id": -1200001397,
+    "key": "doc_skillforge_path_bounce",
+    "en": "Bounce",
+    "ch": "弹射",
+    "tc": "彈射",
+    "kr": "도탄"
+  },
+  {
+    "id": -1200001398,
+    "key": "doc_skillforge_rhythm",
+    "en": "Release",
+    "ch": "发射",
+    "tc": "發射",
+    "kr": "발사"
+  },
+  {
+    "id": -1200001399,
+    "key": "doc_skillforge_rhythm_together",
+    "en": "All at once",
+    "ch": "齐射",
+    "tc": "齊射",
+    "kr": "동시에"
+  },
+  {
+    "id": -1200001400,
+    "key": "doc_skillforge_rhythm_sequence",
+    "en": "One by one",
+    "ch": "连射",
+    "tc": "連射",
+    "kr": "차례로"
+  },
+  {
+    "id": -1200001401,
+    "key": "doc_skillforge_rhythm_hover",
+    "en": "Gather, then loose",
+    "ch": "蓄势齐发",
+    "tc": "蓄勢齊發",
+    "kr": "모은 뒤 발사"
+  },
+  {
+    "id": -1200001402,
+    "key": "doc_skillforge_layout",
+    "en": "Layout",
+    "ch": "布置",
+    "tc": "佈置",
+    "kr": "배치"
+  },
+  {
+    "id": -1200001403,
+    "key": "doc_skillforge_layout_ring",
+    "en": "Ring around the target",
+    "ch": "环绕目标",
+    "tc": "環繞目標",
+    "kr": "대상 둘레"
+  },
+  {
+    "id": -1200001404,
+    "key": "doc_skillforge_layout_line",
+    "en": "Line across",
+    "ch": "横列",
+    "tc": "橫列",
+    "kr": "가로줄"
+  },
+  {
+    "id": -1200001405,
+    "key": "doc_skillforge_layout_path",
+    "en": "Along the way",
+    "ch": "沿途",
+    "tc": "沿途",
+    "kr": "가는 길"
+  },
+  {
+    "id": -1200001406,
+    "key": "doc_skillforge_layout_caster",
+    "en": "Around yourself",
+    "ch": "环绕自身",
+    "tc": "環繞自身",
+    "kr": "자기 둘레"
+  },
+  {
+    "id": -1200001407,
+    "key": "doc_skillforge_field",
+    "en": "Array",
+    "ch": "阵法",
+    "tc": "陣法",
+    "kr": "진법"
+  },
+  {
+    "id": -1200001408,
+    "key": "doc_skillforge_field_steady",
+    "en": "Steady",
+    "ch": "稳固",
+    "tc": "穩固",
+    "kr": "일정"
+  },
+  {
+    "id": -1200001409,
+    "key": "doc_skillforge_field_grow",
+    "en": "Growing",
+    "ch": "扩张",
+    "tc": "擴張",
+    "kr": "확장"
+  },
+  {
+    "id": -1200001410,
+    "key": "doc_skillforge_field_shrink",
+    "en": "Closing in",
+    "ch": "收缩",
+    "tc": "收縮",
+    "kr": "수축"
+  },
+  {
+    "id": -1200001411,
+    "key": "doc_skillforge_field_pull",
+    "en": "Pulling in",
+    "ch": "牵引",
+    "tc": "牽引",
+    "kr": "끌어당김"
+  },
+  {
+    "id": -1200001412,
+    "key": "doc_skillforge_field_heal",
+    "en": "Healing (allies)",
+    "ch": "疗愈（友方）",
+    "tc": "療癒（友方）",
+    "kr": "치유(아군)"
+  },
+  {
+    "id": -1200001413,
+    "key": "doc_skillforge_field_might",
+    "en": "Attack up (allies)",
+    "ch": "增攻（友方）",
+    "tc": "增攻（友方）",
+    "kr": "공격 증가(아군)"
+  },
+  {
+    "id": -1200001414,
+    "key": "doc_skillforge_field_guard",
+    "en": "Defense up (allies)",
+    "ch": "增防（友方）",
+    "tc": "增防（友方）",
+    "kr": "방어 증가(아군)"
+  },
+  {
+    "id": -1200001415,
+    "key": "doc_skillforge_mark",
+    "en": "Marks",
+    "ch": "印记",
+    "tc": "印記",
+    "kr": "각인"
+  },
+  {
+    "id": -1200001416,
+    "key": "doc_skillforge_mark_none",
+    "en": "None",
+    "ch": "无",
+    "tc": "無",
+    "kr": "없음"
+  },
+  {
+    "id": -1200001417,
+    "key": "doc_skillforge_mark_apply",
+    "en": "Put a mark",
+    "ch": "施加印记",
+    "tc": "施加印記",
+    "kr": "각인 남기기"
+  },
+  {
+    "id": -1200001418,
+    "key": "doc_skillforge_mark_detonate",
+    "en": "Burst the marks",
+    "ch": "引爆印记",
+    "tc": "引爆印記",
+    "kr": "각인 폭발"
+  },
+  {
+    "id": -1200001419,
+    "key": "doc_skillforge_react_conduct",
+    "en": "Conduct: frost carries the paralysis around",
+    "ch": "导电：寒冰使麻痹扩散",
+    "tc": "導電：寒冰使麻痺擴散",
+    "kr": "전도: 냉기가 마비를 퍼뜨림"
+  },
+  {
+    "id": -1200001420,
+    "key": "doc_skillforge_react_wildfire",
+    "en": "Wildfire: the poison spreads the burn",
+    "ch": "燎原：毒助火势扩散",
+    "tc": "燎原：毒助火勢擴散",
+    "kr": "들불: 독이 화상을 퍼뜨림"
+  },
+  {
+    "id": -1200001421,
+    "key": "doc_skillforge_react_firestorm",
+    "en": "Firestorm: the gust bursts the flames",
+    "ch": "火暴：狂风引爆烈焰",
+    "tc": "火暴：狂風引爆烈焰",
+    "kr": "화염 폭풍: 돌풍이 불꽃을 터뜨림"
+  },
+  {
+    "id": -1200001422,
+    "key": "doc_help_scatter_t",
+    "en": "Scatter",
+    "ch": "分散",
+    "tc": "分散",
+    "kr": "분산"
+  },
+  {
+    "id": -1200001423,
+    "key": "doc_help_scatter",
+    "en": "Give up a share of the damage: the extra projectiles, strikes or traps cost less insight and Dao Essence, and more of them are allowed (one per 10%). With Taoist the discount is smaller, because Taoist adds damage to every hit.",
+    "ch": "放弃一部分伤害：额外的弹道、打击或陷阱占用更少的悟性与道蕴，上限也会提高（每 10% 加一）。装有 Taoist 时折扣较小，因为它给每次命中附加伤害。",
+    "tc": "放棄一部分傷害：額外的彈道、打擊或陷阱佔用更少的悟性與道蘊，上限也會提高（每 10% 加一）。裝有 Taoist 時折扣較小，因為它給每次命中附加傷害。",
+    "kr": "피해 일부를 포기하면 추가 투사체, 타격, 함정의 오성과 도온이 줄고 더 많이 쓸 수 있습니다(10%마다 하나). Taoist가 있으면 타격마다 피해를 더하므로 할인이 작습니다."
+  },
+  {
+    "id": -1200001424,
+    "key": "doc_help_fusems_t",
+    "en": "Fuse",
+    "ch": "引信",
+    "tc": "引信",
+    "kr": "지연 폭발"
+  },
+  {
+    "id": -1200001425,
+    "key": "doc_help_fusems",
+    "en": "A trap that is touched, or a field that is laid, waits before it hits: enemies who notice may leave, but it hits harder the longer it waits.",
+    "ch": "陷阱被触发后（或领域布下后）延迟生效：察觉的敌人可以离开，但等待越久伤害越高。",
+    "tc": "陷阱被觸發後（或領域佈下後）延遲生效：察覺的敵人可以離開，但等待越久傷害越高。",
+    "kr": "함정이 밟히거나 영역이 깔린 뒤 기다렸다가 터집니다. 눈치챈 적은 벗어날 수 있지만 오래 기다릴수록 강합니다."
+  },
+  {
+    "id": -1200001426,
+    "key": "doc_help_path_t",
+    "en": "Path",
+    "ch": "弹道",
+    "tc": "彈道",
+    "kr": "경로"
+  },
+  {
+    "id": -1200001427,
+    "key": "doc_help_path",
+    "en": "Straight: along your aim (may home). Wave: sways from side to side. Pincer: out to both sides, closing in on the target. Boomerang: flies through the enemies and comes back, may hit twice (its damage is shared by both). Bounce: jumps to the nearest other enemy, weaker each time.",
+    "ch": "直线：沿瞄准方向（可追踪）。波浪：左右摆动。合围：从两侧包抄目标。回旋：穿过敌人再飞回，可命中两次（伤害由两次分摊）。弹射：跳向最近的其他敌人，每次减弱。",
+    "tc": "直線：沿瞄準方向（可追蹤）。波浪：左右擺動。合圍：從兩側包抄目標。迴旋：穿過敵人再飛回，可命中兩次（傷害由兩次分攤）。彈射：跳向最近的其他敵人，每次減弱。",
+    "kr": "직선: 조준 방향(유도 가능). 물결: 좌우로 흔들림. 협공: 양쪽으로 벌어져 목표로 모임. 부메랑: 적을 뚫고 돌아오며 두 번 맞힐 수 있음(피해는 나뉨). 도탄: 가장 가까운 다른 적으로 튀며 점점 약해짐."
+  },
+  {
+    "id": -1200001428,
+    "key": "doc_help_rhythm_t",
+    "en": "Release",
+    "ch": "发射",
+    "tc": "發射",
+    "kr": "발사"
+  },
+  {
+    "id": -1200001429,
+    "key": "doc_help_rhythm",
+    "en": "All at once; one by one (its interval is set below: harder to dodge all of them); or they gather around you, then all leave for the point you aimed at.",
+    "ch": "齐射；连射（间隔在下方设置，较难全部躲开）；或先环绕自身蓄势，再一齐射向瞄准点。",
+    "tc": "齊射；連射（間隔在下方設置，較難全部躲開）；或先環繞自身蓄勢，再一齊射向瞄準點。",
+    "kr": "동시에; 차례로(간격은 아래에서 설정, 모두 피하기 어려움); 또는 주위에 모였다가 조준한 곳으로 한꺼번에 날아갑니다."
+  },
+  {
+    "id": -1200001430,
+    "key": "doc_help_layout_t",
+    "en": "Layout",
+    "ch": "布置",
+    "tc": "佈置",
+    "kr": "배치"
+  },
+  {
+    "id": -1200001431,
+    "key": "doc_help_layout",
+    "en": "Where the traps are laid: around the target point, in a line across your aim, along the way to it, or around yourself (a guard).",
+    "ch": "陷阱的布置：环绕目标点、横列于瞄准方向、沿途，或环绕自身（护身）。",
+    "tc": "陷阱的佈置：環繞目標點、橫列於瞄準方向、沿途，或環繞自身（護身）。",
+    "kr": "함정의 배치: 목표 둘레, 조준과 가로로 한 줄, 가는 길, 또는 자기 둘레(방어)."
+  },
+  {
+    "id": -1200001432,
+    "key": "doc_help_field_t",
+    "en": "Array",
+    "ch": "阵法",
+    "tc": "陣法",
+    "kr": "진법"
+  },
+  {
+    "id": -1200001433,
+    "key": "doc_help_field",
+    "en": "Steady, growing, closing in, or pulling enemies to its centre at every hit (not bosses). The last three hit nobody: they stay around you and heal, or raise the attack or defense of you and your allies who stand in them.",
+    "ch": "稳固、扩张、收缩，或每次命中把敌人拉向中心（首领除外）。后三种不伤敌：环绕自身，为站在其中的你和友方疗愈、增攻或增防。",
+    "tc": "穩固、擴張、收縮，或每次命中把敵人拉向中心（首領除外）。後三種不傷敵：環繞自身，為站在其中的你和友方療癒、增攻或增防。",
+    "kr": "일정, 확장, 수축, 또는 타격마다 적을 중심으로 끌어당김(보스 제외). 마지막 세 가지는 피해가 없고 주위에 머물며 그 안의 당신과 아군을 치유하거나 공격 또는 방어를 높입니다."
+  },
+  {
+    "id": -1200001434,
+    "key": "doc_help_mark_t",
+    "en": "Marks, reactions",
+    "ch": "印记与反应",
+    "tc": "印記與反應",
+    "kr": "각인, 반응"
+  },
+  {
+    "id": -1200001435,
+    "key": "doc_help_mark",
+    "en": "A stage may put marks on what it hits (a little weaker); another one bursts them: more damage per mark, then they are gone. Good for two arts used in turn, or two stages fused.\n\nReactions come by themselves when two statuses meet on a target: frost + paralysis spreads the paralysis, burn + poison spreads the burn, burn + knockback makes a burst of fire.",
+    "ch": "一个阶段可在命中的目标上留下印记（略弱）；另一个阶段引爆：每个印记增加伤害，然后消失。适合两门功法轮流使用，或融合的两个阶段。\n\n两种状态在目标上相遇会自动反应：冰 + 麻痹扩散麻痹，灼烧 + 中毒扩散灼烧，灼烧 + 击退引发火焰爆发。",
+    "tc": "一個階段可在命中的目標上留下印記（略弱）；另一個階段引爆：每個印記增加傷害，然後消失。適合兩門功法輪流使用，或融合的兩個階段。\n\n兩種狀態在目標上相遇會自動反應：冰 + 麻痺擴散麻痺，灼燒 + 中毒擴散灼燒，灼燒 + 擊退引發火焰爆發。",
+    "kr": "한 단계는 맞힌 대상에 각인을 남기고(조금 약함), 다른 단계가 터뜨립니다. 각인마다 피해가 늘고 사라집니다. 두 공법을 번갈아 쓰거나 융합할 때 좋습니다.\n\n두 상태가 만나면 저절로 반응합니다: 냉기+마비는 마비를, 화상+중독은 화상을 퍼뜨리고, 화상+밀치기는 불길을 터뜨립니다."
+  },
+  {
+    "id": -1200001436,
+    "key": "doc_form_ability",
+    "en": "Heart Art",
+    "ch": "心法",
+    "tc": "心法",
+    "kr": "심법"
+  },
+  {
+    "id": -1200001437,
+    "key": "doc_formd_ability",
+    "en": "Create heart arts that cast by themselves.",
+    "ch": "创作自动施放的心法。",
+    "tc": "創作自動施放的心法。",
+    "kr": "스스로 시전되는 심법을 만듭니다."
+  },
+  {
+    "id": -1200001438,
+    "key": "item_name384472301",
+    "en": "Manual: Heart Art",
+    "ch": "秘籍：心法",
+    "tc": "秘籍：心法",
+    "kr": "비급: 심법"
+  },
+  {
+    "id": -1200001439,
+    "key": "item_desc384472301",
+    "en": "Create heart arts that cast by themselves. Study it to use this form in Dao Insight.",
+    "ch": "创作自动施放的心法。研读后可在悟法中使用。",
+    "tc": "創作自動施放的心法。研讀後可在悟法中使用。",
+    "kr": "스스로 시전되는 심법을 만듭니다. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001440,
+    "key": "doc_form_rain",
+    "en": "Rain",
+    "ch": "雨落",
+    "tc": "雨落",
+    "kr": "비"
+  },
+  {
+    "id": -1200001441,
+    "key": "doc_formd_rain",
+    "en": "Strikes that fall around the target.",
+    "ch": "落在目标周围的打击。",
+    "tc": "落在目標周圍的打擊。",
+    "kr": "대상 주변에 떨어지는 타격."
+  },
+  {
+    "id": -1200001442,
+    "key": "item_name384472302",
+    "en": "Manual: Rain",
+    "ch": "秘籍：雨落",
+    "tc": "秘籍：雨落",
+    "kr": "비급: 비"
+  },
+  {
+    "id": -1200001443,
+    "key": "item_desc384472302",
+    "en": "Strikes that fall around the target. Study it to use this form in Dao Insight.",
+    "ch": "落在目标周围的打击。研读后可在悟法中使用。",
+    "tc": "落在目標周圍的打擊。研讀後可在悟法中使用。",
+    "kr": "대상 주변에 떨어지는 타격. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001444,
+    "key": "doc_form_area",
+    "en": "Aura",
+    "ch": "范围",
+    "tc": "範圍",
+    "kr": "범위"
+  },
+  {
+    "id": -1200001445,
+    "key": "doc_formd_area",
+    "en": "An effect that stays on you and hits around.",
+    "ch": "跟随自身并攻击周围。",
+    "tc": "跟隨自身並攻擊周圍。",
+    "kr": "자신을 따라다니며 주변을 공격."
+  },
+  {
+    "id": -1200001446,
+    "key": "item_name384472303",
+    "en": "Manual: Aura",
+    "ch": "秘籍：范围",
+    "tc": "秘籍：範圍",
+    "kr": "비급: 범위"
+  },
+  {
+    "id": -1200001447,
+    "key": "item_desc384472303",
+    "en": "An effect that stays on you and hits around. Study it to use this form in Dao Insight.",
+    "ch": "跟随自身并攻击周围。研读后可在悟法中使用。",
+    "tc": "跟隨自身並攻擊周圍。研讀後可在悟法中使用。",
+    "kr": "자신을 따라다니며 주변을 공격. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001448,
+    "key": "doc_form_stance",
+    "en": "Stance",
+    "ch": "架势",
+    "tc": "架勢",
+    "kr": "자세"
+  },
+  {
+    "id": -1200001449,
+    "key": "doc_formd_stance",
+    "en": "A stance that heals or strengthens you.",
+    "ch": "疗愈或强化自身的架势。",
+    "tc": "療癒或強化自身的架勢。",
+    "kr": "치유하거나 강화하는 자세."
+  },
+  {
+    "id": -1200001450,
+    "key": "item_name384472304",
+    "en": "Manual: Stance",
+    "ch": "秘籍：架势",
+    "tc": "秘籍：架勢",
+    "kr": "비급: 자세"
+  },
+  {
+    "id": -1200001451,
+    "key": "item_desc384472304",
+    "en": "A stance that heals or strengthens you. Study it to use this form in Dao Insight.",
+    "ch": "疗愈或强化自身的架势。研读后可在悟法中使用。",
+    "tc": "療癒或強化自身的架勢。研讀後可在悟法中使用。",
+    "kr": "치유하거나 강화하는 자세. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001452,
+    "key": "doc_form_trap",
+    "en": "Trap",
+    "ch": "陷阱",
+    "tc": "陷阱",
+    "kr": "함정"
+  },
+  {
+    "id": -1200001453,
+    "key": "doc_formd_trap",
+    "en": "Traps that wait for an enemy.",
+    "ch": "等待敌人的陷阱。",
+    "tc": "等待敵人的陷阱。",
+    "kr": "적을 기다리는 함정."
+  },
+  {
+    "id": -1200001454,
+    "key": "item_name384472305",
+    "en": "Manual: Trap",
+    "ch": "秘籍：陷阱",
+    "tc": "秘籍：陷阱",
+    "kr": "비급: 함정"
+  },
+  {
+    "id": -1200001455,
+    "key": "item_desc384472305",
+    "en": "Traps that wait for an enemy. Study it to use this form in Dao Insight.",
+    "ch": "等待敌人的陷阱。研读后可在悟法中使用。",
+    "tc": "等待敵人的陷阱。研讀後可在悟法中使用。",
+    "kr": "적을 기다리는 함정. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001456,
+    "key": "doc_form_layout",
+    "en": "Trap Layouts",
+    "ch": "陷阱布置",
+    "tc": "陷阱佈置",
+    "kr": "함정 배치"
+  },
+  {
+    "id": -1200001457,
+    "key": "doc_formd_layout",
+    "en": "Lay traps in a line, along the way, around yourself.",
+    "ch": "横列、沿途或环身布置陷阱。",
+    "tc": "橫列、沿途或環身佈置陷阱。",
+    "kr": "함정을 줄, 길, 자기 둘레에 배치."
+  },
+  {
+    "id": -1200001458,
+    "key": "item_name384472306",
+    "en": "Manual: Trap Layouts",
+    "ch": "秘籍：陷阱布置",
+    "tc": "秘籍：陷阱佈置",
+    "kr": "비급: 함정 배치"
+  },
+  {
+    "id": -1200001459,
+    "key": "item_desc384472306",
+    "en": "Lay traps in a line, along the way, around yourself. Study it to use this form in Dao Insight.",
+    "ch": "横列、沿途或环身布置陷阱。研读后可在悟法中使用。",
+    "tc": "橫列、沿途或環身佈置陷阱。研讀後可在悟法中使用。",
+    "kr": "함정을 줄, 길, 자기 둘레에 배치. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001460,
+    "key": "doc_form_wave",
+    "en": "Wave",
+    "ch": "波浪弹道",
+    "tc": "波浪彈道",
+    "kr": "물결 경로"
+  },
+  {
+    "id": -1200001461,
+    "key": "doc_formd_wave",
+    "en": "Projectiles that sway from side to side.",
+    "ch": "左右摆动的弹道。",
+    "tc": "左右擺動的彈道。",
+    "kr": "좌우로 흔들리는 투사체."
+  },
+  {
+    "id": -1200001462,
+    "key": "item_name384472307",
+    "en": "Manual: Wave",
+    "ch": "秘籍：波浪弹道",
+    "tc": "秘籍：波浪彈道",
+    "kr": "비급: 물결 경로"
+  },
+  {
+    "id": -1200001463,
+    "key": "item_desc384472307",
+    "en": "Projectiles that sway from side to side. Study it to use this form in Dao Insight.",
+    "ch": "左右摆动的弹道。研读后可在悟法中使用。",
+    "tc": "左右擺動的彈道。研讀後可在悟法中使用。",
+    "kr": "좌우로 흔들리는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001464,
+    "key": "doc_form_sequence",
+    "en": "Successive Release",
+    "ch": "连射",
+    "tc": "連射",
+    "kr": "연속 발사"
+  },
+  {
+    "id": -1200001465,
+    "key": "doc_formd_sequence",
+    "en": "Projectiles that leave one by one.",
+    "ch": "逐一射出的弹道。",
+    "tc": "逐一射出的彈道。",
+    "kr": "차례로 나가는 투사체."
+  },
+  {
+    "id": -1200001466,
+    "key": "item_name384472308",
+    "en": "Manual: Successive Release",
+    "ch": "秘籍：连射",
+    "tc": "秘籍：連射",
+    "kr": "비급: 연속 발사"
+  },
+  {
+    "id": -1200001467,
+    "key": "item_desc384472308",
+    "en": "Projectiles that leave one by one. Study it to use this form in Dao Insight.",
+    "ch": "逐一射出的弹道。研读后可在悟法中使用。",
+    "tc": "逐一射出的彈道。研讀後可在悟法中使用。",
+    "kr": "차례로 나가는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001468,
+    "key": "doc_form_homing",
+    "en": "Homing",
+    "ch": "追踪",
+    "tc": "追蹤",
+    "kr": "유도"
+  },
+  {
+    "id": -1200001469,
+    "key": "doc_formd_homing",
+    "en": "Projectiles that turn to the enemy.",
+    "ch": "转向敌人的弹道。",
+    "tc": "轉向敵人的彈道。",
+    "kr": "적을 향해 도는 투사체."
+  },
+  {
+    "id": -1200001470,
+    "key": "item_name384472309",
+    "en": "Manual: Homing",
+    "ch": "秘籍：追踪",
+    "tc": "秘籍：追蹤",
+    "kr": "비급: 유도"
+  },
+  {
+    "id": -1200001471,
+    "key": "item_desc384472309",
+    "en": "Projectiles that turn to the enemy. Study it to use this form in Dao Insight.",
+    "ch": "转向敌人的弹道。研读后可在悟法中使用。",
+    "tc": "轉向敵人的彈道。研讀後可在悟法中使用。",
+    "kr": "적을 향해 도는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001472,
+    "key": "doc_form_ultimate",
+    "en": "Ultimate",
+    "ch": "绝技",
+    "tc": "絕技",
+    "kr": "필살기"
+  },
+  {
+    "id": -1200001473,
+    "key": "doc_formd_ultimate",
+    "en": "Create ultimates.",
+    "ch": "创作绝技。",
+    "tc": "創作絕技。",
+    "kr": "필살기를 만듭니다."
+  },
+  {
+    "id": -1200001474,
+    "key": "item_name384472310",
+    "en": "Manual: Ultimate",
+    "ch": "秘籍：绝技",
+    "tc": "秘籍：絕技",
+    "kr": "비급: 필살기"
+  },
+  {
+    "id": -1200001475,
+    "key": "item_desc384472310",
+    "en": "Create ultimates. Study it to use this form in Dao Insight.",
+    "ch": "创作绝技。研读后可在悟法中使用。",
+    "tc": "創作絕技。研讀後可在悟法中使用。",
+    "kr": "필살기를 만듭니다. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001476,
+    "key": "doc_form_field",
+    "en": "Array",
+    "ch": "阵法",
+    "tc": "陣法",
+    "kr": "진법"
+  },
+  {
+    "id": -1200001477,
+    "key": "doc_formd_field",
+    "en": "Arrays that stay on the ground.",
+    "ch": "停留在地面的阵法。",
+    "tc": "停留在地面的陣法。",
+    "kr": "땅에 머무는 진법."
+  },
+  {
+    "id": -1200001478,
+    "key": "item_name384472311",
+    "en": "Manual: Array",
+    "ch": "秘籍：阵法",
+    "tc": "秘籍：陣法",
+    "kr": "비급: 진법"
+  },
+  {
+    "id": -1200001479,
+    "key": "item_desc384472311",
+    "en": "Arrays that stay on the ground. Study it to use this form in Dao Insight.",
+    "ch": "停留在地面的阵法。研读后可在悟法中使用。",
+    "tc": "停留在地面的陣法。研讀後可在悟法中使用。",
+    "kr": "땅에 머무는 진법. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001480,
+    "key": "doc_form_fieldshape",
+    "en": "Moving Arrays",
+    "ch": "变阵",
+    "tc": "變陣",
+    "kr": "변화 진법"
+  },
+  {
+    "id": -1200001481,
+    "key": "doc_formd_fieldshape",
+    "en": "Arrays that grow or close in.",
+    "ch": "扩张或收缩的阵法。",
+    "tc": "擴張或收縮的陣法。",
+    "kr": "확장하거나 수축하는 진법."
+  },
+  {
+    "id": -1200001482,
+    "key": "item_name384472312",
+    "en": "Manual: Moving Arrays",
+    "ch": "秘籍：变阵",
+    "tc": "秘籍：變陣",
+    "kr": "비급: 변화 진법"
+  },
+  {
+    "id": -1200001483,
+    "key": "item_desc384472312",
+    "en": "Arrays that grow or close in. Study it to use this form in Dao Insight.",
+    "ch": "扩张或收缩的阵法。研读后可在悟法中使用。",
+    "tc": "擴張或收縮的陣法。研讀後可在悟法中使用。",
+    "kr": "확장하거나 수축하는 진법. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001484,
+    "key": "doc_form_fieldpull",
+    "en": "Pulling Array",
+    "ch": "牵引阵",
+    "tc": "牽引陣",
+    "kr": "끌어당기는 진법"
+  },
+  {
+    "id": -1200001485,
+    "key": "doc_formd_fieldpull",
+    "en": "Arrays that pull enemies in.",
+    "ch": "牵引敌人的阵法。",
+    "tc": "牽引敵人的陣法。",
+    "kr": "적을 끌어당기는 진법."
+  },
+  {
+    "id": -1200001486,
+    "key": "item_name384472313",
+    "en": "Manual: Pulling Array",
+    "ch": "秘籍：牵引阵",
+    "tc": "秘籍：牽引陣",
+    "kr": "비급: 끌어당기는 진법"
+  },
+  {
+    "id": -1200001487,
+    "key": "item_desc384472313",
+    "en": "Arrays that pull enemies in. Study it to use this form in Dao Insight.",
+    "ch": "牵引敌人的阵法。研读后可在悟法中使用。",
+    "tc": "牽引敵人的陣法。研讀後可在悟法中使用。",
+    "kr": "적을 끌어당기는 진법. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001488,
+    "key": "doc_form_fieldsupport",
+    "en": "Guardian Arrays",
+    "ch": "护阵",
+    "tc": "護陣",
+    "kr": "수호 진법"
+  },
+  {
+    "id": -1200001489,
+    "key": "doc_formd_fieldsupport",
+    "en": "Arrays that heal or strengthen allies.",
+    "ch": "疗愈或强化友方的阵法。",
+    "tc": "療癒或強化友方的陣法。",
+    "kr": "아군을 치유하거나 강화하는 진법."
+  },
+  {
+    "id": -1200001490,
+    "key": "item_name384472314",
+    "en": "Manual: Guardian Arrays",
+    "ch": "秘籍：护阵",
+    "tc": "秘籍：護陣",
+    "kr": "비급: 수호 진법"
+  },
+  {
+    "id": -1200001491,
+    "key": "item_desc384472314",
+    "en": "Arrays that heal or strengthen allies. Study it to use this form in Dao Insight.",
+    "ch": "疗愈或强化友方的阵法。研读后可在悟法中使用。",
+    "tc": "療癒或強化友方的陣法。研讀後可在悟法中使用。",
+    "kr": "아군을 치유하거나 강화하는 진법. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001492,
+    "key": "doc_form_summon",
+    "en": "Summoning",
+    "ch": "召唤",
+    "tc": "召喚",
+    "kr": "소환"
+  },
+  {
+    "id": -1200001493,
+    "key": "doc_formd_summon",
+    "en": "Call monsters to fight for you.",
+    "ch": "召来妖兽助战。",
+    "tc": "召來妖獸助戰。",
+    "kr": "요괴를 불러 싸우게 합니다."
+  },
+  {
+    "id": -1200001494,
+    "key": "item_name384472315",
+    "en": "Manual: Summoning",
+    "ch": "秘籍：召唤",
+    "tc": "秘籍：召喚",
+    "kr": "비급: 소환"
+  },
+  {
+    "id": -1200001495,
+    "key": "item_desc384472315",
+    "en": "Call monsters to fight for you. Study it to use this form in Dao Insight.",
+    "ch": "召来妖兽助战。研读后可在悟法中使用。",
+    "tc": "召來妖獸助戰。研讀後可在悟法中使用。",
+    "kr": "요괴를 불러 싸우게 합니다. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001496,
+    "key": "doc_form_arc",
+    "en": "Pincer",
+    "ch": "合围弹道",
+    "tc": "合圍彈道",
+    "kr": "협공 경로"
+  },
+  {
+    "id": -1200001497,
+    "key": "doc_formd_arc",
+    "en": "Projectiles that close in from both sides.",
+    "ch": "从两侧包抄的弹道。",
+    "tc": "從兩側包抄的彈道。",
+    "kr": "양쪽에서 모여드는 투사체."
+  },
+  {
+    "id": -1200001498,
+    "key": "item_name384472316",
+    "en": "Manual: Pincer",
+    "ch": "秘籍：合围弹道",
+    "tc": "秘籍：合圍彈道",
+    "kr": "비급: 협공 경로"
+  },
+  {
+    "id": -1200001499,
+    "key": "item_desc384472316",
+    "en": "Projectiles that close in from both sides. Study it to use this form in Dao Insight.",
+    "ch": "从两侧包抄的弹道。研读后可在悟法中使用。",
+    "tc": "從兩側包抄的彈道。研讀後可在悟法中使用。",
+    "kr": "양쪽에서 모여드는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001500,
+    "key": "doc_form_boomerang",
+    "en": "Boomerang",
+    "ch": "回旋弹道",
+    "tc": "迴旋彈道",
+    "kr": "부메랑 경로"
+  },
+  {
+    "id": -1200001501,
+    "key": "doc_formd_boomerang",
+    "en": "Projectiles that come back.",
+    "ch": "飞回的弹道。",
+    "tc": "飛回的彈道。",
+    "kr": "돌아오는 투사체."
+  },
+  {
+    "id": -1200001502,
+    "key": "item_name384472317",
+    "en": "Manual: Boomerang",
+    "ch": "秘籍：回旋弹道",
+    "tc": "秘籍：迴旋彈道",
+    "kr": "비급: 부메랑 경로"
+  },
+  {
+    "id": -1200001503,
+    "key": "item_desc384472317",
+    "en": "Projectiles that come back. Study it to use this form in Dao Insight.",
+    "ch": "飞回的弹道。研读后可在悟法中使用。",
+    "tc": "飛回的彈道。研讀後可在悟法中使用。",
+    "kr": "돌아오는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001504,
+    "key": "doc_form_bounce",
+    "en": "Bounce",
+    "ch": "弹射",
+    "tc": "彈射",
+    "kr": "도탄"
+  },
+  {
+    "id": -1200001505,
+    "key": "doc_formd_bounce",
+    "en": "Projectiles that jump to other enemies.",
+    "ch": "跳向其他敌人的弹道。",
+    "tc": "跳向其他敵人的彈道。",
+    "kr": "다른 적으로 튀는 투사체."
+  },
+  {
+    "id": -1200001506,
+    "key": "item_name384472318",
+    "en": "Manual: Bounce",
+    "ch": "秘籍：弹射",
+    "tc": "秘籍：彈射",
+    "kr": "비급: 도탄"
+  },
+  {
+    "id": -1200001507,
+    "key": "item_desc384472318",
+    "en": "Projectiles that jump to other enemies. Study it to use this form in Dao Insight.",
+    "ch": "跳向其他敌人的弹道。研读后可在悟法中使用。",
+    "tc": "跳向其他敵人的彈道。研讀後可在悟法中使用。",
+    "kr": "다른 적으로 튀는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001508,
+    "key": "doc_form_hover",
+    "en": "Gathered Release",
+    "ch": "蓄势齐发",
+    "tc": "蓄勢齊發",
+    "kr": "모아 쏘기"
+  },
+  {
+    "id": -1200001509,
+    "key": "doc_formd_hover",
+    "en": "Projectiles that gather, then leave together.",
+    "ch": "蓄势后齐发的弹道。",
+    "tc": "蓄勢後齊發的彈道。",
+    "kr": "모였다가 함께 나가는 투사체."
+  },
+  {
+    "id": -1200001510,
+    "key": "item_name384472319",
+    "en": "Manual: Gathered Release",
+    "ch": "秘籍：蓄势齐发",
+    "tc": "秘籍：蓄勢齊發",
+    "kr": "비급: 모아 쏘기"
+  },
+  {
+    "id": -1200001511,
+    "key": "item_desc384472319",
+    "en": "Projectiles that gather, then leave together. Study it to use this form in Dao Insight.",
+    "ch": "蓄势后齐发的弹道。研读后可在悟法中使用。",
+    "tc": "蓄勢後齊發的彈道。研讀後可在悟法中使用。",
+    "kr": "모였다가 함께 나가는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001512,
+    "key": "doc_form_pierce",
+    "en": "Piercing",
+    "ch": "穿透",
+    "tc": "穿透",
+    "kr": "관통"
+  },
+  {
+    "id": -1200001513,
+    "key": "doc_formd_pierce",
+    "en": "Projectiles that go through enemies.",
+    "ch": "穿过敌人的弹道。",
+    "tc": "穿過敵人的彈道。",
+    "kr": "적을 뚫는 투사체."
+  },
+  {
+    "id": -1200001514,
+    "key": "item_name384472320",
+    "en": "Manual: Piercing",
+    "ch": "秘籍：穿透",
+    "tc": "秘籍：穿透",
+    "kr": "비급: 관통"
+  },
+  {
+    "id": -1200001515,
+    "key": "item_desc384472320",
+    "en": "Projectiles that go through enemies. Study it to use this form in Dao Insight.",
+    "ch": "穿过敌人的弹道。研读后可在悟法中使用。",
+    "tc": "穿過敵人的彈道。研讀後可在悟法中使用。",
+    "kr": "적을 뚫는 투사체. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001516,
+    "key": "doc_form_scatter",
+    "en": "Scatter",
+    "ch": "分散",
+    "tc": "分散",
+    "kr": "분산"
+  },
+  {
+    "id": -1200001517,
+    "key": "doc_formd_scatter",
+    "en": "Trade damage for more projectiles.",
+    "ch": "以伤害换取更多弹道。",
+    "tc": "以傷害換取更多彈道。",
+    "kr": "피해를 줄여 투사체를 늘립니다."
+  },
+  {
+    "id": -1200001518,
+    "key": "item_name384472321",
+    "en": "Manual: Scatter",
+    "ch": "秘籍：分散",
+    "tc": "秘籍：分散",
+    "kr": "비급: 분산"
+  },
+  {
+    "id": -1200001519,
+    "key": "item_desc384472321",
+    "en": "Trade damage for more projectiles. Study it to use this form in Dao Insight.",
+    "ch": "以伤害换取更多弹道。研读后可在悟法中使用。",
+    "tc": "以傷害換取更多彈道。研讀後可在悟法中使用。",
+    "kr": "피해를 줄여 투사체를 늘립니다. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001520,
+    "key": "doc_form_fuse",
+    "en": "Fuse",
+    "ch": "引信",
+    "tc": "引信",
+    "kr": "지연 폭발"
+  },
+  {
+    "id": -1200001521,
+    "key": "doc_formd_fuse",
+    "en": "Traps and arrays that wait, then hit harder.",
+    "ch": "延迟后更强的陷阱与阵法。",
+    "tc": "延遲後更強的陷阱與陣法。",
+    "kr": "기다렸다 더 강해지는 함정과 진법."
+  },
+  {
+    "id": -1200001522,
+    "key": "item_name384472322",
+    "en": "Manual: Fuse",
+    "ch": "秘籍：引信",
+    "tc": "秘籍：引信",
+    "kr": "비급: 지연 폭발"
+  },
+  {
+    "id": -1200001523,
+    "key": "item_desc384472322",
+    "en": "Traps and arrays that wait, then hit harder. Study it to use this form in Dao Insight.",
+    "ch": "延迟后更强的陷阱与阵法。研读后可在悟法中使用。",
+    "tc": "延遲後更強的陷阱與陣法。研讀後可在悟法中使用。",
+    "kr": "기다렸다 더 강해지는 함정과 진법. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001524,
+    "key": "doc_form_mark",
+    "en": "Marks",
+    "ch": "印记",
+    "tc": "印記",
+    "kr": "각인"
+  },
+  {
+    "id": -1200001525,
+    "key": "doc_formd_mark",
+    "en": "Marks to put and burst.",
+    "ch": "施加并引爆印记。",
+    "tc": "施加並引爆印記。",
+    "kr": "각인을 남기고 터뜨립니다."
+  },
+  {
+    "id": -1200001526,
+    "key": "item_name384472323",
+    "en": "Manual: Marks",
+    "ch": "秘籍：印记",
+    "tc": "秘籍：印記",
+    "kr": "비급: 각인"
+  },
+  {
+    "id": -1200001527,
+    "key": "item_desc384472323",
+    "en": "Marks to put and burst. Study it to use this form in Dao Insight.",
+    "ch": "施加并引爆印记。研读后可在悟法中使用。",
+    "tc": "施加並引爆印記。研讀後可在悟法中使用。",
+    "kr": "각인을 남기고 터뜨립니다. 연구하면 오법에서 쓸 수 있습니다."
+  },
+  {
+    "id": -1200001528,
+    "key": "doc_form_locked",
+    "en": "(manual needed)",
+    "ch": "（需秘籍）",
+    "tc": "（需秘籍）",
+    "kr": "(비급 필요)"
+  },
+  {
+    "id": -1200001529,
+    "key": "doc_form_manuals",
+    "en": "Dao Insight manuals",
+    "ch": "悟法秘籍",
+    "tc": "悟法秘籍",
+    "kr": "오법 비급"
+  },
+  {
+    "id": -1200001530,
+    "key": "doc_form_manuals_button",
+    "en": "Manuals ({0}/{1})",
+    "ch": "秘籍（{0}/{1}）",
+    "tc": "秘籍（{0}/{1}）",
+    "kr": "비급 ({0}/{1})"
+  },
+  {
+    "id": -1200001531,
+    "key": "doc_form_study",
+    "en": "Study",
+    "ch": "研读",
+    "tc": "研讀",
+    "kr": "연구"
+  },
+  {
+    "id": -1200001532,
+    "key": "doc_form_known",
+    "en": "You already know: {0}",
+    "ch": "已掌握：{0}",
+    "tc": "已掌握：{0}",
+    "kr": "이미 알고 있음: {0}"
+  },
+  {
+    "id": -1200001533,
+    "key": "doc_form_learnt",
+    "en": "Learnt: {0}",
+    "ch": "学会：{0}",
+    "tc": "學會：{0}",
+    "kr": "배움: {0}"
+  },
+  {
+    "id": -1200001534,
+    "key": "doc_form_dropped",
+    "en": "The boss left a manual: {0}",
+    "ch": "首领留下秘籍：{0}",
+    "tc": "首領留下秘籍：{0}",
+    "kr": "보스가 비급을 남김: {0}"
+  },
+  {
+    "id": -1200001535,
+    "key": "doc_form_bought",
+    "en": "Manual bought: {0}",
+    "ch": "购得秘籍：{0}",
+    "tc": "購得秘籍：{0}",
+    "kr": "비급 구입: {0}"
+  },
+  {
+    "id": -1200001536,
+    "key": "doc_form_err",
+    "en": "Study the manual first: {0}",
+    "ch": "需先研读秘籍：{0}",
+    "tc": "需先研讀秘籍：{0}",
+    "kr": "먼저 비급을 연구해야 함: {0}"
+  },
+  {
+    "id": -1200001537,
+    "key": "doc_form_list_known",
+    "en": "Known: {0}",
+    "ch": "已掌握：{0}",
+    "tc": "已掌握：{0}",
+    "kr": "알고 있음: {0}"
+  },
+  {
+    "id": -1200001538,
+    "key": "doc_form_list_basic",
+    "en": "Sold in the cities (and left by bosses): {0}",
+    "ch": "城市出售（首领亦会掉落）：{0}",
+    "tc": "城市出售（首領亦會掉落）：{0}",
+    "kr": "도시에서 판매(보스도 떨어뜨림): {0}"
+  },
+  {
+    "id": -1200001539,
+    "key": "doc_form_list_advanced",
+    "en": "Left by bosses only: {0}",
+    "ch": "仅首领掉落：{0}",
+    "tc": "僅首領掉落：{0}",
+    "kr": "보스만 떨어뜨림: {0}"
+  },
+  {
+    "id": -1200001540,
+    "key": "doc_form_shop_head",
+    "en": "Manuals of this year. Your spirit stones: {0}",
+    "ch": "本年秘籍。灵石：{0}",
+    "tc": "本年秘籍。靈石：{0}",
+    "kr": "올해의 비급. 영석: {0}"
+  },
+  {
+    "id": -1200001541,
+    "key": "doc_form_shop_known",
+    "en": "Known",
+    "ch": "已掌握",
+    "tc": "已掌握",
+    "kr": "알고 있음"
+  },
+  {
+    "id": -1200001542,
+    "key": "doc_help_manuals_t",
+    "en": "Manuals",
+    "ch": "秘籍",
+    "tc": "秘籍",
+    "kr": "비급"
+  },
+  {
+    "id": -1200001543,
+    "key": "doc_help_manuals",
+    "en": "Attacks, spells and steps with projectiles or strikes are known to everybody. The other forms are learnt from manuals: basic ones are sold in the cities (book shop, market; they change every year), the others are sometimes left by bosses you kill. Studying one needs enough insight, and a realm for the harder ones. Study one from your bag, or press Manuals to study all you can and see what is missing.\n\nAn option of the mod unlocks every form without manuals.",
+    "ch": "武技、灵技、身法以及弹道、打击人人皆知。其余须从秘籍学习：基础秘籍在城市出售（书铺、坊市，每年更换），其他偶尔由你击败的首领留下。研读需要足够的悟性，较难的还需境界。可在背包中研读，或点击“秘籍”研读全部可学的并查看所缺。\n\n模组选项可不用秘籍解锁全部。",
+    "tc": "武技、靈技、身法以及彈道、打擊人人皆知。其餘須從秘籍學習：基礎秘籍在城市出售（書鋪、坊市，每年更換），其他偶爾由你擊敗的首領留下。研讀需要足夠的悟性，較難的還需境界。可在背包中研讀，或點擊「秘籍」研讀全部可學的並查看所缺。\n\n模組選項可不用秘籍解鎖全部。",
+    "kr": "무기, 영기, 신법과 투사체, 타격은 누구나 압니다. 나머지는 비급으로 배웁니다. 기초 비급은 도시(서점, 시장)에서 해마다 바뀌어 팔리고, 다른 것은 처치한 보스가 가끔 남깁니다. 연구에는 충분한 오성이, 어려운 것은 경지도 필요합니다. 가방에서 연구하거나 '비급'을 눌러 가능한 것을 모두 연구하고 부족한 것을 확인하세요.\n\n모드 옵션으로 비급 없이 모두 해금할 수 있습니다."
+  },
+  {
+    "id": -1200001544,
+    "key": "doc_opt_g_manuals",
+    "en": "Manuals",
+    "ch": "秘籍",
+    "tc": "秘籍",
+    "kr": "비급"
+  },
+  {
+    "id": -1200001545,
+    "key": "doc_opt_manuals",
+    "en": "Unlock every form",
+    "ch": "解锁全部",
+    "tc": "解鎖全部",
+    "kr": "모두 해금"
+  },
+  {
+    "id": -1200001546,
+    "key": "doc_opt_manuals_desc",
+    "en": "on: no manuals needed",
+    "ch": "开启：无需秘籍",
+    "tc": "開啟：無需秘籍",
+    "kr": "켬: 비급 불필요"
+  },
+  {
+    "id": -1200001547,
+    "key": "doc_opt_manual_boss",
+    "en": "Chance on a boss",
+    "ch": "首领掉落率",
+    "tc": "首領掉落率",
+    "kr": "보스 확률"
+  },
+  {
+    "id": -1200001548,
+    "key": "doc_opt_manual_price",
+    "en": "Price in a city",
+    "ch": "城市价格",
+    "tc": "城市價格",
+    "kr": "도시 가격"
+  },
+  {
+    "id": -1200001549,
+    "key": "doc_form_needs",
+    "en": "insight {0}, realm {1}",
+    "ch": "悟性 {0}，境界 {1}",
+    "tc": "悟性 {0}，境界 {1}",
+    "kr": "오성 {0}, 경지 {1}"
+  },
+  {
+    "id": -1200001550,
+    "key": "doc_form_cannot",
+    "en": "You cannot study {0} yet: {1}",
+    "ch": "尚无法研读{0}：需{1}",
+    "tc": "尚無法研讀{0}：需{1}",
+    "kr": "아직 {0}을(를) 연구할 수 없음: {1}"
   }
 ]

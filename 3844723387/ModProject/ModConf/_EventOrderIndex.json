@@ -4,6 +4,8 @@
 
 	//features: skills
 	"DOC_SkillForgeEvent": 2000,
+	//after the damage pipeline of Taoist (BattleModifyEvent 5030): caps the forged hits
+	"DOC_ForgeHitEvent": 8000,
 
 	//tools (loaded only while an autotest request exists)
 	"DOC_AutoTestEvent": 9000

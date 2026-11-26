@@ -1,6 +1,5 @@
 using ModLib.Helper;
 using Newtonsoft.Json;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -36,25 +35,11 @@ namespace MOD_rLvJjS.Helper
         {
             get
             {
-                if (_all == null)
-                {
-                    try { _all = JsonConvert.DeserializeObject<List<Summon>>(ConfHelper.ReadConfData(ModMain.ModObj.ModId, FILE)) ?? new List<Summon>(); }
-                    catch (Exception ex) { DebugHelper.WriteLine(ex); _all = new List<Summon>(); }
-                }
-                return _all;
+                return _all ?? (_all = ConfHelper.ReadConfJson(ModMain.ModObj.ModId, FILE, new List<Summon>()));
             }
         }
 
         /// <summary>Name of a monster in the language of the game (its config), else the English name of the list.</summary>
-        public static string NameOf(int id)
-        {
-            try
-            {
-                var key = g.conf.battleUnitAttr.GetItem(id)?.name;
-                if (!string.IsNullOrEmpty(key) && key != "0") return GameTool.LS(key);
-            }
-            catch { }
-            return All.FirstOrDefault(x => x.Id == id)?.Name ?? id.ToString();
-        }
+        public static string NameOf(int id) => BattleHelper.GetMonsterName(id) ?? All.FirstOrDefault(x => x.Id == id)?.Name ?? id.ToString();
     }
 }

@@ -57,11 +57,11 @@ namespace MOD_rLvJjS.Helper
                 var baseId = BaseOf(book);
                 if (baseId <= 0)
                 {
-                    var bases = SkillForgeEvent.GetBaseIds(type, book.Grade);
+                    var bases = SkillHelper.GetMartialBaseIds(type, book.Grade);
                     if (bases.Count == 0) return null;
                     baseId = bases[0];
                 }
-                var prop = SkillForgeEvent.NewMartial(type, baseId, book.Grade, book.Level);
+                var prop = SkillHelper.NewMartial(type, baseId, book.Grade, book.Level);
                 if (prop == null) return null;
                 to.AddUnitProp(prop);
                 SkillForgeEvent.Instance.RegisterCopy(book.SourceId ?? book.SoleId, prop.soleID, "given");

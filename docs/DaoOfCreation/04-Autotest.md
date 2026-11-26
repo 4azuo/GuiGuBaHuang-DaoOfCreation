@@ -50,8 +50,8 @@ Id prefixes (run order): `TT` title screen, `TP` pre-test (new character), `TG` 
 A scenario step can be a Workshop picture: a `"promo"` entry on the scenario in `scenarios.json`:
 
 ```json
-"promoVersion": "0.0.1",
-"promo": [ { "step": "login", "nth": 1, "name": "title-screen", "caption": "Dao of Creation on the title screen" } ]
+"promoVersion": "1.0.00",
+"promo": [ { "step": "title-buttons", "nth": 1, "name": "title-screen", "caption": "Dao of Creation on the title screen" } ]
 ```
 
 `step` = the step label in lower case with `-` for spaces, `nth` = the n-th screenshot of that step.

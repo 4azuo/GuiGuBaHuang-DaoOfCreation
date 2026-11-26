@@ -1,75 +1,46 @@
-using MOD_rLvJjS.Object;
 using ModLib.Helper;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ModLib.Object;
 
 namespace MOD_rLvJjS.Helper
 {
     /// <summary>
-    /// The visual effects of the game for the Skill Forge: ModConf/skillforge_effectcatalog.json (names, notes, tags of the
-    /// effect viewer), read once; search by kind and words.
+    /// The visual effects of the game for the Skill Forge: ModConf/skillforge_effectcatalog.json (ModLib EffectCatalog: names,
+    /// notes, tags of the effect viewer), the tags of the skill icons; the effects a martial art can be made of.
     /// </summary>
     public static class EffectCatalogHelper
     {
         public const string CATALOG_FILE = "skillforge_effectcatalog.json";
-        public static readonly string[] KINDS = { "Skill", "Unit", "Scenes" };
+        public const string ICON_TAGS_FILE = "skillforge_icontags.json";
+        public static readonly string[] KINDS = EffectCatalog.KINDS;
 
-        private static List<EffectCatalogItem> _all;
+        private static EffectCatalog _catalog;
+        private static SkillIconTags _icons;
 
-        /// <summary>Every effect of the catalog (empty when the file is missing or broken: logged).</summary>
-        public static List<EffectCatalogItem> All
-        {
-            get
-            {
-                if (_all == null)
-                {
-                    try
-                    {
-                        _all = JsonConvert.DeserializeObject<List<EffectCatalogItem>>(ConfHelper.ReadConfData(ModMain.ModObj.ModId, CATALOG_FILE))
-                            ?? new List<EffectCatalogItem>();
-                    }
-                    catch (Exception ex)
-                    {
-                        DebugHelper.WriteLine($"Skill Forge: cannot read {CATALOG_FILE}");
-                        DebugHelper.WriteLine(ex);
-                        _all = new List<EffectCatalogItem>();
-                    }
-                }
-                return _all;
-            }
-        }
-
-        private static Dictionary<string, EffectCatalogItem> _byPath;
-
-        /// <summary>The effect of a path ('/' or '\', any case); null when not in the catalog.</summary>
-        public static EffectCatalogItem Find(string path)
-        {
-            if (string.IsNullOrEmpty(path)) return null;
-            if (_byPath == null)
-            {
-                _byPath = new Dictionary<string, EffectCatalogItem>(StringComparer.OrdinalIgnoreCase);
-                foreach (var e in All) _byPath[e.Path.Replace('/', '\\')] = e;
-            }
-            return _byPath.TryGetValue(path.Replace('/', '\\').Trim(), out var r) ? r : null;
-        }
+        /// <summary>The catalog of the mod (ModLib EffectCatalog, read at the first use).</summary>
+        public static EffectCatalog Catalog => _catalog ?? (_catalog = new EffectCatalog(ModMain.ModObj.ModId, CATALOG_FILE));
 
         /// <summary>
-        /// Effects of a kind (null or empty: all) whose name, note, tags, elements, usages or skill ideas hold every word.
+        /// Tags of the skill icons (ModConf/skillforge_icontags.json, made by 3844723387/scripts/update-icon-tags.py from
+        /// GuiGuBaHuang-ModLib/docs/GameAssets/SkillIcons/tags.json): page 4 of Dao Insight offers the icons suited to the effect.
         /// </summary>
-        public static List<EffectCatalogItem> Search(string kind, string text)
+        public static SkillIconTags Icons
         {
-            var words = (text ?? "").ToLowerInvariant().Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-            return All.Where(x => string.IsNullOrEmpty(kind) || x.Kind == kind)
-                .Where(x => words.Length == 0 || words.All(w => Haystack(x).Contains(w)))
-                .ToList();
+            get => _icons ?? (_icons = new SkillIconTags(ModMain.ModObj.ModId, ICON_TAGS_FILE));
+            set => _icons = value;
         }
 
-        private static string Haystack(EffectCatalogItem e)
-        {
-            return string.Join(" ", new[] { e.Name, e.Note }.Concat(e.Element).Concat(e.Usage).Concat(e.Tags).Concat(e.Ideas)).ToLowerInvariant();
-        }
+        /// <summary>Every effect of the catalog (empty when the file is missing or broken: logged).</summary>
+        public static List<EffectCatalogItem> All => Catalog.All;
+
+        /// <summary>The effect of a path ('/' or '\', any case); null when not in the catalog.</summary>
+        public static EffectCatalogItem Find(string path) => Catalog.Find(path);
+
+        /// <summary>Effects of a kind (null or empty: all) whose name, note, tags, elements, usages or skill ideas hold every word.</summary>
+        public static List<EffectCatalogItem> Search(string kind, string text) => Catalog.Search(kind, text);
 
         /// <summary>Most share of the screen a forgeable effect covers.</summary>
         public const float MAX_COVERAGE = 0.35f;
@@ -89,10 +60,6 @@ namespace MOD_rLvJjS.Helper
             !string.IsNullOrEmpty(path) && (UnitEffects.Contains(path) || (ForgeFormula.Cfg.BannedEffects?.Any(x => string.Equals(x, path, StringComparison.OrdinalIgnoreCase)) ?? false));
 
         /// <summary>How long the effect is shown in a battle (seconds): its measured duration, 2 s when looping/unknown.</summary>
-        public static float GetEffectSec(EffectCatalogItem e)
-        {
-            if (e == null || e.Loop || e.DurationMs <= 0) return 2f;
-            return Math.Min(6f, Math.Max(0.5f, e.DurationMs / 1000f));
-        }
+        public static float GetEffectSec(EffectCatalogItem e) => e?.ShowSec() ?? 2f;
     }
 }

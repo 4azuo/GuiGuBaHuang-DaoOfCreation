@@ -95,7 +95,7 @@ namespace UnitTests.DaoOfCreation
             Check.True(order.Values.All(v => v > 0), "order index > 0", $"min {order.Values.Min()}, max {order.Values.Max()}");
         }
 
-        [TestMethod, Description("Every GameTool.LS(\"key\") / ModTextHelper.LSF(\"key\") literal in the code exists in *localText.json (mod, ModLib or game)")]
+        [TestMethod, Description("Every GameTool.LS(\"key\") / LocalTextHelper.LSF(\"key\") literal in the code exists in *localText.json (mod, ModLib or game)")]
         public void LocalTextKeys_UsedInCode_Exist()
         {
             var keys = new HashSet<string>();
@@ -113,7 +113,7 @@ namespace UnitTests.DaoOfCreation
             var used = Directory.GetFiles(ModCode, "*.cs", SearchOption.AllDirectories)
                 .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
                 .SelectMany(f => File.ReadAllLines(f).Where(l => !l.TrimStart().StartsWith("//"))
-                    .SelectMany(l => Regex.Matches(l, @"(?:GameTool\.LS|ModTextHelper\.LSF)\(""([^""{}]+)""").Cast<Match>().Select(m => (File: Path.GetFileName(f), Key: m.Groups[1].Value))))
+                    .SelectMany(l => Regex.Matches(l, @"(?:GameTool\.LS|LocalTextHelper\.LSF)\(""([^""{}]+)""").Cast<Match>().Select(m => (File: Path.GetFileName(f), Key: m.Groups[1].Value))))
                 .ToList();
             Check.Info($"{keys.Count} LocalText keys, {used.Select(x => x.Key).Distinct().Count()} distinct keys used in code");
             var missing = used.Where(x => !keys.Contains(x.Key)).Select(x => $"{x.File}: {x.Key}").Distinct()
@@ -207,14 +207,14 @@ namespace UnitTests.DaoOfCreation
             Check.None(problems, "options of doc_options.json", schema.Options.Count);
 
             // applied within the bounds; a value not set keeps the setting; unknown keys ignored
-            var values = ModOptionsHelper.ParseValues("{ \"SkillForge.DamageSkillRight\": 9.0, \"SkillForge.MaxDrafts\": 3.4, \"Unknown.Key\": 1 }");
+            var values = ModOptionsHelper.ParseValues("{ \"SkillForge.PowerSkillRight\": 99.0, \"SkillForge.MaxDrafts\": 3.4, \"Unknown.Key\": 1 }");
             var s2 = new ModStts();
-            var keep = s2.SkillForge.DamageUltimate;
+            var keep = s2.SkillForge.PowerUltimate;
             Check.Eq(2, ModOptionsHelper.Apply(s2, schema, values), 0, "two options set");
-            var max = schema.Options.First(x => x.Key == "SkillForge.DamageSkillRight").Max;
-            Check.Eq(max, s2.SkillForge.DamageSkillRight, 0.0001, "a value above the bound: the bound");
+            var max = schema.Options.First(x => x.Key == "SkillForge.PowerSkillRight").Max;
+            Check.Eq(max, s2.SkillForge.PowerSkillRight, 0.0001, "a value above the bound: the bound");
             Check.Eq(3, s2.SkillForge.MaxDrafts, 0, "an int rounded");
-            Check.Eq(keep, s2.SkillForge.DamageUltimate, 0.0001, "not in the values: unchanged");
+            Check.Eq(keep, s2.SkillForge.PowerUltimate, 0.0001, "not in the values: unchanged");
         }
     }
 }

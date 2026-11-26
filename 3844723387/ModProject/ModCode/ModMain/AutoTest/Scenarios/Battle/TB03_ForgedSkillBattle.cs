@@ -34,6 +34,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
             ForgedBook skillBook = null, stepBook = null, passiveBook = null, hitBook = null, stanceBook = null, summonBook = null, stayBook = null, shortBook = null;
             string skillId = null, stepId = null, oldLeft = null, oldStep = null, passiveId = null, oldPassive = null, hitId = null, oldPassive2 = null;
             int npcCasts = 0;
+            int recalled = 0;
             int startFires = 0, hitFires = 0, stanceAtk = 0, stances = 0, summons = 0;
             int casts = 0, hits = 0, played = 0, insight = 0, unlocked = 0, enemyHp = 0;
             long damage = 0, dealt = 0, nativeDmg = 0;
@@ -268,6 +269,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 }, 100)
                 .Wait("monster called", c =>
                 {
+                    // the opponent must not kill the monster before it is checked
+                    var strong = BattleUnitOf(npc);
+                    if (strong?.data != null) strong.data.attack.baseValue = 1;
                     // the monster comes after the delay of the stage: its HP full (no NotDie state on it: see the backlog)
                     var s = ForgeBattle.LastSummon;
                     if (summonBook == null || !InBattle) return true;
@@ -300,6 +304,27 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Info($"the monster moved {moved:0.00} from where it was called ({ForgeBattle.LastSummonPos.x:0.0}, {ForgeBattle.LastSummonPos.y:0.0} -> {s.transform.position.x:0.0}, {s.transform.position.y:0.0})");
                     c.Assert(moved > 0.5f, "the monster moves to fight");
                 }, 3000)
+                .Step("summon strays", c =>
+                {
+                    // a moving monster far from its caster with no enemy near it comes back
+                    var s = ForgeBattle.LastSummon;
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (summonBook == null || s == null || s.isDie || p == null || !InBattle) return;
+                    recalled = ForgeBattle.SummonsRecalled;
+                    s.data.hp = s.data.maxHP.value;
+                    var foe = ModBattleEvent.BattleUnits.ToArray().FirstOrDefault(u => u != null && !u.isDie && p.IsEnemy(u));
+                    var away = foe == null ? UnityEngine.Vector2.left : ((UnityEngine.Vector2)(p.transform.position - foe.transform.position)).normalized;
+                    ForgeFormula.Cfg.SummonLeash = 4f;
+                    s.MoveUnit((UnityEngine.Vector2)p.transform.position + away * 8f);
+                }, 100)
+                .Step("summon comes back", c =>
+                {
+                    var s = ForgeBattle.LastSummon;
+                    var p = ModBattleEvent.PlayerUnit;
+                    ForgeFormula.Cfg.SummonLeash = new ModStts._SkillForge().SummonLeash;
+                    if (summonBook == null || s == null || s.isDie || p == null || !InBattle) return;
+                    c.Assert(ForgeBattle.SummonsRecalled > recalled, $"called back beside its caster ({((UnityEngine.Vector2)(s.transform.position - p.transform.position)).magnitude:0.0} away)");
+                }, 1200)
                 .Step("summon that stays", c =>
                 {
                     var p = ModBattleEvent.PlayerUnit;

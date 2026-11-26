@@ -42,7 +42,7 @@ namespace MOD_rLvJjS.Mod
                     UICustom2.WhenFree(() =>
                     {
                         var uiWarning = g.ui.OpenUISafe<UITextInfo>(UIType.TextInfo);
-                        uiWarning.InitData(GameTool.LS("doc_ui_warning"), ModTextHelper.LSF("doc_ui_modlib_too_old", ModConst.DAO_OF_CREATION_VERSION, ModMaster.ModObj.Version, ModConst.MODLIB_REQUIRED_VERSION));
+                        uiWarning.InitData(GameTool.LS("doc_ui_warning"), LocalTextHelper.LSF("doc_ui_modlib_too_old", ModConst.DAO_OF_CREATION_VERSION, ModMaster.ModObj.Version, ModConst.MODLIB_REQUIRED_VERSION));
                     });
                 }
             }

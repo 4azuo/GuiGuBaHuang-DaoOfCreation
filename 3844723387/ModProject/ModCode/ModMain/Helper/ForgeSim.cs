@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using ModLib.Helper;
 
 namespace MOD_rLvJjS.Helper
 {
@@ -11,6 +12,8 @@ namespace MOD_rLvJjS.Helper
     public interface IForgeFx
     {
         void SetPos(Vector2 pos);
+        /// <summary>Turned to <paramref name="angleDeg"/> (a homing projectile).</summary>
+        void SetAngle(float angleDeg);
         void Destroy();
     }
 
@@ -23,6 +26,8 @@ namespace MOD_rLvJjS.Helper
         Vector2 CasterPos { get; }
         /// <summary>Targets alive: key and position.</summary>
         IEnumerable<KeyValuePair<object, Vector2>> Targets();
+        /// <summary>What tells a target from another (the same for two wrappers of one unit of the game).</summary>
+        object IdOf(object target);
         /// <summary>A hit of <paramref name="damage"/> on a target by a stage (its effect gives the kind of the hit).</summary>
         void Hit(object target, long damage, ForgeStage stage);
         /// <summary>A monster (BattleUnitAttr id) called at <paramref name="pos"/> for <paramref name="lifeSec"/>; it
@@ -35,6 +40,13 @@ namespace MOD_rLvJjS.Helper
         /// <summary>HP of a target (share of its max, 0..1); a status on it (conditions of the stages).</summary>
         float HpRatio(object target);
         bool HasStatus(object target);
+        /// <summary>A mark put on a target (returns how many it has); its marks taken (how many it had).</summary>
+        int AddMark(object target);
+        int TakeMarks(object target);
+        /// <summary>A target moved towards a point (a pulling field).</summary>
+        void Pull(object target, Vector2 to, float distance);
+        /// <summary>The caster and its allies within a circle helped (a field) for <paramref name="sec"/>; how many.</summary>
+        int Support(ForgeFieldEnum field, Vector2 centre, float radius, float sec);
     }
 
     /// <summary>
@@ -55,6 +67,131 @@ namespace MOD_rLvJjS.Helper
             public bool Done;
             public ForgeStage Stage;
             public int Index;
+            /// <summary>Turns to the nearest enemy (degrees a second); targets it still goes through; targets already hit.</summary>
+            public float Homing;
+            public int Pierce;
+            public readonly HashSet<object> Hit = new HashSet<object>();
+            public ForgePathEnum Path;
+            /// <summary>Where it would be without its sway (Wave), how far it went; its side (Wave, Arc).</summary>
+            public Vector2 Base;
+            public float Gone, Side;
+            /// <summary>Arc: the ends and the bend of its way. Boomerang: coming back. Bounce: bounces left.</summary>
+            public Vector2 From, Bend, To;
+            public bool Back;
+            public int Bounces;
+            /// <summary>Hover: still gathering (s), its place around the caster.</summary>
+            public float Wait;
+            public Vector2 Around, Aim;
+        }
+
+        private Shot NewShot(ForgeStage st, int idx, long perHit, Vector2 from, Vector2 d, Vector2 target, int i, int n)
+        {
+            var arc = st.Path == ForgePathEnum.Arc;
+            var side = n == 1 ? 1f : (i % 2 == 0 ? 1f : -1f) * (1f + i / 2) / (1f + (n - 1) / 2);
+            var chord = target - from;
+            var perp = new Vector2(-chord.y, chord.x);
+            if (perp.sqrMagnitude > 0.0001f) perp.Normalize();
+            var travel = st.Range / Math.Max(0.1f, st.Speed) * (st.Path == ForgePathEnum.Boomerang ? 2.5f : st.Path == ForgePathEnum.Bounce ? 2f : arc ? 1.5f : 1f);
+            var hover = st.Rhythm == ForgeRhythmEnum.Hover ? ForgeFormula.Cfg.HoverSec : 0f;
+            var fx = Spawn(st, from, VectorHelper.AngleDeg(d), Math.Max(Math.Max(0.2f, st.LifeMs / 1000f), travel + hover + 0.3f));
+            var s = new Shot
+            {
+                Fx = fx, Pos = from, Base = from, Dir = d, Speed = Math.Max(0.1f, st.Speed), Left = st.Range, HitRadius = BODY_RADIUS + 0.4f * st.Scale, Damage = perHit, Stage = st, Index = idx,
+                Homing = ForgeFormula.HomingOf(st), Pierce = ForgeFormula.PierceOf(st), Path = st.Path, Side = side,
+                From = from, To = target, Bend = from + chord * 0.45f + perp * side * Math.Max(2f, chord.magnitude * 0.5f),
+                Bounces = st.Path == ForgePathEnum.Bounce ? ForgeFormula.Cfg.BounceCount : 0, Wait = hover, Aim = target,
+            };
+            if (hover > 0f)
+            {
+                var a = Math.PI * (n == 1 ? 0.5 : i / (double)(n - 1));
+                s.Around = new Vector2((float)Math.Cos(a) * 1.6f, 0.6f + (float)Math.Sin(a) * 1.3f);
+            }
+            return s;
+        }
+
+        /// <summary>Bounces, turns back, pulls, helps of the cast (tests).</summary>
+        public int Bounced { get; private set; }
+        public int TurnedBack { get; private set; }
+        public int Helped { get; private set; }
+        public int MarksPut { get; private set; }
+        public int MarksBurst { get; private set; }
+
+        /// <summary>A projectile moved by its path; false: it is over.</summary>
+        private bool Fly(Shot s, float dt)
+        {
+            if (s.Wait > 0f)
+            {
+                s.Wait -= dt;
+                s.Pos = _world.CasterPos + s.Around;
+                if (s.Wait <= 0f)
+                {
+                    // leaves for the target, from where it waited
+                    var d = s.Aim - s.Pos;
+                    if (d.sqrMagnitude > 0.0001f) { d.Normalize(); s.Dir = d; }
+                    s.Base = s.From = s.Pos;
+                    var chord = s.To - s.From;
+                    var perp = new Vector2(-chord.y, chord.x);
+                    if (perp.sqrMagnitude > 0.0001f) perp.Normalize();
+                    s.Bend = s.From + chord * 0.45f + perp * s.Side * Math.Max(2f, chord.magnitude * 0.5f);
+                    s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir));
+                }
+                s.Fx?.SetPos(s.Pos);
+                return true;
+            }
+            var step = s.Speed * dt;
+            var before = s.Pos;
+            if (s.Path == ForgePathEnum.Arc && s.Gone >= 0f)
+            {
+                var len = Math.Max(1f, ((s.Bend - s.From).magnitude + (s.To - s.Bend).magnitude) * 0.9f);
+                s.Gone += step;
+                var t = s.Gone / len;
+                if (t >= 1f)
+                {
+                    // past the target point: straight on
+                    s.Dir = s.To - s.Bend;
+                    if (s.Dir.sqrMagnitude > 0.0001f) s.Dir = s.Dir.normalized;
+                    s.Pos = s.Base = s.To;
+                    s.Left = Math.Max(0f, s.Left - len);
+                    s.Gone = -1f;
+                }
+                else s.Pos = s.Base = s.From * ((1 - t) * (1 - t)) + s.Bend * (2 * t * (1 - t)) + s.To * (t * t);
+            }
+            else if (s.Path == ForgePathEnum.Boomerang && s.Back)
+            {
+                var home = _world.CasterPos - s.Pos;
+                if (home.magnitude <= Math.Max(0.6f, step)) return false;
+                s.Dir = home.normalized;
+                s.Pos += s.Dir * step;
+                s.Left -= step;
+                if (s.Left <= -60f) return false;
+            }
+            else
+            {
+                if (s.Homing > 0f) Turn(s, dt);
+                s.Base += s.Dir * step;
+                s.Left -= step;
+                s.Gone += s.Path == ForgePathEnum.Wave ? step : 0f;
+                s.Pos = s.Path == ForgePathEnum.Wave ? s.Base + new Vector2(-s.Dir.y, s.Dir.x) * (float)Math.Sin(s.Gone * 1.1) * 1.4f * Math.Sign(s.Side) : s.Base;
+            }
+            s.Fx?.SetPos(s.Pos);
+            if (s.Path != ForgePathEnum.Straight && (s.Pos - before).sqrMagnitude > 0.000001f) s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Pos - before));
+            return true;
+        }
+
+        /// <summary>A bouncing projectile goes to the nearest target not hit yet; false: none near.</summary>
+        private bool Bounce(Shot s)
+        {
+            if (s.Bounces-- <= 0) return false;
+            var next = _world.Targets().Where(t => !s.Hit.Contains(_world.IdOf(t.Key)) && (t.Value - s.Pos).magnitude <= ForgeFormula.Cfg.BounceRange)
+                .OrderBy(t => (t.Value - s.Pos).sqrMagnitude).Select(t => (Vector2?)t.Value).FirstOrDefault();
+            if (next == null) return false;
+            s.Dir = (next.Value - s.Pos).normalized;
+            s.Base = s.Pos;
+            s.Left = ForgeFormula.Cfg.BounceRange + 1f;
+            s.Damage = Math.Max(1, (long)Math.Round(s.Damage * ForgeFormula.Cfg.PierceDamageMul));
+            s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir));
+            Bounced++;
+            return true;
         }
 
         private readonly IForgeWorld _world;
@@ -88,6 +225,8 @@ namespace MOD_rLvJjS.Helper
             public IForgeFx Fx;
             public Vector2 Pos;
             public float Radius, ArmedAt, Until;
+            /// <summary>Waits this long once touched (s); when it bursts (0: not touched yet).</summary>
+            public float Fuse, BurstAt;
             public long Damage;
             public ForgeStage Stage;
             public int Index;
@@ -97,6 +236,7 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Traps laid / burst (tests, page 4).</summary>
         public int TrapsLaid { get; private set; }
         public int TrapsBurst { get; private set; }
+        public int TrapsTouched { get; private set; }
         /// <summary>Seconds before a trap can burst (it is seen first).</summary>
         public const float TRAP_ARMING = 0.5f;
 
@@ -136,7 +276,7 @@ namespace MOD_rLvJjS.Helper
         {
             switch (st.Pattern)
             {
-                case ForgePatternEnum.Projectile: return 0.15;
+                case ForgePatternEnum.Projectile: return 0.15 + (st.Rhythm == ForgeRhythmEnum.Sequence ? Math.Max(0, st.Count - 1) * Math.Max(50, st.IntervalMs) / 1000.0 : st.Rhythm == ForgeRhythmEnum.Hover ? ForgeFormula.Cfg.HoverSec : 0.0);
                 case ForgePatternEnum.Summon:
                 case ForgePatternEnum.Stance:
                 case ForgePatternEnum.Trap:
@@ -148,7 +288,7 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>How long a stage acts (s): a trap waits, a field stays; the others as StageLength.</summary>
         public static double StageLasting(ForgeStage st) =>
-            st.Pattern == ForgePatternEnum.Trap || st.Pattern == ForgePatternEnum.Field ? Math.Max(StageLength(st), st.LifeMs / 1000.0) : StageLength(st);
+            st.Pattern == ForgePatternEnum.Trap || st.Pattern == ForgePatternEnum.Field ? Math.Max(StageLength(st), (st.LifeMs + ForgeFormula.FuseOf(st)) / 1000.0) : StageLength(st);
 
         private void At(double t, Action a)
         {
@@ -191,19 +331,19 @@ namespace MOD_rLvJjS.Helper
             switch (st.Pattern)
             {
                 case ForgePatternEnum.Projectile:
-                    At(t0, () =>
                     {
                         var n = Math.Max(1, st.Count);
-                        var from = _world.CasterPos;
-                        for (var i = 0; i < n; i++)
+                        for (var k = 0; k < n; k++)
                         {
-                            var off = n == 1 ? 0f : st.SpreadDeg * ((float)i / (n - 1) - 0.5f);
-                            var d = Rotate(dir, off);
-                            var travel = st.Range / Math.Max(0.1f, st.Speed);
-                            var fx = Spawn(st, from, Angle(d), Math.Max(life, travel + 0.2f));
-                            _shots.Add(new Shot { Fx = fx, Pos = from, Dir = d, Speed = Math.Max(0.1f, st.Speed), Left = st.Range, HitRadius = BODY_RADIUS + 0.4f * st.Scale, Damage = perHit, Stage = st, Index = idx });
+                            var i = k;
+                            var when = st.Rhythm == ForgeRhythmEnum.Sequence ? i * Math.Max(50, st.IntervalMs) / 1000.0 : 0.0;
+                            At(t0 + when, () =>
+                            {
+                                var off = n == 1 ? 0f : st.SpreadDeg * ((float)i / (n - 1) - 0.5f);
+                                _shots.Add(NewShot(st, idx, perHit, _world.CasterPos, VectorHelper.Rotate(dir, off), target, i, n));
+                            });
                         }
-                    });
+                    }
                     break;
                 case ForgePatternEnum.Strike:
                     for (var h = 0; h < Math.Max(1, st.Hits); h++)
@@ -258,17 +398,15 @@ namespace MOD_rLvJjS.Helper
                 case ForgePatternEnum.Trap:
                     At(t0, () =>
                     {
-                        // laid in a ring around the target point, each waits LifeMs
+                        // laid by the layout, each waits LifeMs
                         var n = Math.Max(1, st.Count);
                         for (var i = 0; i < n; i++)
                         {
-                            var a = n == 1 ? 0.0 : Math.PI * 2 * i / n;
-                            var r = n == 1 ? 0f : 1.2f + 0.3f * st.Radius;
-                            var p = target + new Vector2((float)(Math.Cos(a) * r), (float)(Math.Sin(a) * r));
+                            var p = TrapSpot(st, i, n, _world.CasterPos, dir, target);
                             // the trap shows small while it waits
                             var fx = _world.Spawn(st.EffectPath, p, st.Scale * 0.45f, 0, life);
                             SpawnCount++;
-                            _traps.Add(new Trap { Fx = fx, Pos = p, Radius = st.AreaRadius, ArmedAt = (float)_time + TRAP_ARMING, Until = (float)_time + life, Damage = perHit, Stage = st, Index = idx });
+                            _traps.Add(new Trap { Fx = fx, Pos = p, Radius = st.AreaRadius, ArmedAt = (float)_time + TRAP_ARMING, Until = (float)_time + life, Damage = perHit, Fuse = ForgeFormula.FuseOf(st) / 1000f, Stage = st, Index = idx });
                             TrapsLaid++;
                         }
                     });
@@ -277,12 +415,26 @@ namespace MOD_rLvJjS.Helper
                     {
                         // the effect again at every interval (a field that lasts), its hits on what stands in it
                         var ticks = st.FieldTicks;
+                        var fuse = ForgeFormula.FuseOf(st) / 1000.0;
+                        if (fuse > 0) At(t0, () => { _world.Spawn(st.EffectPath, target, st.Scale * 0.45f, 0, (float)fuse); SpawnCount++; });
                         for (var h = 0; h < ticks; h++)
-                            At(t0 + h * Math.Max(100, st.IntervalMs) / 1000.0, () =>
+                        {
+                            var k = h;
+                            At(t0 + fuse + h * Math.Max(100, st.IntervalMs) / 1000.0, () =>
                             {
-                                Spawn(st, target, 0, Math.Max(0.6f, Math.Max(100, st.IntervalMs) / 1000f + 0.3f));
-                                HitAround(target, st.AreaRadius, perHit, st, idx);
+                                var every = Math.Max(100, st.IntervalMs) / 1000f;
+                                var f = ticks <= 1 ? 1f : FieldFactor(st.Field, k / (float)(ticks - 1));
+                                // a field that helps stays around its caster
+                                var centre = st.IsSupport ? _world.CasterPos : target;
+                                SpawnCount++;
+                                _world.Spawn(st.EffectPath, centre, st.Scale * f, 0, Math.Max(0.6f, every + 0.3f));
+                                if (st.IsSupport) { Helped += _world.Support(st.Field, centre, st.AreaRadius, every + 0.3f); return; }
+                                if (st.Field == ForgeFieldEnum.Pull)
+                                    foreach (var x in _world.Targets().ToList())
+                                        if ((x.Value - centre).magnitude <= st.AreaRadius + BODY_RADIUS) _world.Pull(x.Key, centre, ForgeFormula.Cfg.FieldPull);
+                                HitAround(centre, st.AreaRadius * f, perHit, st, idx);
                             });
+                        }
                     }
                     break;
                 case ForgePatternEnum.Area:
@@ -298,10 +450,53 @@ namespace MOD_rLvJjS.Helper
             }
         }
 
+        /// <summary>Targets a projectile went through; degrees the homing projectiles turned (tests).</summary>
+        public int Pierced { get; private set; }
+        public float Turned { get; private set; }
+
+        /// <summary>A homing projectile turns to the nearest target not hit yet in front of it (90 degrees each side).</summary>
+        private void Turn(Shot s, float dt)
+        {
+            var best = _world.Targets().Where(t => !s.Hit.Contains(_world.IdOf(t.Key)) && Vector2.Dot(t.Value - s.Pos, s.Dir) > 0f)
+                .OrderBy(t => (t.Value - s.Pos).sqrMagnitude).Select(t => (Vector2?)t.Value).FirstOrDefault();
+            if (best == null) return;
+            var want = VectorHelper.AngleDeg(best.Value - s.Pos);
+            var diff = want - VectorHelper.AngleDeg(s.Dir);
+            while (diff > 180f) diff -= 360f;
+            while (diff < -180f) diff += 360f;
+            var turn = Math.Max(-s.Homing * dt, Math.Min(s.Homing * dt, diff));
+            if (Math.Abs(turn) < 0.01f) return;
+            s.Dir = VectorHelper.Rotate(s.Dir, turn);
+            Turned += Math.Abs(turn);
+            s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir));
+        }
+
         private IForgeFx Spawn(ForgeStage st, Vector2 pos, float angle, float life)
         {
             SpawnCount++;
             return _world.Spawn(st.EffectPath, pos, st.Scale, angle, life);
+        }
+
+        /// <summary>Size of a growing / shrinking field at a share of its time.</summary>
+        public static float FieldFactor(ForgeFieldEnum field, float t)
+        {
+            var c = ForgeFormula.Cfg;
+            return field == ForgeFieldEnum.Grow ? c.FieldSmall + (c.FieldLarge - c.FieldSmall) * t : field == ForgeFieldEnum.Shrink ? c.FieldLarge + (c.FieldSmall - c.FieldLarge) * t : 1f;
+        }
+
+        /// <summary>Where a trap of a stage is laid.</summary>
+        public static Vector2 TrapSpot(ForgeStage st, int i, int n, Vector2 caster, Vector2 dir, Vector2 target)
+        {
+            if (n == 1 && st.Layout != ForgeLayoutEnum.Caster) return target;
+            switch (st.Layout)
+            {
+                case ForgeLayoutEnum.Line: return target + new Vector2(-dir.y, dir.x) * ((i - (n - 1) / 2f) * Math.Max(1.2f, st.Radius));
+                case ForgeLayoutEnum.Path: return caster + (target - caster) * ((i + 1f) / n);
+                default:
+                    var a = Math.PI * 2 * i / n;
+                    var r = 1.2f + 0.3f * st.Radius;
+                    return (st.Layout == ForgeLayoutEnum.Caster ? caster : target) + new Vector2((float)(Math.Cos(a) * r), (float)(Math.Sin(a) * r));
+            }
         }
 
         private void HitAround(Vector2 centre, float radius, long damage, ForgeStage st, int idx)
@@ -314,10 +509,17 @@ namespace MOD_rLvJjS.Helper
         /// <summary>A hit: its damage, the status of the stage by its chance.</summary>
         private void DoHit(object target, long damage, ForgeStage st, int idx)
         {
+            if (st != null && st.Mark == ForgeMarkEnum.Detonate)
+            {
+                var marks = _world.TakeMarks(target);
+                MarksBurst += marks;
+                damage = (long)Math.Round(damage * ForgeFormula.MarkBurst(marks));
+            }
             HitCount++;
             DamageDone += damage;
             _stageHits[idx] = (_stageHits.TryGetValue(idx, out var n) ? n : 0) + 1;
             _world.Hit(target, damage, st);
+            if (st != null && st.Mark == ForgeMarkEnum.Apply) { _world.AddMark(target); MarksPut++; }
             if (st != null && st.Status != ForgeStatusEnum.None && _rnd.Next(100) < st.StatusChance)
             {
                 StatusCount++;
@@ -337,29 +539,45 @@ namespace MOD_rLvJjS.Helper
             // projectiles
             foreach (var s in _shots)
             {
-                var step = s.Speed * dt;
-                s.Pos += s.Dir * step;
-                s.Left -= step;
-                s.Fx?.SetPos(s.Pos);
+                if (!Fly(s, dt)) { s.Done = true; s.Fx?.Destroy(); continue; }
+                if (s.Wait > 0f) continue;
                 foreach (var t in _world.Targets())
                 {
-                    if ((t.Value - s.Pos).magnitude <= s.HitRadius)
-                    {
-                        DoHit(t.Key, s.Damage, s.Stage, s.Index);
-                        s.Done = true;
-                        break;
-                    }
+                    if ((t.Value - s.Pos).magnitude > s.HitRadius || !s.Hit.Add(_world.IdOf(t.Key))) continue;
+                    DoHit(t.Key, s.Damage, s.Stage, s.Index);
+                    // a boomerang flies through; a bouncing one goes to the next target
+                    if (s.Path == ForgePathEnum.Boomerang) continue;
+                    if (s.Bounces > 0 && s.Path == ForgePathEnum.Bounce) { if (!Bounce(s)) s.Done = true; break; }
+                    if (s.Pierce-- <= 0) { s.Done = true; break; }
+                    // a piercing projectile goes on, weaker
+                    s.Damage = Math.Max(1, (long)Math.Round(s.Damage * ForgeFormula.Cfg.PierceDamageMul));
+                    Pierced++;
                 }
-                if (s.Left <= 0) s.Done = true;
+                if (s.Path == ForgePathEnum.Boomerang && !s.Back && s.Left <= 0) { s.Back = true; s.Hit.Clear(); TurnedBack++; }
+                else if (s.Left <= 0 && !s.Back && !(s.Path == ForgePathEnum.Arc && s.Gone >= 0f)) s.Done = true;
                 if (s.Done) s.Fx?.Destroy();
             }
             _shots.RemoveAll(x => x.Done);
             // traps: burst when an enemy comes within their radius, gone after their time
             foreach (var tr in _traps.ToList())
             {
-                if (_time >= tr.Until) { tr.Fx?.Destroy(); _traps.Remove(tr); continue; }
-                if (_time < tr.ArmedAt || !StageOn(tr.Index, tr.Stage)) continue;
-                if (!_world.Targets().Any(x => (x.Value - tr.Pos).magnitude <= tr.Radius + BODY_RADIUS)) continue;
+                if (tr.BurstAt <= 0f)
+                {
+                    if (_time >= tr.Until) { tr.Fx?.Destroy(); _traps.Remove(tr); continue; }
+                    if (_time < tr.ArmedAt || !StageOn(tr.Index, tr.Stage)) continue;
+                    if (!_world.Targets().Any(x => (x.Value - tr.Pos).magnitude <= tr.Radius + BODY_RADIUS)) continue;
+                    if (tr.Fuse > 0f)
+                    {
+                        // touched: seen larger while its fuse burns
+                        tr.BurstAt = (float)_time + tr.Fuse;
+                        tr.Fx?.Destroy();
+                        tr.Fx = _world.Spawn(tr.Stage.EffectPath, tr.Pos, tr.Stage.Scale * 0.75f, 0, tr.Fuse + 0.1f);
+                        SpawnCount++;
+                        TrapsTouched++;
+                        continue;
+                    }
+                }
+                else if (_time < tr.BurstAt) continue;
                 tr.Fx?.Destroy();
                 _traps.Remove(tr);
                 TrapsBurst++;
@@ -383,15 +601,5 @@ namespace MOD_rLvJjS.Helper
             _follow.Clear();
             EndTime = 0;
         }
-
-        public static Vector2 Rotate(Vector2 v, float deg)
-        {
-            var r = deg * (float)(Math.PI / 180.0);
-            var c = Mathf.Cos(r);
-            var s = Mathf.Sin(r);
-            return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
-        }
-
-        public static float Angle(Vector2 v) => Mathf.Atan2(v.y, v.x) * (float)(180.0 / Math.PI);
     }
 }

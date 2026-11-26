@@ -127,6 +127,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     chosenBase = SkillForgeEvent.FusionBaseId;
                     c.AssertEqual(SkillForgeEvent.FusionIconBases.IndexOf(chosenBase) % SkillForgeEvent.FUSION_ICONS, SkillForgeEvent.FusionIconGlowed, "the chosen icon glows (a frame centered on it)");
                     c.AssertEqual(-1, SkillForgeEvent.FusionRowGlowed, "no row glows in step 3");
+                    var help = SkillForgeEvent.FusionHelpShown;
+                    c.Assert(new[] { "essence", "fusion", "condition", "fused", "icon" }.All(help.Contains), $"the ? of step 3: {string.Join(", ", help)}");
                     c.Assert(SkillForgeEvent.FusionBandAligned, "the frame of the icons is level with the name box (top) and the description box (bottom)");
                 }, 300)
                 .Wait("fused cast shown", c => (SkillForgeEvent.Preview?.SimRuns ?? 0) >= 1, 15000, 200)

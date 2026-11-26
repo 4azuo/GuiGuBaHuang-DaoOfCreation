@@ -167,7 +167,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     var mpPct = ForgeFormula.StatusMpPercent(freezeBook.Stages) + (int)ForgeFormula.FlawValue(ForgeFlawEnum.ManaBurn);
                     c.Info($"sluggish casts {ForgeBattle.Slowed - slowed}; MP {mpBefore} -> {p?.data?.mp} ({mpPct}% of {p?.data?.maxMP?.value})");
                     c.Assert(ForgeBattle.Slowed > slowed, "sluggish: the caster moves slower after the cast");
-                    c.Assert(p != null && mpBefore - p.data.mp >= (int)(p.data.maxMP.value * mpPct / 100.0) - 1, "mana burn + freeze: their MP is paid");
+                    c.Assert(p != null && mpBefore - p.data.mp >= (int)(p.data.maxMP.value * mpPct / 100.0 * 0.6), "mana burn + freeze: their MP is paid (some comes back meanwhile)");
                 }, 300)
                 .Step("trap and field", c =>
                 {
@@ -193,6 +193,58 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Assert(fieldSim.HitCount >= 2, "the field hits again and again");
                     c.AssertBetween(ForgeFormula.Cooldown(trapBook.MartialType, trapBook.Stages), 8f, 99f, "a trap waits: its cooldown is at least its time");
                 }, 300)
+                .Step("marks and reactions", c =>
+                {
+                    var p = ModBattleEvent.PlayerUnit;
+                    var foe = BattleUnitOf(npc);
+                    if (!InBattle || p == null || foe == null) return;
+                    BattleHelper.KeepAlive(foe);
+                    ForgeStatuses.TakeMarks(p, foe);
+                    for (var i = 0; i < 9; i++) ForgeStatuses.AddMark(p, foe);
+                    c.AssertEqual(ForgeFormula.Cfg.MarkMax, ForgeStatuses.TakeMarks(p, foe), "at most MarkMax marks on a unit");
+                    c.AssertEqual(0, ForgeStatuses.TakeMarks(p, foe), "burst: none left");
+                    // frost + paralysis on the opponent: it spreads to an enemy near
+                    var m = ModBattleEvent.SceneBattle.unit.CreateUnitMonst(SummonCatalogHelper.All.First(x => !x.StandsStill).Id, (Vector2)foe.transform.position + new Vector2(1f, 1f), foe.data.unitType, 10);
+                    if (m != null) BattleHelper.KeepAlive(m);
+                    ForgeStatuses.ReactionsDone.TryGetValue("conduct", out var before);
+                    ForgeStatuses.Apply(p, foe, new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = ForgeStatusEnum.Chill, StatusChance = 100, StatusSec = 3f }, 100);
+                    ForgeStatuses.Apply(p, foe, new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = ForgeStatusEnum.Paralyze, StatusChance = 100, StatusSec = 1f }, 100);
+                    ForgeStatuses.ReactionsDone.TryGetValue("conduct", out var after);
+                    c.Assert(after == before + 1, "frost + paralysis: conduct");
+                    if (m != null && p.IsEnemy(m)) c.Assert(ForgeStatuses.Has(m, ForgeStatusEnum.Paralyze), "the paralysis spread to an enemy near");
+                    m?.Die(false, new MartialTool.HitData(m, null, 0, 0, 0));
+                }, 800)
+                .Step("control of a boss", c =>
+                {
+                    // a monster taken as a boss: its control lasts less; protected by the game (Stoic): slowed instead
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (!InBattle || p == null) return;
+                    var m = ModBattleEvent.SceneBattle.unit.CreateUnitMonst(SummonCatalogHelper.All.First(x => !x.StandsStill).Id, (Vector2)p.transform.position + new Vector2(4f, 2f), UnitType.Monst, 10);
+                    var d = m?.data?.TryCast<UnitDataMonst>();
+                    if (!c.Assert(d != null, "a monster")) return;
+                    d.monstType = MonstType.BOSS;
+                    BattleHelper.KeepAlive(m);
+                    var stage = new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = ForgeStatusEnum.Stun, StatusChance = 100, StatusSec = 2f };
+                    var controlled = ForgeStatuses.BossControlled;
+                    var bossSlowed = ForgeStatuses.BossSlowed;
+                    ForgeStatuses.Apply(p, m, stage, 100);
+                    c.Assert(ForgeStatuses.BossControlled > controlled && m.IsState(UnitStateType.LoseControl), $"a boss is stunned, for a shorter time (x{ForgeFormula.Cfg.BossControlFactor})");
+                    var speed = d.moveSpeed.value;
+                    m.AddState(UnitStateType.Stoic, 5f);
+                    ForgeStatuses.Apply(p, m, stage, 100);
+                    c.Assert(ForgeStatuses.BossSlowed > bossSlowed && d.moveSpeed.value <= speed, $"a protected boss is slowed instead ({speed} -> {d.moveSpeed.value})");
+                    // its death by the player leaves a manual (chance 100 % for the test)
+                    SkillForgeEvent.ManualChanceOverride = 1f;
+                    var dropped = SkillForgeEvent.ManualsDropped;
+                    var bag = SkillForgeEvent.ManualsInBag().Count;
+                    m.DelState(UnitStateType.NotDie);
+                    m.DelState(UnitStateType.Stoic);
+                    PlayerKill(m);
+                    if (!m.isDie) m.Die(false, new MartialTool.HitData(p, null, 0, 0, 0));
+                    SkillForgeEvent.ManualChanceOverride = null;
+                    c.Info($"boss dead {m.isDie}, manual {SkillForgeEvent.LastManual}");
+                    c.Assert(SkillForgeEvent.ManualsDropped > dropped && SkillForgeEvent.ManualsInBag().Count == bag + 1, "a boss killed by the player leaves a manual");
+                }, 800)
                 .Step("unstable and bound", c =>
                 {
                     var p = ModBattleEvent.PlayerUnit;
@@ -220,6 +272,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 }, 2500)
                 .Step("technique noted", c =>
                 {
+                    if (InBattle && npcBook != null) c.Assert(ForgeBattle.NpcAimed > 0, $"the casts of an NPC are aimed at its nearest enemy ({ForgeBattle.NpcAimed})");
                     if (!InBattle || npcBook == null) return;
                     var ev = SkillForgeEvent.Instance;
                     var d = ev.Drafts.LastOrDefault();

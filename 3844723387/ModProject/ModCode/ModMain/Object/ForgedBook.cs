@@ -38,6 +38,9 @@ namespace MOD_rLvJjS.Object
         /// <summary>Arts Fusion: MP spent at each cast beyond the options (% of the max MP: both sources need theirs), cooldown (s, 0: by the stages).</summary>
         public int ExtraMpPercent { get; set; }
         public float FusedCooldown { get; set; }
+        /// <summary>Years without an owner (creator dead, nobody has it): forgotten after ForgetBooksYears.</summary>
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public int UnownedYears { get; set; }
         /// <summary>Made by Arts Fusion.</summary>
         public bool Fused { get; set; }
         /// <summary>The forged martial art this one was copied from (learnt, taught); null: made by the forge.</summary>

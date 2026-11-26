@@ -3,44 +3,54 @@
  "Note": "doc_opt_note",
  "Options": [
   {
-   "Key": "SkillForge.DamageSkillLeft",
+   "Key": "SkillForge.PowerSkillLeft",
    "Type": "float",
-   "Min": 0.01,
-   "Max": 0.3,
-   "Step": 0.01,
+   "Min": 0.2,
+   "Max": 4,
+   "Step": 0.1,
    "Label": "doc_opt_dmg_left",
    "Group": "doc_opt_g_damage",
    "Desc": "doc_opt_x_attack"
   },
   {
-   "Key": "SkillForge.DamageSkillRight",
+   "Key": "SkillForge.PowerSkillRight",
    "Type": "float",
-   "Min": 0.02,
-   "Max": 0.6,
-   "Step": 0.01,
+   "Min": 0.4,
+   "Max": 8,
+   "Step": 0.1,
    "Label": "doc_opt_dmg_right",
    "Group": "doc_opt_g_damage",
    "Desc": "doc_opt_x_attack"
   },
   {
-   "Key": "SkillForge.DamageUltimate",
+   "Key": "SkillForge.PowerUltimate",
    "Type": "float",
-   "Min": 0.05,
-   "Max": 1.5,
-   "Step": 0.01,
+   "Min": 1,
+   "Max": 20,
+   "Step": 0.5,
    "Label": "doc_opt_dmg_ultimate",
    "Group": "doc_opt_g_damage",
    "Desc": "doc_opt_x_attack"
   },
   {
-   "Key": "SkillForge.DamageAbility",
+   "Key": "SkillForge.PowerAbility",
    "Type": "float",
-   "Min": 0.01,
-   "Max": 0.3,
-   "Step": 0.01,
+   "Min": 0.1,
+   "Max": 4,
+   "Step": 0.05,
    "Label": "doc_opt_dmg_ability",
    "Group": "doc_opt_g_damage",
    "Desc": "doc_opt_x_attack"
+  },
+  {
+   "Key": "SkillForge.HitCapMul",
+   "Type": "float",
+   "Min": 0,
+   "Max": 4,
+   "Step": 0.1,
+   "Label": "doc_opt_hit_cap",
+   "Group": "doc_opt_g_damage",
+   "Desc": "doc_opt_hit_cap_desc"
   },
   {
    "Key": "SkillForge.ScaleDamagePow",
@@ -89,6 +99,31 @@
    "Desc": "doc_opt_taoist_mul_desc"
   },
   {
+   "Key": "SkillForge.UnlockAllForms",
+   "Type": "bool",
+   "Label": "doc_opt_manuals",
+   "Group": "doc_opt_g_manuals",
+   "Desc": "doc_opt_manuals_desc"
+  },
+  {
+   "Key": "SkillForge.ManualBossChance",
+   "Type": "float",
+   "Min": 0,
+   "Max": 1,
+   "Step": 0.01,
+   "Label": "doc_opt_manual_boss",
+   "Group": "doc_opt_g_manuals"
+  },
+  {
+   "Key": "SkillForge.ManualPrice",
+   "Type": "int",
+   "Min": 100,
+   "Max": 50000,
+   "Step": 100,
+   "Label": "doc_opt_manual_price",
+   "Group": "doc_opt_g_manuals"
+  },
+  {
    "Key": "SkillForge.MaxEssence",
    "Type": "float",
    "Min": 50,
@@ -103,6 +138,7 @@
    "Min": 0,
    "Max": 0.2,
    "Step": 0.005,
+   "FormerDefaults": [ 0.12 ],
    "Label": "doc_opt_yearly_essence",
    "Group": "doc_opt_g_essence"
   },
@@ -171,6 +207,7 @@
   },
   {
    "Key": "SkillForge.PointsDotTickRate",
+   "FormerDefaults": [ 6 ],
    "Type": "float",
    "Min": 0,
    "Max": 20,
