@@ -34,6 +34,8 @@ Keys starting with `__` are comments.
 | `SkillForge.Reactions` / `ReactionRadius` / `ReactionCooldown` / `ReactionSec` / `ReactionBurst` | `true` / `3.5` / `3` / `1.5` / `0.5` | reactions of two statuses on a target |
 | `SkillForge.ManualInsightBasic` / `Advanced` / `Master`, `ManualRealmBasic` / `Advanced` / `Master` | `60` / `85` / `110`, `1` / `2` / `4` | insight and realm needed to study a manual (master: ultimate, guardian arrays, summoning, bounce, marks) |
 | `SkillForge.UnlockAllForms` / `ManualBossChance` / `ManualPrice` / `ManualStock` | `false` / `0.05` / `2000` / `4` | manuals: every form open without them, chance on a boss, price of a basic one in a city, how many a city sells a year |
+| `SkillForge.NpcArtStock` / `NpcArtPricePerGrade` / `NpcArtPriceQuality` | `2` / `3000` / `0.5` | copies of NPC arts sold in the manual shop of a city: how many a year, price per realm, + share per quality above 1 |
+| `SkillForge.BalanceStats` | `true` | balance numbers of the play kept in `globalsalance-stats.json` (Helper/DocStats; an option of the player) |
 | `SkillForge.SummonLeash` | `10` | a moving monster farther than this from its caster, with no enemy within half of it, comes back (0: never) |
 | `SkillForge.BossControlFactor` | `0.5` | control statuses on a boss last this share; a boss the game protects (Stoic) is slowed instead |
 | `SkillForge.ForgetBooksYears` | `5` | a book of a dead creator is forgotten after this many years without an owner |

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T18:57:52",
+  "updatedAt": "2026-11-26T19:11:12",
   "counts": {
     "OK": 14,
     "NG": 0,
@@ -34,8 +34,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-11-26T18:57:52",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-185527",
+      "lastRun": "2026-11-26T19:11:12",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-190850",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -713,8 +713,8 @@
       "feature": "SkillForgeEvent",
       "title": "Manuals: forms learnt from items, city shop, boss drops",
       "result": "OK",
-      "lastRun": "2026-11-26T18:16:31",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-181014",
+      "lastRun": "2026-11-26T19:11:12",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-190850",
       "tester": "autotest",
       "note": null,
       "checks": {

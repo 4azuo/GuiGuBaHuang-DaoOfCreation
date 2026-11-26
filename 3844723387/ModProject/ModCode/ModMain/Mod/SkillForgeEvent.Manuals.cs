@@ -291,6 +291,9 @@ namespace MOD_rLvJjS.Mod
             var copy = DocApi.GiveCopy(b.SoleId, g.world.playerUnit.GetUnitId(), false);
             if (copy == null) return null;
             g.world.playerUnit.AddUnitMoney(-ForgeFormula.NpcArtPrice(b.Grade, b.Level));
+            // the buys of the years before are forgotten (a copy is sold once a year)
+            var year = $":{Year}:";
+            Instance.NpcArtsBought.RemoveWhere(k => !k.Contains(year));
             Instance.NpcArtsBought.Add(ArtKey(town, b));
             UITipItem.AddTip(LocalTextHelper.LSF("doc_npcart_bought", b.Name ?? "-"));
             DebugHelper.WriteLine($"Dao Insight: copy {copy} of {b.SoleId} ('{b.Name}' by {b.CreatorId}) bought in {town?.buildData?.id}");
