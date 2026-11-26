@@ -14,6 +14,12 @@ namespace MOD_rLvJjS
     [Cache("rLvJjS", CacheType = CacheAttribute.CType.Global, OrderIndex = 0)]
     public class ModMain : ModChild
     {
+        /// <summary>
+        /// Private mod: no Steam Workshop upload from the game's mod editor (ModLib PrivateModHelper); Dao of Creation is
+        /// published from its repository (rebuild-and-deploy, release tag).
+        /// </summary>
+        public const bool PRIVATE_MOD = true;
+
         /// <summary>Settings of ModConf/mod_configs.json.</summary>
         public ModStts ModSettings { get; private set; }
 

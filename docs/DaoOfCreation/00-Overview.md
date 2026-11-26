@@ -9,7 +9,7 @@ Related docs: [01-Features](01-Features.md) · [02-Configs](02-Configs.md) · [0
 
 | Path | Content |
 |---|---|
-| `ModMain.cs` | `ModMain : ModChild` (`[Cache("rLvJjS")]`, `[ModOrder("_EventOrderIndex.json")]`). `OnLoadClass` loads `mod_configs.json` into `ModSettings`, logs the version, sets the crash report version |
+| `ModMain.cs` | `ModMain : ModChild` (`[Cache("rLvJjS")]`, `[ModOrder("_EventOrderIndex.json")]`). `OnLoadClass` loads `mod_configs.json` into `ModSettings`, logs the version, sets the crash report version. `PRIVATE_MOD = true`: no Steam Workshop upload from the game's mod editor (ModLib `PrivateModHelper`; published from this repository) |
 | `Mod/UITitleScreenEvent.cs` | Title screen: version button (opens the cache folder of the mod), warning when ModLib is older than `MODLIB_REQUIRED_VERSION` |
 | `Mod/AutoTestEvent*.cs` | In-game test runner (loaded only while `<game data>\mod\rLvJjS\autotest\request.json` exists) - see [04-Autotest](04-Autotest.md) |
 | `Mod/SkillForgeEvent*.cs` (core, `.Window` 3 pages, `.Fusion`), `Mod/SkillForgePatches.cs`, `Mod/ForgedSkill.cs` | Dao Insight / Arts Fusion: effects, settings, show, create, fuse; Harmony patches (shot replaced, effects comprehended, name, copies); forged steps |

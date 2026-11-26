@@ -79,7 +79,6 @@ Keys starting with `__` are comments.
 | `doc_options.json` | the options a player may change (ModLib `ModOptionsHelper`: Taoist S&M Configs shows them; only the changed values are kept in `globals\options.json` of the cache folder of the mod: a new default reaches every player; `FormerDefaults`: earlier defaults dropped from the files written before ModLib 2.3.01) |
 | `skillforge_summons.json`, `skillforge_icontags.json` | monsters a summon may call (`update-summon-list.py`), attributes of the skill icons of the game (`update-icon-tags.py`, the 12 attributes of the game) |
 | `crash_reports.json` | BugSplat database of the errors of the mod (`daoofcreation-ggbh`, ModLib `CrashReportHelper`: sent only when the player allows it, with the last 200 lines of the mod log) |
-| `private_mod.json` | Private mod (ModLib `PrivateModHelper`, ModLib 2.3.01): no Workshop button / upload window in the game's mod editor; the mod is published from this repository (`rebuild-and-deploy`, release tag) |
 | `vi/*.json` ... | translations: same ids/keys, one text in `"en|ch|tc|kr"` |
 
 Game config overrides: `<feature>_<configName>.json`, from `<steamapps>/workshop/content/1468810/3385996759/SampleConfs/<ConfigName>.json`

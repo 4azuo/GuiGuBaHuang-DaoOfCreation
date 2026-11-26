@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-26T11:15:47",
+  "updatedAt": "2026-11-26T13:21:13",
   "counts": {
-    "OK": 14,
+    "OK": 13,
     "NG": 0,
-    "SKIP": 0,
+    "SKIP": 1,
     "NOT RUN": 0,
     "-": 1
   },
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
       "result": "OK",
-      "lastRun": "2026-11-26T01:20:30",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-010724",
+      "lastRun": "2026-11-26T13:21:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-131803",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -33,27 +33,12 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "OK",
-      "lastRun": "2026-11-26T11:15:46",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-105906-s2",
+      "result": "SKIP",
+      "lastRun": "2026-11-26T13:21:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-131803",
       "tester": "autotest",
       "note": null,
-      "checks": {
-        "TP-01-01": "OK",
-        "TP-01-02": "OK",
-        "TP-01-03": "OK",
-        "TP-01-04": "OK",
-        "TP-01-05": "OK",
-        "TP-01-06": "OK",
-        "TP-01-07": "OK",
-        "TP-01-08": "OK",
-        "TP-01-09": "OK",
-        "TP-01-10": "OK",
-        "TP-01-11": "OK",
-        "TP-01-12": "OK",
-        "TP-01-13": "OK",
-        "TP-01-14": "OK"
-      }
+      "checks": {}
     },
     {
       "id": "TG-01",
@@ -78,8 +63,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-11-26T07:55:47",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-075026",
+      "lastRun": "2026-11-26T13:21:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-131803",
       "tester": "autotest",
       "note": null,
       "checks": {
