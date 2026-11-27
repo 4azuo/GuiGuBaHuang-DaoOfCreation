@@ -137,6 +137,10 @@ logs/unittests/
 # Build output copied from <ProjectId>/ModProject/ by build-project.ps1 (ModCode/dll and ModExportData.cache stay tracked)
 */debug/*/ModConf/
 */debug/*/ModImg/
+*/debug/*/ModAssets/
 */debug/*/SteamImg/
 # Setup scripts of ModLib downloaded by scripts/setup/install.ps1 before the clone
 scripts/setup/modlib-setup/
+
+# wrangler (Cloudflare Worker of the supporter keys, license-worker/): local cache
+.wrangler/

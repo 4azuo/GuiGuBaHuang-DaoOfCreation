@@ -32,6 +32,9 @@ namespace MOD_rLvJjS.Mod
     {
         public static SkillForgeEvent Instance { get; set; }
 
+        /// <summary>Loaded only with a valid supporter key (ModMain.Licensed).</summary>
+        public override bool OnCacheHandler() => ModMain.Licensed && base.OnCacheHandler();
+
         /// <summary>Kinds of martial art the forge makes (MartialType): attack, spell, step, ultimate, passive.</summary>
         public static readonly MartialType[] MARTIAL_TYPES = { MartialType.SkillLeft, MartialType.SkillRight, MartialType.Step, MartialType.Ultimate, MartialType.Ability };
         public const int MIN_GRADE = 1;

@@ -1,0 +1,40 @@
+# Cloudflare Worker of the supporter keys of Dao of Creation (code: src/, guide: README.md of this folder).
+# Deploy from the repository root: npx wrangler deploy -c license-worker/wrangler.toml
+# Secrets (npx wrangler secret put <NAME> -c license-worker/wrangler.toml): LICENSE_PRIVATE_JWK, KOFI_VERIFICATION_TOKEN,
+# ADMIN_TOKEN, DISCORD_WEBHOOK_URL (optional)
+name = "doc-license"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+MOD_ID = "rLvJjS"
+MOD_NAME = "Dao of Creation"
+KOFI_URL = "https://ko-fi.com/fouru"
+# Ko-fi membership: days of the key of each monthly payment
+SUBSCRIPTION_DAYS = "60"
+# one-off donation / shop order: days of the key (0 = never expires), lowest amount that gets a key
+DONATION_DAYS = "60"
+MIN_AMOUNT = "3"
+# membership tiers that get a key, comma separated (empty = every tier)
+TIERS = "ToL-DOC"
+# share detection (/claim, /renew): networks (IP addresses) of a supporter over SHARE_DAYS days; above SHARE_WARN_IPS the
+# player is warned (a VPN or a mobile network counts several), above SHARE_BLOCK_IPS the key is not renewed any more
+SHARE_DAYS = "30"
+SHARE_WARN_IPS = "6"
+SHARE_BLOCK_IPS = "12"
+
+# npx wrangler kv namespace create KEYS -c license-worker/wrangler.toml  -> its id here
+[[kv_namespaces]]
+binding = "KEYS"
+id = "1791325e56d945d3942fab1e25847a0a"
+
+# tries per network (IP), no KV write: /claim must not be a way to try e-mails; /renew is called at each game start
+[[ratelimits]]
+name = "CLAIM_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "RENEW_LIMITER"
+namespace_id = "1002"
+simple = { limit = 30, period = 60 }

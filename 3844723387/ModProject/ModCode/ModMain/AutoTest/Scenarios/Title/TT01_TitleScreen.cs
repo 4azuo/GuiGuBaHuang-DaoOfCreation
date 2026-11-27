@@ -1,6 +1,7 @@
 using ModLib.AutoTest;
 using MOD_rLvJjS.Const;
 using MOD_rLvJjS.Mod;
+using ModLib.Helper;
 using ModLib.Mod;
 using System.Linq;
 using static MOD_rLvJjS.AutoTest.AutoTestHelper;
@@ -69,6 +70,23 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
                     t.CrashReportConsentKey = _consentKey;
                     ModLib.Helper.CacheHelper.SaveGlobalCache(t);
                     c.Info($"the player's answer put back: {t.CrashReportConsent} ({t.CrashReportConsentKey})");
+                }, 800)
+                .Step("description window", c =>
+                {
+                    // not opened by itself in a run (UITitleScreenEvent.NoIntro): opened here, with the supporter of the key
+                    c.Assert(!UITitleScreenEvent.IntroShown, "not opened by itself during the autotest (it would come up in a scenario)");
+                    CloseAll(UIType.TextInfoLong, UIType.TextInfo);
+                    c.Assert(UITitleScreenEvent.ReadDescription(ModMain.ModObj.ModId).Length > 1000, "the description of ModAssets is read");
+                    c.Assert(UITitleScreenEvent.ShowIntro(ModMain.ModObj.ModId), "opened now (no other window of its type)");
+                }, 1000)
+                .Step("description window: supporter", c =>
+                {
+                    c.Assert(g.ui.HasUI(UIType.TextInfoLong), "the window is open");
+                    c.Assert(UITitleScreenEvent.SupporterText != null, "the supporter of the key at the top right");
+                    c.Assert(UITitleScreenEvent.LicenseLink != null, "the link to the key window under it");
+                    c.Info($"supporter: {UITitleScreenEvent.SupporterText?.Item?.text?.Replace("\n", " | ")}; link: {UITitleScreenEvent.LicenseLink?.ButtonLabel?.text}");
+                    c.Snap("description");
+                    CloseAll(UIType.TextInfoLong);
                 }, 800);
         }
 

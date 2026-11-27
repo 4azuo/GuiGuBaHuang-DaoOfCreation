@@ -19,7 +19,8 @@ docs/
     ├── 02-Configs.md             mod_configs.json and the feature config files
     ├── 03-Test-Scenarios.md      the test scenarios (generated from 3844723387/tests/scenarios.json)
     ├── 04-Autotest.md            autotest, unit tests, viewers, promotion pictures
-    └── 05-Backlog.md             open work
+    ├── 05-Backlog.md             open work
+    └── 06-Supporter-Keys.md      supporter keys: Ko-fi, Cloudflare Worker, Discord setup, releases on Discord (Vietnamese)
 
 GuiGuBaHuang-ModLib/docs/         ModLib internals: architecture, event reference, cache, built-in events, UI framework
 ├── guide/                        writing a mod with ModLib (00-Getting-Started .. 07-Build-Deploy)
@@ -38,4 +39,5 @@ GuiGuBaHuang-ModLib/docs/         ModLib internals: architecture, event referenc
 | translate texts | [guide/04-LocalText](../GuiGuBaHuang-ModLib/docs/guide/04-LocalText.md), [Translate](../GuiGuBaHuang-ModLib/Translate/README.md) |
 | run the game / read logs | [guide/06-Debug](../GuiGuBaHuang-ModLib/docs/guide/06-Debug.md), `GuiGuBaHuang-ModLib/scripts/game/run-game.ps1` |
 | test in the game, take the Workshop pictures | [DaoOfCreation/04-Autotest.md](DaoOfCreation/04-Autotest.md) |
+| set up / run the supporter keys (Ko-fi, Worker, Discord), release on Discord | [DaoOfCreation/06-Supporter-Keys.md](DaoOfCreation/06-Supporter-Keys.md) |
 | release | [guide/07-Build-Deploy](../GuiGuBaHuang-ModLib/docs/guide/07-Build-Deploy.md) (tags `DaoOfCreation-<ver>`) |

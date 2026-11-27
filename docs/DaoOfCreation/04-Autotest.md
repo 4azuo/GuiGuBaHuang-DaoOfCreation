@@ -62,7 +62,7 @@ python GuiGuBaHuang-ModLib\promo-viewer\update-data.py --open               # lo
 ```
 
 The pictures go to `3844723387/ModProject/SteamImg/promo-<promoVersion>/promo_<scenario>_<name>.jpg` (Git LFS), then are
-uploaded with the mod editor of the game. The Workshop text: `marketing/workshop-description.bbcode`.
+uploaded with the mod editor of the game. The description of the mod (shown in the game, no Workshop page): `3844723387/ModProject/ModAssets/doc_description.bbcode`.
 
 ## Unit tests
 

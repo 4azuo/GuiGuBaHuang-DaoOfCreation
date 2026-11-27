@@ -18,6 +18,9 @@ namespace MOD_rLvJjS.Mod
     {
         public static ForgeHitEvent Instance { get; set; }
 
+        /// <summary>Loaded only with a valid supporter key (ModMain.Licensed).</summary>
+        public override bool OnCacheHandler() => ModMain.Licensed && base.OnCacheHandler();
+
         public override void OnBattleUnitHitDynIntHandler(UnitHitDynIntHandler e)
         {
             base.OnBattleUnitHitDynIntHandler(e);

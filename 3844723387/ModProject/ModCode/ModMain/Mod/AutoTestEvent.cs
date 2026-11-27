@@ -18,6 +18,12 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Dao of Creation version in results.json.</summary>
         protected override string ModVersion => ModConst.DAO_OF_CREATION_VERSION;
 
+        /// <summary>Loaded only with a valid supporter key (ModMain.Licensed), then when a run asks for it.</summary>
+        public override bool OnCacheHandler() => ModMain.Licensed && base.OnCacheHandler();
+
+        /// <summary>A run: no description window by itself on the title screen (TT-01 opens it to check it).</summary>
+        protected override void OnRequestLoaded(AutoTestRequest request) => UITitleScreenEvent.NoIntro = true;
+
         /// <summary>TP-01 creates the test character when the run asks for it.</summary>
         protected override void OnNewCharacterRequested(bool on) => AutoTest.Scenarios.Title.TP01_NewCharacter.Requested = on;
     }

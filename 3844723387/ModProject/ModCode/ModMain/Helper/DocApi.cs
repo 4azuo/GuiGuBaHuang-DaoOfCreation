@@ -18,7 +18,7 @@ namespace MOD_rLvJjS.Helper
         public const int VERSION = 1;
 
         /// <summary>Dao of Creation is loaded in this game (its save data and effect catalog).</summary>
-        public static bool IsReady => SkillForgeEvent.Instance != null && EffectCatalogHelper.All.Count > 0;
+        public static bool IsReady => ModMain.Licensed && SkillForgeEvent.Instance != null && EffectCatalogHelper.All.Count > 0;
 
         private static WorldUnitBase Unit(string unitId)
         {
