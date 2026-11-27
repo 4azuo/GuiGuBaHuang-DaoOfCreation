@@ -60,8 +60,8 @@ Then: `3844723387/scripts/rebuild-and-deploy.ps1`, `GuiGuBaHuang-ModLib/scripts/
 - Version: `DAO_OF_CREATION_VERSION` in `Const/ModConst.cs` (read by the release scripts and the title screen button).
 - `MODLIB_REQUIRED_VERSION`: lowest ModLib version; the title screen warns when the installed ModLib is older.
 - Release: VS Code task "Release: Tag DaoOfCreation" (`GuiGuBaHuang-ModLib/scripts/release/create-release-tag.ps1`): the CI
-  zips `debug/Mod_rLvJjS` and keeps the zip as an artifact of the run (nothing published: download it from Actions and
-  publish it by hand).
+  zips `debug/Mod_rLvJjS` and attaches the zip to a GitHub Release of the tag (private repository: only visible to its
+  members; download it from Releases and publish it by hand).
   ModLib is released by its own repository: release it first when the mod needs a new ModLib.
 - Steam Workshop: deploy (`rebuild-and-deploy.ps1` copies `3844723387/` to the Workshop folder), then upload from the
   game's mod editor.

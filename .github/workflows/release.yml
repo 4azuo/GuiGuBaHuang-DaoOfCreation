@@ -4,8 +4,8 @@
 # The zip is the folder 3844723387/debug/Mod_rLvJjS (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
 # the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
 # ModLib is not part of this package: players get it from the Steam Workshop (3385996759).
-# Nothing is published (no GitHub Release, no Nexus Mods): the zip and its release notes are an artifact of the run
-# (Actions > the run > Artifacts), downloaded and published by hand.
+# The zip goes to a GitHub Release of the tag (release notes as its body). The repository is private, so the Release is
+# only visible to its members: a download place, not a public page (no Nexus Mods; players use the Steam Workshop).
 name: Release
 
 on:
@@ -14,7 +14,7 @@ on:
       - "DaoOfCreation-*"
 
 permissions:
-  contents: read
+  contents: write    # create the GitHub Release of the tag
 
 concurrency:
   group: release-${{ github.ref_name }}
@@ -34,12 +34,15 @@ jobs:
         shell: pwsh
         run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -OutDir dist -GitHubOutput
 
-      - name: Artifact (zip + release notes)
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ github.ref_name }}
-          path: |
-            dist/*.zip
-            dist/release-notes.md
-          if-no-files-found: error
-          retention-days: 90
+      - name: GitHub Release (zip + release notes)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Re-run of the same tag: replace the zip of the existing Release
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --notes-file dist/release-notes.md
+          else
+            gh release create "$TAG" dist/*.zip --title "$TAG" --notes-file dist/release-notes.md --verify-tag
+          fi
