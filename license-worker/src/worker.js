@@ -91,7 +91,7 @@ function keyDays(d, env) {
     return num(env.SUBSCRIPTION_DAYS, 35);
   }
   if (d.type === "Donation" || d.type === "Shop Order") {
-    if (parseFloat(d.amount) < num(env.MIN_AMOUNT, 3)) return null;
+    if (parseFloat(d.amount) < num(env.MIN_AMOUNT, 2)) return null;
     return num(env.DONATION_DAYS, 0);
   }
   return null;

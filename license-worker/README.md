@@ -49,7 +49,7 @@ npx wrangler deploy -c license-worker/wrangler.toml
 The address printed (`https://<name>.<account>.workers.dev`) serves `/claim`; set `LICENSE_URL` of the mod to it.
 
 Vars of `wrangler.toml`: `MOD_ID`, `MOD_NAME`, `KOFI_URL`, `SUBSCRIPTION_DAYS` (key of each monthly membership payment,
-60: longer than a month, so the next payment comes before the end), `DONATION_DAYS` (one-off donation / shop order, 0 = never expires), `MIN_AMOUNT` (lowest one-off amount, 3),
+60: longer than a month, so the next payment comes before the end), `DONATION_DAYS` (one-off donation / shop order, 0 = never expires), `MIN_AMOUNT` (lowest one-off amount, 2),
 `TIERS` (membership tiers that get a key, empty = all), `SHARE_DAYS` / `SHARE_WARN_IPS` / `SHARE_BLOCK_IPS` (share detection: 30 / 6 / 12).
 
 ## 3. Ko-fi

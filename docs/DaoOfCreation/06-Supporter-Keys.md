@@ -9,7 +9,7 @@ Mã nguồn: `license-worker/` (Cloudflare Worker, `wrangler.toml`, `README.md` 
 ## Toàn cảnh
 
 ```
-Người ủng hộ trả tiền trên Ko-fi (membership "ToL-DOC" hoặc donate >= 3$)
+Người ủng hộ trả tiền trên Ko-fi (membership "ToL-DOC" hoặc donate >= 2$)
    │ webhook
    ▼
 Cloudflare Worker  doc-license.hiroshi-kaze1994.workers.dev
@@ -113,7 +113,7 @@ Mẫu bài đăng `#doc-download`:
 > 1. Subscribe Fouru's ModLib on the Steam Workshop (v2.3.05+) and move it to the TOP of your mod list.
 > 2. Close the game, extract the zip and copy the `Mod_rLvJjS` folder into the `ModExportData` folder of the game (the
 >    folder of `guigubahuang.exe`). Update: delete the old `Mod_rLvJjS` first. Unsubscribe the old Workshop item if you had it.
-> 3. Get a key: support on Ko-fi (ko-fi.com/fouru): membership "ToL-DOC" or a one-off donation of $3+, then
+> 3. Get a key: support on Ko-fi (ko-fi.com/fouru): membership "ToL-DOC" or a one-off donation of $2+, then
 >    https://doc-license.hiroshi-kaze1994.workers.dev/claim with the e-mail of your payment.
 > 4. Start the game: the key window opens on the title screen, paste the key, Save, restart the game.
 

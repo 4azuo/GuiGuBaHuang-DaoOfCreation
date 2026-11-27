@@ -14,7 +14,7 @@ KOFI_URL = "https://ko-fi.com/fouru"
 SUBSCRIPTION_DAYS = "60"
 # one-off donation / shop order: days of the key (0 = never expires), lowest amount that gets a key
 DONATION_DAYS = "60"
-MIN_AMOUNT = "3"
+MIN_AMOUNT = "2"
 # membership tiers that get a key, comma separated (empty = every tier)
 TIERS = "ToL-DOC"
 # share detection (/claim, /renew): networks (IP addresses) of a supporter over SHARE_DAYS days; above SHARE_WARN_IPS the
