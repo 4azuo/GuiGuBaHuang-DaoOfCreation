@@ -78,19 +78,19 @@ namespace MOD_rLvJjS.Mod
                 var m = tmp.margin;
                 tmp.margin = new Vector4(m.x, m.y, m.z + SUPPORTER_WIDTH, m.w);
             }
-            var area = ui.goInfo != null ? ui.goInfo.GetComponent<RectTransform>() : tmp?.rectTransform;
-            if (area == null) return;
-            var c = UIHelper.GetWorldCorners(area);
-            var s = area.lossyScale.x;
-            Vector3 At(float left, float down) => new Vector3(c[2].x - left * s, c[2].y - down * s, c[2].z);
+            // placed in the grid of the dialog (UICoverTextInfoLong: anchored positions, as ModLib's notes on this
+            // window), never from the world corners of goInfo: in the frame the window opens its layout is not built
+            // yet (size 0 at the center), both lines landed in the middle of the description
+            var cover = new UICoverTextInfoLong(ui);
             var w = SUPPORTER_WIDTH - 30f;
+            Vector2 At(float left, float down) => new Vector2(cover.MaxWidth - left, cover.MinHeight - down);
 
-            var cover = new UICover<UITextInfoLong>(ui);
             var brown = new Color(0.35f, 0.24f, 0.13f);
             SupporterText = cover.AddText(0f, 0f, LocalTextHelper.LSF("doc_ui_supporter", r.Name, string.IsNullOrEmpty(r.Email) ? "-" : r.Email));
             SupporterText.Align(TextAnchor.UpperRight, VerticalWrapMode.Overflow, HorizontalWrapMode.Wrap).Format(brown, 16);
             SupporterText.Item.rectTransform.sizeDelta = new Vector2(w, 56f);
-            SupporterText.Item.transform.position = At(15f + w / 2f, 10f + 28f);
+            var p = At(15f + w / 2f, 10f + 28f);
+            SupporterText.Pos(p.x, p.y);
 
             var until = r.Expires.HasValue ? r.Expires.Value.ToLocalTime().ToString("yyyy-MM-dd") : "∞";
             LicenseLink = cover.AddButton(0f, 0f, () =>
@@ -99,8 +99,23 @@ namespace MOD_rLvJjS.Mod
                 LicenseHelper.OpenKeyWindow(info);
             }, LocalTextHelper.LSF("doc_ui_license_link", until));
             LicenseLink.Align(TextAnchor.MiddleRight).Format(new Color(0.1f, 0.3f, 0.75f), 15).Size(w, 26f);
-            if (LicenseLink.Item.image != null) LicenseLink.Item.image.color = new Color(1f, 1f, 1f, 0f); //a link: no frame
-            LicenseLink.Item.transform.position = At(15f + w / 2f, 10f + 56f + 16f);
+            // a link: no frame (the images of the button and of its children: the black border is a child), the label
+            // filling the button (Size gives every child the size of the button, the label of the sample button is
+            // anchored off its center: the text went right and down of the button)
+            foreach (var img in LicenseLink.Item.GetComponentsInChildren<UnityEngine.UI.Image>())
+                img.color = new Color(1f, 1f, 1f, 0f);
+            var label = LicenseLink.ButtonLabel?.rectTransform;
+            if (label != null)
+            {
+                label.anchorMin = Vector2.zero;
+                label.anchorMax = Vector2.one;
+                label.pivot = new Vector2(0.5f, 0.5f);
+                label.offsetMin = Vector2.zero;
+                label.offsetMax = Vector2.zero;
+                label.anchoredPosition = Vector2.zero;
+            }
+            p = At(15f + w / 2f, 10f + 56f + 16f);
+            LicenseLink.Pos(p.x, p.y);
             cover.UpdateUI();
             DebugHelper.WriteLine($"DaoOfCreation-Intro: supporter {r.Name}, until {until}");
         }

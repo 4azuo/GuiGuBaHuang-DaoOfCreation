@@ -84,6 +84,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
                     c.Assert(g.ui.HasUI(UIType.TextInfoLong), "the window is open");
                     c.Assert(UITitleScreenEvent.SupporterText != null, "the supporter of the key at the top right");
                     c.Assert(UITitleScreenEvent.LicenseLink != null, "the link to the key window under it");
+                    var sp = UITitleScreenEvent.SupporterText?.Pos() ?? UnityEngine.Vector2.zero;
+                    var lp = UITitleScreenEvent.LicenseLink?.Pos() ?? UnityEngine.Vector2.zero;
+                    c.Assert(sp.x > 0f && sp.y > 0f, $"the supporter in the top right quarter, not the center ({sp})");
+                    c.Assert(lp.y < sp.y && lp.x > 0f, $"the link under the supporter ({lp})");
                     c.Info($"supporter: {UITitleScreenEvent.SupporterText?.Item?.text?.Replace("\n", " | ")}; link: {UITitleScreenEvent.LicenseLink?.ButtonLabel?.text}");
                     c.Snap("description");
                     CloseAll(UIType.TextInfoLong);
