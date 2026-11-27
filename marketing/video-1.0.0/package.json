@@ -1,12 +1,12 @@
 {
   "name": "dao-of-creation-marketing-video-5-5-45",
   "private": true,
-  "description": "Marketing video of Dao of Creation 1.0 made with Remotion from the pictures of ModProject/SteamImg",
+  "description": "Marketing video of Dao of Creation 1.0 made with Remotion from the pictures (SteamImg) and the video clips (logs/promo-clips) of the promotion scenario TR-01, on \"Fantasy\" by NastelBom",
   "scripts": {
     "prepare-assets": "node scripts/prepare-assets.mjs",
     "studio": "npm run prepare-assets && remotion studio",
     "render": "npm run prepare-assets && remotion render DaoOfCreationPromo out/dao-of-creation-promo.mp4",
-    "render:still": "npm run prepare-assets && remotion still DaoOfCreationPromo out/thumbnail.png --frame=30",
+    "render:still": "npm run prepare-assets && remotion still DaoOfCreationPromo out/thumbnail.png --frame=1000",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
