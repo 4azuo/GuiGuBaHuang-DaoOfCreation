@@ -75,15 +75,11 @@ cũ hết hiệu lực. Lộ: ai cũng tự tạo được key, xử lý như m�
 4. **Send Test**: bản test là Donation nên Discord `#license-log` báo "Ko-fi Donation of Jo Example ...: no key (only a
    membership gets a key)": Worker nhận được webhook, đúng như thiết kế. Bản test loại Subscription không có tên tier:
    "no product has the tier ...", cũng đúng.
-5. Lời cảm ơn trỏ tới `/claim`: Ko-fi gửi lời cảm ơn cho người vừa ủng hộ (màn hình sau khi thanh toán và email). Đặt nội
-   dung có link trang nhận key để họ biết lấy key ở đâu:
-   - **Memberships** -> tier `ToL-DOC` -> **Welcome message** (và nếu có, tin nhắn cho thành viên):
-
-     > Thank you for supporting Dao of Creation! Get your key at https://doc-license.hiroshi-kaze1994.workers.dev/doc/claim
-     > with the e-mail of this payment, then download the mod on Discord (#doc-download) and enter the key on the title
-     > screen of the game. Each key lasts 60 days; a new one comes every month while your membership is paid and the game renews it by itself.
-   - **Settings** -> **Donations** (Thank you message): donate không có key, đừng hứa key ở đây; có thể ghi "A key of
-     Dao of Creation comes with the membership ToL-DOC".
+5. Lời cảm ơn có hướng dẫn lấy key (Ko-fi hiện nó sau khi thanh toán và gửi qua email). Nội dung để dán:
+   [marketing/supporter-messages.md](../../marketing/supporter-messages.md):
+   - **Memberships** -> tier `ToL-DOC` -> **Welcome message**: mục 2 (trang `/doc/claim`, email thanh toán, tải mod ở
+     `#doc-download`, nhập key ở màn hình tiêu đề, gia hạn tự động).
+   - **Settings** -> **Donations** (Thank you message): mục 3 (donate không có key: không hứa key).
    - Bài giới thiệu tier trên trang Ko-fi: ghi rõ "Dao of Creation key (60 days, renewed every month)".
 6. (Tùy chọn) Ko-fi **Settings** -> **Discord**: kết nối server Discord, gán role (ví dụ `Supporter`) cho tier: người ủng
    hộ có role để vào kênh riêng. Không bắt buộc cho key (key do Worker cấp).
@@ -113,20 +109,13 @@ Server: `discord.gg/XKaP3EYfw` (Fouru Community).
 3. Đóng gói: `powershell -NoProfile -ExecutionPolicy Bypass -File GuiGuBaHuang-ModLib/scripts/release/package-release.ps1`
    -> `dist/DaoOfCreation-<version>.zip` (thư mục `debug/Mod_rLvJjS`); hoặc tag release (CI chỉ tạo zip, để ở Artifacts
    của lần chạy trong Actions: không upload lên đâu cả).
-4. Đăng zip vào `#doc-download` kèm hướng dẫn cài (mẫu dưới), báo ở `#doc-announcements`.
+4. Đăng zip vào `#doc-download` kèm bài đăng (bên dưới), báo ở `#doc-announcements`.
 5. Không upload DOC lên Steam Workshop (`PRIVATE_MOD = true` chặn nút upload trong trình chỉnh sửa mod của game). Item
    Workshop cũ `3844723387`: chuyển Hidden/Private trên trang Workshop.
 
-Mẫu bài đăng `#doc-download`:
-
-> **Dao of Creation <version>** (supporter mod: needs a key)
-> 1. Subscribe Fouru's ModLib on the Steam Workshop (v2.3.05+) and move it to the TOP of your mod list.
-> 2. Close the game, extract the zip and copy the `Mod_rLvJjS` folder into the `ModExportData` folder of the game (the
->    folder of `guigubahuang.exe`). Update: delete the old `Mod_rLvJjS` first. Unsubscribe the old Workshop item if you had it.
-> 3. Get a key: become a member on Ko-fi (ko-fi.com/fouru) with the membership "ToL-DOC" (a key for 60 days, a new one
->    every month while it is paid; a one-off donation gets no key), then
->    https://doc-license.hiroshi-kaze1994.workers.dev/doc/claim with the e-mail of your payment.
-> 4. Start the game: the key window opens on the title screen, paste the key, Save, restart the game.
+Bài đăng `#doc-download` (dưới 2000 ký tự, kèm file zip): mục 1 của
+[marketing/supporter-messages.md](../../marketing/supporter-messages.md); mỗi bản mới sửa số phiên bản, phần "What's new"
+và phiên bản ModLib cần.
 
 ## 5. Vận hành
 
