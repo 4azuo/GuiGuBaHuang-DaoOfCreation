@@ -149,7 +149,7 @@
             "problemMatcher": []
         },
 
-        // ===== Release (tag -> CI .github/workflows/release.yml: zip debug/<mod>, GitHub Release, Nexus Mods) =====
+        // ===== Release (tag -> CI .github/workflows/release.yml: zip debug/<mod> as an artifact of the run, nothing published) =====
         {
             "label": "Release: Tag DaoOfCreation",
             "detail": "Tag DaoOfCreation-<DAO_OF_CREATION_VERSION> on HEAD and push it: the CI zips debug/Mod_rLvJjS and publishes the release",

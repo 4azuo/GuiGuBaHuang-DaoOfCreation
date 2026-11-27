@@ -101,8 +101,8 @@ Server: `discord.gg/XKaP3EYfw` (Fouru Community).
 2. DOC: tăng `DAO_OF_CREATION_VERSION` (`Const/ModConst.cs`), cập nhật `ModAssets/doc_description.bbcode` (dòng đầu có
    phiên bản), build (`3844723387/scripts/build-project.ps1`), autotest.
 3. Đóng gói: `powershell -NoProfile -ExecutionPolicy Bypass -File GuiGuBaHuang-ModLib/scripts/release/package-release.ps1`
-   -> `dist/DaoOfCreation-<version>.zip` (thư mục `debug/Mod_rLvJjS`); hoặc tag release (CI tạo GitHub Release trong repo
-   private).
+   -> `dist/DaoOfCreation-<version>.zip` (thư mục `debug/Mod_rLvJjS`); hoặc tag release (CI chỉ tạo zip, để ở Artifacts
+   của lần chạy trong Actions: không upload lên đâu cả).
 4. Đăng zip vào `#doc-download` kèm hướng dẫn cài (mẫu dưới), báo ở `#doc-announcements`.
 5. Không upload DOC lên Steam Workshop (`PRIVATE_MOD = true` chặn nút upload trong trình chỉnh sửa mod của game). Item
    Workshop cũ `3844723387`: chuyển Hidden/Private trên trang Workshop.
