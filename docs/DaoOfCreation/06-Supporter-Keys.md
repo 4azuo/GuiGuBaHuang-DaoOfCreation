@@ -73,7 +73,7 @@ cũ hết hiệu lực. Lộ: ai cũng tự tạo được key, xử lý như m�
 
      > Thank you for supporting Dao of Creation! Get your key at https://doc-license.hiroshi-kaze1994.workers.dev/claim
      > with the e-mail of this payment, then download the mod on Discord (#doc-download) and enter the key on the title
-     > screen of the game. A new key comes every month while your membership is paid; the game renews it by itself.
+     > screen of the game. Each key lasts 60 days; a new one comes every month while your membership is paid and the game renews it by itself.
    - Bài giới thiệu tier trên trang Ko-fi: ghi rõ "Dao of Creation key (60 days, renewed every month)".
 6. (Tùy chọn) Ko-fi **Settings** -> **Discord**: kết nối server Discord, gán role (ví dụ `Supporter`) cho tier: người ủng
    hộ có role để vào kênh riêng. Không bắt buộc cho key (key do Worker cấp).
@@ -113,7 +113,8 @@ Mẫu bài đăng `#doc-download`:
 > 1. Subscribe Fouru's ModLib on the Steam Workshop (v2.3.05+) and move it to the TOP of your mod list.
 > 2. Close the game, extract the zip and copy the `Mod_rLvJjS` folder into the `ModExportData` folder of the game (the
 >    folder of `guigubahuang.exe`). Update: delete the old `Mod_rLvJjS` first. Unsubscribe the old Workshop item if you had it.
-> 3. Get a key: support on Ko-fi (ko-fi.com/fouru): membership "ToL-DOC" or a one-off donation of $2+, then
+> 3. Get a key: support on Ko-fi (ko-fi.com/fouru): membership "ToL-DOC" (a key for 60 days, a new one every month)
+>    or a one-off donation of $2+ (a key for 60 days), then
 >    https://doc-license.hiroshi-kaze1994.workers.dev/claim with the e-mail of your payment.
 > 4. Start the game: the key window opens on the title screen, paste the key, Save, restart the game.
 
