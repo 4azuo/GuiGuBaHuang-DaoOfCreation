@@ -15,6 +15,9 @@ namespace MOD_rLvJjS.Object
         public int DelayMs { get; set; }
         /// <summary>Size of the effect (1 = as made).</summary>
         public float Scale { get; set; } = 1f;
+        /// <summary>Degrees the effect is turned from its own direction (an effect drawn sideways, a sword flying flat):
+        /// added to the direction of a projectile, to the angle of every other effect of the stage.</summary>
+        public float AngleDeg { get; set; }
         /// <summary>How long an effect stays (ms) - looping effects are removed after it.</summary>
         public int LifeMs { get; set; } = 1500;
         /// <summary>Projectiles (Projectile) or strikes (Rain).</summary>

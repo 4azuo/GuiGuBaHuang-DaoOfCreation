@@ -68,6 +68,7 @@ namespace MOD_rLvJjS.Helper
                 case "LifeMs": return "chixushijian";
                 case "Count": return "dandaoshuliang";
                 case "SpreadDeg": return "mubiaogeshu";
+                case "AngleDeg": return "mubiaogeshu";
                 case "Speed": return "dandaosudu";
                 case "Range": return "jituijuli";
                 case "HomingDeg": return "qianyin";

@@ -2658,5 +2658,20 @@
     "id": "-1200001563",
     "key": "doc_npcart_sold",
     "en|ch|tc|kr": "Năm nay đã mua"
+  },
+  {
+    "id": "-1200001564",
+    "key": "doc_skillforge_p_angle",
+    "en|ch|tc|kr": "Góc hiệu ứng"
+  },
+  {
+    "id": "-1200001565",
+    "key": "doc_help_angledeg_t",
+    "en|ch|tc|kr": "Góc hiệu ứng"
+  },
+  {
+    "id": "-1200001566",
+    "key": "doc_help_angledeg",
+    "en|ch|tc|kr": "Xoay hiệu ứng lệch khỏi hướng gốc của nó. Một số hiệu ứng được vẽ nằm ngang (phi kiếm nằm dọc thân): xoay đến khi nó chỉ đúng hướng bay. Chỉ đổi hình dạng: sát thương và trúng đích không đổi."
   }
 ]

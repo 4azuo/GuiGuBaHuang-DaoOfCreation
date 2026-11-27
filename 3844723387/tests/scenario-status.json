@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T19:11:12",
+  "updatedAt": "2026-11-27T10:41:40",
   "counts": {
     "OK": 14,
     "NG": 0,
@@ -34,8 +34,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-11-26T19:11:12",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-190850",
+      "lastRun": "2026-11-27T10:41:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261127-103657",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -63,8 +63,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-11-26T18:16:31",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-181014",
+      "lastRun": "2026-11-27T10:41:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261127-103657",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -254,8 +254,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-11-26T18:16:31",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-181014",
+      "lastRun": "2026-11-27T10:41:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261127-103657",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -519,8 +519,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight rules: Dao Essence, quality, comprehension chance, NPC martial arts",
       "result": "OK",
-      "lastRun": "2026-11-26T18:16:31",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-181014",
+      "lastRun": "2026-11-27T10:31:23",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261127-102518",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -776,7 +776,7 @@
       "id": "TR-01",
       "kind": "tool",
       "feature": "Promo",
-      "title": "Promotion pictures: Dao of Creation 1.0",
+      "title": "Promotion pictures and video clips: Dao of Creation 1.0",
       "result": "-",
       "lastRun": null,
       "evidence": null,

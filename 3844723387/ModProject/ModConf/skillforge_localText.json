@@ -4254,5 +4254,29 @@
     "ch": "今年已购",
     "tc": "今年已購",
     "kr": "올해 구매함"
+  },
+  {
+    "id": -1200001564,
+    "key": "doc_skillforge_p_angle",
+    "en": "Effect angle",
+    "ch": "特效角度",
+    "tc": "特效角度",
+    "kr": "이펙트 각도"
+  },
+  {
+    "id": -1200001565,
+    "key": "doc_help_angledeg_t",
+    "en": "Effect angle",
+    "ch": "特效角度",
+    "tc": "特效角度",
+    "kr": "이펙트 각도"
+  },
+  {
+    "id": -1200001566,
+    "key": "doc_help_angledeg",
+    "en": "Turns the effect from its own direction. Some effects are drawn sideways (a flying sword lying flat): turn them until they point the way they fly. Only the look: the damage and the hits do not change.",
+    "ch": "让特效偏离其原本方向旋转。有些特效原本是横着画的（例如平躺的飞剑）：旋转到与飞行方向一致即可。只影响外观，不改变伤害与命中。",
+    "tc": "讓特效偏離其原本方向旋轉。有些特效原本是橫著畫的（例如平躺的飛劍）：旋轉到與飛行方向一致即可。只影響外觀，不改變傷害與命中。",
+    "kr": "이펙트를 원래 방향에서 회전합니다. 일부 이펙트는 옆으로 그려져 있습니다(누워 있는 비검 등): 날아가는 방향을 가리키도록 돌리세요. 외형만 바뀌며 피해와 명중은 그대로입니다."
   }
 ]

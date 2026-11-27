@@ -28,6 +28,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
             public readonly System.Collections.Generic.List<KeyHit> Hits = new System.Collections.Generic.List<KeyHit>();
             public class KeyHit { public int Target; public long Damage; }
             public UnityEngine.Vector2 CasterPos => UnityEngine.Vector2.zero;
+            public float BodyBase => -ForgeSim.BODY_HEIGHT / 2f;
             public IForgeFx Spawn(string path, UnityEngine.Vector2 pos, float scale, float angleDeg, float lifeSec) => null;
             public System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<object, UnityEngine.Vector2>> Targets() =>
                 At.Select((p, i) => new System.Collections.Generic.KeyValuePair<object, UnityEngine.Vector2>(i, p)).ToList();

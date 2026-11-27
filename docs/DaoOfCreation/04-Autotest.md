@@ -64,6 +64,11 @@ python GuiGuBaHuang-ModLib\promo-viewer\update-data.py --open               # lo
 The pictures go to `3844723387/ModProject/SteamImg/promo-<promoVersion>/promo_<scenario>_<name>.jpg` (Git LFS), then are
 uploaded with the mod editor of the game. The description of the mod (shown in the game, no Workshop page): `3844723387/ModProject/ModAssets/doc_description.bbcode`.
 
+Video clips: a step can film the game with `c.Clip(name, ms)` (ModLib `AutoTestContext.Clip`: ~30 frames a second, the scenario waits for "started"
+in the frame folder before it plays the effect, see `Film` of `TR01_Promo.cs`) and a `"promo"` entry `{ "name": "clip-<name>", "clip": true }`:
+collect-promo.ps1 encodes it to `logs/promo-clips/promo-<promoVersion>/promo_<scenario>_clip-<name>.mp4` (not deployed, not in git),
+the footage of the marketing video (`marketing/video-1.0.0`, `npm run render`).
+
 ## Unit tests
 
 `tests/UnitTests` (MSTest, net472): code that does not need the running game, plus consistency checks of the configs

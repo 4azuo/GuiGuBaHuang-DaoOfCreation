@@ -48,6 +48,12 @@ namespace MOD_rLvJjS.Helper
         public static bool IsCooling(UnitCtrlBase caster, ForgedBook book) =>
             caster != null && book != null && _readyAt.TryGetValue($"{caster.Pointer}:{book.SoleId}", out var t) && Time.time < t;
 
+        /// <summary>Tests and promotion runs: the forged attack of the unit ready again (its cooldown over).</summary>
+        public static void Ready(UnitCtrlBase caster, ForgedBook book)
+        {
+            if (caster != null && book != null) _readyAt.Remove($"{caster.Pointer}:{book.SoleId}");
+        }
+
         /// <summary>Tests: the aim of the next casts (the mouse of the player is not moved by a test); null: the game's.</summary>
         public static Vector2? AimOverride { get; set; }
 
@@ -106,6 +112,8 @@ namespace MOD_rLvJjS.Helper
             /// <summary>The martial art of the game whose shot the cast replaces (null: a heart art): its hits count as its own.</summary>
             public SkillAttack Skill;
             public Vector2 CasterPos => Caster?.transform != null ? (Vector2)Caster.transform.position : Vector2.zero;
+            /// <summary>The position of a unit is its feet: its body above.</summary>
+            public float BodyBase => 0f;
             /// <summary>HP already taken from each target by this cast (pointer of the unit): the cap is for the whole cast.</summary>
             private readonly Dictionary<IntPtr, long> _taken = new Dictionary<IntPtr, long>();
             public object IdOf(object target) => target is UnitCtrlBase u ? (object)u.Pointer : target;
@@ -502,6 +510,16 @@ namespace MOD_rLvJjS.Helper
                 try { u.Die(false, new MartialTool.HitData(u, null, 0, 0, 0)); SummonsEnded++; }
                 catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: summon end: {ex.Message}"); }
             }
+        }
+
+        /// <summary>Tests and promotion runs: every cast stopped (its effects gone) and the monsters called sent away; the
+        /// battle goes on.</summary>
+        public static void StopAll()
+        {
+            foreach (var s in Active) s.Stop();
+            Active.Clear();
+            foreach (var x in _toEnd) x.End = 0f;
+            EndSummons();
         }
 
         /// <summary>Monsters called back beside their caster (tests).</summary>

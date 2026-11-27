@@ -95,7 +95,7 @@ namespace MOD_rLvJjS.Mod
         private static readonly Dictionary<string, UIItemButton> _help = new Dictionary<string, UIItemButton>();
         private static float HelpX => FormCtrlX + 375f;
         /// <summary>Numbers of page 2 explained by a "?".</summary>
-        private static readonly string[] HELP_PARAMS = { "DelayMs", "Scale", "LifeMs", "Count", "Scatter", "HomingDeg", "Pierce", "IntervalMs", "FuseMs" };
+        private static readonly string[] HELP_PARAMS = { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count", "Scatter", "HomingDeg", "Pierce", "IntervalMs", "FuseMs" };
 
         /// <summary>The "?" of a subject (page 0: on every page).</summary>
         private static UIItemButton Help(UICustom1 ui, int page, string subject, float x, float y)
@@ -206,6 +206,7 @@ namespace MOD_rLvJjS.Mod
         {
             new object[] { "DelayMs", "doc_skillforge_p_delay", 0f, 1500f, null },
             new object[] { "Scale", "doc_skillforge_p_scale", ForgeFormula.MIN_SCALE, ForgeFormula.MAX_SCALE, null },
+            new object[] { "AngleDeg", "doc_skillforge_p_angle", -180f, 180f, null },
             new object[] { "LifeMs", "doc_skillforge_p_life", 300f, 20000f, null },
             new object[] { "Count", "doc_skillforge_p_count", 1f, 15f, new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Rain, ForgePatternEnum.Summon, ForgePatternEnum.Trap } },
             new object[] { "Scatter", "doc_skillforge_p_scatter", 0f, 60f, new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Rain, ForgePatternEnum.Trap } },
@@ -1467,6 +1468,7 @@ namespace MOD_rLvJjS.Mod
             if (key == "Count" && Draft.Pattern == ForgePatternEnum.Trap) value = Math.Min(value, ForgeFormula.MaxCount(Draft, MAX_TRAPS));
             if (key == "Count" && Draft.Pattern != ForgePatternEnum.Trap) value = Math.Min(value, ForgeFormula.MaxCount(Draft, ForgeFormula.MAX_COUNT));
             if (key == "Scatter") value = (float)Math.Round(Math.Min(value, Cfg.ScatterMax) / 5f) * 5f;
+            if (key == "AngleDeg") value = (float)Math.Round(Math.Max(-180f, Math.Min(180f, value)) / 5f) * 5f;
             if (prop.PropertyType == typeof(int)) prop.SetValue(Draft, (int)Math.Round(value));
             else prop.SetValue(Draft, (float)Math.Round(value, 2));
             if (_rows.TryGetValue(key, out var row))
@@ -1496,7 +1498,7 @@ namespace MOD_rLvJjS.Mod
             }
             if (ForgeFormula.TaoistLoaded && Draft != null && ForgeFormula.CastsStages(DraftType) && (key == "Count" || key == "Hits" || (key == "IntervalMs" && Draft.Pattern == ForgePatternEnum.Field)))
                 return $"{(key.EndsWith("Ms") ? $"{v:0} ms" : v.ToString("0.#"))} {LocalTextHelper.LSF("doc_skillforge_taoist_mul", ForgeFormula.ExtraHitMul)}";
-            return key == "Scale" ? $"x{v:0.00}" : key.EndsWith("Ms") ? $"{v:0} ms" : key == "SpreadDeg" ? $"{v:0}°" : key == "HomingDeg" ? $"{v:0}°/s" : key == "Scatter" ? (v <= 0 ? "0%" : $"-{v:0}% {GameTool.LS("doc_skillforge_dmg_short")}, x{ForgeFormula.ScatterPrice(Draft):0.0#}") :
+            return key == "Scale" ? $"x{v:0.00}" : key.EndsWith("Ms") ? $"{v:0} ms" : key == "SpreadDeg" ? $"{v:0}°" : key == "AngleDeg" ? $"{v:+0;-0;0}°" : key == "HomingDeg" ? $"{v:0}°/s" : key == "Scatter" ? (v <= 0 ? "0%" : $"-{v:0}% {GameTool.LS("doc_skillforge_dmg_short")}, x{ForgeFormula.ScatterPrice(Draft):0.0#}") :
                 key == "FuseMs" && v > 0 ? $"{v / 1000f:0.0} s (+{Cfg.FuseDamagePerSec * v / 10f:0}% {GameTool.LS("doc_skillforge_dmg_short")})" : key.EndsWith("Percent") ? $"{v:0}%" : v.ToString("0.#");
         }
 
@@ -1743,7 +1745,7 @@ namespace MOD_rLvJjS.Mod
         public static string AreaText(ForgeStage s)
         {
             if (s == null) return "-";
-            if (s.Pattern == ForgePatternEnum.Projectile) return LocalTextHelper.LSF("doc_skillforge_area_projectile", s.Range.ToString("0.#"), (ForgeSim.BODY_RADIUS + 0.4f * s.Scale).ToString("0.#"));
+            if (s.Pattern == ForgePatternEnum.Projectile) return LocalTextHelper.LSF("doc_skillforge_area_projectile", s.Range.ToString("0.#"), ForgeSim.HitRadiusOf(s).ToString("0.#"));
             return LocalTextHelper.LSF("doc_skillforge_area_radius", s.AreaRadius.ToString("0.#"), s.Scale.ToString("0.##"));
         }
 

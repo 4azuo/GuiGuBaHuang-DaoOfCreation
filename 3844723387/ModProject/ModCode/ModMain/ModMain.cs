@@ -28,16 +28,17 @@ namespace MOD_rLvJjS
         public const string LICENSE_PUBLIC_KEY = "psXtDbVXa58umWUKaZhBecgpyV9syPEHSepVfzz15Hl05_l6zs-V204FYdwOFtD6Ci_MI6PXij45I2__V2-tjEkKrXxyIoepDGAA-Ipz4U5u3HgkfXT9dhrVXt7tiVizOVRcFChes4AOH7LCs3nNj6H29lstQvmO8ecsqtH4J-Hckwb3WL245dVdTkf1f3uE5tDiZG5UXjw0fk8kscmArMd9jbNG2VofibtBWr-0hGTTLo90D69CAGDJ1kBlh4QStZa_ef5JvsRfNzw75yDvXdU87Coyex5juFL5O20GiDVrUUMGLuRptHVGpUgW7EiEvPgtHi_WenXrkzyzv6p8nw";
         /// <summary>Name of the mod on the key button of the title screen.</summary>
         public const string LICENSE_NAME = "Dao of Creation";
-        /// <summary>"Get a key" of the key window: the claim page of the Worker (it links to the Ko-fi page).</summary>
-        public const string LICENSE_URL = "https://doc-license.hiroshi-kaze1994.workers.dev/claim";
+        /// <summary>"Get a key" of the key window: the claim page of Dao of Creation on the Worker (product "doc" of
+        /// license-worker/wrangler.toml: only its membership tier gets its key; it links to the Ko-fi page).</summary>
+        public const string LICENSE_URL = "https://doc-license.hiroshi-kaze1994.workers.dev/doc/claim";
         /// <summary>"Support" of the key window: the Ko-fi page.</summary>
         public const string LICENSE_SUPPORT_URL = "https://ko-fi.com/fouru";
         /// <summary>What support gets a key, in the key window (ui_localText.json; rules of license-worker/wrangler.toml).</summary>
         public const string LICENSE_INFO = "doc_ui_license_info";
         /// <summary>QR code of the Ko-fi page in the key window (ModImg).</summary>
         public const string LICENSE_QR = "fouru-kofi-qr.png";
-        /// <summary>Renewal of the key by the Worker: 7 days before its end, when the membership is still paid.</summary>
-        public const string LICENSE_RENEW_URL = "https://doc-license.hiroshi-kaze1994.workers.dev/renew";
+        /// <summary>Renewal of the key by the Worker (product "doc"): 7 days before its end, when the membership is still paid.</summary>
+        public const string LICENSE_RENEW_URL = "https://doc-license.hiroshi-kaze1994.workers.dev/doc/renew";
 
         /// <summary>Settings of ModConf/mod_configs.json.</summary>
         public ModStts ModSettings { get; private set; }

@@ -41,10 +41,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
         /// <summary>Numbers page 2 shows for each pattern of an attack.</summary>
         private static readonly string[][] EXPECTED_PARAMS =
         {
-            new[] { "DelayMs", "Scale", "LifeMs", "Count", "Scatter", "SpreadDeg", "Speed", "Range", "HomingDeg", "Pierce" },
-            new[] { "DelayMs", "Scale", "LifeMs", "Radius", "Hits", "IntervalMs" },
-            new[] { "DelayMs", "Scale", "LifeMs", "Count", "Scatter", "Radius", "IntervalMs" },
-            new[] { "DelayMs", "Scale", "LifeMs", "Radius", "Hits", "IntervalMs" },
+            new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count", "Scatter", "SpreadDeg", "Speed", "Range", "HomingDeg", "Pierce" },
+            new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Radius", "Hits", "IntervalMs" },
+            new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count", "Scatter", "Radius", "IntervalMs" },
+            new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Radius", "Hits", "IntervalMs" },
         };
 
         /// <summary>Builds the scenario and its steps.</summary>
@@ -203,7 +203,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Summon);
                     c.AssertEqual(ForgePatternEnum.Summon, SkillForgeEvent.Draft?.Pattern, "pattern summon");
                     c.Assert(SkillForgeEvent.SummonShown, "the monster to call is chosen");
-                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Count" }), $"numbers of a summon ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count" }), $"numbers of a summon ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     c.Assert(!SkillForgeEvent.BoostsShown, "no power options for a summon");
                     SkillForgeEvent.SetSummon(3);
                     SkillForgeEvent.SetParam("Count", 9);
@@ -212,7 +212,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     // how the monsters fight: they move (no radius) or stay, spread within a radius
                     c.Assert(SkillForgeEvent.SummonMoveShown && !SkillForgeEvent.Draft.SummonStay, "the monsters move by default (their movement is chosen)");
                     SkillForgeEvent.SetSummonStay(true);
-                    c.Assert(SkillForgeEvent.Draft.SummonStay && SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Count", "Radius" }), $"monsters that stay: their radius too ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(SkillForgeEvent.Draft.SummonStay && SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count", "Radius" }), $"monsters that stay: their radius too ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     SkillForgeEvent.SetSummonStay(false);
                     // a monster that stands still in the game (a turret, a plant): it always stays
                     var still = SummonCatalogHelper.All.FindIndex(x => x.StandsStill);
@@ -226,16 +226,16 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                         c.Assert(!SkillForgeEvent.SummonStays && SkillForgeEvent.SummonMoveEnabled, "a monster that moves: the movement can be chosen again");
                     }
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Stance);
-                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     c.Info($"stance: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
                     // trap: count (at most 5), trigger radius, how long it waits; field: radius, duration, interval
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Trap);
                     c.AssertEqual(ForgePatternEnum.Trap, SkillForgeEvent.Draft?.Pattern, "pattern trap");
-                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Count", "Scatter", "Radius", "FuseMs" }), $"numbers of a trap ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count", "Scatter", "Radius", "FuseMs" }), $"numbers of a trap ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     SkillForgeEvent.SetParam("Count", 9);
                     c.AssertEqual(SkillForgeEvent.MAX_TRAPS, SkillForgeEvent.Draft.Count, "at most 5 traps");
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Field);
-                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "LifeMs", "Radius", "IntervalMs", "FuseMs" }), $"numbers of a field ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Radius", "IntervalMs", "FuseMs" }), $"numbers of a field ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     c.Info($"field: {SkillForgeEvent.Draft.FieldTicks} hits; {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
                 }, 1500)
                 .Step("projectiles", c =>

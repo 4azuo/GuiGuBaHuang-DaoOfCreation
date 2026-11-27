@@ -90,6 +90,8 @@ namespace MOD_rLvJjS.Helper
         {
             public EffectPreview P;
             public Vector2 CasterPos => SIM_CASTER;
+            /// <summary>The figures stand around their point (MakeFigures): a body of the battle's size, centered on it.</summary>
+            public float BodyBase => -ForgeSim.BODY_HEIGHT / 2f;
             public IForgeFx Spawn(string path, Vector2 pos, float scale, float angleDeg, float lifeSec)
             {
                 var go = P.Spawn(path, pos, scale, angleDeg);

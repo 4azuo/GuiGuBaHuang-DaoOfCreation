@@ -3,7 +3,7 @@
 [![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-Dao%20of%20Creation-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 
-> v1.0.00: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them).
+> v1.0.01: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them).
 > The features are listed in [docs/DaoOfCreation/01-Features.md](docs/DaoOfCreation/01-Features.md).
 
 ## Install

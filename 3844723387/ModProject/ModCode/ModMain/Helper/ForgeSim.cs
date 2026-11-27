@@ -26,6 +26,9 @@ namespace MOD_rLvJjS.Helper
         Vector2 CasterPos { get; }
         /// <summary>Targets alive: key and position.</summary>
         IEnumerable<KeyValuePair<object, Vector2>> Targets();
+        /// <summary>Where the body of a target starts above its position (ForgeSim.BODY_HEIGHT tall): 0 in a battle (the
+        /// position of a unit is its feet), below 0 where the position is the middle of the figure (preview).</summary>
+        float BodyBase { get; }
         /// <summary>What tells a target from another (the same for two wrappers of one unit of the game).</summary>
         object IdOf(object target);
         /// <summary>A hit of <paramref name="damage"/> on a target by a stage (its effect gives the kind of the hit).</summary>
@@ -55,8 +58,45 @@ namespace MOD_rLvJjS.Helper
     /// </summary>
     public class ForgeSim
     {
-        /// <summary>Radius of the body of a target (a projectile hits it within this + its size).</summary>
+        /// <summary>Radius of the body of a target on the ground (an area hits it within this + its radius).</summary>
         public const float BODY_RADIUS = 0.6f;
+        /// <summary>The body of a target for a projectile: from its feet up to its head (BODY_HEIGHT), BODY_HALF_WIDTH
+        /// wide each side (a unit of the game in a battle: ~1.15 x 0.6 world units).</summary>
+        public const float BODY_HEIGHT = 1.15f;
+        public const float BODY_HALF_WIDTH = 0.3f;
+
+        /// <summary>
+        /// Radius of what a projectile shows: a quarter of the smaller side of its effect (EffectCatalogItem Width / Height:
+        /// the box of its particles, trails and sparks included) x its scale; 0.4 x scale when the size is not known.
+        /// </summary>
+        public static float ShotRadius(ForgeStage st)
+        {
+            var e = string.IsNullOrEmpty(st?.EffectPath) ? null : EffectCatalogHelper.Find(st.EffectPath);
+            var r = e != null && e.Width > 0f && e.Height > 0f ? Math.Max(0.15f, Math.Min(1.5f, Math.Min(e.Width, e.Height) * 0.25f)) : 0.4f;
+            return r * Math.Max(0.1f, st?.Scale ?? 1f);
+        }
+
+        /// <summary>How far from the body of a target a projectile hits it (its radius + half the body).</summary>
+        public static float HitRadiusOf(ForgeStage st) => ShotRadius(st) + BODY_HALF_WIDTH;
+
+        /// <summary>Distance from a point to the body of a target standing at <paramref name="at"/>.</summary>
+        private float ToBody(Vector2 q, Vector2 at)
+        {
+            var lo = at.y + _world.BodyBase;
+            var dy = q.y < lo ? lo - q.y : q.y > lo + BODY_HEIGHT ? q.y - lo - BODY_HEIGHT : 0f;
+            var dx = q.x - at.x;
+            return (float)Math.Sqrt(dx * dx + dy * dy);
+        }
+
+        /// <summary>The way of a projectile this frame (from, to) passes within <paramref name="radius"/> of the body at
+        /// <paramref name="at"/> (sampled every 0.2: a fast one does not jump over a body).</summary>
+        private bool Touches(Vector2 from, Vector2 to, Vector2 at, float radius)
+        {
+            var n = Math.Max(1, (int)Math.Ceiling((to - from).magnitude / 0.2f));
+            for (var k = 0; k <= n; k++)
+                if (ToBody(Vector2.Lerp(from, to, k / (float)n), at) <= radius) return true;
+            return false;
+        }
 
         private class Shot
         {
@@ -96,7 +136,7 @@ namespace MOD_rLvJjS.Helper
             var fx = Spawn(st, from, VectorHelper.AngleDeg(d), Math.Max(Math.Max(0.2f, st.LifeMs / 1000f), travel + hover + 0.3f));
             var s = new Shot
             {
-                Fx = fx, Pos = from, Base = from, Dir = d, Speed = Math.Max(0.1f, st.Speed), Left = st.Range, HitRadius = BODY_RADIUS + 0.4f * st.Scale, Damage = perHit, Stage = st, Index = idx,
+                Fx = fx, Pos = from, Base = from, Dir = d, Speed = Math.Max(0.1f, st.Speed), Left = st.Range, HitRadius = HitRadiusOf(st), Damage = perHit, Stage = st, Index = idx,
                 Homing = ForgeFormula.HomingOf(st), Pierce = ForgeFormula.PierceOf(st), Path = st.Path, Side = side,
                 From = from, To = target, Bend = from + chord * 0.45f + perp * side * Math.Max(2f, chord.magnitude * 0.5f),
                 Bounces = st.Path == ForgePathEnum.Bounce ? ForgeFormula.Cfg.BounceCount : 0, Wait = hover, Aim = target,
@@ -133,7 +173,7 @@ namespace MOD_rLvJjS.Helper
                     var perp = new Vector2(-chord.y, chord.x);
                     if (perp.sqrMagnitude > 0.0001f) perp.Normalize();
                     s.Bend = s.From + chord * 0.45f + perp * s.Side * Math.Max(2f, chord.magnitude * 0.5f);
-                    s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir));
+                    s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir) + s.Stage.AngleDeg);
                 }
                 s.Fx?.SetPos(s.Pos);
                 return true;
@@ -174,7 +214,7 @@ namespace MOD_rLvJjS.Helper
                 s.Pos = s.Path == ForgePathEnum.Wave ? s.Base + new Vector2(-s.Dir.y, s.Dir.x) * (float)Math.Sin(s.Gone * 1.1) * 1.4f * Math.Sign(s.Side) : s.Base;
             }
             s.Fx?.SetPos(s.Pos);
-            if (s.Path != ForgePathEnum.Straight && (s.Pos - before).sqrMagnitude > 0.000001f) s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Pos - before));
+            if (s.Path != ForgePathEnum.Straight && (s.Pos - before).sqrMagnitude > 0.000001f) s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Pos - before) + s.Stage.AngleDeg);
             return true;
         }
 
@@ -189,7 +229,7 @@ namespace MOD_rLvJjS.Helper
             s.Base = s.Pos;
             s.Left = ForgeFormula.Cfg.BounceRange + 1f;
             s.Damage = Math.Max(1, (long)Math.Round(s.Damage * ForgeFormula.Cfg.PierceDamageMul));
-            s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir));
+            s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir) + s.Stage.AngleDeg);
             Bounced++;
             return true;
         }
@@ -404,7 +444,7 @@ namespace MOD_rLvJjS.Helper
                         {
                             var p = TrapSpot(st, i, n, _world.CasterPos, dir, target);
                             // the trap shows small while it waits
-                            var fx = _world.Spawn(st.EffectPath, p, st.Scale * 0.45f, 0, life);
+                            var fx = _world.Spawn(st.EffectPath, p, st.Scale * 0.45f, st.AngleDeg, life);
                             SpawnCount++;
                             _traps.Add(new Trap { Fx = fx, Pos = p, Radius = st.AreaRadius, ArmedAt = (float)_time + TRAP_ARMING, Until = (float)_time + life, Damage = perHit, Fuse = ForgeFormula.FuseOf(st) / 1000f, Stage = st, Index = idx });
                             TrapsLaid++;
@@ -416,7 +456,7 @@ namespace MOD_rLvJjS.Helper
                         // the effect again at every interval (a field that lasts), its hits on what stands in it
                         var ticks = st.FieldTicks;
                         var fuse = ForgeFormula.FuseOf(st) / 1000.0;
-                        if (fuse > 0) At(t0, () => { _world.Spawn(st.EffectPath, target, st.Scale * 0.45f, 0, (float)fuse); SpawnCount++; });
+                        if (fuse > 0) At(t0, () => { _world.Spawn(st.EffectPath, target, st.Scale * 0.45f, st.AngleDeg, (float)fuse); SpawnCount++; });
                         for (var h = 0; h < ticks; h++)
                         {
                             var k = h;
@@ -427,7 +467,7 @@ namespace MOD_rLvJjS.Helper
                                 // a field that helps stays around its caster
                                 var centre = st.IsSupport ? _world.CasterPos : target;
                                 SpawnCount++;
-                                _world.Spawn(st.EffectPath, centre, st.Scale * f, 0, Math.Max(0.6f, every + 0.3f));
+                                _world.Spawn(st.EffectPath, centre, st.Scale * f, st.AngleDeg, Math.Max(0.6f, every + 0.3f));
                                 if (st.IsSupport) { Helped += _world.Support(st.Field, centre, st.AreaRadius, every + 0.3f); return; }
                                 if (st.Field == ForgeFieldEnum.Pull)
                                     foreach (var x in _world.Targets().ToList())
@@ -468,13 +508,13 @@ namespace MOD_rLvJjS.Helper
             if (Math.Abs(turn) < 0.01f) return;
             s.Dir = VectorHelper.Rotate(s.Dir, turn);
             Turned += Math.Abs(turn);
-            s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir));
+            s.Fx?.SetAngle(VectorHelper.AngleDeg(s.Dir) + s.Stage.AngleDeg);
         }
 
         private IForgeFx Spawn(ForgeStage st, Vector2 pos, float angle, float life)
         {
             SpawnCount++;
-            return _world.Spawn(st.EffectPath, pos, st.Scale, angle, life);
+            return _world.Spawn(st.EffectPath, pos, st.Scale, angle + st.AngleDeg, life);
         }
 
         /// <summary>Size of a growing / shrinking field at a share of its time.</summary>
@@ -539,11 +579,14 @@ namespace MOD_rLvJjS.Helper
             // projectiles
             foreach (var s in _shots)
             {
+                var was = s.Pos;
                 if (!Fly(s, dt)) { s.Done = true; s.Fx?.Destroy(); continue; }
                 if (s.Wait > 0f) continue;
+                // the way it went this frame against the bodies (just leaving a hover: from where it is)
+                if ((s.Pos - was).sqrMagnitude > 4f) was = s.Pos;
                 foreach (var t in _world.Targets())
                 {
-                    if ((t.Value - s.Pos).magnitude > s.HitRadius || !s.Hit.Add(_world.IdOf(t.Key))) continue;
+                    if (!Touches(was, s.Pos, t.Value, s.HitRadius) || !s.Hit.Add(_world.IdOf(t.Key))) continue;
                     DoHit(t.Key, s.Damage, s.Stage, s.Index);
                     // a boomerang flies through; a bouncing one goes to the next target
                     if (s.Path == ForgePathEnum.Boomerang) continue;
@@ -571,7 +614,7 @@ namespace MOD_rLvJjS.Helper
                         // touched: seen larger while its fuse burns
                         tr.BurstAt = (float)_time + tr.Fuse;
                         tr.Fx?.Destroy();
-                        tr.Fx = _world.Spawn(tr.Stage.EffectPath, tr.Pos, tr.Stage.Scale * 0.75f, 0, tr.Fuse + 0.1f);
+                        tr.Fx = _world.Spawn(tr.Stage.EffectPath, tr.Pos, tr.Stage.Scale * 0.75f, tr.Stage.AngleDeg, tr.Fuse + 0.1f);
                         SpawnCount++;
                         TrapsTouched++;
                         continue;
