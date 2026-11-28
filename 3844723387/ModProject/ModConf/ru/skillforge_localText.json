@@ -1,0 +1,2677 @@
+[
+	{
+		"id": "-1200001000",
+		"key": "doc_skillforge_button",
+		"en|ch|tc|kr": "Постижение Дао"
+	},
+	{
+		"id": "-1200001001",
+		"key": "doc_skillforge_title",
+		"en|ch|tc|kr": "Постижение Дао"
+	},
+	{
+		"id": "-1200001002",
+		"key": "doc_skillforge_close",
+		"en|ch|tc|kr": "Закрыть"
+	},
+	{
+		"id": "-1200001003",
+		"key": "doc_skillforge_no_catalog",
+		"en|ch|tc|kr": "Каталог эффектов (skillforge_effectcatalog.json) отсутствует."
+	},
+	{
+		"id": "-1200001004",
+		"key": "doc_skillforge_kind_all",
+		"en|ch|tc|kr": "Все виды боевых искусств"
+	},
+	{
+		"id": "-1200001005",
+		"key": "doc_skillforge_search",
+		"en|ch|tc|kr": "Поиск"
+	},
+	{
+		"id": "-1200001008",
+		"key": "doc_skillforge_martial_type",
+		"en|ch|tc|kr": "Боевое искусство"
+	},
+	{
+		"id": "-1200001010",
+		"key": "doc_skillforge_create",
+		"en|ch|tc|kr": "Создать книгу"
+	},
+	{
+		"id": "-1200001011",
+		"key": "doc_skillforge_no_preview",
+		"en|ch|tc|kr": "(нет предпросмотра: эффект не удаётся загрузить)"
+	},
+	{
+		"id": "-1200001017",
+		"key": "doc_skillforge_failed",
+		"en|ch|tc|kr": "Не удалось создать книгу."
+	},
+	{
+		"id": "-1200001018",
+		"key": "doc_skillforge_created",
+		"en|ch|tc|kr": "«{0}» ({1}, царство {2}, качество {3}) записано и убрано в вашу сумку."
+	},
+	{
+		"id": "-1200001020",
+		"key": "doc_skillforge_tab1",
+		"en|ch|tc|kr": "① Эффект"
+	},
+	{
+		"id": "-1200001021",
+		"key": "doc_skillforge_tab2",
+		"en|ch|tc|kr": "② Настройки"
+	},
+	{
+		"id": "-1200001022",
+		"key": "doc_skillforge_tab3",
+		"en|ch|tc|kr": "③ Компромиссы"
+	},
+	{
+		"id": "-1200001028",
+		"key": "doc_skillforge_next_settings",
+		"en|ch|tc|kr": "Настройки >"
+	},
+	{
+		"id": "-1200001029",
+		"key": "doc_skillforge_next_show",
+		"en|ch|tc|kr": "Показ >"
+	},
+	{
+		"id": "-1200001030",
+		"key": "doc_skillforge_back_effect",
+		"en|ch|tc|kr": "< Эффект"
+	},
+	{
+		"id": "-1200001031",
+		"key": "doc_skillforge_back_settings",
+		"en|ch|tc|kr": "< Настройки"
+	},
+	{
+		"id": "-1200001032",
+		"key": "doc_skillforge_pattern",
+		"en|ch|tc|kr": "Шаблон"
+	},
+	{
+		"id": "-1200001033",
+		"key": "doc_skillforge_pattern_projectile",
+		"en|ch|tc|kr": "Снаряды"
+	},
+	{
+		"id": "-1200001034",
+		"key": "doc_skillforge_pattern_strike",
+		"en|ch|tc|kr": "Удар"
+	},
+	{
+		"id": "-1200001035",
+		"key": "doc_skillforge_pattern_rain",
+		"en|ch|tc|kr": "Дождь"
+	},
+	{
+		"id": "-1200001440",
+		"key": "doc_form_rain",
+		"en|ch|tc|kr": "Дождь"
+	},
+	{
+		"id": "-1200001036",
+		"key": "doc_skillforge_pattern_area",
+		"en|ch|tc|kr": "Аура"
+	},
+	{
+		"id": "-1200001444",
+		"key": "doc_form_area",
+		"en|ch|tc|kr": "Аура"
+	},
+	{
+		"id": "-1200001037",
+		"key": "doc_skillforge_p_delay",
+		"en|ch|tc|kr": "Время каста"
+	},
+	{
+		"id": "-1200001356",
+		"key": "doc_help_delayms_t",
+		"en|ch|tc|kr": "Время каста"
+	},
+	{
+		"id": "-1200001038",
+		"key": "doc_skillforge_p_scale",
+		"en|ch|tc|kr": "Размер"
+	},
+	{
+		"id": "-1200001358",
+		"key": "doc_help_scale_t",
+		"en|ch|tc|kr": "Размер"
+	},
+	{
+		"id": "-1200001039",
+		"key": "doc_skillforge_p_life",
+		"en|ch|tc|kr": "Длительность"
+	},
+	{
+		"id": "-1200001111",
+		"key": "doc_skillforge_duration_label",
+		"en|ch|tc|kr": "Длительность"
+	},
+	{
+		"id": "-1200001211",
+		"key": "doc_skillforge_status_sec",
+		"en|ch|tc|kr": "Длительность"
+	},
+	{
+		"id": "-1200001360",
+		"key": "doc_help_lifems_t",
+		"en|ch|tc|kr": "Длительность"
+	},
+	{
+		"id": "-1200001040",
+		"key": "doc_skillforge_p_count",
+		"en|ch|tc|kr": "Количество"
+	},
+	{
+		"id": "-1200001362",
+		"key": "doc_help_count_t",
+		"en|ch|tc|kr": "Количество"
+	},
+	{
+		"id": "-1200001041",
+		"key": "doc_skillforge_p_spread",
+		"en|ch|tc|kr": "Разброс"
+	},
+	{
+		"id": "-1200001042",
+		"key": "doc_skillforge_p_speed",
+		"en|ch|tc|kr": "Скорость"
+	},
+	{
+		"id": "-1200001043",
+		"key": "doc_skillforge_p_range",
+		"en|ch|tc|kr": "Дальность"
+	},
+	{
+		"id": "-1200001044",
+		"key": "doc_skillforge_p_radius",
+		"en|ch|tc|kr": "Радиус"
+	},
+	{
+		"id": "-1200001045",
+		"key": "doc_skillforge_p_hits",
+		"en|ch|tc|kr": "Попадания"
+	},
+	{
+		"id": "-1200001046",
+		"key": "doc_skillforge_p_interval",
+		"en|ch|tc|kr": "Интервал"
+	},
+	{
+		"id": "-1200001368",
+		"key": "doc_help_intervalms_t",
+		"en|ch|tc|kr": "Интервал"
+	},
+	{
+		"id": "-1200001047",
+		"key": "doc_skillforge_name_label",
+		"en|ch|tc|kr": "Название"
+	},
+	{
+		"id": "-1200001055",
+		"key": "doc_skillforge_name",
+		"en|ch|tc|kr": "{0} {1} {2}"
+	},
+	{
+		"id": "-1200001056",
+		"key": "doc_skillforge_comprehended",
+		"en|ch|tc|kr": "Постигнут эффект {0}!"
+	},
+	{
+		"id": "-1200001057",
+		"key": "doc_skillforge_err_no_effect",
+		"en|ch|tc|kr": "Выберите эффект."
+	},
+	{
+		"id": "-1200001058",
+		"key": "doc_skillforge_err_locked",
+		"en|ch|tc|kr": "Этот эффект ещё не постигнут."
+	},
+	{
+		"id": "-1200001059",
+		"key": "doc_skillforge_err_too_big",
+		"en|ch|tc|kr": "Этот эффект покрывает весь бой: его нельзя использовать."
+	},
+	{
+		"id": "-1200001060",
+		"key": "doc_skillforge_err_essence",
+		"en|ch|tc|kr": "Не хватает Эссенции Дао: нужно {0}, осталось {1}."
+	},
+	{
+		"id": "-1200001061",
+		"key": "doc_skillforge_fusion_button",
+		"en|ch|tc|kr": "Слияние искусств"
+	},
+	{
+		"id": "-1200001063",
+		"key": "doc_skillforge_fusion_title",
+		"en|ch|tc|kr": "Слияние искусств"
+	},
+	{
+		"id": "-1200001384",
+		"key": "doc_help_fusion_t",
+		"en|ch|tc|kr": "Слияние искусств"
+	},
+	{
+		"id": "-1200001062",
+		"key": "doc_skillforge_fusion_locked_button",
+		"en|ch|tc|kr": "Слияние искусств ({0}/{1})"
+	},
+	{
+		"id": "-1200001064",
+		"key": "doc_skillforge_fusion_requirements",
+		"en|ch|tc|kr": "Слияние искусств пока закрыто для вас.\nПостижение: {0}/{1} (используйте свои боевые искусства в бою)\nНужное царство: {2} (ваше: {3})"
+	},
+	{
+		"id": "-1200001065",
+		"key": "doc_skillforge_fusion_locked",
+		"en|ch|tc|kr": "Слияние искусств ещё не открыто."
+	},
+	{
+		"id": "-1200001066",
+		"key": "doc_skillforge_fusion_opened",
+		"en|ch|tc|kr": "Слияние искусств открыто: два ваших собственных боевых искусства могут стать одним."
+	},
+	{
+		"id": "-1200001067",
+		"key": "doc_skillforge_story",
+		"en|ch|tc|kr": "Ночь за ночью вы повторяете созданные вами искусства. Вдруг нити ци двух техник касаются друг друга и сливаются, словно два ручья, встретившиеся в одной реке.\nДесять тысяч методов возвращаются к единому: что вы создали, вы можете и объединить."
+	},
+	{
+		"id": "-1200001068",
+		"key": "doc_skillforge_story_opt",
+		"en|ch|tc|kr": "Постичь Слияние искусств"
+	},
+	{
+		"id": "-1200001070",
+		"key": "doc_skillforge_fusion_pick2",
+		"en|ch|tc|kr": "Выберите два боевых искусства одного вида."
+	},
+	{
+		"id": "-1200001071",
+		"key": "doc_skillforge_fusion_same_kind",
+		"en|ch|tc|kr": "Сливать можно только боевые искусства одного вида."
+	},
+	{
+		"id": "-1200001072",
+		"key": "doc_skillforge_fusion_none",
+		"en|ch|tc|kr": "Нет изученного собственного боевого искусства. Сначала изучите книгу, созданную Постижением Дао."
+	},
+	{
+		"id": "-1200001075",
+		"key": "doc_skillforge_fusion_do",
+		"en|ch|tc|kr": "Слить"
+	},
+	{
+		"id": "-1200001391",
+		"key": "doc_skillforge_p_fuse",
+		"en|ch|tc|kr": "Слить"
+	},
+	{
+		"id": "-1200001424",
+		"key": "doc_help_fusems_t",
+		"en|ch|tc|kr": "Слить"
+	},
+	{
+		"id": "-1200001520",
+		"key": "doc_form_fuse",
+		"en|ch|tc|kr": "Слить"
+	},
+	{
+		"id": "-1200001076",
+		"key": "doc_skillforge_fusion_done",
+		"en|ch|tc|kr": "Рождено «{0}»: {1} ступеней, царство {2}, качество {3}."
+	},
+	{
+		"id": "-1200001077",
+		"key": "doc_skillforge_kind_left",
+		"en|ch|tc|kr": "Искусство"
+	},
+	{
+		"id": "-1200001078",
+		"key": "doc_skillforge_kind_right",
+		"en|ch|tc|kr": "Заклинание"
+	},
+	{
+		"id": "-1200001312",
+		"key": "doc_opt_dmg_right",
+		"en|ch|tc|kr": "Заклинание"
+	},
+	{
+		"id": "-1200001079",
+		"key": "doc_skillforge_kind_step",
+		"en|ch|tc|kr": "Шаг"
+	},
+	{
+		"id": "-1200001080",
+		"key": "doc_skillforge_kind_ultimate",
+		"en|ch|tc|kr": "Высшее искусство"
+	},
+	{
+		"id": "-1200001081",
+		"key": "doc_skillforge_pat_projectile",
+		"en|ch|tc|kr": "Летящий"
+	},
+	{
+		"id": "-1200001082",
+		"key": "doc_skillforge_pat_strike",
+		"en|ch|tc|kr": "Сокрушающий"
+	},
+	{
+		"id": "-1200001083",
+		"key": "doc_skillforge_pat_rain",
+		"en|ch|tc|kr": "Льющийся"
+	},
+	{
+		"id": "-1200001084",
+		"key": "doc_skillforge_pat_area",
+		"en|ch|tc|kr": "Охраняющий"
+	},
+	{
+		"id": "-1200001085",
+		"key": "doc_skillforge_el_fire",
+		"en|ch|tc|kr": "Пылающий"
+	},
+	{
+		"id": "-1200001087",
+		"key": "doc_skillforge_el_frost",
+		"en|ch|tc|kr": "Иней"
+	},
+	{
+		"id": "-1200001089",
+		"key": "doc_skillforge_el_earth",
+		"en|ch|tc|kr": "Гора"
+	},
+	{
+		"id": "-1200001090",
+		"key": "doc_skillforge_el_thunder",
+		"en|ch|tc|kr": "Гром"
+	},
+	{
+		"id": "-1200001091",
+		"key": "doc_skillforge_el_wood",
+		"en|ch|tc|kr": "Зелёный"
+	},
+	{
+		"id": "-1200001095",
+		"key": "doc_skillforge_el_wind",
+		"en|ch|tc|kr": "Шквал"
+	},
+	{
+		"id": "-1200001096",
+		"key": "doc_skillforge_el_sword",
+		"en|ch|tc|kr": "Меч"
+	},
+	{
+		"id": "-1200001140",
+		"key": "doc_skillforge_basissword",
+		"en|ch|tc|kr": "Меч"
+	},
+	{
+		"id": "-1200001098",
+		"key": "doc_skillforge_el_blade",
+		"en|ch|tc|kr": "Клинок"
+	},
+	{
+		"id": "-1200001138",
+		"key": "doc_skillforge_basisblade",
+		"en|ch|tc|kr": "Клинок"
+	},
+	{
+		"id": "-1200001099",
+		"key": "doc_skillforge_el_spear",
+		"en|ch|tc|kr": "Копьё"
+	},
+	{
+		"id": "-1200001139",
+		"key": "doc_skillforge_basisspear",
+		"en|ch|tc|kr": "Копьё"
+	},
+	{
+		"id": "-1200001100",
+		"key": "doc_skillforge_el_fist",
+		"en|ch|tc|kr": "Кулак"
+	},
+	{
+		"id": "-1200001141",
+		"key": "doc_skillforge_basisfist",
+		"en|ch|tc|kr": "Кулак"
+	},
+	{
+		"id": "-1200001101",
+		"key": "doc_skillforge_el_palm",
+		"en|ch|tc|kr": "Ладонь"
+	},
+	{
+		"id": "-1200001142",
+		"key": "doc_skillforge_basispalm",
+		"en|ch|tc|kr": "Ладонь"
+	},
+	{
+		"id": "-1200001102",
+		"key": "doc_skillforge_el_finger",
+		"en|ch|tc|kr": "Палец"
+	},
+	{
+		"id": "-1200001143",
+		"key": "doc_skillforge_basisfinger",
+		"en|ch|tc|kr": "Палец"
+	},
+	{
+		"id": "-1200001103",
+		"key": "doc_skillforge_el_none",
+		"en|ch|tc|kr": "Безымянный"
+	},
+	{
+		"id": "-1200001104",
+		"key": "doc_skillforge_essence",
+		"en|ch|tc|kr": "Эссенция Дао"
+	},
+	{
+		"id": "-1200001307",
+		"key": "doc_opt_g_essence",
+		"en|ch|tc|kr": "Эссенция Дао"
+	},
+	{
+		"id": "-1200001105",
+		"key": "doc_skillforge_none_found",
+		"en|ch|tc|kr": "Ни один постигнутый эффект сюда не подходит. Наблюдайте за боевыми искусствами в бою, чтобы постичь больше."
+	},
+	{
+		"id": "-1200001106",
+		"key": "doc_skillforge_page",
+		"en|ch|tc|kr": "{0}/{1} · эффектов: {2}"
+	},
+	{
+		"id": "-1200001107",
+		"key": "doc_skillforge_suits",
+		"en|ch|tc|kr": "Подходит"
+	},
+	{
+		"id": "-1200001108",
+		"key": "doc_skillforge_patterns_label",
+		"en|ch|tc|kr": "Шаблоны"
+	},
+	{
+		"id": "-1200001109",
+		"key": "doc_skillforge_element_label",
+		"en|ch|tc|kr": "Стихия"
+	},
+	{
+		"id": "-1200001110",
+		"key": "doc_skillforge_usage_label",
+		"en|ch|tc|kr": "Показывает"
+	},
+	{
+		"id": "-1200001112",
+		"key": "doc_skillforge_tags_label",
+		"en|ch|tc|kr": "Метки"
+	},
+	{
+		"id": "-1200001113",
+		"key": "doc_skillforge_ideas_label",
+		"en|ch|tc|kr": "Идеи"
+	},
+	{
+		"id": "-1200001114",
+		"key": "doc_skillforge_cost",
+		"en|ch|tc|kr": "Эссенция Дао (цена / есть)"
+	},
+	{
+		"id": "-1200001115",
+		"key": "doc_skillforge_hit_power",
+		"en|ch|tc|kr": "Сила"
+	},
+	{
+		"id": "-1200001157",
+		"key": "doc_skillforge_boost_power",
+		"en|ch|tc|kr": "Сила"
+	},
+	{
+		"id": "-1200001116",
+		"key": "doc_skillforge_hit_power_value",
+		"en|ch|tc|kr": "{0} x {1} = {2} (до защиты)"
+	},
+	{
+		"id": "-1200001117",
+		"key": "doc_skillforge_effect_kind",
+		"en|ch|tc|kr": "Эффект"
+	},
+	{
+		"id": "-1200001248",
+		"key": "doc_skillforge_effect_label",
+		"en|ch|tc|kr": "Эффект"
+	},
+	{
+		"id": "-1200001118",
+		"key": "doc_skillforge_step_note",
+		"en|ch|tc|kr": "сохраняет движение игры; эффект проигрывается при использовании шага"
+	},
+	{
+		"id": "-1200001119",
+		"key": "doc_skillforge_ability_note",
+		"en|ch|tc|kr": "пассив: характеристики базового искусства и его префиксов; применяет свои ступени сам (триггер)"
+	},
+	{
+		"id": "-1200001120",
+		"key": "doc_skillforge_realm",
+		"en|ch|tc|kr": "Царство книги"
+	},
+	{
+		"id": "-1200001121",
+		"key": "doc_skillforge_insight_luck",
+		"en|ch|tc|kr": "Постижение / удача"
+	},
+	{
+		"id": "-1200001122",
+		"key": "doc_skillforge_quality_odds",
+		"en|ch|tc|kr": "Шансы качества"
+	},
+	{
+		"id": "-1200001123",
+		"key": "doc_skillforge_attack",
+		"en|ch|tc|kr": "Атака в бою"
+	},
+	{
+		"id": "-1200001124",
+		"key": "doc_skillforge_likely_quality",
+		"en|ch|tc|kr": "вероятное качество"
+	},
+	{
+		"id": "-1200001125",
+		"key": "doc_skillforge_on_target",
+		"en|ch|tc|kr": "На цели"
+	},
+	{
+		"id": "-1200001126",
+		"key": "doc_skillforge_on_target_value",
+		"en|ch|tc|kr": "{0}/{1} попаданий, {2}"
+	},
+	{
+		"id": "-1200001127",
+		"key": "doc_skillforge_kind_ability",
+		"en|ch|tc|kr": "Сердце"
+	},
+	{
+		"id": "-1200001130",
+		"key": "doc_skillforge_fusion_hint",
+		"en|ch|tc|kr": "Изученные искусства, натренированные до максимума, можно слить"
+	},
+	{
+		"id": "-1200001131",
+		"key": "doc_skillforge_fusion_mastery",
+		"en|ch|tc|kr": "Оба боевых искусства должны быть натренированы до максимального уровня (качество + царство + 1)."
+	},
+	{
+		"id": "-1200001132",
+		"key": "doc_skillforge_fusion_mastery_short",
+		"en|ch|tc|kr": "тренировка {0}/{1}"
+	},
+	{
+		"id": "-1200001133",
+		"key": "doc_skillforge_quality",
+		"en|ch|tc|kr": "Качество"
+	},
+	{
+		"id": "-1200001378",
+		"key": "doc_help_overview_t",
+		"en|ch|tc|kr": "Качество"
+	},
+	{
+		"id": "-1200001134",
+		"key": "doc_skillforge_stages",
+		"en|ch|tc|kr": "Ступени"
+	},
+	{
+		"id": "-1200001135",
+		"key": "doc_skillforge_cooldown",
+		"en|ch|tc|kr": "Перезарядка"
+	},
+	{
+		"id": "-1200001136",
+		"key": "doc_skillforge_err_basis",
+		"en|ch|tc|kr": "Ваш показатель {0} слишком низок: нужно {1}, сейчас {2}."
+	},
+	{
+		"id": "-1200001137",
+		"key": "doc_skillforge_requires",
+		"en|ch|tc|kr": "Требует"
+	},
+	{
+		"id": "-1200001144",
+		"key": "doc_skillforge_basisfire",
+		"en|ch|tc|kr": "Огонь"
+	},
+	{
+		"id": "-1200001145",
+		"key": "doc_skillforge_basisfroze",
+		"en|ch|tc|kr": "Вода"
+	},
+	{
+		"id": "-1200001146",
+		"key": "doc_skillforge_basisthunder",
+		"en|ch|tc|kr": "Молния"
+	},
+	{
+		"id": "-1200001147",
+		"key": "doc_skillforge_basiswind",
+		"en|ch|tc|kr": "Ветер"
+	},
+	{
+		"id": "-1200001148",
+		"key": "doc_skillforge_basisearth",
+		"en|ch|tc|kr": "Земля"
+	},
+	{
+		"id": "-1200001149",
+		"key": "doc_skillforge_basiswood",
+		"en|ch|tc|kr": "Дерево"
+	},
+	{
+		"id": "-1200001150",
+		"key": "doc_skillforge_boosts",
+		"en|ch|tc|kr": "Опции силы"
+	},
+	{
+		"id": "-1200001374",
+		"key": "doc_help_boosts_t",
+		"en|ch|tc|kr": "Опции силы"
+	},
+	{
+		"id": "-1200001151",
+		"key": "doc_skillforge_b_mp",
+		"en|ch|tc|kr": "Затраты MP"
+	},
+	{
+		"id": "-1200001152",
+		"key": "doc_skillforge_b_hp",
+		"en|ch|tc|kr": "Кровавая жертва"
+	},
+	{
+		"id": "-1200001153",
+		"key": "doc_skillforge_b_delay",
+		"en|ch|tc|kr": "Долгий каст"
+	},
+	{
+		"id": "-1200001154",
+		"key": "doc_skillforge_b_cooldown",
+		"en|ch|tc|kr": "Долгая перезарядка"
+	},
+	{
+		"id": "-1200001155",
+		"key": "doc_skillforge_b_desperate",
+		"en|ch|tc|kr": "Отчаяние (HP < 50%)"
+	},
+	{
+		"id": "-1200001156",
+		"key": "doc_skillforge_b_desperate_short",
+		"en|ch|tc|kr": "HP < 50%"
+	},
+	{
+		"id": "-1200001158",
+		"key": "doc_skillforge_price",
+		"en|ch|tc|kr": "Цена за каст"
+	},
+	{
+		"id": "-1200001159",
+		"key": "doc_skillforge_desc_label",
+		"en|ch|tc|kr": "Описание"
+	},
+	{
+		"id": "-1200001160",
+		"key": "doc_skillforge_fstep1",
+		"en|ch|tc|kr": "① Первое искусство"
+	},
+	{
+		"id": "-1200001161",
+		"key": "doc_skillforge_fstep2",
+		"en|ch|tc|kr": "② Второе искусство"
+	},
+	{
+		"id": "-1200001162",
+		"key": "doc_skillforge_fstep3",
+		"en|ch|tc|kr": "③ Слить"
+	},
+	{
+		"id": "-1200001163",
+		"key": "doc_skillforge_fusion_back",
+		"en|ch|tc|kr": "< Назад"
+	},
+	{
+		"id": "-1200001164",
+		"key": "doc_skillforge_fusion_next",
+		"en|ch|tc|kr": "Далее >"
+	},
+	{
+		"id": "-1200001165",
+		"key": "doc_skillforge_fusion_hint1",
+		"en|ch|tc|kr": "Выберите первое изученное собственное боевое искусство"
+	},
+	{
+		"id": "-1200001166",
+		"key": "doc_skillforge_fusion_hint2",
+		"en|ch|tc|kr": "Выберите второе, того же вида"
+	},
+	{
+		"id": "-1200001167",
+		"key": "doc_skillforge_fusion_none_kind",
+		"en|ch|tc|kr": "Нет другого изученного боевого искусства этого вида"
+	},
+	{
+		"id": "-1200001168",
+		"key": "doc_skillforge_fusion_first",
+		"en|ch|tc|kr": "Первое искусство"
+	},
+	{
+		"id": "-1200001169",
+		"key": "doc_skillforge_training",
+		"en|ch|tc|kr": "Тренировка"
+	},
+	{
+		"id": "-1200001170",
+		"key": "doc_skillforge_icon",
+		"en|ch|tc|kr": "Иконка (базовое искусство)"
+	},
+	{
+		"id": "-1200001171",
+		"key": "doc_skillforge_icon_random",
+		"en|ch|tc|kr": "случайно"
+	},
+	{
+		"id": "-1200001172",
+		"key": "doc_skillforge_pattern_summon",
+		"en|ch|tc|kr": "Призыв"
+	},
+	{
+		"id": "-1200001180",
+		"key": "doc_skillforge_summon_line",
+		"en|ch|tc|kr": "Призыв"
+	},
+	{
+		"id": "-1200001354",
+		"key": "doc_help_summon_t",
+		"en|ch|tc|kr": "Призыв"
+	},
+	{
+		"id": "-1200001173",
+		"key": "doc_skillforge_pattern_stance",
+		"en|ch|tc|kr": "Стойка"
+	},
+	{
+		"id": "-1200001175",
+		"key": "doc_skillforge_pat_stance",
+		"en|ch|tc|kr": "Стойка"
+	},
+	{
+		"id": "-1200001182",
+		"key": "doc_skillforge_stance_line",
+		"en|ch|tc|kr": "Стойка"
+	},
+	{
+		"id": "-1200001448",
+		"key": "doc_form_stance",
+		"en|ch|tc|kr": "Стойка"
+	},
+	{
+		"id": "-1200001174",
+		"key": "doc_skillforge_pat_summon",
+		"en|ch|tc|kr": "Зов"
+	},
+	{
+		"id": "-1200001176",
+		"key": "doc_skillforge_p_heal",
+		"en|ch|tc|kr": "Лечение"
+	},
+	{
+		"id": "-1200001177",
+		"key": "doc_skillforge_p_attack",
+		"en|ch|tc|kr": "Атака вверх"
+	},
+	{
+		"id": "-1200001178",
+		"key": "doc_skillforge_p_defense",
+		"en|ch|tc|kr": "Защита вверх"
+	},
+	{
+		"id": "-1200001179",
+		"key": "doc_skillforge_summon_monster",
+		"en|ch|tc|kr": "Монстр"
+	},
+	{
+		"id": "-1200001181",
+		"key": "doc_skillforge_summon_value",
+		"en|ch|tc|kr": "{0} x{1} на {2:0} с"
+	},
+	{
+		"id": "-1200001183",
+		"key": "doc_skillforge_stance_value",
+		"en|ch|tc|kr": "+{0}% HP, +{1}% атаки, +{2}% защиты на {3:0} с"
+	},
+	{
+		"id": "-1200001184",
+		"key": "doc_skillforge_trigger",
+		"en|ch|tc|kr": "Триггер"
+	},
+	{
+		"id": "-1200001185",
+		"key": "doc_skillforge_trigger_value",
+		"en|ch|tc|kr": "{0} ({1}%, перезарядка {2:0} с)"
+	},
+	{
+		"id": "-1200001186",
+		"key": "doc_skillforge_t_chance",
+		"en|ch|tc|kr": "Шанс"
+	},
+	{
+		"id": "-1200001210",
+		"key": "doc_skillforge_status_chance",
+		"en|ch|tc|kr": "Шанс"
+	},
+	{
+		"id": "-1200001187",
+		"key": "doc_skillforge_t_cooldown",
+		"en|ch|tc|kr": "Перезарядка триггера"
+	},
+	{
+		"id": "-1200001188",
+		"key": "doc_skillforge_t_value",
+		"en|ch|tc|kr": "Значение"
+	},
+	{
+		"id": "-1200001189",
+		"key": "doc_skillforge_t_every",
+		"en|ch|tc|kr": "Каждые"
+	},
+	{
+		"id": "-1200001190",
+		"key": "doc_skillforge_t_hits",
+		"en|ch|tc|kr": "Нужно попаданий"
+	},
+	{
+		"id": "-1200001191",
+		"key": "doc_skillforge_t_below",
+		"en|ch|tc|kr": "Ниже"
+	},
+	{
+		"id": "-1200001192",
+		"key": "doc_skillforge_trigger_battlestart",
+		"en|ch|tc|kr": "Начало боя"
+	},
+	{
+		"id": "-1200001193",
+		"key": "doc_skillforge_trigger_periodic",
+		"en|ch|tc|kr": "Периодически"
+	},
+	{
+		"id": "-1200001194",
+		"key": "doc_skillforge_trigger_onhit",
+		"en|ch|tc|kr": "При получении удара"
+	},
+	{
+		"id": "-1200001195",
+		"key": "doc_skillforge_trigger_onkill",
+		"en|ch|tc|kr": "При убийстве"
+	},
+	{
+		"id": "-1200001196",
+		"key": "doc_skillforge_trigger_lowhp",
+		"en|ch|tc|kr": "Мало HP"
+	},
+	{
+		"id": "-1200001197",
+		"key": "doc_skillforge_trigger_afterskill",
+		"en|ch|tc|kr": "После боевого искусства"
+	},
+	{
+		"id": "-1200001198",
+		"key": "doc_skillforge_trigger_afterstep",
+		"en|ch|tc|kr": "После шага"
+	},
+	{
+		"id": "-1200001199",
+		"key": "doc_skillforge_trigger_lowmp",
+		"en|ch|tc|kr": "Мало MP"
+	},
+	{
+		"id": "-1200001200",
+		"key": "doc_skillforge_trigger_everyhits",
+		"en|ch|tc|kr": "Каждые N попаданий"
+	},
+	{
+		"id": "-1200001201",
+		"key": "doc_skillforge_tab4",
+		"en|ch|tc|kr": "④ Показ"
+	},
+	{
+		"id": "-1200001202",
+		"key": "doc_skillforge_next_trade",
+		"en|ch|tc|kr": "Компромиссы >"
+	},
+	{
+		"id": "-1200001203",
+		"key": "doc_skillforge_back_trade",
+		"en|ch|tc|kr": "< Компромиссы"
+	},
+	{
+		"id": "-1200001204",
+		"key": "doc_skillforge_points",
+		"en|ch|tc|kr": "Постижение (использовано / есть)"
+	},
+	{
+		"id": "-1200001205",
+		"key": "doc_skillforge_points_short",
+		"en|ch|tc|kr": "Постижение"
+	},
+	{
+		"id": "-1200001206",
+		"key": "doc_skillforge_err_points",
+		"en|ch|tc|kr": "Не хватает постижения: этому искусству нужно {0}, у вас {1}"
+	},
+	{
+		"id": "-1200001207",
+		"key": "doc_skillforge_err_bound_desperate",
+		"en|ch|tc|kr": "'Скованный' и 'Отчаяние' нельзя взять вместе"
+	},
+	{
+		"id": "-1200001208",
+		"key": "doc_skillforge_status",
+		"en|ch|tc|kr": "Состояние"
+	},
+	{
+		"id": "-1200001370",
+		"key": "doc_help_status_t",
+		"en|ch|tc|kr": "Состояние"
+	},
+	{
+		"id": "-1200001209",
+		"key": "doc_skillforge_status_none",
+		"en|ch|tc|kr": "Нет"
+	},
+	{
+		"id": "-1200001416",
+		"key": "doc_skillforge_mark_none",
+		"en|ch|tc|kr": "Нет"
+	},
+	{
+		"id": "-1200001212",
+		"key": "doc_skillforge_status_value",
+		"en|ch|tc|kr": "{0} ({1}%, {2:0.#} с), урон -{3}%"
+	},
+	{
+		"id": "-1200001213",
+		"key": "doc_skillforge_status_burn",
+		"en|ch|tc|kr": "Горение"
+	},
+	{
+		"id": "-1200001214",
+		"key": "doc_skillforge_status_poison",
+		"en|ch|tc|kr": "Яд"
+	},
+	{
+		"id": "-1200001215",
+		"key": "doc_skillforge_status_bleed",
+		"en|ch|tc|kr": "Кровотечение"
+	},
+	{
+		"id": "-1200001216",
+		"key": "doc_skillforge_status_chill",
+		"en|ch|tc|kr": "Холод"
+	},
+	{
+		"id": "-1200001217",
+		"key": "doc_skillforge_status_freeze",
+		"en|ch|tc|kr": "Заморозка"
+	},
+	{
+		"id": "-1200001218",
+		"key": "doc_skillforge_status_paralyze",
+		"en|ch|tc|kr": "Паралич"
+	},
+	{
+		"id": "-1200001219",
+		"key": "doc_skillforge_status_stun",
+		"en|ch|tc|kr": "Оглушение"
+	},
+	{
+		"id": "-1200001220",
+		"key": "doc_skillforge_status_armorbreak",
+		"en|ch|tc|kr": "Пробитие брони"
+	},
+	{
+		"id": "-1200001221",
+		"key": "doc_skillforge_status_weaken",
+		"en|ch|tc|kr": "Ослабление"
+	},
+	{
+		"id": "-1200001222",
+		"key": "doc_skillforge_status_knockback",
+		"en|ch|tc|kr": "Отбрасывание"
+	},
+	{
+		"id": "-1200001223",
+		"key": "doc_skillforge_status_seal",
+		"en|ch|tc|kr": "Печать"
+	},
+	{
+		"id": "-1200001224",
+		"key": "doc_skillforge_flaws",
+		"en|ch|tc|kr": "Изъяны"
+	},
+	{
+		"id": "-1200001376",
+		"key": "doc_help_flaws_t",
+		"en|ch|tc|kr": "Изъяны"
+	},
+	{
+		"id": "-1200001225",
+		"key": "doc_skillforge_flaw_backlash",
+		"en|ch|tc|kr": "Отдача"
+	},
+	{
+		"id": "-1200001226",
+		"key": "doc_skillforge_flaw_unstable",
+		"en|ch|tc|kr": "Нестабильный"
+	},
+	{
+		"id": "-1200001227",
+		"key": "doc_skillforge_flaw_drained",
+		"en|ch|tc|kr": "Истощённый"
+	},
+	{
+		"id": "-1200001228",
+		"key": "doc_skillforge_flaw_wild",
+		"en|ch|tc|kr": "Шаткий прицел"
+	},
+	{
+		"id": "-1200001229",
+		"key": "doc_skillforge_flaw_bound",
+		"en|ch|tc|kr": "Скованный"
+	},
+	{
+		"id": "-1200001230",
+		"key": "doc_skillforge_flaw_rooted",
+		"en|ch|tc|kr": "Укоренённый"
+	},
+	{
+		"id": "-1200001231",
+		"key": "doc_skillforge_flaw_selfhurt",
+		"en|ch|tc|kr": "Самоповреждение"
+	},
+	{
+		"id": "-1200001232",
+		"key": "doc_skillforge_flaw_exposed",
+		"en|ch|tc|kr": "Открытый"
+	},
+	{
+		"id": "-1200001233",
+		"key": "doc_skillforge_cond_always",
+		"en|ch|tc|kr": "Всегда"
+	},
+	{
+		"id": "-1200001234",
+		"key": "doc_skillforge_cond_prevhit",
+		"en|ch|tc|kr": "Предыдущая ступень попала"
+	},
+	{
+		"id": "-1200001235",
+		"key": "doc_skillforge_cond_targetlowhp",
+		"en|ch|tc|kr": "У цели меньше половины HP"
+	},
+	{
+		"id": "-1200001236",
+		"key": "doc_skillforge_cond_targethasstatus",
+		"en|ch|tc|kr": "На цели есть состояние"
+	},
+	{
+		"id": "-1200001237",
+		"key": "doc_skillforge_cond_stage",
+		"en|ch|tc|kr": "Ступень {0}"
+	},
+	{
+		"id": "-1200001238",
+		"key": "doc_skillforge_drafts",
+		"en|ch|tc|kr": "Черновики ({0}/{1})"
+	},
+	{
+		"id": "-1200001239",
+		"key": "doc_skillforge_draft_back",
+		"en|ch|tc|kr": "< Эффекты"
+	},
+	{
+		"id": "-1200001240",
+		"key": "doc_skillforge_draft_delete",
+		"en|ch|tc|kr": "Удалить черновик"
+	},
+	{
+		"id": "-1200001241",
+		"key": "doc_skillforge_draft_save",
+		"en|ch|tc|kr": "Сохранить черновик"
+	},
+	{
+		"id": "-1200001242",
+		"key": "doc_skillforge_draft_saved",
+		"en|ch|tc|kr": "Черновик '{0}' сохранён ({1}/{2})"
+	},
+	{
+		"id": "-1200001243",
+		"key": "doc_skillforge_draft_full",
+		"en|ch|tc|kr": "Черновиков слишком много ({0}): удалите один на странице Эффект"
+	},
+	{
+		"id": "-1200001244",
+		"key": "doc_skillforge_draft_none",
+		"en|ch|tc|kr": "Черновиков пока нет: сохраните один на странице Показ"
+	},
+	{
+		"id": "-1200001245",
+		"key": "doc_skillforge_draft_hint",
+		"en|ch|tc|kr": "Выберите черновик, затем Далее, чтобы загрузить его настройки"
+	},
+	{
+		"id": "-1200001246",
+		"key": "doc_skillforge_draft_from",
+		"en|ch|tc|kr": "Записано с искусства {0}"
+	},
+	{
+		"id": "-1200001247",
+		"key": "doc_skillforge_technique_noted",
+		"en|ch|tc|kr": "Вы записали строение '{0}' ({1}): новый черновик"
+	},
+	{
+		"id": "-1200001249",
+		"key": "doc_skillforge_price_base_mp",
+		"en|ch|tc|kr": "MP базового искусства"
+	},
+	{
+		"id": "-1200001250",
+		"key": "doc_skillforge_price_max_mp",
+		"en|ch|tc|kr": "от макс. MP"
+	},
+	{
+		"id": "-1200001251",
+		"key": "doc_skillforge_flaw_shortreach",
+		"en|ch|tc|kr": "Малая дальность"
+	},
+	{
+		"id": "-1200001252",
+		"key": "doc_skillforge_flaw_sluggish",
+		"en|ch|tc|kr": "Вялый"
+	},
+	{
+		"id": "-1200001253",
+		"key": "doc_skillforge_flaw_slowstart",
+		"en|ch|tc|kr": "Медленный старт"
+	},
+	{
+		"id": "-1200001254",
+		"key": "doc_skillforge_flaw_manaburn",
+		"en|ch|tc|kr": "Выжигание маны"
+	},
+	{
+		"id": "-1200001255",
+		"key": "doc_skillforge_cond_label",
+		"en|ch|tc|kr": "Условие"
+	},
+	{
+		"id": "-1200001256",
+		"key": "doc_skillforge_leftover",
+		"en|ch|tc|kr": "Оценка качества"
+	},
+	{
+		"id": "-1200001257",
+		"key": "doc_skillforge_leftover_value",
+		"en|ch|tc|kr": "+{1} (остаток постижения {0}) +{2} (изъяны)"
+	},
+	{
+		"id": "-1200001258",
+		"key": "doc_skillforge_pattern_trap",
+		"en|ch|tc|kr": "Ловушка"
+	},
+	{
+		"id": "-1200001452",
+		"key": "doc_form_trap",
+		"en|ch|tc|kr": "Ловушка"
+	},
+	{
+		"id": "-1200001259",
+		"key": "doc_skillforge_pattern_field",
+		"en|ch|tc|kr": "Поле"
+	},
+	{
+		"id": "-1200001260",
+		"key": "doc_skillforge_pat_trap",
+		"en|ch|tc|kr": "Силок"
+	},
+	{
+		"id": "-1200001261",
+		"key": "doc_skillforge_pat_field",
+		"en|ch|tc|kr": "Формация"
+	},
+	{
+		"id": "-1200001407",
+		"key": "doc_skillforge_field",
+		"en|ch|tc|kr": "Формация"
+	},
+	{
+		"id": "-1200001432",
+		"key": "doc_help_field_t",
+		"en|ch|tc|kr": "Формация"
+	},
+	{
+		"id": "-1200001476",
+		"key": "doc_form_field",
+		"en|ch|tc|kr": "Формация"
+	},
+	{
+		"id": "-1200001262",
+		"key": "doc_skillforge_fusion_mean",
+		"en|ch|tc|kr": "{0} (среднее {1} и {2})"
+	},
+	{
+		"id": "-1200001263",
+		"key": "doc_skillforge_fusion_cooldown",
+		"en|ch|tc|kr": "{0} с (наибольшее из {1} с / {2} с x{3})"
+	},
+	{
+		"id": "-1200001264",
+		"key": "doc_skillforge_fusion_too_many",
+		"en|ch|tc|kr": "Слишком много ступеней: {0} (не более {1})"
+	},
+	{
+		"id": "-1200001265",
+		"key": "doc_skillforge_panel_overview",
+		"en|ch|tc|kr": "Обзор"
+	},
+	{
+		"id": "-1200001266",
+		"key": "doc_skillforge_panel_combat",
+		"en|ch|tc|kr": "В бою"
+	},
+	{
+		"id": "-1200001267",
+		"key": "doc_skillforge_panel_fused",
+		"en|ch|tc|kr": "Слитое искусство"
+	},
+	{
+		"id": "-1200001268",
+		"key": "doc_skillforge_dmg_short",
+		"en|ch|tc|kr": "урон"
+	},
+	{
+		"id": "-1200001269",
+		"key": "doc_skillforge_breakdown",
+		"en|ch|tc|kr": "Сила каста"
+	},
+	{
+		"id": "-1200001270",
+		"key": "doc_skillforge_stage_mul",
+		"en|ch|tc|kr": "эта ступень"
+	},
+	{
+		"id": "-1200001271",
+		"key": "doc_skillforge_area",
+		"en|ch|tc|kr": "Охват"
+	},
+	{
+		"id": "-1200001272",
+		"key": "doc_skillforge_area_projectile",
+		"en|ch|tc|kr": "дальность {0}, ширина {1}"
+	},
+	{
+		"id": "-1200001273",
+		"key": "doc_skillforge_area_radius",
+		"en|ch|tc|kr": "радиус {0} (размер x{1})"
+	},
+	{
+		"id": "-1200001274",
+		"key": "doc_skillforge_mp_now",
+		"en|ch|tc|kr": "= {0} ваших MP сейчас"
+	},
+	{
+		"id": "-1200001275",
+		"key": "doc_skillforge_ready",
+		"en|ch|tc|kr": "Готово: книгу можно создать."
+	},
+	{
+		"id": "-1200001276",
+		"key": "doc_skillforge_fusion_ready",
+		"en|ch|tc|kr": "Готово: два искусства можно слить."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "искусство сердца выглядит как его книга в игре: иконку выбрать нельзя"
+	},
+	{
+		"id": "-1200001278",
+		"key": "doc_skillforge_stage_numbers",
+		"en|ch|tc|kr": "{0} x{1} попаданий · {2}"
+	},
+	{
+		"id": "-1200001279",
+		"key": "doc_skillforge_flawd_backlash",
+		"en|ch|tc|kr": "каждый каст стоит {0}% макс. HP"
+	},
+	{
+		"id": "-1200001280",
+		"key": "doc_skillforge_flawd_unstable",
+		"en|ch|tc|kr": "{0}% шанс, что каст провалится"
+	},
+	{
+		"id": "-1200001281",
+		"key": "doc_skillforge_flawd_drained",
+		"en|ch|tc|kr": "-{0}% защиты во время каста и {1} с после"
+	},
+	{
+		"id": "-1200001282",
+		"key": "doc_skillforge_flawd_wild",
+		"en|ch|tc|kr": "прицел отклоняется до {0}°"
+	},
+	{
+		"id": "-1200001283",
+		"key": "doc_skillforge_flawd_bound",
+		"en|ch|tc|kr": "нельзя применить при HP ниже половины"
+	},
+	{
+		"id": "-1200001284",
+		"key": "doc_skillforge_flawd_rooted",
+		"en|ch|tc|kr": "нельзя двигаться во время каста"
+	},
+	{
+		"id": "-1200001285",
+		"key": "doc_skillforge_flawd_selfhurt",
+		"en|ch|tc|kr": "{0}% каждого попадания ранит и заклинателя"
+	},
+	{
+		"id": "-1200001286",
+		"key": "doc_skillforge_flawd_exposed",
+		"en|ch|tc|kr": "-{0}% защиты в каждом бою, пока экипировано"
+	},
+	{
+		"id": "-1200001287",
+		"key": "doc_skillforge_flawd_shortreach",
+		"en|ch|tc|kr": "дальность и радиус -{0}%"
+	},
+	{
+		"id": "-1200001288",
+		"key": "doc_skillforge_flawd_sluggish",
+		"en|ch|tc|kr": "-{0}% скорости движения во время каста и {1} с после"
+	},
+	{
+		"id": "-1200001289",
+		"key": "doc_skillforge_flawd_slowstart",
+		"en|ch|tc|kr": "нельзя применить в первые {1} с боя"
+	},
+	{
+		"id": "-1200001290",
+		"key": "doc_skillforge_flawd_manaburn",
+		"en|ch|tc|kr": "+{0}% макс. MP за каст"
+	},
+	{
+		"id": "-1200001291",
+		"key": "doc_skillforge_icon_pick",
+		"en|ch|tc|kr": "страница {0}/{1} · иконок подходит к эффектам: {2}"
+	},
+	{
+		"id": "-1200001292",
+		"key": "doc_skillforge_icon_pick_random",
+		"en|ch|tc|kr": "случайно (нажмите, чтобы выбрать) · страница {0}/{1} · подходит к эффектам: {2}"
+	},
+	{
+		"id": "-1200001293",
+		"key": "doc_skillforge_summon_move",
+		"en|ch|tc|kr": "Движение"
+	},
+	{
+		"id": "-1200001294",
+		"key": "doc_skillforge_summon_moves",
+		"en|ch|tc|kr": "двигается, чтобы сражаться"
+	},
+	{
+		"id": "-1200001295",
+		"key": "doc_skillforge_summon_stays",
+		"en|ch|tc|kr": "стоит на месте (случайная точка в радиусе)"
+	},
+	{
+		"id": "-1200001296",
+		"key": "doc_skillforge_summon_stay_line",
+		"en|ch|tc|kr": "стоит на месте, случайные точки в пределах {0:0.#}"
+	},
+	{
+		"id": "-1200001297",
+		"key": "doc_skillforge_summon_still",
+		"en|ch|tc|kr": " (неподвижен)"
+	},
+	{
+		"id": "-1200001298",
+		"key": "doc_skillforge_dot_tick",
+		"en|ch|tc|kr": "Тик каждые"
+	},
+	{
+		"id": "-1200001299",
+		"key": "doc_skillforge_dot_flat",
+		"en|ch|tc|kr": "Сила тика"
+	},
+	{
+		"id": "-1200001300",
+		"key": "doc_skillforge_dot_atk",
+		"en|ch|tc|kr": "% атаки за тик"
+	},
+	{
+		"id": "-1200001301",
+		"key": "doc_skillforge_dot_line",
+		"en|ch|tc|kr": "{0}: тик каждые {1:0.##} с"
+	},
+	{
+		"id": "-1200001302",
+		"key": "doc_skillforge_taoist_mul",
+		"en|ch|tc|kr": "(Taoist x{0:0.#})"
+	},
+	{
+		"id": "-1200001303",
+		"key": "doc_opt_title",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200001304",
+		"key": "doc_opt_note",
+		"en|ch|tc|kr": "Постижение Дао / Слияние искусств; сохраняется для каждого сохранения, используется при следующей загрузке мира. С Taoist каждое дополнительное попадание, снаряд или ускорение тика стоит x коэффициент Taoist (Taoist добавляет к каждому попаданию)."
+	},
+	{
+		"id": "-1200001305",
+		"key": "doc_opt_g_damage",
+		"en|ch|tc|kr": "Урон"
+	},
+	{
+		"id": "-1200001380",
+		"key": "doc_help_combat_t",
+		"en|ch|tc|kr": "Урон"
+	},
+	{
+		"id": "-1200001306",
+		"key": "doc_opt_g_insight",
+		"en|ch|tc|kr": "Постижение (очки творения)"
+	},
+	{
+		"id": "-1200001308",
+		"key": "doc_opt_g_summon",
+		"en|ch|tc|kr": "Призывы"
+	},
+	{
+		"id": "-1200001309",
+		"key": "doc_opt_g_dot",
+		"en|ch|tc|kr": "Урон со временем"
+	},
+	{
+		"id": "-1200001310",
+		"key": "doc_opt_x_attack",
+		"en|ch|tc|kr": "x сила царства"
+	},
+	{
+		"id": "-1200001311",
+		"key": "doc_opt_dmg_left",
+		"en|ch|tc|kr": "Атакующее искусство"
+	},
+	{
+		"id": "-1200001313",
+		"key": "doc_opt_dmg_ultimate",
+		"en|ch|tc|kr": "Ультимейт"
+	},
+	{
+		"id": "-1200001472",
+		"key": "doc_form_ultimate",
+		"en|ch|tc|kr": "Ультимейт"
+	},
+	{
+		"id": "-1200001314",
+		"key": "doc_opt_dmg_ability",
+		"en|ch|tc|kr": "Искусство сердца"
+	},
+	{
+		"id": "-1200001315",
+		"key": "doc_opt_scale_pow",
+		"en|ch|tc|kr": "Размер распределяет урон"
+	},
+	{
+		"id": "-1200001316",
+		"key": "doc_opt_insight_factor",
+		"en|ch|tc|kr": "Доступное постижение"
+	},
+	{
+		"id": "-1200001317",
+		"key": "doc_opt_points_extra",
+		"en|ch|tc|kr": "За доп. попадание"
+	},
+	{
+		"id": "-1200001323",
+		"key": "doc_opt_cost_extra",
+		"en|ch|tc|kr": "За доп. попадание"
+	},
+	{
+		"id": "-1200001318",
+		"key": "doc_opt_points_projectile",
+		"en|ch|tc|kr": "За доп. снаряд"
+	},
+	{
+		"id": "-1200001324",
+		"key": "doc_opt_cost_projectile",
+		"en|ch|tc|kr": "За доп. снаряд"
+	},
+	{
+		"id": "-1200001319",
+		"key": "doc_opt_taoist_mul",
+		"en|ch|tc|kr": "Коэффициент Taoist"
+	},
+	{
+		"id": "-1200001320",
+		"key": "doc_opt_taoist_mul_desc",
+		"en|ch|tc|kr": "x доп. попадания, снаряды, ускоренные тики"
+	},
+	{
+		"id": "-1200001321",
+		"key": "doc_opt_max_essence",
+		"en|ch|tc|kr": "Максимум Эссенции Дао"
+	},
+	{
+		"id": "-1200001322",
+		"key": "doc_opt_yearly_essence",
+		"en|ch|tc|kr": "В год на постижение"
+	},
+	{
+		"id": "-1200001325",
+		"key": "doc_opt_fusion_cost",
+		"en|ch|tc|kr": "Слияние искусств (минимум)"
+	},
+	{
+		"id": "-1200001326",
+		"key": "doc_opt_max_drafts",
+		"en|ch|tc|kr": "Черновики"
+	},
+	{
+		"id": "-1200001346",
+		"key": "doc_help_drafts_t",
+		"en|ch|tc|kr": "Черновики"
+	},
+	{
+		"id": "-1200001327",
+		"key": "doc_opt_summon_hp",
+		"en|ch|tc|kr": "HP (x заклинатель)"
+	},
+	{
+		"id": "-1200001328",
+		"key": "doc_opt_summon_atk",
+		"en|ch|tc|kr": "Атака (x заклинатель)"
+	},
+	{
+		"id": "-1200001329",
+		"key": "doc_opt_summon_def",
+		"en|ch|tc|kr": "Защита (x заклинатель)"
+	},
+	{
+		"id": "-1200001330",
+		"key": "doc_opt_dot_rate",
+		"en|ch|tc|kr": "Постижение за x1 частоты тиков"
+	},
+	{
+		"id": "-1200001331",
+		"key": "doc_opt_dot_flat",
+		"en|ch|tc|kr": "Максимум фикс. урона за тик"
+	},
+	{
+		"id": "-1200001332",
+		"key": "doc_opt_dot_atk",
+		"en|ch|tc|kr": "Максимум % атаки за тик"
+	},
+	{
+		"id": "-1200001333",
+		"key": "doc_skillforge_estimate",
+		"en|ch|tc|kr": "По цели вашего царства"
+	},
+	{
+		"id": "-1200001334",
+		"key": "doc_skillforge_estimate_value",
+		"en|ch|tc|kr": "≈ {0} за попадание, {1} за каст ({2})"
+	},
+	{
+		"id": "-1200001335",
+		"key": "doc_skillforge_estimate_measured",
+		"en|ch|tc|kr": "по {0} попаданиям ваших боёв"
+	},
+	{
+		"id": "-1200001336",
+		"key": "doc_skillforge_estimate_default",
+		"en|ch|tc|kr": "оценка, до Taoist"
+	},
+	{
+		"id": "-1200001337",
+		"key": "doc_skillforge_p_homing",
+		"en|ch|tc|kr": "Самонаведение"
+	},
+	{
+		"id": "-1200001364",
+		"key": "doc_help_homingdeg_t",
+		"en|ch|tc|kr": "Самонаведение"
+	},
+	{
+		"id": "-1200001468",
+		"key": "doc_form_homing",
+		"en|ch|tc|kr": "Самонаведение"
+	},
+	{
+		"id": "-1200001338",
+		"key": "doc_skillforge_p_pierce",
+		"en|ch|tc|kr": "Пробивание"
+	},
+	{
+		"id": "-1200001366",
+		"key": "doc_help_pierce_t",
+		"en|ch|tc|kr": "Пробивание"
+	},
+	{
+		"id": "-1200001512",
+		"key": "doc_form_pierce",
+		"en|ch|tc|kr": "Пробивание"
+	},
+	{
+		"id": "-1200001339",
+		"key": "doc_skillforge_hit_cap",
+		"en|ch|tc|kr": "Не более {0}% HP культиватора вашего царства"
+	},
+	{
+		"id": "-1200001340",
+		"key": "doc_opt_hit_cap",
+		"en|ch|tc|kr": "Макс. урон за каст"
+	},
+	{
+		"id": "-1200001341",
+		"key": "doc_opt_hit_cap_desc",
+		"en|ch|tc|kr": "x HP культиватора, 0: без ограничения"
+	},
+	{
+		"id": "-1200001342",
+		"key": "doc_help_essence_t",
+		"en|ch|tc|kr": "Эссенция Дао, постижение"
+	},
+	{
+		"id": "-1200001343",
+		"key": "doc_help_essence",
+		"en|ch|tc|kr": "Эссенция Дао тратится на написание боевого искусства; она медленно возвращается, по постижение / 100 в год. Культиватор считает десятилетиями.\n\nОчки постижения: всё, что вы добавляете в искусство, требует постижения, и тратить можно не больше вашего постижения. Изъяны кое-что возвращают. Неиспользованное постижение делает лучшее качество вероятнее."
+	},
+	{
+		"id": "-1200001344",
+		"key": "doc_help_effects_t",
+		"en|ch|tc|kr": "Эффекты"
+	},
+	{
+		"id": "-1200001345",
+		"key": "doc_help_effects",
+		"en|ch|tc|kr": "Любой визуальный эффект боевого искусства, увиденного в бою, можно постичь: небольшой шанс, выше с постижением, ниже для искусства выше вашего царства или высокого качества.\n\nУ эффекта есть свойства (огонь, меч...): чтобы сделать из него боевое искусство, нужна некоторая основа этого рода, больше для крупного эффекта и для ультимейта. Фильтр оставляет эффекты, подходящие к виду боевого искусства."
+	},
+	{
+		"id": "-1200001347",
+		"key": "doc_help_drafts",
+		"en|ch|tc|kr": "Черновик хранит незаконченное боевое искусство (эффект, числа, опции, название) бесплатно; 'Копировать код' / 'Вставить код' позволяют делиться черновиком с другими игроками. Удар созданным искусством NPC может записать его строение как черновик: но чтобы написать его, всё равно нужен его эффект."
+	},
+	{
+		"id": "-1200001348",
+		"key": "doc_help_type_t",
+		"en|ch|tc|kr": "Вид боевого искусства"
+	},
+	{
+		"id": "-1200001349",
+		"key": "doc_help_type",
+		"en|ch|tc|kr": "Атака: быстрая и дешёвая. Заклинание: сильнее, может также призывать, принимать стойку, ставить ловушки или поле. Ультимейт: сильнейшее, долгая перезарядка. Шаг: меняется только внешний вид. Искусство сердца: применяется само, когда срабатывает его триггер.\n\nЗаданные вами ступени заменяют выстрел игры."
+	},
+	{
+		"id": "-1200001350",
+		"key": "doc_help_pattern_t",
+		"en|ch|tc|kr": "Как бьёт"
+	},
+	{
+		"id": "-1200001351",
+		"key": "doc_help_pattern",
+		"en|ch|tc|kr": "Снаряд летит по прицелу. Удар бьёт в целевую точку. Дождь падает вокруг неё. Область остаётся на вас. Ловушка ждёт врага. Поле бьёт тех, кто в нём стоит. Призыв вызывает монстров, стойка усиливает вас (без урона).\n\nУрон каста делится между его попаданиями: больше попаданий — не больше урона, а лишь выше шанс, что часть попадёт."
+	},
+	{
+		"id": "-1200001352",
+		"key": "doc_help_trigger_t",
+		"en|ch|tc|kr": "Триггер искусства сердца"
+	},
+	{
+		"id": "-1200001353",
+		"key": "doc_help_trigger",
+		"en|ch|tc|kr": "Когда срабатывает триггер, искусство сердца применяется с его шансом, затем отдыхает на время перезарядки. Высокий шанс и короткая перезарядка требуют больше постижения. Мало HP / мало MP срабатывают раз за бой."
+	},
+	{
+		"id": "-1200001355",
+		"key": "doc_help_summon",
+		"en|ch|tc|kr": "Монстры получают долю ваших HP, атаки и защиты и уходят, когда их время кончается. Подвижные монстры сражаются рядом с вами и возвращаются, если уходят слишком далеко; неподвижные появляются в случайных точках в радиусе. Некоторые монстры никогда не двигаются."
+	},
+	{
+		"id": "-1200001357",
+		"key": "doc_help_delayms",
+		"en|ch|tc|kr": "Задержка перед началом этой ступени. Она ничего не стоит, но у врага есть время отойти."
+	},
+	{
+		"id": "-1200001359",
+		"key": "doc_help_scale",
+		"en|ch|tc|kr": "Крупный эффект достаёт больше целей, но его сила распределяется: меньше урона, больше MP. Мелкий бьёт сильнее в маленькую точку. Оба требуют постижения."
+	},
+	{
+		"id": "-1200001361",
+		"key": "doc_help_lifems",
+		"en|ch|tc|kr": "Сколько эффект держится. Для поля, ловушки, призыва или стойки это время действия (поле бьёт чаще, перезарядка не короче); для остальных это только то, что вы видите."
+	},
+	{
+		"id": "-1200001363",
+		"key": "doc_help_count",
+		"en|ch|tc|kr": "Снаряды, удары, ловушки или монстры. Урон каста делится между ними, и каждый сверх первого требует постижения и Эссенции Дао. С Taoist они дороже: он добавляет свой урон к каждому попаданию."
+	},
+	{
+		"id": "-1200001365",
+		"key": "doc_help_homingdeg",
+		"en|ch|tc|kr": "Градусы в секунду, на которые снаряды поворачивают к ближайшему врагу перед ними. Быстрому снаряду нужно сильное наведение, чтобы успеть повернуть."
+	},
+	{
+		"id": "-1200001367",
+		"key": "doc_help_pierce",
+		"en|ch|tc|kr": "Цели, которые снаряд пробивает после первой; после каждой он слабеет. Одна цель получает одно попадание от одного снаряда."
+	},
+	{
+		"id": "-1200001369",
+		"key": "doc_help_intervalms",
+		"en|ch|tc|kr": "Время между двумя попаданиями. Для поля более короткий интервал означает больше попаданий за его время (больше постижения, каждое попадание слабее)."
+	},
+	{
+		"id": "-1200001371",
+		"key": "doc_help_status",
+		"en|ch|tc|kr": "Что свойства эффекта могут наложить на цель: горение (огонь), яд, заморозка (иней), оглушение... Это снижает урон ступени и требует постижения, Эссенции Дао, иногда MP. Шанс бросается при каждом попадании. Контроль на боссе короче; защищённого босса вместо этого замедляют."
+	},
+	{
+		"id": "-1200001372",
+		"key": "doc_help_dot_t",
+		"en|ch|tc|kr": "Тики урона"
+	},
+	{
+		"id": "-1200001373",
+		"key": "doc_help_dot",
+		"en|ch|tc|kr": "Состояние наносит урон тиками. Более частые тики не меняют урон в секунду, но с модами, добавляющими к каждому попаданию (Taoist), он засчитывается чаще: это дороже. Сила тика (% силы царства) и % атаки добавляются к каждому тику; ниже 0 они возвращают постижение."
+	},
+	{
+		"id": "-1200001375",
+		"key": "doc_help_boosts",
+		"en|ch|tc|kr": "Больше урона за цену, платимую при каждом касте: MP, HP, долгий каст, долгая перезарядка или только при HP ниже половины (отчаяние). Если цену нельзя заплатить, ничего не применяется. Требуют постижения."
+	},
+	{
+		"id": "-1200001377",
+		"key": "doc_help_flaws",
+		"en|ch|tc|kr": "Недостаток, принятый навсегда: возвращает постижение, снижает цену в Эссенции Дао и улучшает качество. Слитое боевое искусство сохраняет изъяны обоих. Подробности каждого выбранного изъяна — на странице 4."
+	},
+	{
+		"id": "-1200001379",
+		"key": "doc_help_overview",
+		"en|ch|tc|kr": "Качество (1-6) определяется при создании: вокруг среднего, заданного вашим постижением, удачей и царством, выше с изъянами и неиспользованным постижением. Каждое качество добавляет урон. Царство книги — ваше."
+	},
+	{
+		"id": "-1200001381",
+		"key": "doc_help_combat",
+		"en|ch|tc|kr": "Сила = сила царства искусства x вид x качество x опции, делится между попаданиями. 100 — это вся ваша атака; игра вычитает защиту (не более 70%) и сопротивление цели. Оценка использует то, что ваши попадания уже сделали.\n\nОдин каст никогда не отнимает больше доли HP культиватора (больше на низком царстве, меньше на высоком); у монстров такого ограничения нет."
+	},
+	{
+		"id": "-1200001382",
+		"key": "doc_help_icon_t",
+		"en|ch|tc|kr": "Иконка"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Иконка — это иконка боевого искусства игры того же вида и царства, основы вашей книги: оно также даёт пассивные аффиксы игры. Показаны те, что подходят к свойствам эффекта; если не выбрана — случайная."
+	},
+	{
+		"id": "-1200001385",
+		"key": "doc_help_fusion",
+		"en|ch|tc|kr": "Два созданных боевых искусства одного вида, изученные и натренированные до максимума, становятся одним: сначала действует первое, затем второе. Оба забываются. Стоит Эссенции Дао, больше MP за каждый каст и долгой перезарядки — ради большего урона и, возможно, лучшего качества."
+	},
+	{
+		"id": "-1200001386",
+		"key": "doc_help_condition_t",
+		"en|ch|tc|kr": "Условия"
+	},
+	{
+		"id": "-1200001387",
+		"key": "doc_help_condition",
+		"en|ch|tc|kr": "Ступень после первой может ждать условия: предыдущая ступень попала, у цели мало HP, на цели есть состояние. Она наносит больше урона, но ничего не делает, если условие не выполнено. Состояние на первой ступени хорошо сочетается с последней."
+	},
+	{
+		"id": "-1200001388",
+		"key": "doc_help_fused_t",
+		"en|ch|tc|kr": "Слитое боевое искусство"
+	},
+	{
+		"id": "-1200001389",
+		"key": "doc_help_fused",
+		"en|ch|tc|kr": "Оно берёт среднее царство и среднее качество двух (шанс на +1), ступени, изъяны и опции силы обоих. Перезарядка — большая из двух, ещё удлинённая."
+	},
+	{
+		"id": "-1200001390",
+		"key": "doc_skillforge_p_scatter",
+		"en|ch|tc|kr": "Рассеивание"
+	},
+	{
+		"id": "-1200001422",
+		"key": "doc_help_scatter_t",
+		"en|ch|tc|kr": "Рассеивание"
+	},
+	{
+		"id": "-1200001516",
+		"key": "doc_form_scatter",
+		"en|ch|tc|kr": "Рассеивание"
+	},
+	{
+		"id": "-1200001392",
+		"key": "doc_skillforge_path",
+		"en|ch|tc|kr": "Траектория"
+	},
+	{
+		"id": "-1200001426",
+		"key": "doc_help_path_t",
+		"en|ch|tc|kr": "Траектория"
+	},
+	{
+		"id": "-1200001393",
+		"key": "doc_skillforge_path_straight",
+		"en|ch|tc|kr": "Прямо"
+	},
+	{
+		"id": "-1200001394",
+		"key": "doc_skillforge_path_wave",
+		"en|ch|tc|kr": "Волна"
+	},
+	{
+		"id": "-1200001460",
+		"key": "doc_form_wave",
+		"en|ch|tc|kr": "Волна"
+	},
+	{
+		"id": "-1200001395",
+		"key": "doc_skillforge_path_arc",
+		"en|ch|tc|kr": "Клещи"
+	},
+	{
+		"id": "-1200001496",
+		"key": "doc_form_arc",
+		"en|ch|tc|kr": "Клещи"
+	},
+	{
+		"id": "-1200001396",
+		"key": "doc_skillforge_path_boomerang",
+		"en|ch|tc|kr": "Бумеранг"
+	},
+	{
+		"id": "-1200001500",
+		"key": "doc_form_boomerang",
+		"en|ch|tc|kr": "Бумеранг"
+	},
+	{
+		"id": "-1200001397",
+		"key": "doc_skillforge_path_bounce",
+		"en|ch|tc|kr": "Рикошет"
+	},
+	{
+		"id": "-1200001504",
+		"key": "doc_form_bounce",
+		"en|ch|tc|kr": "Рикошет"
+	},
+	{
+		"id": "-1200001398",
+		"key": "doc_skillforge_rhythm",
+		"en|ch|tc|kr": "Выпуск"
+	},
+	{
+		"id": "-1200001428",
+		"key": "doc_help_rhythm_t",
+		"en|ch|tc|kr": "Выпуск"
+	},
+	{
+		"id": "-1200001399",
+		"key": "doc_skillforge_rhythm_together",
+		"en|ch|tc|kr": "Все сразу"
+	},
+	{
+		"id": "-1200001400",
+		"key": "doc_skillforge_rhythm_sequence",
+		"en|ch|tc|kr": "По одному"
+	},
+	{
+		"id": "-1200001401",
+		"key": "doc_skillforge_rhythm_hover",
+		"en|ch|tc|kr": "Собрать, затем выпустить"
+	},
+	{
+		"id": "-1200001402",
+		"key": "doc_skillforge_layout",
+		"en|ch|tc|kr": "Расстановка"
+	},
+	{
+		"id": "-1200001430",
+		"key": "doc_help_layout_t",
+		"en|ch|tc|kr": "Расстановка"
+	},
+	{
+		"id": "-1200001403",
+		"key": "doc_skillforge_layout_ring",
+		"en|ch|tc|kr": "Кольцо вокруг цели"
+	},
+	{
+		"id": "-1200001404",
+		"key": "doc_skillforge_layout_line",
+		"en|ch|tc|kr": "Поперечная линия"
+	},
+	{
+		"id": "-1200001405",
+		"key": "doc_skillforge_layout_path",
+		"en|ch|tc|kr": "Вдоль пути"
+	},
+	{
+		"id": "-1200001406",
+		"key": "doc_skillforge_layout_caster",
+		"en|ch|tc|kr": "Вокруг себя"
+	},
+	{
+		"id": "-1200001408",
+		"key": "doc_skillforge_field_steady",
+		"en|ch|tc|kr": "Неизменное"
+	},
+	{
+		"id": "-1200001409",
+		"key": "doc_skillforge_field_grow",
+		"en|ch|tc|kr": "Растущее"
+	},
+	{
+		"id": "-1200001410",
+		"key": "doc_skillforge_field_shrink",
+		"en|ch|tc|kr": "Сужающееся"
+	},
+	{
+		"id": "-1200001411",
+		"key": "doc_skillforge_field_pull",
+		"en|ch|tc|kr": "Притягивающее"
+	},
+	{
+		"id": "-1200001412",
+		"key": "doc_skillforge_field_heal",
+		"en|ch|tc|kr": "Лечение (союзники)"
+	},
+	{
+		"id": "-1200001413",
+		"key": "doc_skillforge_field_might",
+		"en|ch|tc|kr": "Атака вверх (союзники)"
+	},
+	{
+		"id": "-1200001414",
+		"key": "doc_skillforge_field_guard",
+		"en|ch|tc|kr": "Защита вверх (союзники)"
+	},
+	{
+		"id": "-1200001415",
+		"key": "doc_skillforge_mark",
+		"en|ch|tc|kr": "Метки"
+	},
+	{
+		"id": "-1200001524",
+		"key": "doc_form_mark",
+		"en|ch|tc|kr": "Метки"
+	},
+	{
+		"id": "-1200001417",
+		"key": "doc_skillforge_mark_apply",
+		"en|ch|tc|kr": "Поставить метку"
+	},
+	{
+		"id": "-1200001418",
+		"key": "doc_skillforge_mark_detonate",
+		"en|ch|tc|kr": "Взорвать метки"
+	},
+	{
+		"id": "-1200001419",
+		"key": "doc_skillforge_react_conduct",
+		"en|ch|tc|kr": "Проводимость: иней разносит паралич"
+	},
+	{
+		"id": "-1200001420",
+		"key": "doc_skillforge_react_wildfire",
+		"en|ch|tc|kr": "Лесной пожар: яд распространяет горение"
+	},
+	{
+		"id": "-1200001421",
+		"key": "doc_skillforge_react_firestorm",
+		"en|ch|tc|kr": "Огненная буря: порыв взрывает пламя"
+	},
+	{
+		"id": "-1200001423",
+		"key": "doc_help_scatter",
+		"en|ch|tc|kr": "Отдайте долю урона: дополнительные снаряды, удары или ловушки стоят меньше постижения и Эссенции Дао, и их разрешено больше (по одному на 10%). С Taoist скидка меньше, потому что Taoist добавляет урон к каждому попаданию."
+	},
+	{
+		"id": "-1200001425",
+		"key": "doc_help_fusems",
+		"en|ch|tc|kr": "Задетая ловушка или поставленное поле ждёт перед ударом: заметившие его враги могут уйти, но чем дольше оно ждёт, тем сильнее бьёт."
+	},
+	{
+		"id": "-1200001427",
+		"key": "doc_help_path",
+		"en|ch|tc|kr": "Прямо: по прицелу (может наводиться). Волна: качается из стороны в сторону. Клещи: расходятся в обе стороны и смыкаются на цели. Бумеранг: пролетает сквозь врагов и возвращается, может попасть дважды (урон делится между двумя). Рикошет: перескакивает к ближайшему другому врагу, каждый раз слабее."
+	},
+	{
+		"id": "-1200001429",
+		"key": "doc_help_rhythm",
+		"en|ch|tc|kr": "Все сразу; по одному (интервал задаётся ниже: от всех труднее увернуться); или они собираются вокруг вас, затем все летят к точке прицела."
+	},
+	{
+		"id": "-1200001431",
+		"key": "doc_help_layout",
+		"en|ch|tc|kr": "Где ставятся ловушки: вокруг целевой точки, поперечной линией к прицелу, вдоль пути к ней или вокруг вас (охрана)."
+	},
+	{
+		"id": "-1200001433",
+		"key": "doc_help_field",
+		"en|ch|tc|kr": "Неизменное, растущее, сужающееся или притягивающее врагов к центру при каждом попадании (не боссов). Последние три никого не бьют: они остаются вокруг вас и лечат или повышают атаку или защиту вам и союзникам, стоящим в них."
+	},
+	{
+		"id": "-1200001434",
+		"key": "doc_help_mark_t",
+		"en|ch|tc|kr": "Метки, реакции"
+	},
+	{
+		"id": "-1200001435",
+		"key": "doc_help_mark",
+		"en|ch|tc|kr": "Ступень может ставить метки на то, во что попадает (чуть слабее); другая их взрывает: больше урона за каждую метку, затем они исчезают. Хорошо для двух искусств, применяемых по очереди, или двух слитых ступеней.\n\nРеакции возникают сами, когда два состояния встречаются на цели: иней + паралич разносит паралич, горение + яд распространяет горение, горение + отбрасывание даёт огненный взрыв."
+	},
+	{
+		"id": "-1200001436",
+		"key": "doc_form_ability",
+		"en|ch|tc|kr": "Искусство сердца"
+	},
+	{
+		"id": "-1200001437",
+		"key": "doc_formd_ability",
+		"en|ch|tc|kr": "Создавайте искусства сердца, которые применяются сами."
+	},
+	{
+		"id": "-1200001438",
+		"key": "item_name384472301",
+		"en|ch|tc|kr": "Трактат: Искусство сердца"
+	},
+	{
+		"id": "-1200001439",
+		"key": "item_desc384472301",
+		"en|ch|tc|kr": "Создавайте искусства сердца, которые применяются сами. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001441",
+		"key": "doc_formd_rain",
+		"en|ch|tc|kr": "Удары, падающие вокруг цели."
+	},
+	{
+		"id": "-1200001442",
+		"key": "item_name384472302",
+		"en|ch|tc|kr": "Трактат: Дождь"
+	},
+	{
+		"id": "-1200001443",
+		"key": "item_desc384472302",
+		"en|ch|tc|kr": "Удары, падающие вокруг цели. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001445",
+		"key": "doc_formd_area",
+		"en|ch|tc|kr": "Эффект, который остаётся на вас и бьёт вокруг."
+	},
+	{
+		"id": "-1200001446",
+		"key": "item_name384472303",
+		"en|ch|tc|kr": "Трактат: Аура"
+	},
+	{
+		"id": "-1200001447",
+		"key": "item_desc384472303",
+		"en|ch|tc|kr": "Эффект, который остаётся на вас и бьёт вокруг. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001449",
+		"key": "doc_formd_stance",
+		"en|ch|tc|kr": "Стойка, которая лечит или усиливает вас."
+	},
+	{
+		"id": "-1200001450",
+		"key": "item_name384472304",
+		"en|ch|tc|kr": "Трактат: Стойка"
+	},
+	{
+		"id": "-1200001451",
+		"key": "item_desc384472304",
+		"en|ch|tc|kr": "Стойка, которая лечит или усиливает вас. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001453",
+		"key": "doc_formd_trap",
+		"en|ch|tc|kr": "Ловушки, ждущие врага."
+	},
+	{
+		"id": "-1200001454",
+		"key": "item_name384472305",
+		"en|ch|tc|kr": "Трактат: Ловушка"
+	},
+	{
+		"id": "-1200001455",
+		"key": "item_desc384472305",
+		"en|ch|tc|kr": "Ловушки, ждущие врага. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001456",
+		"key": "doc_form_layout",
+		"en|ch|tc|kr": "Расстановки ловушек"
+	},
+	{
+		"id": "-1200001457",
+		"key": "doc_formd_layout",
+		"en|ch|tc|kr": "Ставьте ловушки линией, вдоль пути, вокруг себя."
+	},
+	{
+		"id": "-1200001458",
+		"key": "item_name384472306",
+		"en|ch|tc|kr": "Трактат: Расстановки ловушек"
+	},
+	{
+		"id": "-1200001459",
+		"key": "item_desc384472306",
+		"en|ch|tc|kr": "Ставьте ловушки линией, вдоль пути, вокруг себя. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001461",
+		"key": "doc_formd_wave",
+		"en|ch|tc|kr": "Снаряды, качающиеся из стороны в сторону."
+	},
+	{
+		"id": "-1200001462",
+		"key": "item_name384472307",
+		"en|ch|tc|kr": "Трактат: Волна"
+	},
+	{
+		"id": "-1200001463",
+		"key": "item_desc384472307",
+		"en|ch|tc|kr": "Снаряды, качающиеся из стороны в сторону. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001464",
+		"key": "doc_form_sequence",
+		"en|ch|tc|kr": "Последовательный выпуск"
+	},
+	{
+		"id": "-1200001465",
+		"key": "doc_formd_sequence",
+		"en|ch|tc|kr": "Снаряды, вылетающие по одному."
+	},
+	{
+		"id": "-1200001466",
+		"key": "item_name384472308",
+		"en|ch|tc|kr": "Трактат: Последовательный выпуск"
+	},
+	{
+		"id": "-1200001467",
+		"key": "item_desc384472308",
+		"en|ch|tc|kr": "Снаряды, вылетающие по одному. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001469",
+		"key": "doc_formd_homing",
+		"en|ch|tc|kr": "Снаряды, поворачивающие к врагу."
+	},
+	{
+		"id": "-1200001470",
+		"key": "item_name384472309",
+		"en|ch|tc|kr": "Трактат: Самонаведение"
+	},
+	{
+		"id": "-1200001471",
+		"key": "item_desc384472309",
+		"en|ch|tc|kr": "Снаряды, поворачивающие к врагу. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001473",
+		"key": "doc_formd_ultimate",
+		"en|ch|tc|kr": "Создавайте ультимейты."
+	},
+	{
+		"id": "-1200001474",
+		"key": "item_name384472310",
+		"en|ch|tc|kr": "Трактат: Ультимейт"
+	},
+	{
+		"id": "-1200001475",
+		"key": "item_desc384472310",
+		"en|ch|tc|kr": "Создавайте ультимейты. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001477",
+		"key": "doc_formd_field",
+		"en|ch|tc|kr": "Формации, остающиеся на земле."
+	},
+	{
+		"id": "-1200001478",
+		"key": "item_name384472311",
+		"en|ch|tc|kr": "Трактат: Формация"
+	},
+	{
+		"id": "-1200001479",
+		"key": "item_desc384472311",
+		"en|ch|tc|kr": "Формации, остающиеся на земле. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001480",
+		"key": "doc_form_fieldshape",
+		"en|ch|tc|kr": "Подвижные формации"
+	},
+	{
+		"id": "-1200001481",
+		"key": "doc_formd_fieldshape",
+		"en|ch|tc|kr": "Формации, которые растут или сужаются."
+	},
+	{
+		"id": "-1200001482",
+		"key": "item_name384472312",
+		"en|ch|tc|kr": "Трактат: Подвижные формации"
+	},
+	{
+		"id": "-1200001483",
+		"key": "item_desc384472312",
+		"en|ch|tc|kr": "Формации, которые растут или сужаются. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001484",
+		"key": "doc_form_fieldpull",
+		"en|ch|tc|kr": "Притягивающая формация"
+	},
+	{
+		"id": "-1200001485",
+		"key": "doc_formd_fieldpull",
+		"en|ch|tc|kr": "Формации, притягивающие врагов."
+	},
+	{
+		"id": "-1200001486",
+		"key": "item_name384472313",
+		"en|ch|tc|kr": "Трактат: Притягивающая формация"
+	},
+	{
+		"id": "-1200001487",
+		"key": "item_desc384472313",
+		"en|ch|tc|kr": "Формации, притягивающие врагов. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001488",
+		"key": "doc_form_fieldsupport",
+		"en|ch|tc|kr": "Охранные формации"
+	},
+	{
+		"id": "-1200001489",
+		"key": "doc_formd_fieldsupport",
+		"en|ch|tc|kr": "Формации, лечащие или усиливающие союзников."
+	},
+	{
+		"id": "-1200001490",
+		"key": "item_name384472314",
+		"en|ch|tc|kr": "Трактат: Охранные формации"
+	},
+	{
+		"id": "-1200001491",
+		"key": "item_desc384472314",
+		"en|ch|tc|kr": "Формации, лечащие или усиливающие союзников. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001492",
+		"key": "doc_form_summon",
+		"en|ch|tc|kr": "Призыв"
+	},
+	{
+		"id": "-1200001493",
+		"key": "doc_formd_summon",
+		"en|ch|tc|kr": "Призывайте монстров, сражающихся за вас."
+	},
+	{
+		"id": "-1200001494",
+		"key": "item_name384472315",
+		"en|ch|tc|kr": "Трактат: Призыв"
+	},
+	{
+		"id": "-1200001495",
+		"key": "item_desc384472315",
+		"en|ch|tc|kr": "Призывайте монстров, сражающихся за вас. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001497",
+		"key": "doc_formd_arc",
+		"en|ch|tc|kr": "Снаряды, смыкающиеся с двух сторон."
+	},
+	{
+		"id": "-1200001498",
+		"key": "item_name384472316",
+		"en|ch|tc|kr": "Трактат: Клещи"
+	},
+	{
+		"id": "-1200001499",
+		"key": "item_desc384472316",
+		"en|ch|tc|kr": "Снаряды, смыкающиеся с двух сторон. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001501",
+		"key": "doc_formd_boomerang",
+		"en|ch|tc|kr": "Снаряды, которые возвращаются."
+	},
+	{
+		"id": "-1200001502",
+		"key": "item_name384472317",
+		"en|ch|tc|kr": "Трактат: Бумеранг"
+	},
+	{
+		"id": "-1200001503",
+		"key": "item_desc384472317",
+		"en|ch|tc|kr": "Снаряды, которые возвращаются. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001505",
+		"key": "doc_formd_bounce",
+		"en|ch|tc|kr": "Снаряды, перескакивающие на других врагов."
+	},
+	{
+		"id": "-1200001506",
+		"key": "item_name384472318",
+		"en|ch|tc|kr": "Трактат: Рикошет"
+	},
+	{
+		"id": "-1200001507",
+		"key": "item_desc384472318",
+		"en|ch|tc|kr": "Снаряды, перескакивающие на других врагов. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001508",
+		"key": "doc_form_hover",
+		"en|ch|tc|kr": "Собранный выпуск"
+	},
+	{
+		"id": "-1200001509",
+		"key": "doc_formd_hover",
+		"en|ch|tc|kr": "Снаряды, которые собираются, а затем летят вместе."
+	},
+	{
+		"id": "-1200001510",
+		"key": "item_name384472319",
+		"en|ch|tc|kr": "Трактат: Собранный выпуск"
+	},
+	{
+		"id": "-1200001511",
+		"key": "item_desc384472319",
+		"en|ch|tc|kr": "Снаряды, которые собираются, а затем летят вместе. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001513",
+		"key": "doc_formd_pierce",
+		"en|ch|tc|kr": "Снаряды, пробивающие врагов."
+	},
+	{
+		"id": "-1200001514",
+		"key": "item_name384472320",
+		"en|ch|tc|kr": "Трактат: Пробивание"
+	},
+	{
+		"id": "-1200001515",
+		"key": "item_desc384472320",
+		"en|ch|tc|kr": "Снаряды, пробивающие врагов. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001517",
+		"key": "doc_formd_scatter",
+		"en|ch|tc|kr": "Обменяйте урон на больше снарядов."
+	},
+	{
+		"id": "-1200001518",
+		"key": "item_name384472321",
+		"en|ch|tc|kr": "Трактат: Рассеивание"
+	},
+	{
+		"id": "-1200001519",
+		"key": "item_desc384472321",
+		"en|ch|tc|kr": "Обменяйте урон на больше снарядов. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001521",
+		"key": "doc_formd_fuse",
+		"en|ch|tc|kr": "Ловушки и формации, которые ждут, а затем бьют сильнее."
+	},
+	{
+		"id": "-1200001522",
+		"key": "item_name384472322",
+		"en|ch|tc|kr": "Трактат: Запал"
+	},
+	{
+		"id": "-1200001523",
+		"key": "item_desc384472322",
+		"en|ch|tc|kr": "Ловушки и формации, которые ждут, а затем бьют сильнее. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001525",
+		"key": "doc_formd_mark",
+		"en|ch|tc|kr": "Метки, чтобы ставить и взрывать."
+	},
+	{
+		"id": "-1200001526",
+		"key": "item_name384472323",
+		"en|ch|tc|kr": "Трактат: Метки"
+	},
+	{
+		"id": "-1200001527",
+		"key": "item_desc384472323",
+		"en|ch|tc|kr": "Метки, чтобы ставить и взрывать. Изучите его, чтобы использовать эту форму в Постижении Дао."
+	},
+	{
+		"id": "-1200001528",
+		"key": "doc_form_locked",
+		"en|ch|tc|kr": "(нужен трактат)"
+	},
+	{
+		"id": "-1200001529",
+		"key": "doc_form_manuals",
+		"en|ch|tc|kr": "Трактаты Постижения Дао"
+	},
+	{
+		"id": "-1200001530",
+		"key": "doc_form_manuals_button",
+		"en|ch|tc|kr": "Трактаты ({0}/{1})"
+	},
+	{
+		"id": "-1200001531",
+		"key": "doc_form_study",
+		"en|ch|tc|kr": "Изучить"
+	},
+	{
+		"id": "-1200001532",
+		"key": "doc_form_known",
+		"en|ch|tc|kr": "Вы уже знаете: {0}"
+	},
+	{
+		"id": "-1200001533",
+		"key": "doc_form_learnt",
+		"en|ch|tc|kr": "Изучено: {0}"
+	},
+	{
+		"id": "-1200001534",
+		"key": "doc_form_dropped",
+		"en|ch|tc|kr": "Босс оставил трактат: {0}"
+	},
+	{
+		"id": "-1200001535",
+		"key": "doc_form_bought",
+		"en|ch|tc|kr": "Трактат куплен: {0}"
+	},
+	{
+		"id": "-1200001536",
+		"key": "doc_form_err",
+		"en|ch|tc|kr": "Сначала изучите трактат: {0}"
+	},
+	{
+		"id": "-1200001537",
+		"key": "doc_form_list_known",
+		"en|ch|tc|kr": "Известно: {0}"
+	},
+	{
+		"id": "-1200001538",
+		"key": "doc_form_list_basic",
+		"en|ch|tc|kr": "Продаётся в городах (и остаётся от боссов): {0}"
+	},
+	{
+		"id": "-1200001539",
+		"key": "doc_form_list_advanced",
+		"en|ch|tc|kr": "Остаётся только от боссов: {0}"
+	},
+	{
+		"id": "-1200001540",
+		"key": "doc_form_shop_head",
+		"en|ch|tc|kr": "Трактаты этого года. Ваши духовные камни: {0}"
+	},
+	{
+		"id": "-1200001541",
+		"key": "doc_form_shop_known",
+		"en|ch|tc|kr": "Известно"
+	},
+	{
+		"id": "-1200001542",
+		"key": "doc_help_manuals_t",
+		"en|ch|tc|kr": "Трактаты"
+	},
+	{
+		"id": "-1200001544",
+		"key": "doc_opt_g_manuals",
+		"en|ch|tc|kr": "Трактаты"
+	},
+	{
+		"id": "-1200001543",
+		"key": "doc_help_manuals",
+		"en|ch|tc|kr": "Атаки, заклинания и шаги со снарядами или ударами известны всем. Остальные формы изучаются по трактатам: простые продаются в городах (книжная лавка, рынок; меняются каждый год), остальные иногда оставляют убитые вами боссы. Для изучения нужно достаточно постижения, а для сложных — ещё и царство. Изучите трактат из сумки или нажмите Трактаты, чтобы изучить всё, что можете, и увидеть, чего не хватает.\n\nОпция мода открывает все формы без трактатов."
+	},
+	{
+		"id": "-1200001545",
+		"key": "doc_opt_manuals",
+		"en|ch|tc|kr": "Открыть все формы"
+	},
+	{
+		"id": "-1200001546",
+		"key": "doc_opt_manuals_desc",
+		"en|ch|tc|kr": "вкл.: трактаты не нужны"
+	},
+	{
+		"id": "-1200001547",
+		"key": "doc_opt_manual_boss",
+		"en|ch|tc|kr": "Шанс с босса"
+	},
+	{
+		"id": "-1200001548",
+		"key": "doc_opt_manual_price",
+		"en|ch|tc|kr": "Цена в городе"
+	},
+	{
+		"id": "-1200001549",
+		"key": "doc_form_needs",
+		"en|ch|tc|kr": "постижение {0}, царство {1}"
+	},
+	{
+		"id": "-1200001550",
+		"key": "doc_form_cannot",
+		"en|ch|tc|kr": "Вы пока не можете изучить {0}: {1}"
+	},
+	{
+		"id": "-1200001551",
+		"key": "doc_opt_g_stats",
+		"en|ch|tc|kr": "Данные баланса"
+	},
+	{
+		"id": "-1200001552",
+		"key": "doc_opt_stats",
+		"en|ch|tc|kr": "Сохранять данные баланса"
+	},
+	{
+		"id": "-1200001553",
+		"key": "doc_opt_stats_desc",
+		"en|ch|tc|kr": "только на этом ПК; отправьте их с отчётом о балансе"
+	},
+	{
+		"id": "-1200001554",
+		"key": "doc_skillforge_draft_copy",
+		"en|ch|tc|kr": "Копировать код"
+	},
+	{
+		"id": "-1200001555",
+		"key": "doc_skillforge_draft_paste",
+		"en|ch|tc|kr": "Вставить код"
+	},
+	{
+		"id": "-1200001556",
+		"key": "doc_skillforge_draft_copied",
+		"en|ch|tc|kr": "Код '{0}' скопирован: другой игрок добавит его в свои черновики через Вставить код"
+	},
+	{
+		"id": "-1200001557",
+		"key": "doc_skillforge_draft_imported",
+		"en|ch|tc|kr": "Черновик '{0}' добавлен из кода"
+	},
+	{
+		"id": "-1200001558",
+		"key": "doc_skillforge_draft_bad_code",
+		"en|ch|tc|kr": "В буфере обмена нет кода черновика Dao of Creation"
+	},
+	{
+		"id": "-1200001559",
+		"key": "doc_skillforge_draft_unknown",
+		"en|ch|tc|kr": "Этот черновик использует вид или эффект, которого нет в этой версии"
+	},
+	{
+		"id": "-1200001560",
+		"key": "doc_npcart_title",
+		"en|ch|tc|kr": "Боевые искусства, созданные культиваторами (по одной копии, раз в год)"
+	},
+	{
+		"id": "-1200001561",
+		"key": "doc_npcart_desc",
+		"en|ch|tc|kr": "{0}, царство {1}, качество {2}; автор {3}"
+	},
+	{
+		"id": "-1200001562",
+		"key": "doc_npcart_bought",
+		"en|ch|tc|kr": "Куплена копия '{0}': в вашей сумке"
+	},
+	{
+		"id": "-1200001563",
+		"key": "doc_npcart_sold",
+		"en|ch|tc|kr": "Куплено в этом году"
+	},
+	{
+		"id": "-1200001564",
+		"key": "doc_skillforge_p_angle",
+		"en|ch|tc|kr": "Угол эффекта"
+	},
+	{
+		"id": "-1200001565",
+		"key": "doc_help_angledeg_t",
+		"en|ch|tc|kr": "Угол эффекта"
+	},
+	{
+		"id": "-1200001566",
+		"key": "doc_help_angledeg",
+		"en|ch|tc|kr": "Поворачивает эффект относительно его собственного направления. Некоторые эффекты нарисованы боком (летающий меч лёжа): поворачивайте их, пока они не будут смотреть туда, куда летят. Только внешний вид: урон и попадания не меняются."
+	}
+]

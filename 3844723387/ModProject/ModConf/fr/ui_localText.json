@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} n'est pas pris en charge par ModLib {1} !\nVeuillez installer ModLib {2} ou supérieur."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Avertissement"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Forgez vos propres arts : fusionnez, affinez et façonnez des techniques jusqu'à un Dao qui n'appartient qu'à vous. Votre soutien finance de nouvelles voies de forge et de nouveaux effets."
+	}
+]

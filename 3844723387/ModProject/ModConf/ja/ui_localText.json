@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} は ModLib {1} に対応していません！\nModLib {2} 以上をインストールしてください。"
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "警告"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "自分だけの功法を鍛え上げよう：融合し、精錬し、形を整えて、自分だけの道へ。皆さまのご支援が新たな鍛造の道とエフェクトにつながります。"
+	}
+]

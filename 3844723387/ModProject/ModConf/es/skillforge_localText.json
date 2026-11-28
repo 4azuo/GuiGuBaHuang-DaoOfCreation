@@ -1,0 +1,2677 @@
+[
+	{
+		"id": "-1200001000",
+		"key": "doc_skillforge_button",
+		"en|ch|tc|kr": "Percepción del Dao"
+	},
+	{
+		"id": "-1200001001",
+		"key": "doc_skillforge_title",
+		"en|ch|tc|kr": "Percepción del Dao"
+	},
+	{
+		"id": "-1200001002",
+		"key": "doc_skillforge_close",
+		"en|ch|tc|kr": "Cerrar"
+	},
+	{
+		"id": "-1200001003",
+		"key": "doc_skillforge_no_catalog",
+		"en|ch|tc|kr": "Falta el catálogo de efectos (skillforge_effectcatalog.json)."
+	},
+	{
+		"id": "-1200001004",
+		"key": "doc_skillforge_kind_all",
+		"en|ch|tc|kr": "Todo tipo de arte marcial"
+	},
+	{
+		"id": "-1200001005",
+		"key": "doc_skillforge_search",
+		"en|ch|tc|kr": "Buscar"
+	},
+	{
+		"id": "-1200001008",
+		"key": "doc_skillforge_martial_type",
+		"en|ch|tc|kr": "Arte marcial"
+	},
+	{
+		"id": "-1200001010",
+		"key": "doc_skillforge_create",
+		"en|ch|tc|kr": "Crear libro"
+	},
+	{
+		"id": "-1200001011",
+		"key": "doc_skillforge_no_preview",
+		"en|ch|tc|kr": "(sin vista previa: el efecto no se puede cargar)"
+	},
+	{
+		"id": "-1200001017",
+		"key": "doc_skillforge_failed",
+		"en|ch|tc|kr": "No se pudo crear el libro."
+	},
+	{
+		"id": "-1200001018",
+		"key": "doc_skillforge_created",
+		"en|ch|tc|kr": "\"{0}\" ({1}, reino {2}, calidad {3}) fue escrito y guardado en tu bolsa."
+	},
+	{
+		"id": "-1200001020",
+		"key": "doc_skillforge_tab1",
+		"en|ch|tc|kr": "① Efecto"
+	},
+	{
+		"id": "-1200001021",
+		"key": "doc_skillforge_tab2",
+		"en|ch|tc|kr": "② Ajustes"
+	},
+	{
+		"id": "-1200001022",
+		"key": "doc_skillforge_tab3",
+		"en|ch|tc|kr": "③ Compensaciones"
+	},
+	{
+		"id": "-1200001028",
+		"key": "doc_skillforge_next_settings",
+		"en|ch|tc|kr": "Ajustes >"
+	},
+	{
+		"id": "-1200001029",
+		"key": "doc_skillforge_next_show",
+		"en|ch|tc|kr": "Vista >"
+	},
+	{
+		"id": "-1200001030",
+		"key": "doc_skillforge_back_effect",
+		"en|ch|tc|kr": "< Efecto"
+	},
+	{
+		"id": "-1200001031",
+		"key": "doc_skillforge_back_settings",
+		"en|ch|tc|kr": "< Ajustes"
+	},
+	{
+		"id": "-1200001032",
+		"key": "doc_skillforge_pattern",
+		"en|ch|tc|kr": "Patrón"
+	},
+	{
+		"id": "-1200001033",
+		"key": "doc_skillforge_pattern_projectile",
+		"en|ch|tc|kr": "Proyectiles"
+	},
+	{
+		"id": "-1200001034",
+		"key": "doc_skillforge_pattern_strike",
+		"en|ch|tc|kr": "Golpe"
+	},
+	{
+		"id": "-1200001035",
+		"key": "doc_skillforge_pattern_rain",
+		"en|ch|tc|kr": "Lluvia"
+	},
+	{
+		"id": "-1200001440",
+		"key": "doc_form_rain",
+		"en|ch|tc|kr": "Lluvia"
+	},
+	{
+		"id": "-1200001036",
+		"key": "doc_skillforge_pattern_area",
+		"en|ch|tc|kr": "Aura"
+	},
+	{
+		"id": "-1200001444",
+		"key": "doc_form_area",
+		"en|ch|tc|kr": "Aura"
+	},
+	{
+		"id": "-1200001037",
+		"key": "doc_skillforge_p_delay",
+		"en|ch|tc|kr": "Tiempo de lanzamiento"
+	},
+	{
+		"id": "-1200001356",
+		"key": "doc_help_delayms_t",
+		"en|ch|tc|kr": "Tiempo de lanzamiento"
+	},
+	{
+		"id": "-1200001038",
+		"key": "doc_skillforge_p_scale",
+		"en|ch|tc|kr": "Tamaño"
+	},
+	{
+		"id": "-1200001358",
+		"key": "doc_help_scale_t",
+		"en|ch|tc|kr": "Tamaño"
+	},
+	{
+		"id": "-1200001039",
+		"key": "doc_skillforge_p_life",
+		"en|ch|tc|kr": "Duración"
+	},
+	{
+		"id": "-1200001111",
+		"key": "doc_skillforge_duration_label",
+		"en|ch|tc|kr": "Duración"
+	},
+	{
+		"id": "-1200001211",
+		"key": "doc_skillforge_status_sec",
+		"en|ch|tc|kr": "Duración"
+	},
+	{
+		"id": "-1200001360",
+		"key": "doc_help_lifems_t",
+		"en|ch|tc|kr": "Duración"
+	},
+	{
+		"id": "-1200001040",
+		"key": "doc_skillforge_p_count",
+		"en|ch|tc|kr": "Número"
+	},
+	{
+		"id": "-1200001362",
+		"key": "doc_help_count_t",
+		"en|ch|tc|kr": "Número"
+	},
+	{
+		"id": "-1200001041",
+		"key": "doc_skillforge_p_spread",
+		"en|ch|tc|kr": "Dispersión"
+	},
+	{
+		"id": "-1200001042",
+		"key": "doc_skillforge_p_speed",
+		"en|ch|tc|kr": "Velocidad"
+	},
+	{
+		"id": "-1200001043",
+		"key": "doc_skillforge_p_range",
+		"en|ch|tc|kr": "Alcance"
+	},
+	{
+		"id": "-1200001044",
+		"key": "doc_skillforge_p_radius",
+		"en|ch|tc|kr": "Radio"
+	},
+	{
+		"id": "-1200001045",
+		"key": "doc_skillforge_p_hits",
+		"en|ch|tc|kr": "Impactos"
+	},
+	{
+		"id": "-1200001046",
+		"key": "doc_skillforge_p_interval",
+		"en|ch|tc|kr": "Intervalo"
+	},
+	{
+		"id": "-1200001368",
+		"key": "doc_help_intervalms_t",
+		"en|ch|tc|kr": "Intervalo"
+	},
+	{
+		"id": "-1200001047",
+		"key": "doc_skillforge_name_label",
+		"en|ch|tc|kr": "Nombre"
+	},
+	{
+		"id": "-1200001055",
+		"key": "doc_skillforge_name",
+		"en|ch|tc|kr": "{0} {1} {2}"
+	},
+	{
+		"id": "-1200001056",
+		"key": "doc_skillforge_comprehended",
+		"en|ch|tc|kr": "¡Has comprendido el efecto {0}!"
+	},
+	{
+		"id": "-1200001057",
+		"key": "doc_skillforge_err_no_effect",
+		"en|ch|tc|kr": "Elige un efecto."
+	},
+	{
+		"id": "-1200001058",
+		"key": "doc_skillforge_err_locked",
+		"en|ch|tc|kr": "Este efecto aún no está comprendido."
+	},
+	{
+		"id": "-1200001059",
+		"key": "doc_skillforge_err_too_big",
+		"en|ch|tc|kr": "Este efecto cubre toda la batalla: no se puede usar."
+	},
+	{
+		"id": "-1200001060",
+		"key": "doc_skillforge_err_essence",
+		"en|ch|tc|kr": "No hay suficiente Esencia del Dao: se necesitan {0}, quedan {1}."
+	},
+	{
+		"id": "-1200001061",
+		"key": "doc_skillforge_fusion_button",
+		"en|ch|tc|kr": "Fusión de Artes"
+	},
+	{
+		"id": "-1200001063",
+		"key": "doc_skillforge_fusion_title",
+		"en|ch|tc|kr": "Fusión de Artes"
+	},
+	{
+		"id": "-1200001384",
+		"key": "doc_help_fusion_t",
+		"en|ch|tc|kr": "Fusión de Artes"
+	},
+	{
+		"id": "-1200001062",
+		"key": "doc_skillforge_fusion_locked_button",
+		"en|ch|tc|kr": "Fusión de Artes ({0}/{1})"
+	},
+	{
+		"id": "-1200001064",
+		"key": "doc_skillforge_fusion_requirements",
+		"en|ch|tc|kr": "La Fusión de Artes aún te está cerrada.\nComprensión: {0}/{1} (usa tus propias artes marciales en batalla)\nReino necesario: {2} (el tuyo: {3})"
+	},
+	{
+		"id": "-1200001065",
+		"key": "doc_skillforge_fusion_locked",
+		"en|ch|tc|kr": "La Fusión de Artes aún no está abierta."
+	},
+	{
+		"id": "-1200001066",
+		"key": "doc_skillforge_fusion_opened",
+		"en|ch|tc|kr": "Fusión de Artes abierta: dos artes marciales propias pueden volverse una."
+	},
+	{
+		"id": "-1200001067",
+		"key": "doc_skillforge_story",
+		"en|ch|tc|kr": "Noche tras noche repasas las artes que creaste. De pronto, los hilos de qi de dos técnicas se rozan y se funden, como dos arroyos que se encuentran en un mismo río.\nLos diez mil métodos vuelven a uno: lo que creaste, también puedes unirlo."
+	},
+	{
+		"id": "-1200001068",
+		"key": "doc_skillforge_story_opt",
+		"en|ch|tc|kr": "Comprender la Fusión de Artes"
+	},
+	{
+		"id": "-1200001070",
+		"key": "doc_skillforge_fusion_pick2",
+		"en|ch|tc|kr": "Elige dos artes marciales del mismo tipo."
+	},
+	{
+		"id": "-1200001071",
+		"key": "doc_skillforge_fusion_same_kind",
+		"en|ch|tc|kr": "Solo se pueden fusionar artes marciales del mismo tipo."
+	},
+	{
+		"id": "-1200001072",
+		"key": "doc_skillforge_fusion_none",
+		"en|ch|tc|kr": "No tienes ningún arte marcial propio aprendido. Aprende primero un libro creado con la Percepción del Dao."
+	},
+	{
+		"id": "-1200001075",
+		"key": "doc_skillforge_fusion_do",
+		"en|ch|tc|kr": "Fusionar"
+	},
+	{
+		"id": "-1200001391",
+		"key": "doc_skillforge_p_fuse",
+		"en|ch|tc|kr": "Fusionar"
+	},
+	{
+		"id": "-1200001424",
+		"key": "doc_help_fusems_t",
+		"en|ch|tc|kr": "Fusionar"
+	},
+	{
+		"id": "-1200001520",
+		"key": "doc_form_fuse",
+		"en|ch|tc|kr": "Fusionar"
+	},
+	{
+		"id": "-1200001076",
+		"key": "doc_skillforge_fusion_done",
+		"en|ch|tc|kr": "Ha nacido \"{0}\": {1} etapas, reino {2}, calidad {3}."
+	},
+	{
+		"id": "-1200001077",
+		"key": "doc_skillforge_kind_left",
+		"en|ch|tc|kr": "Arte"
+	},
+	{
+		"id": "-1200001078",
+		"key": "doc_skillforge_kind_right",
+		"en|ch|tc|kr": "Hechizo"
+	},
+	{
+		"id": "-1200001312",
+		"key": "doc_opt_dmg_right",
+		"en|ch|tc|kr": "Hechizo"
+	},
+	{
+		"id": "-1200001079",
+		"key": "doc_skillforge_kind_step",
+		"en|ch|tc|kr": "Paso"
+	},
+	{
+		"id": "-1200001080",
+		"key": "doc_skillforge_kind_ultimate",
+		"en|ch|tc|kr": "Arte Supremo"
+	},
+	{
+		"id": "-1200001081",
+		"key": "doc_skillforge_pat_projectile",
+		"en|ch|tc|kr": "Volador"
+	},
+	{
+		"id": "-1200001082",
+		"key": "doc_skillforge_pat_strike",
+		"en|ch|tc|kr": "Demoledor"
+	},
+	{
+		"id": "-1200001083",
+		"key": "doc_skillforge_pat_rain",
+		"en|ch|tc|kr": "Lluvioso"
+	},
+	{
+		"id": "-1200001084",
+		"key": "doc_skillforge_pat_area",
+		"en|ch|tc|kr": "Guardián"
+	},
+	{
+		"id": "-1200001085",
+		"key": "doc_skillforge_el_fire",
+		"en|ch|tc|kr": "Ardiente"
+	},
+	{
+		"id": "-1200001087",
+		"key": "doc_skillforge_el_frost",
+		"en|ch|tc|kr": "Escarcha"
+	},
+	{
+		"id": "-1200001089",
+		"key": "doc_skillforge_el_earth",
+		"en|ch|tc|kr": "Montaña"
+	},
+	{
+		"id": "-1200001090",
+		"key": "doc_skillforge_el_thunder",
+		"en|ch|tc|kr": "Trueno"
+	},
+	{
+		"id": "-1200001091",
+		"key": "doc_skillforge_el_wood",
+		"en|ch|tc|kr": "Verde"
+	},
+	{
+		"id": "-1200001095",
+		"key": "doc_skillforge_el_wind",
+		"en|ch|tc|kr": "Vendaval"
+	},
+	{
+		"id": "-1200001096",
+		"key": "doc_skillforge_el_sword",
+		"en|ch|tc|kr": "Espada"
+	},
+	{
+		"id": "-1200001140",
+		"key": "doc_skillforge_basissword",
+		"en|ch|tc|kr": "Espada"
+	},
+	{
+		"id": "-1200001098",
+		"key": "doc_skillforge_el_blade",
+		"en|ch|tc|kr": "Hoja"
+	},
+	{
+		"id": "-1200001138",
+		"key": "doc_skillforge_basisblade",
+		"en|ch|tc|kr": "Hoja"
+	},
+	{
+		"id": "-1200001099",
+		"key": "doc_skillforge_el_spear",
+		"en|ch|tc|kr": "Lanza"
+	},
+	{
+		"id": "-1200001139",
+		"key": "doc_skillforge_basisspear",
+		"en|ch|tc|kr": "Lanza"
+	},
+	{
+		"id": "-1200001100",
+		"key": "doc_skillforge_el_fist",
+		"en|ch|tc|kr": "Puño"
+	},
+	{
+		"id": "-1200001141",
+		"key": "doc_skillforge_basisfist",
+		"en|ch|tc|kr": "Puño"
+	},
+	{
+		"id": "-1200001101",
+		"key": "doc_skillforge_el_palm",
+		"en|ch|tc|kr": "Palma"
+	},
+	{
+		"id": "-1200001142",
+		"key": "doc_skillforge_basispalm",
+		"en|ch|tc|kr": "Palma"
+	},
+	{
+		"id": "-1200001102",
+		"key": "doc_skillforge_el_finger",
+		"en|ch|tc|kr": "Dedo"
+	},
+	{
+		"id": "-1200001143",
+		"key": "doc_skillforge_basisfinger",
+		"en|ch|tc|kr": "Dedo"
+	},
+	{
+		"id": "-1200001103",
+		"key": "doc_skillforge_el_none",
+		"en|ch|tc|kr": "Sin nombre"
+	},
+	{
+		"id": "-1200001104",
+		"key": "doc_skillforge_essence",
+		"en|ch|tc|kr": "Esencia del Dao"
+	},
+	{
+		"id": "-1200001307",
+		"key": "doc_opt_g_essence",
+		"en|ch|tc|kr": "Esencia del Dao"
+	},
+	{
+		"id": "-1200001105",
+		"key": "doc_skillforge_none_found",
+		"en|ch|tc|kr": "Ningún efecto comprendido encaja aquí. Observa artes marciales en batalla para comprender más."
+	},
+	{
+		"id": "-1200001106",
+		"key": "doc_skillforge_page",
+		"en|ch|tc|kr": "{0}/{1} · {2} efectos"
+	},
+	{
+		"id": "-1200001107",
+		"key": "doc_skillforge_suits",
+		"en|ch|tc|kr": "Encaja con"
+	},
+	{
+		"id": "-1200001108",
+		"key": "doc_skillforge_patterns_label",
+		"en|ch|tc|kr": "Patrones"
+	},
+	{
+		"id": "-1200001109",
+		"key": "doc_skillforge_element_label",
+		"en|ch|tc|kr": "Elemento"
+	},
+	{
+		"id": "-1200001110",
+		"key": "doc_skillforge_usage_label",
+		"en|ch|tc|kr": "Muestra"
+	},
+	{
+		"id": "-1200001112",
+		"key": "doc_skillforge_tags_label",
+		"en|ch|tc|kr": "Etiquetas"
+	},
+	{
+		"id": "-1200001113",
+		"key": "doc_skillforge_ideas_label",
+		"en|ch|tc|kr": "Ideas"
+	},
+	{
+		"id": "-1200001114",
+		"key": "doc_skillforge_cost",
+		"en|ch|tc|kr": "Esencia del Dao (coste / tienes)"
+	},
+	{
+		"id": "-1200001115",
+		"key": "doc_skillforge_hit_power",
+		"en|ch|tc|kr": "Poder"
+	},
+	{
+		"id": "-1200001157",
+		"key": "doc_skillforge_boost_power",
+		"en|ch|tc|kr": "Poder"
+	},
+	{
+		"id": "-1200001116",
+		"key": "doc_skillforge_hit_power_value",
+		"en|ch|tc|kr": "{0} x {1} = {2} (antes de la defensa)"
+	},
+	{
+		"id": "-1200001117",
+		"key": "doc_skillforge_effect_kind",
+		"en|ch|tc|kr": "Efecto"
+	},
+	{
+		"id": "-1200001248",
+		"key": "doc_skillforge_effect_label",
+		"en|ch|tc|kr": "Efecto"
+	},
+	{
+		"id": "-1200001118",
+		"key": "doc_skillforge_step_note",
+		"en|ch|tc|kr": "mantiene el movimiento del juego; el efecto se reproduce al usar el paso"
+	},
+	{
+		"id": "-1200001119",
+		"key": "doc_skillforge_ability_note",
+		"en|ch|tc|kr": "pasivo: atributos del arte base y sus prefijos; lanza sus etapas por sí mismo (activador)"
+	},
+	{
+		"id": "-1200001120",
+		"key": "doc_skillforge_realm",
+		"en|ch|tc|kr": "Reino del libro"
+	},
+	{
+		"id": "-1200001121",
+		"key": "doc_skillforge_insight_luck",
+		"en|ch|tc|kr": "Percepción / suerte"
+	},
+	{
+		"id": "-1200001122",
+		"key": "doc_skillforge_quality_odds",
+		"en|ch|tc|kr": "Probabilidades de calidad"
+	},
+	{
+		"id": "-1200001123",
+		"key": "doc_skillforge_attack",
+		"en|ch|tc|kr": "Ataque en batalla"
+	},
+	{
+		"id": "-1200001124",
+		"key": "doc_skillforge_likely_quality",
+		"en|ch|tc|kr": "calidad probable"
+	},
+	{
+		"id": "-1200001125",
+		"key": "doc_skillforge_on_target",
+		"en|ch|tc|kr": "Sobre el objetivo"
+	},
+	{
+		"id": "-1200001126",
+		"key": "doc_skillforge_on_target_value",
+		"en|ch|tc|kr": "{0}/{1} impactos, {2}"
+	},
+	{
+		"id": "-1200001127",
+		"key": "doc_skillforge_kind_ability",
+		"en|ch|tc|kr": "Corazón"
+	},
+	{
+		"id": "-1200001130",
+		"key": "doc_skillforge_fusion_hint",
+		"en|ch|tc|kr": "Las artes aprendidas entrenadas a su nivel máximo se pueden fusionar"
+	},
+	{
+		"id": "-1200001131",
+		"key": "doc_skillforge_fusion_mastery",
+		"en|ch|tc|kr": "Ambas artes marciales deben estar entrenadas a su nivel máximo (calidad + reino + 1)."
+	},
+	{
+		"id": "-1200001132",
+		"key": "doc_skillforge_fusion_mastery_short",
+		"en|ch|tc|kr": "entrenamiento {0}/{1}"
+	},
+	{
+		"id": "-1200001133",
+		"key": "doc_skillforge_quality",
+		"en|ch|tc|kr": "Calidad"
+	},
+	{
+		"id": "-1200001378",
+		"key": "doc_help_overview_t",
+		"en|ch|tc|kr": "Calidad"
+	},
+	{
+		"id": "-1200001134",
+		"key": "doc_skillforge_stages",
+		"en|ch|tc|kr": "Etapas"
+	},
+	{
+		"id": "-1200001135",
+		"key": "doc_skillforge_cooldown",
+		"en|ch|tc|kr": "Enfriamiento"
+	},
+	{
+		"id": "-1200001136",
+		"key": "doc_skillforge_err_basis",
+		"en|ch|tc|kr": "Tu {0} es demasiado bajo: se necesita {1}, tienes {2}."
+	},
+	{
+		"id": "-1200001137",
+		"key": "doc_skillforge_requires",
+		"en|ch|tc|kr": "Requiere"
+	},
+	{
+		"id": "-1200001144",
+		"key": "doc_skillforge_basisfire",
+		"en|ch|tc|kr": "Fuego"
+	},
+	{
+		"id": "-1200001145",
+		"key": "doc_skillforge_basisfroze",
+		"en|ch|tc|kr": "Agua"
+	},
+	{
+		"id": "-1200001146",
+		"key": "doc_skillforge_basisthunder",
+		"en|ch|tc|kr": "Rayo"
+	},
+	{
+		"id": "-1200001147",
+		"key": "doc_skillforge_basiswind",
+		"en|ch|tc|kr": "Viento"
+	},
+	{
+		"id": "-1200001148",
+		"key": "doc_skillforge_basisearth",
+		"en|ch|tc|kr": "Tierra"
+	},
+	{
+		"id": "-1200001149",
+		"key": "doc_skillforge_basiswood",
+		"en|ch|tc|kr": "Madera"
+	},
+	{
+		"id": "-1200001150",
+		"key": "doc_skillforge_boosts",
+		"en|ch|tc|kr": "Opciones de poder"
+	},
+	{
+		"id": "-1200001374",
+		"key": "doc_help_boosts_t",
+		"en|ch|tc|kr": "Opciones de poder"
+	},
+	{
+		"id": "-1200001151",
+		"key": "doc_skillforge_b_mp",
+		"en|ch|tc|kr": "MP gastado"
+	},
+	{
+		"id": "-1200001152",
+		"key": "doc_skillforge_b_hp",
+		"en|ch|tc|kr": "Sacrificio de sangre"
+	},
+	{
+		"id": "-1200001153",
+		"key": "doc_skillforge_b_delay",
+		"en|ch|tc|kr": "Lanzamiento más largo"
+	},
+	{
+		"id": "-1200001154",
+		"key": "doc_skillforge_b_cooldown",
+		"en|ch|tc|kr": "Enfriamiento más largo"
+	},
+	{
+		"id": "-1200001155",
+		"key": "doc_skillforge_b_desperate",
+		"en|ch|tc|kr": "Desesperación (HP < 50%)"
+	},
+	{
+		"id": "-1200001156",
+		"key": "doc_skillforge_b_desperate_short",
+		"en|ch|tc|kr": "HP < 50%"
+	},
+	{
+		"id": "-1200001158",
+		"key": "doc_skillforge_price",
+		"en|ch|tc|kr": "Precio por lanzamiento"
+	},
+	{
+		"id": "-1200001159",
+		"key": "doc_skillforge_desc_label",
+		"en|ch|tc|kr": "Descripción"
+	},
+	{
+		"id": "-1200001160",
+		"key": "doc_skillforge_fstep1",
+		"en|ch|tc|kr": "① Primer arte"
+	},
+	{
+		"id": "-1200001161",
+		"key": "doc_skillforge_fstep2",
+		"en|ch|tc|kr": "② Segundo arte"
+	},
+	{
+		"id": "-1200001162",
+		"key": "doc_skillforge_fstep3",
+		"en|ch|tc|kr": "③ Fusionar"
+	},
+	{
+		"id": "-1200001163",
+		"key": "doc_skillforge_fusion_back",
+		"en|ch|tc|kr": "< Atrás"
+	},
+	{
+		"id": "-1200001164",
+		"key": "doc_skillforge_fusion_next",
+		"en|ch|tc|kr": "Siguiente >"
+	},
+	{
+		"id": "-1200001165",
+		"key": "doc_skillforge_fusion_hint1",
+		"en|ch|tc|kr": "Elige el primer arte marcial propio aprendido"
+	},
+	{
+		"id": "-1200001166",
+		"key": "doc_skillforge_fusion_hint2",
+		"en|ch|tc|kr": "Elige el segundo, del mismo tipo"
+	},
+	{
+		"id": "-1200001167",
+		"key": "doc_skillforge_fusion_none_kind",
+		"en|ch|tc|kr": "No hay otro arte marcial aprendido de este tipo"
+	},
+	{
+		"id": "-1200001168",
+		"key": "doc_skillforge_fusion_first",
+		"en|ch|tc|kr": "Primer arte"
+	},
+	{
+		"id": "-1200001169",
+		"key": "doc_skillforge_training",
+		"en|ch|tc|kr": "Entrenamiento"
+	},
+	{
+		"id": "-1200001170",
+		"key": "doc_skillforge_icon",
+		"en|ch|tc|kr": "Icono (arte base)"
+	},
+	{
+		"id": "-1200001171",
+		"key": "doc_skillforge_icon_random",
+		"en|ch|tc|kr": "aleatorio"
+	},
+	{
+		"id": "-1200001172",
+		"key": "doc_skillforge_pattern_summon",
+		"en|ch|tc|kr": "Invocación"
+	},
+	{
+		"id": "-1200001180",
+		"key": "doc_skillforge_summon_line",
+		"en|ch|tc|kr": "Invocación"
+	},
+	{
+		"id": "-1200001354",
+		"key": "doc_help_summon_t",
+		"en|ch|tc|kr": "Invocación"
+	},
+	{
+		"id": "-1200001173",
+		"key": "doc_skillforge_pattern_stance",
+		"en|ch|tc|kr": "Postura"
+	},
+	{
+		"id": "-1200001175",
+		"key": "doc_skillforge_pat_stance",
+		"en|ch|tc|kr": "Postura"
+	},
+	{
+		"id": "-1200001182",
+		"key": "doc_skillforge_stance_line",
+		"en|ch|tc|kr": "Postura"
+	},
+	{
+		"id": "-1200001448",
+		"key": "doc_form_stance",
+		"en|ch|tc|kr": "Postura"
+	},
+	{
+		"id": "-1200001174",
+		"key": "doc_skillforge_pat_summon",
+		"en|ch|tc|kr": "Llamada"
+	},
+	{
+		"id": "-1200001176",
+		"key": "doc_skillforge_p_heal",
+		"en|ch|tc|kr": "Curación"
+	},
+	{
+		"id": "-1200001177",
+		"key": "doc_skillforge_p_attack",
+		"en|ch|tc|kr": "Ataque arriba"
+	},
+	{
+		"id": "-1200001178",
+		"key": "doc_skillforge_p_defense",
+		"en|ch|tc|kr": "Defensa arriba"
+	},
+	{
+		"id": "-1200001179",
+		"key": "doc_skillforge_summon_monster",
+		"en|ch|tc|kr": "Monstruo"
+	},
+	{
+		"id": "-1200001181",
+		"key": "doc_skillforge_summon_value",
+		"en|ch|tc|kr": "{0} x{1} durante {2:0} s"
+	},
+	{
+		"id": "-1200001183",
+		"key": "doc_skillforge_stance_value",
+		"en|ch|tc|kr": "+{0}% HP, +{1}% ataque, +{2}% defensa durante {3:0} s"
+	},
+	{
+		"id": "-1200001184",
+		"key": "doc_skillforge_trigger",
+		"en|ch|tc|kr": "Activador"
+	},
+	{
+		"id": "-1200001185",
+		"key": "doc_skillforge_trigger_value",
+		"en|ch|tc|kr": "{0} ({1}%, enfriamiento {2:0} s)"
+	},
+	{
+		"id": "-1200001186",
+		"key": "doc_skillforge_t_chance",
+		"en|ch|tc|kr": "Probabilidad"
+	},
+	{
+		"id": "-1200001210",
+		"key": "doc_skillforge_status_chance",
+		"en|ch|tc|kr": "Probabilidad"
+	},
+	{
+		"id": "-1200001187",
+		"key": "doc_skillforge_t_cooldown",
+		"en|ch|tc|kr": "Enfriamiento del activador"
+	},
+	{
+		"id": "-1200001188",
+		"key": "doc_skillforge_t_value",
+		"en|ch|tc|kr": "Valor"
+	},
+	{
+		"id": "-1200001189",
+		"key": "doc_skillforge_t_every",
+		"en|ch|tc|kr": "Cada"
+	},
+	{
+		"id": "-1200001190",
+		"key": "doc_skillforge_t_hits",
+		"en|ch|tc|kr": "Impactos necesarios"
+	},
+	{
+		"id": "-1200001191",
+		"key": "doc_skillforge_t_below",
+		"en|ch|tc|kr": "Por debajo de"
+	},
+	{
+		"id": "-1200001192",
+		"key": "doc_skillforge_trigger_battlestart",
+		"en|ch|tc|kr": "Inicio de la batalla"
+	},
+	{
+		"id": "-1200001193",
+		"key": "doc_skillforge_trigger_periodic",
+		"en|ch|tc|kr": "Periódico"
+	},
+	{
+		"id": "-1200001194",
+		"key": "doc_skillforge_trigger_onhit",
+		"en|ch|tc|kr": "Al ser golpeado"
+	},
+	{
+		"id": "-1200001195",
+		"key": "doc_skillforge_trigger_onkill",
+		"en|ch|tc|kr": "Al matar"
+	},
+	{
+		"id": "-1200001196",
+		"key": "doc_skillforge_trigger_lowhp",
+		"en|ch|tc|kr": "HP bajo"
+	},
+	{
+		"id": "-1200001197",
+		"key": "doc_skillforge_trigger_afterskill",
+		"en|ch|tc|kr": "Tras un arte marcial"
+	},
+	{
+		"id": "-1200001198",
+		"key": "doc_skillforge_trigger_afterstep",
+		"en|ch|tc|kr": "Tras un paso"
+	},
+	{
+		"id": "-1200001199",
+		"key": "doc_skillforge_trigger_lowmp",
+		"en|ch|tc|kr": "MP bajo"
+	},
+	{
+		"id": "-1200001200",
+		"key": "doc_skillforge_trigger_everyhits",
+		"en|ch|tc|kr": "Cada N impactos"
+	},
+	{
+		"id": "-1200001201",
+		"key": "doc_skillforge_tab4",
+		"en|ch|tc|kr": "④ Vista"
+	},
+	{
+		"id": "-1200001202",
+		"key": "doc_skillforge_next_trade",
+		"en|ch|tc|kr": "Compensaciones >"
+	},
+	{
+		"id": "-1200001203",
+		"key": "doc_skillforge_back_trade",
+		"en|ch|tc|kr": "< Compensaciones"
+	},
+	{
+		"id": "-1200001204",
+		"key": "doc_skillforge_points",
+		"en|ch|tc|kr": "Percepción (usada / tienes)"
+	},
+	{
+		"id": "-1200001205",
+		"key": "doc_skillforge_points_short",
+		"en|ch|tc|kr": "Percepción"
+	},
+	{
+		"id": "-1200001206",
+		"key": "doc_skillforge_err_points",
+		"en|ch|tc|kr": "No hay suficiente percepción: este arte necesita {0}, tienes {1}"
+	},
+	{
+		"id": "-1200001207",
+		"key": "doc_skillforge_err_bound_desperate",
+		"en|ch|tc|kr": "'Atado' y 'Desesperación' no se pueden elegir juntos"
+	},
+	{
+		"id": "-1200001208",
+		"key": "doc_skillforge_status",
+		"en|ch|tc|kr": "Estado"
+	},
+	{
+		"id": "-1200001370",
+		"key": "doc_help_status_t",
+		"en|ch|tc|kr": "Estado"
+	},
+	{
+		"id": "-1200001209",
+		"key": "doc_skillforge_status_none",
+		"en|ch|tc|kr": "Ninguno"
+	},
+	{
+		"id": "-1200001416",
+		"key": "doc_skillforge_mark_none",
+		"en|ch|tc|kr": "Ninguno"
+	},
+	{
+		"id": "-1200001212",
+		"key": "doc_skillforge_status_value",
+		"en|ch|tc|kr": "{0} ({1}%, {2:0.#} s), daño -{3}%"
+	},
+	{
+		"id": "-1200001213",
+		"key": "doc_skillforge_status_burn",
+		"en|ch|tc|kr": "Quemadura"
+	},
+	{
+		"id": "-1200001214",
+		"key": "doc_skillforge_status_poison",
+		"en|ch|tc|kr": "Veneno"
+	},
+	{
+		"id": "-1200001215",
+		"key": "doc_skillforge_status_bleed",
+		"en|ch|tc|kr": "Sangrado"
+	},
+	{
+		"id": "-1200001216",
+		"key": "doc_skillforge_status_chill",
+		"en|ch|tc|kr": "Frío"
+	},
+	{
+		"id": "-1200001217",
+		"key": "doc_skillforge_status_freeze",
+		"en|ch|tc|kr": "Congelación"
+	},
+	{
+		"id": "-1200001218",
+		"key": "doc_skillforge_status_paralyze",
+		"en|ch|tc|kr": "Parálisis"
+	},
+	{
+		"id": "-1200001219",
+		"key": "doc_skillforge_status_stun",
+		"en|ch|tc|kr": "Aturdimiento"
+	},
+	{
+		"id": "-1200001220",
+		"key": "doc_skillforge_status_armorbreak",
+		"en|ch|tc|kr": "Rotura de armadura"
+	},
+	{
+		"id": "-1200001221",
+		"key": "doc_skillforge_status_weaken",
+		"en|ch|tc|kr": "Debilitar"
+	},
+	{
+		"id": "-1200001222",
+		"key": "doc_skillforge_status_knockback",
+		"en|ch|tc|kr": "Retroceso"
+	},
+	{
+		"id": "-1200001223",
+		"key": "doc_skillforge_status_seal",
+		"en|ch|tc|kr": "Sello"
+	},
+	{
+		"id": "-1200001224",
+		"key": "doc_skillforge_flaws",
+		"en|ch|tc|kr": "Defectos"
+	},
+	{
+		"id": "-1200001376",
+		"key": "doc_help_flaws_t",
+		"en|ch|tc|kr": "Defectos"
+	},
+	{
+		"id": "-1200001225",
+		"key": "doc_skillforge_flaw_backlash",
+		"en|ch|tc|kr": "Contragolpe"
+	},
+	{
+		"id": "-1200001226",
+		"key": "doc_skillforge_flaw_unstable",
+		"en|ch|tc|kr": "Inestable"
+	},
+	{
+		"id": "-1200001227",
+		"key": "doc_skillforge_flaw_drained",
+		"en|ch|tc|kr": "Agotado"
+	},
+	{
+		"id": "-1200001228",
+		"key": "doc_skillforge_flaw_wild",
+		"en|ch|tc|kr": "Puntería errática"
+	},
+	{
+		"id": "-1200001229",
+		"key": "doc_skillforge_flaw_bound",
+		"en|ch|tc|kr": "Atado"
+	},
+	{
+		"id": "-1200001230",
+		"key": "doc_skillforge_flaw_rooted",
+		"en|ch|tc|kr": "Enraizado"
+	},
+	{
+		"id": "-1200001231",
+		"key": "doc_skillforge_flaw_selfhurt",
+		"en|ch|tc|kr": "Autolesión"
+	},
+	{
+		"id": "-1200001232",
+		"key": "doc_skillforge_flaw_exposed",
+		"en|ch|tc|kr": "Expuesto"
+	},
+	{
+		"id": "-1200001233",
+		"key": "doc_skillforge_cond_always",
+		"en|ch|tc|kr": "Siempre"
+	},
+	{
+		"id": "-1200001234",
+		"key": "doc_skillforge_cond_prevhit",
+		"en|ch|tc|kr": "La etapa anterior impactó"
+	},
+	{
+		"id": "-1200001235",
+		"key": "doc_skillforge_cond_targetlowhp",
+		"en|ch|tc|kr": "Objetivo bajo la mitad de HP"
+	},
+	{
+		"id": "-1200001236",
+		"key": "doc_skillforge_cond_targethasstatus",
+		"en|ch|tc|kr": "El objetivo tiene un estado"
+	},
+	{
+		"id": "-1200001237",
+		"key": "doc_skillforge_cond_stage",
+		"en|ch|tc|kr": "Etapa {0}"
+	},
+	{
+		"id": "-1200001238",
+		"key": "doc_skillforge_drafts",
+		"en|ch|tc|kr": "Borradores ({0}/{1})"
+	},
+	{
+		"id": "-1200001239",
+		"key": "doc_skillforge_draft_back",
+		"en|ch|tc|kr": "< Efectos"
+	},
+	{
+		"id": "-1200001240",
+		"key": "doc_skillforge_draft_delete",
+		"en|ch|tc|kr": "Borrar borrador"
+	},
+	{
+		"id": "-1200001241",
+		"key": "doc_skillforge_draft_save",
+		"en|ch|tc|kr": "Guardar borrador"
+	},
+	{
+		"id": "-1200001242",
+		"key": "doc_skillforge_draft_saved",
+		"en|ch|tc|kr": "Borrador '{0}' guardado ({1}/{2})"
+	},
+	{
+		"id": "-1200001243",
+		"key": "doc_skillforge_draft_full",
+		"en|ch|tc|kr": "Los borradores están llenos ({0}): borra uno en la página de Efecto"
+	},
+	{
+		"id": "-1200001244",
+		"key": "doc_skillforge_draft_none",
+		"en|ch|tc|kr": "Aún no hay borradores: guarda uno en la página de Vista"
+	},
+	{
+		"id": "-1200001245",
+		"key": "doc_skillforge_draft_hint",
+		"en|ch|tc|kr": "Elige un borrador y luego Siguiente para cargar sus ajustes"
+	},
+	{
+		"id": "-1200001246",
+		"key": "doc_skillforge_draft_from",
+		"en|ch|tc|kr": "Anotado del arte de {0}"
+	},
+	{
+		"id": "-1200001247",
+		"key": "doc_skillforge_technique_noted",
+		"en|ch|tc|kr": "Anotaste la estructura de '{0}' ({1}): un nuevo borrador"
+	},
+	{
+		"id": "-1200001249",
+		"key": "doc_skillforge_price_base_mp",
+		"en|ch|tc|kr": "MP del arte base"
+	},
+	{
+		"id": "-1200001250",
+		"key": "doc_skillforge_price_max_mp",
+		"en|ch|tc|kr": "del MP máximo"
+	},
+	{
+		"id": "-1200001251",
+		"key": "doc_skillforge_flaw_shortreach",
+		"en|ch|tc|kr": "Alcance corto"
+	},
+	{
+		"id": "-1200001252",
+		"key": "doc_skillforge_flaw_sluggish",
+		"en|ch|tc|kr": "Lento"
+	},
+	{
+		"id": "-1200001253",
+		"key": "doc_skillforge_flaw_slowstart",
+		"en|ch|tc|kr": "Arranque lento"
+	},
+	{
+		"id": "-1200001254",
+		"key": "doc_skillforge_flaw_manaburn",
+		"en|ch|tc|kr": "Quemadura de maná"
+	},
+	{
+		"id": "-1200001255",
+		"key": "doc_skillforge_cond_label",
+		"en|ch|tc|kr": "Condición"
+	},
+	{
+		"id": "-1200001256",
+		"key": "doc_skillforge_leftover",
+		"en|ch|tc|kr": "Puntuación de calidad"
+	},
+	{
+		"id": "-1200001257",
+		"key": "doc_skillforge_leftover_value",
+		"en|ch|tc|kr": "+{1} (percepción restante {0}) +{2} (defectos)"
+	},
+	{
+		"id": "-1200001258",
+		"key": "doc_skillforge_pattern_trap",
+		"en|ch|tc|kr": "Trampa"
+	},
+	{
+		"id": "-1200001452",
+		"key": "doc_form_trap",
+		"en|ch|tc|kr": "Trampa"
+	},
+	{
+		"id": "-1200001259",
+		"key": "doc_skillforge_pattern_field",
+		"en|ch|tc|kr": "Campo"
+	},
+	{
+		"id": "-1200001260",
+		"key": "doc_skillforge_pat_trap",
+		"en|ch|tc|kr": "Lazo"
+	},
+	{
+		"id": "-1200001261",
+		"key": "doc_skillforge_pat_field",
+		"en|ch|tc|kr": "Formación"
+	},
+	{
+		"id": "-1200001407",
+		"key": "doc_skillforge_field",
+		"en|ch|tc|kr": "Formación"
+	},
+	{
+		"id": "-1200001432",
+		"key": "doc_help_field_t",
+		"en|ch|tc|kr": "Formación"
+	},
+	{
+		"id": "-1200001476",
+		"key": "doc_form_field",
+		"en|ch|tc|kr": "Formación"
+	},
+	{
+		"id": "-1200001262",
+		"key": "doc_skillforge_fusion_mean",
+		"en|ch|tc|kr": "{0} (media de {1} y {2})"
+	},
+	{
+		"id": "-1200001263",
+		"key": "doc_skillforge_fusion_cooldown",
+		"en|ch|tc|kr": "{0} s (el mayor de {1} s / {2} s x{3})"
+	},
+	{
+		"id": "-1200001264",
+		"key": "doc_skillforge_fusion_too_many",
+		"en|ch|tc|kr": "Demasiadas etapas: {0} (como máximo {1})"
+	},
+	{
+		"id": "-1200001265",
+		"key": "doc_skillforge_panel_overview",
+		"en|ch|tc|kr": "Resumen"
+	},
+	{
+		"id": "-1200001266",
+		"key": "doc_skillforge_panel_combat",
+		"en|ch|tc|kr": "En batalla"
+	},
+	{
+		"id": "-1200001267",
+		"key": "doc_skillforge_panel_fused",
+		"en|ch|tc|kr": "El arte fusionado"
+	},
+	{
+		"id": "-1200001268",
+		"key": "doc_skillforge_dmg_short",
+		"en|ch|tc|kr": "daño"
+	},
+	{
+		"id": "-1200001269",
+		"key": "doc_skillforge_breakdown",
+		"en|ch|tc|kr": "Poder de un lanzamiento"
+	},
+	{
+		"id": "-1200001270",
+		"key": "doc_skillforge_stage_mul",
+		"en|ch|tc|kr": "esta etapa"
+	},
+	{
+		"id": "-1200001271",
+		"key": "doc_skillforge_area",
+		"en|ch|tc|kr": "Alcance"
+	},
+	{
+		"id": "-1200001272",
+		"key": "doc_skillforge_area_projectile",
+		"en|ch|tc|kr": "alcance {0}, anchura {1}"
+	},
+	{
+		"id": "-1200001273",
+		"key": "doc_skillforge_area_radius",
+		"en|ch|tc|kr": "radio {0} (tamaño x{1})"
+	},
+	{
+		"id": "-1200001274",
+		"key": "doc_skillforge_mp_now",
+		"en|ch|tc|kr": "= {0} MP tuyos ahora"
+	},
+	{
+		"id": "-1200001275",
+		"key": "doc_skillforge_ready",
+		"en|ch|tc|kr": "Listo: se puede crear el libro."
+	},
+	{
+		"id": "-1200001276",
+		"key": "doc_skillforge_fusion_ready",
+		"en|ch|tc|kr": "Listo: las dos artes se pueden fusionar."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "un arte del corazón se ve como su libro en el juego: no hay icono que elegir"
+	},
+	{
+		"id": "-1200001278",
+		"key": "doc_skillforge_stage_numbers",
+		"en|ch|tc|kr": "{0} x{1} impactos · {2}"
+	},
+	{
+		"id": "-1200001279",
+		"key": "doc_skillforge_flawd_backlash",
+		"en|ch|tc|kr": "cada lanzamiento cuesta el {0}% del HP máximo"
+	},
+	{
+		"id": "-1200001280",
+		"key": "doc_skillforge_flawd_unstable",
+		"en|ch|tc|kr": "{0}% de probabilidad de que el lanzamiento falle"
+	},
+	{
+		"id": "-1200001281",
+		"key": "doc_skillforge_flawd_drained",
+		"en|ch|tc|kr": "-{0}% de defensa durante el lanzamiento y {1} s después"
+	},
+	{
+		"id": "-1200001282",
+		"key": "doc_skillforge_flawd_wild",
+		"en|ch|tc|kr": "la puntería se desvía hasta {0}°"
+	},
+	{
+		"id": "-1200001283",
+		"key": "doc_skillforge_flawd_bound",
+		"en|ch|tc|kr": "no se puede lanzar por debajo de la mitad de HP"
+	},
+	{
+		"id": "-1200001284",
+		"key": "doc_skillforge_flawd_rooted",
+		"en|ch|tc|kr": "no puede moverse mientras lanza"
+	},
+	{
+		"id": "-1200001285",
+		"key": "doc_skillforge_flawd_selfhurt",
+		"en|ch|tc|kr": "el {0}% de cada impacto también hiere al lanzador"
+	},
+	{
+		"id": "-1200001286",
+		"key": "doc_skillforge_flawd_exposed",
+		"en|ch|tc|kr": "-{0}% de defensa en cada batalla mientras esté equipado"
+	},
+	{
+		"id": "-1200001287",
+		"key": "doc_skillforge_flawd_shortreach",
+		"en|ch|tc|kr": "alcance y radio -{0}%"
+	},
+	{
+		"id": "-1200001288",
+		"key": "doc_skillforge_flawd_sluggish",
+		"en|ch|tc|kr": "-{0}% de velocidad de movimiento durante el lanzamiento y {1} s después"
+	},
+	{
+		"id": "-1200001289",
+		"key": "doc_skillforge_flawd_slowstart",
+		"en|ch|tc|kr": "no se puede lanzar en los primeros {1} s de una batalla"
+	},
+	{
+		"id": "-1200001290",
+		"key": "doc_skillforge_flawd_manaburn",
+		"en|ch|tc|kr": "+{0}% del MP máximo por lanzamiento"
+	},
+	{
+		"id": "-1200001291",
+		"key": "doc_skillforge_icon_pick",
+		"en|ch|tc|kr": "página {0}/{1} · {2} iconos encajan con los efectos"
+	},
+	{
+		"id": "-1200001292",
+		"key": "doc_skillforge_icon_pick_random",
+		"en|ch|tc|kr": "aleatorio (haz clic en uno para elegirlo) · página {0}/{1} · {2} encajan con los efectos"
+	},
+	{
+		"id": "-1200001293",
+		"key": "doc_skillforge_summon_move",
+		"en|ch|tc|kr": "Movimiento"
+	},
+	{
+		"id": "-1200001294",
+		"key": "doc_skillforge_summon_moves",
+		"en|ch|tc|kr": "se mueve para luchar"
+	},
+	{
+		"id": "-1200001295",
+		"key": "doc_skillforge_summon_stays",
+		"en|ch|tc|kr": "se queda (lugar aleatorio en el radio)"
+	},
+	{
+		"id": "-1200001296",
+		"key": "doc_skillforge_summon_stay_line",
+		"en|ch|tc|kr": "se queda, lugares aleatorios dentro de {0:0.#}"
+	},
+	{
+		"id": "-1200001297",
+		"key": "doc_skillforge_summon_still",
+		"en|ch|tc|kr": " (inmóvil)"
+	},
+	{
+		"id": "-1200001298",
+		"key": "doc_skillforge_dot_tick",
+		"en|ch|tc|kr": "Tic cada"
+	},
+	{
+		"id": "-1200001299",
+		"key": "doc_skillforge_dot_flat",
+		"en|ch|tc|kr": "Poder del tic"
+	},
+	{
+		"id": "-1200001300",
+		"key": "doc_skillforge_dot_atk",
+		"en|ch|tc|kr": "% de ataque por tic"
+	},
+	{
+		"id": "-1200001301",
+		"key": "doc_skillforge_dot_line",
+		"en|ch|tc|kr": "{0} un tic cada {1:0.##} s"
+	},
+	{
+		"id": "-1200001302",
+		"key": "doc_skillforge_taoist_mul",
+		"en|ch|tc|kr": "(Taoist x{0:0.#})"
+	},
+	{
+		"id": "-1200001303",
+		"key": "doc_opt_title",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200001304",
+		"key": "doc_opt_note",
+		"en|ch|tc|kr": "Percepción del Dao / Fusión de Artes; se conserva para cada partida, se usa en la próxima carga del mundo. Con Taoist, cada impacto, proyectil o tic más rápido adicional cuesta x el factor Taoist (Taoist añade a cada impacto)."
+	},
+	{
+		"id": "-1200001305",
+		"key": "doc_opt_g_damage",
+		"en|ch|tc|kr": "Daño"
+	},
+	{
+		"id": "-1200001380",
+		"key": "doc_help_combat_t",
+		"en|ch|tc|kr": "Daño"
+	},
+	{
+		"id": "-1200001306",
+		"key": "doc_opt_g_insight",
+		"en|ch|tc|kr": "Percepción (puntos de creación)"
+	},
+	{
+		"id": "-1200001308",
+		"key": "doc_opt_g_summon",
+		"en|ch|tc|kr": "Invocaciones"
+	},
+	{
+		"id": "-1200001309",
+		"key": "doc_opt_g_dot",
+		"en|ch|tc|kr": "Daño con el tiempo"
+	},
+	{
+		"id": "-1200001310",
+		"key": "doc_opt_x_attack",
+		"en|ch|tc|kr": "x poder del reino"
+	},
+	{
+		"id": "-1200001311",
+		"key": "doc_opt_dmg_left",
+		"en|ch|tc|kr": "Arte de ataque"
+	},
+	{
+		"id": "-1200001313",
+		"key": "doc_opt_dmg_ultimate",
+		"en|ch|tc|kr": "Definitiva"
+	},
+	{
+		"id": "-1200001472",
+		"key": "doc_form_ultimate",
+		"en|ch|tc|kr": "Definitiva"
+	},
+	{
+		"id": "-1200001314",
+		"key": "doc_opt_dmg_ability",
+		"en|ch|tc|kr": "Arte del corazón"
+	},
+	{
+		"id": "-1200001315",
+		"key": "doc_opt_scale_pow",
+		"en|ch|tc|kr": "El tamaño reparte el daño"
+	},
+	{
+		"id": "-1200001316",
+		"key": "doc_opt_insight_factor",
+		"en|ch|tc|kr": "Percepción utilizable"
+	},
+	{
+		"id": "-1200001317",
+		"key": "doc_opt_points_extra",
+		"en|ch|tc|kr": "Por impacto adicional"
+	},
+	{
+		"id": "-1200001323",
+		"key": "doc_opt_cost_extra",
+		"en|ch|tc|kr": "Por impacto adicional"
+	},
+	{
+		"id": "-1200001318",
+		"key": "doc_opt_points_projectile",
+		"en|ch|tc|kr": "Por proyectil adicional"
+	},
+	{
+		"id": "-1200001324",
+		"key": "doc_opt_cost_projectile",
+		"en|ch|tc|kr": "Por proyectil adicional"
+	},
+	{
+		"id": "-1200001319",
+		"key": "doc_opt_taoist_mul",
+		"en|ch|tc|kr": "Factor Taoist"
+	},
+	{
+		"id": "-1200001320",
+		"key": "doc_opt_taoist_mul_desc",
+		"en|ch|tc|kr": "x impactos adicionales, proyectiles, tics más rápidos"
+	},
+	{
+		"id": "-1200001321",
+		"key": "doc_opt_max_essence",
+		"en|ch|tc|kr": "Máxima Esencia del Dao"
+	},
+	{
+		"id": "-1200001322",
+		"key": "doc_opt_yearly_essence",
+		"en|ch|tc|kr": "Anual por percepción"
+	},
+	{
+		"id": "-1200001325",
+		"key": "doc_opt_fusion_cost",
+		"en|ch|tc|kr": "Fusión de Artes (mínimo)"
+	},
+	{
+		"id": "-1200001326",
+		"key": "doc_opt_max_drafts",
+		"en|ch|tc|kr": "Borradores"
+	},
+	{
+		"id": "-1200001346",
+		"key": "doc_help_drafts_t",
+		"en|ch|tc|kr": "Borradores"
+	},
+	{
+		"id": "-1200001327",
+		"key": "doc_opt_summon_hp",
+		"en|ch|tc|kr": "HP (x lanzador)"
+	},
+	{
+		"id": "-1200001328",
+		"key": "doc_opt_summon_atk",
+		"en|ch|tc|kr": "Ataque (x lanzador)"
+	},
+	{
+		"id": "-1200001329",
+		"key": "doc_opt_summon_def",
+		"en|ch|tc|kr": "Defensa (x lanzador)"
+	},
+	{
+		"id": "-1200001330",
+		"key": "doc_opt_dot_rate",
+		"en|ch|tc|kr": "Percepción por x1 de ritmo de tic"
+	},
+	{
+		"id": "-1200001331",
+		"key": "doc_opt_dot_flat",
+		"en|ch|tc|kr": "Máximo fijo por tic"
+	},
+	{
+		"id": "-1200001332",
+		"key": "doc_opt_dot_atk",
+		"en|ch|tc|kr": "Máximo % de ataque por tic"
+	},
+	{
+		"id": "-1200001333",
+		"key": "doc_skillforge_estimate",
+		"en|ch|tc|kr": "Sobre un objetivo de tu reino"
+	},
+	{
+		"id": "-1200001334",
+		"key": "doc_skillforge_estimate_value",
+		"en|ch|tc|kr": "≈ {0} por impacto, {1} por lanzamiento ({2})"
+	},
+	{
+		"id": "-1200001335",
+		"key": "doc_skillforge_estimate_measured",
+		"en|ch|tc|kr": "de {0} impactos de tus batallas"
+	},
+	{
+		"id": "-1200001336",
+		"key": "doc_skillforge_estimate_default",
+		"en|ch|tc|kr": "estimación, antes de Taoist"
+	},
+	{
+		"id": "-1200001337",
+		"key": "doc_skillforge_p_homing",
+		"en|ch|tc|kr": "Teledirigido"
+	},
+	{
+		"id": "-1200001364",
+		"key": "doc_help_homingdeg_t",
+		"en|ch|tc|kr": "Teledirigido"
+	},
+	{
+		"id": "-1200001468",
+		"key": "doc_form_homing",
+		"en|ch|tc|kr": "Teledirigido"
+	},
+	{
+		"id": "-1200001338",
+		"key": "doc_skillforge_p_pierce",
+		"en|ch|tc|kr": "Perforante"
+	},
+	{
+		"id": "-1200001366",
+		"key": "doc_help_pierce_t",
+		"en|ch|tc|kr": "Perforante"
+	},
+	{
+		"id": "-1200001512",
+		"key": "doc_form_pierce",
+		"en|ch|tc|kr": "Perforante"
+	},
+	{
+		"id": "-1200001339",
+		"key": "doc_skillforge_hit_cap",
+		"en|ch|tc|kr": "Como máximo el {0}% del HP de un cultivador de tu reino"
+	},
+	{
+		"id": "-1200001340",
+		"key": "doc_opt_hit_cap",
+		"en|ch|tc|kr": "Daño máximo por lanzamiento"
+	},
+	{
+		"id": "-1200001341",
+		"key": "doc_opt_hit_cap_desc",
+		"en|ch|tc|kr": "x HP de un cultivador, 0: sin límite"
+	},
+	{
+		"id": "-1200001342",
+		"key": "doc_help_essence_t",
+		"en|ch|tc|kr": "Esencia del Dao, percepción"
+	},
+	{
+		"id": "-1200001343",
+		"key": "doc_help_essence",
+		"en|ch|tc|kr": "La Esencia del Dao se gasta para escribir un arte marcial; vuelve lentamente, a razón de percepción / 100 al año. Un cultivador cuenta en décadas.\n\nPuntos de percepción: todo lo que añades a un arte necesita percepción, y puede usar como mucho tu percepción. Los defectos devuelven algo. La percepción que queda sin usar hace más probable una mejor calidad."
+	},
+	{
+		"id": "-1200001344",
+		"key": "doc_help_effects_t",
+		"en|ch|tc|kr": "Efectos"
+	},
+	{
+		"id": "-1200001345",
+		"key": "doc_help_effects",
+		"en|ch|tc|kr": "Cada efecto visual de un arte marcial visto en batalla puede comprenderse: una pequeña probabilidad, mejor con percepción, peor con un arte marcial por encima de tu reino o de alta calidad.\n\nUn efecto tiene atributos (fuego, espada...): hacer un arte marcial con él necesita algo de esa base, más para un efecto grande y para una definitiva. El filtro conserva los efectos que encajan con un tipo de arte marcial."
+	},
+	{
+		"id": "-1200001347",
+		"key": "doc_help_drafts",
+		"en|ch|tc|kr": "Un borrador guarda un arte marcial sin terminar (efecto, números, opciones, nombre) sin ningún coste; 'Copiar código' / 'Pegar código' comparten un borrador con otros jugadores. Ser golpeado por el arte creado de un PNJ puede anotar su estructura como borrador: aun así necesitas su efecto para escribirlo."
+	},
+	{
+		"id": "-1200001348",
+		"key": "doc_help_type_t",
+		"en|ch|tc|kr": "Tipo de arte marcial"
+	},
+	{
+		"id": "-1200001349",
+		"key": "doc_help_type",
+		"en|ch|tc|kr": "Ataque: rápido y barato. Hechizo: más fuerte, también puede invocar, adoptar una postura, poner trampas o un campo. Definitiva: la más fuerte, enfriamiento largo. Paso: solo cambia su aspecto. Arte del corazón: se lanza sola cuando ocurre su activador.\n\nLas etapas que configuras sustituyen el disparo del juego."
+	},
+	{
+		"id": "-1200001350",
+		"key": "doc_help_pattern_t",
+		"en|ch|tc|kr": "Cómo golpea"
+	},
+	{
+		"id": "-1200001351",
+		"key": "doc_help_pattern",
+		"en|ch|tc|kr": "El proyectil vuela en tu dirección de puntería. El golpe impacta el punto objetivo. La lluvia cae a su alrededor. El área se queda sobre ti. La trampa espera a un enemigo. El campo golpea lo que está dentro. La invocación llama monstruos, la postura te fortalece (sin daño).\n\nEl daño de un lanzamiento se reparte entre sus impactos: más impactos no son más daño, solo más probabilidad de acertar alguno."
+	},
+	{
+		"id": "-1200001352",
+		"key": "doc_help_trigger_t",
+		"en|ch|tc|kr": "Activador de un arte del corazón"
+	},
+	{
+		"id": "-1200001353",
+		"key": "doc_help_trigger",
+		"en|ch|tc|kr": "Cuando ocurre el activador, el arte del corazón se lanza según su probabilidad y luego descansa durante su enfriamiento. Una probabilidad más alta y un enfriamiento corto necesitan más percepción. HP bajo / MP bajo se activan una vez por batalla."
+	},
+	{
+		"id": "-1200001355",
+		"key": "doc_help_summon",
+		"en|ch|tc|kr": "Los monstruos tienen una parte de tu HP, ataque y defensa y se van cuando termina su tiempo. Los monstruos móviles luchan cerca de ti y vuelven cuando se alejan demasiado; los que se quedan aparecen en lugares aleatorios dentro del radio. Algunos monstruos nunca se mueven."
+	},
+	{
+		"id": "-1200001357",
+		"key": "doc_help_delayms",
+		"en|ch|tc|kr": "Retraso antes de que empiece esta etapa. No cuesta nada, pero el enemigo tiene tiempo de alejarse."
+	},
+	{
+		"id": "-1200001359",
+		"key": "doc_help_scale",
+		"en|ch|tc|kr": "Un efecto más grande alcanza más objetivos, pero su poder se reparte: menos daño, más MP. Uno más pequeño golpea más fuerte en un punto pequeño. Ambos necesitan percepción."
+	},
+	{
+		"id": "-1200001361",
+		"key": "doc_help_lifems",
+		"en|ch|tc|kr": "Cuánto dura el efecto. Para un campo, una trampa, una invocación o una postura es cuánto tiempo actúa (un campo golpea más a menudo, el enfriamiento es al menos igual de largo); para los demás es solo lo que ves."
+	},
+	{
+		"id": "-1200001363",
+		"key": "doc_help_count",
+		"en|ch|tc|kr": "Proyectiles, golpes, trampas o monstruos. El daño del lanzamiento se reparte entre ellos, y cada uno más allá del primero necesita percepción y Esencia del Dao. Con Taoist cuestan más: añade su propio daño a cada impacto."
+	},
+	{
+		"id": "-1200001365",
+		"key": "doc_help_homingdeg",
+		"en|ch|tc|kr": "Grados por segundo que los proyectiles giran hacia el enemigo más cercano delante de ellos. Un proyectil rápido necesita un fuerte guiado para girar a tiempo."
+	},
+	{
+		"id": "-1200001367",
+		"key": "doc_help_pierce",
+		"en|ch|tc|kr": "Objetivos que atraviesa un proyectil después del primero; es más débil tras cada uno. Un objetivo recibe un solo impacto del mismo proyectil."
+	},
+	{
+		"id": "-1200001369",
+		"key": "doc_help_intervalms",
+		"en|ch|tc|kr": "Tiempo entre dos impactos. Para un campo, un intervalo más corto significa más impactos en su tiempo (más percepción, cada impacto más débil)."
+	},
+	{
+		"id": "-1200001371",
+		"key": "doc_help_status",
+		"en|ch|tc|kr": "Lo que los atributos del efecto pueden aplicar a un objetivo: quemadura (fuego), veneno, congelación (escarcha), aturdimiento... Reduce el daño de la etapa y necesita percepción, Esencia del Dao y a veces MP. La probabilidad se tira en cada impacto. El control dura menos en un jefe; un jefe protegido se ralentiza en su lugar."
+	},
+	{
+		"id": "-1200001372",
+		"key": "doc_help_dot_t",
+		"en|ch|tc|kr": "Tics de daño"
+	},
+	{
+		"id": "-1200001373",
+		"key": "doc_help_dot",
+		"en|ch|tc|kr": "El estado inflige su daño en tics. Un ritmo más rápido no cambia su daño por segundo, pero con los mods que añaden a cada impacto (Taoist) cuenta más a menudo: cuesta más. El poder del tic (% del poder del reino) y el % de ataque se suman a cada tic; por debajo de 0 devuelven percepción."
+	},
+	{
+		"id": "-1200001375",
+		"key": "doc_help_boosts",
+		"en|ch|tc|kr": "Más daño a cambio de un precio pagado en cada lanzamiento: MP, HP, un lanzamiento más largo, un enfriamiento más largo, o solo cuando estás por debajo de la mitad de HP (desesperado). Si no se puede pagar el precio, no se lanza nada. Necesitan percepción."
+	},
+	{
+		"id": "-1200001377",
+		"key": "doc_help_flaws",
+		"en|ch|tc|kr": "Una desventaja que aceptas para siempre: devuelve percepción, baja el precio en Esencia del Dao y mejora la calidad. Un arte marcial fusionado conserva los defectos de ambos. Los detalles de cada defecto elegido están en la página 4."
+	},
+	{
+		"id": "-1200001379",
+		"key": "doc_help_overview",
+		"en|ch|tc|kr": "La calidad (1-6) se sortea al crear: alrededor de una media fijada por tu percepción, suerte y reino, mejor con defectos y con percepción sin usar. Cada calidad añade daño. El reino del libro es el tuyo."
+	},
+	{
+		"id": "-1200001381",
+		"key": "doc_help_combat",
+		"en|ch|tc|kr": "Poder = poder del reino del arte x tipo x calidad x opciones, repartido entre los impactos. 100 es todo tu ataque; el juego resta la defensa (70% como máximo) y la resistencia del objetivo. La estimación usa lo que tus propios impactos han hecho hasta ahora.\n\nUn lanzamiento nunca quita más que una parte del HP de un cultivador (más en un reino inferior, menos en uno superior); los monstruos no tienen tal límite."
+	},
+	{
+		"id": "-1200001382",
+		"key": "doc_help_icon_t",
+		"en|ch|tc|kr": "Icono"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "El icono es el de un arte marcial del juego del mismo tipo y reino, la base de tu libro: también da los afijos pasivos del juego. Se muestran los que encajan con los atributos del efecto; si no eliges ninguno: uno al azar."
+	},
+	{
+		"id": "-1200001385",
+		"key": "doc_help_fusion",
+		"en|ch|tc|kr": "Dos artes marciales creadas del mismo tipo, aprendidas y entrenadas al nivel máximo, se vuelven una: primero actúa la primera, luego la segunda. Ambas se olvidan. Cuesta Esencia del Dao, más MP en cada lanzamiento y un enfriamiento más largo, a cambio de más daño y quizá una mejor calidad."
+	},
+	{
+		"id": "-1200001386",
+		"key": "doc_help_condition_t",
+		"en|ch|tc|kr": "Condiciones"
+	},
+	{
+		"id": "-1200001387",
+		"key": "doc_help_condition",
+		"en|ch|tc|kr": "Una etapa después de la primera puede esperar una condición: que la etapa anterior impactara, que un objetivo tenga poco HP, que un objetivo tenga un estado. Inflige más daño, pero no hace nada si la condición falla. Un estado en la primera etapa combina bien con la última."
+	},
+	{
+		"id": "-1200001388",
+		"key": "doc_help_fused_t",
+		"en|ch|tc|kr": "El arte marcial fusionado"
+	},
+	{
+		"id": "-1200001389",
+		"key": "doc_help_fused",
+		"en|ch|tc|kr": "Toma el reino medio y la calidad media de los dos (con probabilidad de +1), las etapas, defectos y opciones de poder de ambos. El enfriamiento es el más largo de los dos, alargado."
+	},
+	{
+		"id": "-1200001390",
+		"key": "doc_skillforge_p_scatter",
+		"en|ch|tc|kr": "Dispersar"
+	},
+	{
+		"id": "-1200001422",
+		"key": "doc_help_scatter_t",
+		"en|ch|tc|kr": "Dispersar"
+	},
+	{
+		"id": "-1200001516",
+		"key": "doc_form_scatter",
+		"en|ch|tc|kr": "Dispersar"
+	},
+	{
+		"id": "-1200001392",
+		"key": "doc_skillforge_path",
+		"en|ch|tc|kr": "Trayectoria"
+	},
+	{
+		"id": "-1200001426",
+		"key": "doc_help_path_t",
+		"en|ch|tc|kr": "Trayectoria"
+	},
+	{
+		"id": "-1200001393",
+		"key": "doc_skillforge_path_straight",
+		"en|ch|tc|kr": "Recta"
+	},
+	{
+		"id": "-1200001394",
+		"key": "doc_skillforge_path_wave",
+		"en|ch|tc|kr": "Onda"
+	},
+	{
+		"id": "-1200001460",
+		"key": "doc_form_wave",
+		"en|ch|tc|kr": "Onda"
+	},
+	{
+		"id": "-1200001395",
+		"key": "doc_skillforge_path_arc",
+		"en|ch|tc|kr": "Pinza"
+	},
+	{
+		"id": "-1200001496",
+		"key": "doc_form_arc",
+		"en|ch|tc|kr": "Pinza"
+	},
+	{
+		"id": "-1200001396",
+		"key": "doc_skillforge_path_boomerang",
+		"en|ch|tc|kr": "Bumerán"
+	},
+	{
+		"id": "-1200001500",
+		"key": "doc_form_boomerang",
+		"en|ch|tc|kr": "Bumerán"
+	},
+	{
+		"id": "-1200001397",
+		"key": "doc_skillforge_path_bounce",
+		"en|ch|tc|kr": "Rebote"
+	},
+	{
+		"id": "-1200001504",
+		"key": "doc_form_bounce",
+		"en|ch|tc|kr": "Rebote"
+	},
+	{
+		"id": "-1200001398",
+		"key": "doc_skillforge_rhythm",
+		"en|ch|tc|kr": "Liberación"
+	},
+	{
+		"id": "-1200001428",
+		"key": "doc_help_rhythm_t",
+		"en|ch|tc|kr": "Liberación"
+	},
+	{
+		"id": "-1200001399",
+		"key": "doc_skillforge_rhythm_together",
+		"en|ch|tc|kr": "Todos a la vez"
+	},
+	{
+		"id": "-1200001400",
+		"key": "doc_skillforge_rhythm_sequence",
+		"en|ch|tc|kr": "Uno a uno"
+	},
+	{
+		"id": "-1200001401",
+		"key": "doc_skillforge_rhythm_hover",
+		"en|ch|tc|kr": "Reunir y luego soltar"
+	},
+	{
+		"id": "-1200001402",
+		"key": "doc_skillforge_layout",
+		"en|ch|tc|kr": "Disposición"
+	},
+	{
+		"id": "-1200001430",
+		"key": "doc_help_layout_t",
+		"en|ch|tc|kr": "Disposición"
+	},
+	{
+		"id": "-1200001403",
+		"key": "doc_skillforge_layout_ring",
+		"en|ch|tc|kr": "Anillo alrededor del objetivo"
+	},
+	{
+		"id": "-1200001404",
+		"key": "doc_skillforge_layout_line",
+		"en|ch|tc|kr": "Línea transversal"
+	},
+	{
+		"id": "-1200001405",
+		"key": "doc_skillforge_layout_path",
+		"en|ch|tc|kr": "A lo largo del camino"
+	},
+	{
+		"id": "-1200001406",
+		"key": "doc_skillforge_layout_caster",
+		"en|ch|tc|kr": "Alrededor de ti"
+	},
+	{
+		"id": "-1200001408",
+		"key": "doc_skillforge_field_steady",
+		"en|ch|tc|kr": "Estable"
+	},
+	{
+		"id": "-1200001409",
+		"key": "doc_skillforge_field_grow",
+		"en|ch|tc|kr": "Creciente"
+	},
+	{
+		"id": "-1200001410",
+		"key": "doc_skillforge_field_shrink",
+		"en|ch|tc|kr": "Cerrándose"
+	},
+	{
+		"id": "-1200001411",
+		"key": "doc_skillforge_field_pull",
+		"en|ch|tc|kr": "Atrayendo"
+	},
+	{
+		"id": "-1200001412",
+		"key": "doc_skillforge_field_heal",
+		"en|ch|tc|kr": "Curación (aliados)"
+	},
+	{
+		"id": "-1200001413",
+		"key": "doc_skillforge_field_might",
+		"en|ch|tc|kr": "Ataque arriba (aliados)"
+	},
+	{
+		"id": "-1200001414",
+		"key": "doc_skillforge_field_guard",
+		"en|ch|tc|kr": "Defensa arriba (aliados)"
+	},
+	{
+		"id": "-1200001415",
+		"key": "doc_skillforge_mark",
+		"en|ch|tc|kr": "Marcas"
+	},
+	{
+		"id": "-1200001524",
+		"key": "doc_form_mark",
+		"en|ch|tc|kr": "Marcas"
+	},
+	{
+		"id": "-1200001417",
+		"key": "doc_skillforge_mark_apply",
+		"en|ch|tc|kr": "Poner una marca"
+	},
+	{
+		"id": "-1200001418",
+		"key": "doc_skillforge_mark_detonate",
+		"en|ch|tc|kr": "Detonar las marcas"
+	},
+	{
+		"id": "-1200001419",
+		"key": "doc_skillforge_react_conduct",
+		"en|ch|tc|kr": "Conducción: la escarcha propaga la parálisis"
+	},
+	{
+		"id": "-1200001420",
+		"key": "doc_skillforge_react_wildfire",
+		"en|ch|tc|kr": "Incendio: el veneno propaga la quemadura"
+	},
+	{
+		"id": "-1200001421",
+		"key": "doc_skillforge_react_firestorm",
+		"en|ch|tc|kr": "Tormenta de fuego: la ráfaga hace estallar las llamas"
+	},
+	{
+		"id": "-1200001423",
+		"key": "doc_help_scatter",
+		"en|ch|tc|kr": "Renuncia a una parte del daño: los proyectiles, golpes o trampas adicionales cuestan menos percepción y Esencia del Dao, y se permiten más (uno por cada 10%). Con Taoist el descuento es menor, porque Taoist añade daño a cada impacto."
+	},
+	{
+		"id": "-1200001425",
+		"key": "doc_help_fusems",
+		"en|ch|tc|kr": "Una trampa que se toca, o un campo que se coloca, espera antes de golpear: los enemigos que lo notan pueden irse, pero golpea más fuerte cuanto más espera."
+	},
+	{
+		"id": "-1200001427",
+		"key": "doc_help_path",
+		"en|ch|tc|kr": "Recta: en tu dirección de puntería (puede ser teledirigida). Onda: oscila de lado a lado. Pinza: sale hacia ambos lados y se cierra sobre el objetivo. Bumerán: atraviesa a los enemigos y vuelve, puede impactar dos veces (su daño se reparte entre ambas). Rebote: salta al otro enemigo más cercano, más débil cada vez."
+	},
+	{
+		"id": "-1200001429",
+		"key": "doc_help_rhythm",
+		"en|ch|tc|kr": "Todos a la vez; uno a uno (su intervalo se ajusta abajo: más difícil esquivarlos todos); o se reúnen a tu alrededor y luego parten todos hacia el punto apuntado."
+	},
+	{
+		"id": "-1200001431",
+		"key": "doc_help_layout",
+		"en|ch|tc|kr": "Dónde se colocan las trampas: alrededor del punto objetivo, en una línea transversal a tu puntería, a lo largo del camino hacia él, o alrededor de ti (una guardia)."
+	},
+	{
+		"id": "-1200001433",
+		"key": "doc_help_field",
+		"en|ch|tc|kr": "Estable, creciente, cerrándose, o atrayendo a los enemigos a su centro en cada impacto (no a los jefes). Los tres últimos no golpean a nadie: se quedan a tu alrededor y curan, o aumentan el ataque o la defensa tuya y de tus aliados que estén dentro."
+	},
+	{
+		"id": "-1200001434",
+		"key": "doc_help_mark_t",
+		"en|ch|tc|kr": "Marcas, reacciones"
+	},
+	{
+		"id": "-1200001435",
+		"key": "doc_help_mark",
+		"en|ch|tc|kr": "Una etapa puede poner marcas en lo que golpea (algo más débil); otra las detona: más daño por marca, y luego desaparecen. Bueno para dos artes usadas por turnos, o dos etapas fusionadas.\n\nLas reacciones ocurren solas cuando dos estados se juntan en un objetivo: escarcha + parálisis propaga la parálisis, quemadura + veneno propaga la quemadura, quemadura + retroceso provoca un estallido de fuego."
+	},
+	{
+		"id": "-1200001436",
+		"key": "doc_form_ability",
+		"en|ch|tc|kr": "Arte del Corazón"
+	},
+	{
+		"id": "-1200001437",
+		"key": "doc_formd_ability",
+		"en|ch|tc|kr": "Crea artes del corazón que se lanzan solas."
+	},
+	{
+		"id": "-1200001438",
+		"key": "item_name384472301",
+		"en|ch|tc|kr": "Manual: Arte del Corazón"
+	},
+	{
+		"id": "-1200001439",
+		"key": "item_desc384472301",
+		"en|ch|tc|kr": "Crea artes del corazón que se lanzan solas. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001441",
+		"key": "doc_formd_rain",
+		"en|ch|tc|kr": "Golpes que caen alrededor del objetivo."
+	},
+	{
+		"id": "-1200001442",
+		"key": "item_name384472302",
+		"en|ch|tc|kr": "Manual: Lluvia"
+	},
+	{
+		"id": "-1200001443",
+		"key": "item_desc384472302",
+		"en|ch|tc|kr": "Golpes que caen alrededor del objetivo. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001445",
+		"key": "doc_formd_area",
+		"en|ch|tc|kr": "Un efecto que se queda sobre ti y golpea alrededor."
+	},
+	{
+		"id": "-1200001446",
+		"key": "item_name384472303",
+		"en|ch|tc|kr": "Manual: Aura"
+	},
+	{
+		"id": "-1200001447",
+		"key": "item_desc384472303",
+		"en|ch|tc|kr": "Un efecto que se queda sobre ti y golpea alrededor. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001449",
+		"key": "doc_formd_stance",
+		"en|ch|tc|kr": "Una postura que te cura o te fortalece."
+	},
+	{
+		"id": "-1200001450",
+		"key": "item_name384472304",
+		"en|ch|tc|kr": "Manual: Postura"
+	},
+	{
+		"id": "-1200001451",
+		"key": "item_desc384472304",
+		"en|ch|tc|kr": "Una postura que te cura o te fortalece. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001453",
+		"key": "doc_formd_trap",
+		"en|ch|tc|kr": "Trampas que esperan a un enemigo."
+	},
+	{
+		"id": "-1200001454",
+		"key": "item_name384472305",
+		"en|ch|tc|kr": "Manual: Trampa"
+	},
+	{
+		"id": "-1200001455",
+		"key": "item_desc384472305",
+		"en|ch|tc|kr": "Trampas que esperan a un enemigo. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001456",
+		"key": "doc_form_layout",
+		"en|ch|tc|kr": "Disposiciones de trampas"
+	},
+	{
+		"id": "-1200001457",
+		"key": "doc_formd_layout",
+		"en|ch|tc|kr": "Coloca trampas en línea, a lo largo del camino, alrededor de ti."
+	},
+	{
+		"id": "-1200001458",
+		"key": "item_name384472306",
+		"en|ch|tc|kr": "Manual: Disposiciones de trampas"
+	},
+	{
+		"id": "-1200001459",
+		"key": "item_desc384472306",
+		"en|ch|tc|kr": "Coloca trampas en línea, a lo largo del camino, alrededor de ti. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001461",
+		"key": "doc_formd_wave",
+		"en|ch|tc|kr": "Proyectiles que oscilan de lado a lado."
+	},
+	{
+		"id": "-1200001462",
+		"key": "item_name384472307",
+		"en|ch|tc|kr": "Manual: Onda"
+	},
+	{
+		"id": "-1200001463",
+		"key": "item_desc384472307",
+		"en|ch|tc|kr": "Proyectiles que oscilan de lado a lado. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001464",
+		"key": "doc_form_sequence",
+		"en|ch|tc|kr": "Liberación sucesiva"
+	},
+	{
+		"id": "-1200001465",
+		"key": "doc_formd_sequence",
+		"en|ch|tc|kr": "Proyectiles que parten uno a uno."
+	},
+	{
+		"id": "-1200001466",
+		"key": "item_name384472308",
+		"en|ch|tc|kr": "Manual: Liberación sucesiva"
+	},
+	{
+		"id": "-1200001467",
+		"key": "item_desc384472308",
+		"en|ch|tc|kr": "Proyectiles que parten uno a uno. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001469",
+		"key": "doc_formd_homing",
+		"en|ch|tc|kr": "Proyectiles que giran hacia el enemigo."
+	},
+	{
+		"id": "-1200001470",
+		"key": "item_name384472309",
+		"en|ch|tc|kr": "Manual: Teledirigido"
+	},
+	{
+		"id": "-1200001471",
+		"key": "item_desc384472309",
+		"en|ch|tc|kr": "Proyectiles que giran hacia el enemigo. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001473",
+		"key": "doc_formd_ultimate",
+		"en|ch|tc|kr": "Crea definitivas."
+	},
+	{
+		"id": "-1200001474",
+		"key": "item_name384472310",
+		"en|ch|tc|kr": "Manual: Definitiva"
+	},
+	{
+		"id": "-1200001475",
+		"key": "item_desc384472310",
+		"en|ch|tc|kr": "Crea definitivas. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001477",
+		"key": "doc_formd_field",
+		"en|ch|tc|kr": "Formaciones que se quedan en el suelo."
+	},
+	{
+		"id": "-1200001478",
+		"key": "item_name384472311",
+		"en|ch|tc|kr": "Manual: Formación"
+	},
+	{
+		"id": "-1200001479",
+		"key": "item_desc384472311",
+		"en|ch|tc|kr": "Formaciones que se quedan en el suelo. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001480",
+		"key": "doc_form_fieldshape",
+		"en|ch|tc|kr": "Formaciones móviles"
+	},
+	{
+		"id": "-1200001481",
+		"key": "doc_formd_fieldshape",
+		"en|ch|tc|kr": "Formaciones que crecen o se cierran."
+	},
+	{
+		"id": "-1200001482",
+		"key": "item_name384472312",
+		"en|ch|tc|kr": "Manual: Formaciones móviles"
+	},
+	{
+		"id": "-1200001483",
+		"key": "item_desc384472312",
+		"en|ch|tc|kr": "Formaciones que crecen o se cierran. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001484",
+		"key": "doc_form_fieldpull",
+		"en|ch|tc|kr": "Formación de atracción"
+	},
+	{
+		"id": "-1200001485",
+		"key": "doc_formd_fieldpull",
+		"en|ch|tc|kr": "Formaciones que atraen a los enemigos."
+	},
+	{
+		"id": "-1200001486",
+		"key": "item_name384472313",
+		"en|ch|tc|kr": "Manual: Formación de atracción"
+	},
+	{
+		"id": "-1200001487",
+		"key": "item_desc384472313",
+		"en|ch|tc|kr": "Formaciones que atraen a los enemigos. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001488",
+		"key": "doc_form_fieldsupport",
+		"en|ch|tc|kr": "Formaciones guardianas"
+	},
+	{
+		"id": "-1200001489",
+		"key": "doc_formd_fieldsupport",
+		"en|ch|tc|kr": "Formaciones que curan o fortalecen a los aliados."
+	},
+	{
+		"id": "-1200001490",
+		"key": "item_name384472314",
+		"en|ch|tc|kr": "Manual: Formaciones guardianas"
+	},
+	{
+		"id": "-1200001491",
+		"key": "item_desc384472314",
+		"en|ch|tc|kr": "Formaciones que curan o fortalecen a los aliados. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001492",
+		"key": "doc_form_summon",
+		"en|ch|tc|kr": "Invocación"
+	},
+	{
+		"id": "-1200001493",
+		"key": "doc_formd_summon",
+		"en|ch|tc|kr": "Llama monstruos que luchen por ti."
+	},
+	{
+		"id": "-1200001494",
+		"key": "item_name384472315",
+		"en|ch|tc|kr": "Manual: Invocación"
+	},
+	{
+		"id": "-1200001495",
+		"key": "item_desc384472315",
+		"en|ch|tc|kr": "Llama monstruos que luchen por ti. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001497",
+		"key": "doc_formd_arc",
+		"en|ch|tc|kr": "Proyectiles que se cierran desde ambos lados."
+	},
+	{
+		"id": "-1200001498",
+		"key": "item_name384472316",
+		"en|ch|tc|kr": "Manual: Pinza"
+	},
+	{
+		"id": "-1200001499",
+		"key": "item_desc384472316",
+		"en|ch|tc|kr": "Proyectiles que se cierran desde ambos lados. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001501",
+		"key": "doc_formd_boomerang",
+		"en|ch|tc|kr": "Proyectiles que regresan."
+	},
+	{
+		"id": "-1200001502",
+		"key": "item_name384472317",
+		"en|ch|tc|kr": "Manual: Bumerán"
+	},
+	{
+		"id": "-1200001503",
+		"key": "item_desc384472317",
+		"en|ch|tc|kr": "Proyectiles que regresan. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001505",
+		"key": "doc_formd_bounce",
+		"en|ch|tc|kr": "Proyectiles que saltan a otros enemigos."
+	},
+	{
+		"id": "-1200001506",
+		"key": "item_name384472318",
+		"en|ch|tc|kr": "Manual: Rebote"
+	},
+	{
+		"id": "-1200001507",
+		"key": "item_desc384472318",
+		"en|ch|tc|kr": "Proyectiles que saltan a otros enemigos. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001508",
+		"key": "doc_form_hover",
+		"en|ch|tc|kr": "Liberación reunida"
+	},
+	{
+		"id": "-1200001509",
+		"key": "doc_formd_hover",
+		"en|ch|tc|kr": "Proyectiles que se reúnen y luego parten juntos."
+	},
+	{
+		"id": "-1200001510",
+		"key": "item_name384472319",
+		"en|ch|tc|kr": "Manual: Liberación reunida"
+	},
+	{
+		"id": "-1200001511",
+		"key": "item_desc384472319",
+		"en|ch|tc|kr": "Proyectiles que se reúnen y luego parten juntos. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001513",
+		"key": "doc_formd_pierce",
+		"en|ch|tc|kr": "Proyectiles que atraviesan a los enemigos."
+	},
+	{
+		"id": "-1200001514",
+		"key": "item_name384472320",
+		"en|ch|tc|kr": "Manual: Perforante"
+	},
+	{
+		"id": "-1200001515",
+		"key": "item_desc384472320",
+		"en|ch|tc|kr": "Proyectiles que atraviesan a los enemigos. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001517",
+		"key": "doc_formd_scatter",
+		"en|ch|tc|kr": "Cambia daño por más proyectiles."
+	},
+	{
+		"id": "-1200001518",
+		"key": "item_name384472321",
+		"en|ch|tc|kr": "Manual: Dispersar"
+	},
+	{
+		"id": "-1200001519",
+		"key": "item_desc384472321",
+		"en|ch|tc|kr": "Cambia daño por más proyectiles. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001521",
+		"key": "doc_formd_fuse",
+		"en|ch|tc|kr": "Trampas y formaciones que esperan y luego golpean más fuerte."
+	},
+	{
+		"id": "-1200001522",
+		"key": "item_name384472322",
+		"en|ch|tc|kr": "Manual: Mecha"
+	},
+	{
+		"id": "-1200001523",
+		"key": "item_desc384472322",
+		"en|ch|tc|kr": "Trampas y formaciones que esperan y luego golpean más fuerte. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001525",
+		"key": "doc_formd_mark",
+		"en|ch|tc|kr": "Marcas para poner y detonar."
+	},
+	{
+		"id": "-1200001526",
+		"key": "item_name384472323",
+		"en|ch|tc|kr": "Manual: Marcas"
+	},
+	{
+		"id": "-1200001527",
+		"key": "item_desc384472323",
+		"en|ch|tc|kr": "Marcas para poner y detonar. Estúdialo para usar esta forma en la Percepción del Dao."
+	},
+	{
+		"id": "-1200001528",
+		"key": "doc_form_locked",
+		"en|ch|tc|kr": "(se necesita manual)"
+	},
+	{
+		"id": "-1200001529",
+		"key": "doc_form_manuals",
+		"en|ch|tc|kr": "Manuales de la Percepción del Dao"
+	},
+	{
+		"id": "-1200001530",
+		"key": "doc_form_manuals_button",
+		"en|ch|tc|kr": "Manuales ({0}/{1})"
+	},
+	{
+		"id": "-1200001531",
+		"key": "doc_form_study",
+		"en|ch|tc|kr": "Estudiar"
+	},
+	{
+		"id": "-1200001532",
+		"key": "doc_form_known",
+		"en|ch|tc|kr": "Ya conoces: {0}"
+	},
+	{
+		"id": "-1200001533",
+		"key": "doc_form_learnt",
+		"en|ch|tc|kr": "Aprendido: {0}"
+	},
+	{
+		"id": "-1200001534",
+		"key": "doc_form_dropped",
+		"en|ch|tc|kr": "El jefe dejó un manual: {0}"
+	},
+	{
+		"id": "-1200001535",
+		"key": "doc_form_bought",
+		"en|ch|tc|kr": "Manual comprado: {0}"
+	},
+	{
+		"id": "-1200001536",
+		"key": "doc_form_err",
+		"en|ch|tc|kr": "Estudia primero el manual: {0}"
+	},
+	{
+		"id": "-1200001537",
+		"key": "doc_form_list_known",
+		"en|ch|tc|kr": "Conocido: {0}"
+	},
+	{
+		"id": "-1200001538",
+		"key": "doc_form_list_basic",
+		"en|ch|tc|kr": "Se vende en las ciudades (y lo dejan los jefes): {0}"
+	},
+	{
+		"id": "-1200001539",
+		"key": "doc_form_list_advanced",
+		"en|ch|tc|kr": "Solo lo dejan los jefes: {0}"
+	},
+	{
+		"id": "-1200001540",
+		"key": "doc_form_shop_head",
+		"en|ch|tc|kr": "Manuales de este año. Tus piedras espirituales: {0}"
+	},
+	{
+		"id": "-1200001541",
+		"key": "doc_form_shop_known",
+		"en|ch|tc|kr": "Conocido"
+	},
+	{
+		"id": "-1200001542",
+		"key": "doc_help_manuals_t",
+		"en|ch|tc|kr": "Manuales"
+	},
+	{
+		"id": "-1200001544",
+		"key": "doc_opt_g_manuals",
+		"en|ch|tc|kr": "Manuales"
+	},
+	{
+		"id": "-1200001543",
+		"key": "doc_help_manuals",
+		"en|ch|tc|kr": "Todos conocen los ataques, hechizos y pasos con proyectiles o golpes. Las demás formas se aprenden de manuales: los básicos se venden en las ciudades (librería, mercado; cambian cada año), los demás a veces los dejan los jefes que matas. Estudiar uno necesita suficiente percepción, y un reino para los más difíciles. Estudia uno desde tu bolsa, o pulsa Manuales para estudiar todo lo que puedas y ver lo que falta.\n\nUna opción del mod desbloquea todas las formas sin manuales."
+	},
+	{
+		"id": "-1200001545",
+		"key": "doc_opt_manuals",
+		"en|ch|tc|kr": "Desbloquear todas las formas"
+	},
+	{
+		"id": "-1200001546",
+		"key": "doc_opt_manuals_desc",
+		"en|ch|tc|kr": "activado: no se necesitan manuales"
+	},
+	{
+		"id": "-1200001547",
+		"key": "doc_opt_manual_boss",
+		"en|ch|tc|kr": "Probabilidad en un jefe"
+	},
+	{
+		"id": "-1200001548",
+		"key": "doc_opt_manual_price",
+		"en|ch|tc|kr": "Precio en una ciudad"
+	},
+	{
+		"id": "-1200001549",
+		"key": "doc_form_needs",
+		"en|ch|tc|kr": "percepción {0}, reino {1}"
+	},
+	{
+		"id": "-1200001550",
+		"key": "doc_form_cannot",
+		"en|ch|tc|kr": "Aún no puedes estudiar {0}: {1}"
+	},
+	{
+		"id": "-1200001551",
+		"key": "doc_opt_g_stats",
+		"en|ch|tc|kr": "Datos de equilibrio"
+	},
+	{
+		"id": "-1200001552",
+		"key": "doc_opt_stats",
+		"en|ch|tc|kr": "Guardar datos de equilibrio"
+	},
+	{
+		"id": "-1200001553",
+		"key": "doc_opt_stats_desc",
+		"en|ch|tc|kr": "solo en este PC; envíalo con un informe de equilibrio"
+	},
+	{
+		"id": "-1200001554",
+		"key": "doc_skillforge_draft_copy",
+		"en|ch|tc|kr": "Copiar código"
+	},
+	{
+		"id": "-1200001555",
+		"key": "doc_skillforge_draft_paste",
+		"en|ch|tc|kr": "Pegar código"
+	},
+	{
+		"id": "-1200001556",
+		"key": "doc_skillforge_draft_copied",
+		"en|ch|tc|kr": "Código de '{0}' copiado: otro jugador lo añade a sus borradores con Pegar código"
+	},
+	{
+		"id": "-1200001557",
+		"key": "doc_skillforge_draft_imported",
+		"en|ch|tc|kr": "Borrador '{0}' añadido desde un código"
+	},
+	{
+		"id": "-1200001558",
+		"key": "doc_skillforge_draft_bad_code",
+		"en|ch|tc|kr": "El portapapeles no contiene un código de borrador de Dao of Creation"
+	},
+	{
+		"id": "-1200001559",
+		"key": "doc_skillforge_draft_unknown",
+		"en|ch|tc|kr": "Este borrador usa un tipo o un efecto que esta versión no tiene"
+	},
+	{
+		"id": "-1200001560",
+		"key": "doc_npcart_title",
+		"en|ch|tc|kr": "Artes marciales creadas por cultivadores (una copia de cada una, una vez al año)"
+	},
+	{
+		"id": "-1200001561",
+		"key": "doc_npcart_desc",
+		"en|ch|tc|kr": "{0}, reino {1}, calidad {2}; por {3}"
+	},
+	{
+		"id": "-1200001562",
+		"key": "doc_npcart_bought",
+		"en|ch|tc|kr": "Has comprado una copia de '{0}': en tu bolsa"
+	},
+	{
+		"id": "-1200001563",
+		"key": "doc_npcart_sold",
+		"en|ch|tc|kr": "Comprado este año"
+	},
+	{
+		"id": "-1200001564",
+		"key": "doc_skillforge_p_angle",
+		"en|ch|tc|kr": "Ángulo del efecto"
+	},
+	{
+		"id": "-1200001565",
+		"key": "doc_help_angledeg_t",
+		"en|ch|tc|kr": "Ángulo del efecto"
+	},
+	{
+		"id": "-1200001566",
+		"key": "doc_help_angledeg",
+		"en|ch|tc|kr": "Gira el efecto respecto a su propia dirección. Algunos efectos están dibujados de lado (una espada voladora tumbada): gíralos hasta que apunten hacia donde vuelan. Solo el aspecto: el daño y los impactos no cambian."
+	}
+]

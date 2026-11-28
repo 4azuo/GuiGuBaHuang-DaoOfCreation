@@ -1,0 +1,2677 @@
+[
+	{
+		"id": "-1200001000",
+		"key": "doc_skillforge_button",
+		"en|ch|tc|kr": "Intellectus Dao"
+	},
+	{
+		"id": "-1200001001",
+		"key": "doc_skillforge_title",
+		"en|ch|tc|kr": "Intellectus Dao"
+	},
+	{
+		"id": "-1200001002",
+		"key": "doc_skillforge_close",
+		"en|ch|tc|kr": "Claude"
+	},
+	{
+		"id": "-1200001003",
+		"key": "doc_skillforge_no_catalog",
+		"en|ch|tc|kr": "Catalogus effectuum (skillforge_effectcatalog.json) deest."
+	},
+	{
+		"id": "-1200001004",
+		"key": "doc_skillforge_kind_all",
+		"en|ch|tc|kr": "Omnia genera artis martialis"
+	},
+	{
+		"id": "-1200001005",
+		"key": "doc_skillforge_search",
+		"en|ch|tc|kr": "Quaere"
+	},
+	{
+		"id": "-1200001008",
+		"key": "doc_skillforge_martial_type",
+		"en|ch|tc|kr": "Ars martialis"
+	},
+	{
+		"id": "-1200001010",
+		"key": "doc_skillforge_create",
+		"en|ch|tc|kr": "Librum crea"
+	},
+	{
+		"id": "-1200001011",
+		"key": "doc_skillforge_no_preview",
+		"en|ch|tc|kr": "(nulla praevisio: effectus onerari non potest)"
+	},
+	{
+		"id": "-1200001017",
+		"key": "doc_skillforge_failed",
+		"en|ch|tc|kr": "Liber creari non potuit."
+	},
+	{
+		"id": "-1200001018",
+		"key": "doc_skillforge_created",
+		"en|ch|tc|kr": "\"{0}\" ({1}, regnum {2}, qualitas {3}) scriptus est et in sacculum tuum positus."
+	},
+	{
+		"id": "-1200001020",
+		"key": "doc_skillforge_tab1",
+		"en|ch|tc|kr": "① Effectus"
+	},
+	{
+		"id": "-1200001021",
+		"key": "doc_skillforge_tab2",
+		"en|ch|tc|kr": "② Optiones"
+	},
+	{
+		"id": "-1200001022",
+		"key": "doc_skillforge_tab3",
+		"en|ch|tc|kr": "③ Pacta"
+	},
+	{
+		"id": "-1200001028",
+		"key": "doc_skillforge_next_settings",
+		"en|ch|tc|kr": "Optiones >"
+	},
+	{
+		"id": "-1200001029",
+		"key": "doc_skillforge_next_show",
+		"en|ch|tc|kr": "Ostende >"
+	},
+	{
+		"id": "-1200001030",
+		"key": "doc_skillforge_back_effect",
+		"en|ch|tc|kr": "< Effectus"
+	},
+	{
+		"id": "-1200001031",
+		"key": "doc_skillforge_back_settings",
+		"en|ch|tc|kr": "< Optiones"
+	},
+	{
+		"id": "-1200001032",
+		"key": "doc_skillforge_pattern",
+		"en|ch|tc|kr": "Forma"
+	},
+	{
+		"id": "-1200001033",
+		"key": "doc_skillforge_pattern_projectile",
+		"en|ch|tc|kr": "Missilia"
+	},
+	{
+		"id": "-1200001034",
+		"key": "doc_skillforge_pattern_strike",
+		"en|ch|tc|kr": "Ictus"
+	},
+	{
+		"id": "-1200001035",
+		"key": "doc_skillforge_pattern_rain",
+		"en|ch|tc|kr": "Imber"
+	},
+	{
+		"id": "-1200001440",
+		"key": "doc_form_rain",
+		"en|ch|tc|kr": "Imber"
+	},
+	{
+		"id": "-1200001036",
+		"key": "doc_skillforge_pattern_area",
+		"en|ch|tc|kr": "Aura"
+	},
+	{
+		"id": "-1200001444",
+		"key": "doc_form_area",
+		"en|ch|tc|kr": "Aura"
+	},
+	{
+		"id": "-1200001037",
+		"key": "doc_skillforge_p_delay",
+		"en|ch|tc|kr": "Tempus iaciendi"
+	},
+	{
+		"id": "-1200001356",
+		"key": "doc_help_delayms_t",
+		"en|ch|tc|kr": "Tempus iaciendi"
+	},
+	{
+		"id": "-1200001038",
+		"key": "doc_skillforge_p_scale",
+		"en|ch|tc|kr": "Magnitudo"
+	},
+	{
+		"id": "-1200001358",
+		"key": "doc_help_scale_t",
+		"en|ch|tc|kr": "Magnitudo"
+	},
+	{
+		"id": "-1200001039",
+		"key": "doc_skillforge_p_life",
+		"en|ch|tc|kr": "Duratio"
+	},
+	{
+		"id": "-1200001111",
+		"key": "doc_skillforge_duration_label",
+		"en|ch|tc|kr": "Duratio"
+	},
+	{
+		"id": "-1200001211",
+		"key": "doc_skillforge_status_sec",
+		"en|ch|tc|kr": "Duratio"
+	},
+	{
+		"id": "-1200001360",
+		"key": "doc_help_lifems_t",
+		"en|ch|tc|kr": "Duratio"
+	},
+	{
+		"id": "-1200001040",
+		"key": "doc_skillforge_p_count",
+		"en|ch|tc|kr": "Numerus"
+	},
+	{
+		"id": "-1200001362",
+		"key": "doc_help_count_t",
+		"en|ch|tc|kr": "Numerus"
+	},
+	{
+		"id": "-1200001041",
+		"key": "doc_skillforge_p_spread",
+		"en|ch|tc|kr": "Dispersio"
+	},
+	{
+		"id": "-1200001042",
+		"key": "doc_skillforge_p_speed",
+		"en|ch|tc|kr": "Celeritas"
+	},
+	{
+		"id": "-1200001043",
+		"key": "doc_skillforge_p_range",
+		"en|ch|tc|kr": "Spatium"
+	},
+	{
+		"id": "-1200001044",
+		"key": "doc_skillforge_p_radius",
+		"en|ch|tc|kr": "Radius"
+	},
+	{
+		"id": "-1200001045",
+		"key": "doc_skillforge_p_hits",
+		"en|ch|tc|kr": "Ictus"
+	},
+	{
+		"id": "-1200001046",
+		"key": "doc_skillforge_p_interval",
+		"en|ch|tc|kr": "Intervallum"
+	},
+	{
+		"id": "-1200001368",
+		"key": "doc_help_intervalms_t",
+		"en|ch|tc|kr": "Intervallum"
+	},
+	{
+		"id": "-1200001047",
+		"key": "doc_skillforge_name_label",
+		"en|ch|tc|kr": "Nomen"
+	},
+	{
+		"id": "-1200001055",
+		"key": "doc_skillforge_name",
+		"en|ch|tc|kr": "{0} {1} {2}"
+	},
+	{
+		"id": "-1200001056",
+		"key": "doc_skillforge_comprehended",
+		"en|ch|tc|kr": "Effectum {0} intellexisti!"
+	},
+	{
+		"id": "-1200001057",
+		"key": "doc_skillforge_err_no_effect",
+		"en|ch|tc|kr": "Elige effectum."
+	},
+	{
+		"id": "-1200001058",
+		"key": "doc_skillforge_err_locked",
+		"en|ch|tc|kr": "Hic effectus nondum intellectus est."
+	},
+	{
+		"id": "-1200001059",
+		"key": "doc_skillforge_err_too_big",
+		"en|ch|tc|kr": "Hic effectus totum proelium tegit: adhiberi non potest."
+	},
+	{
+		"id": "-1200001060",
+		"key": "doc_skillforge_err_essence",
+		"en|ch|tc|kr": "Essentia Dao non sufficit: {0} opus sunt, {1} restant."
+	},
+	{
+		"id": "-1200001061",
+		"key": "doc_skillforge_fusion_button",
+		"en|ch|tc|kr": "Fusio Artium"
+	},
+	{
+		"id": "-1200001063",
+		"key": "doc_skillforge_fusion_title",
+		"en|ch|tc|kr": "Fusio Artium"
+	},
+	{
+		"id": "-1200001384",
+		"key": "doc_help_fusion_t",
+		"en|ch|tc|kr": "Fusio Artium"
+	},
+	{
+		"id": "-1200001062",
+		"key": "doc_skillforge_fusion_locked_button",
+		"en|ch|tc|kr": "Fusio Artium ({0}/{1})"
+	},
+	{
+		"id": "-1200001064",
+		"key": "doc_skillforge_fusion_requirements",
+		"en|ch|tc|kr": "Fusio Artium tibi adhuc clausa est.\nIntellectus: {0}/{1} (artibus martialibus tuis in proelio utere)\nRegnum necessarium: {2} (tuum: {3})"
+	},
+	{
+		"id": "-1200001065",
+		"key": "doc_skillforge_fusion_locked",
+		"en|ch|tc|kr": "Fusio Artium nondum aperta est."
+	},
+	{
+		"id": "-1200001066",
+		"key": "doc_skillforge_fusion_opened",
+		"en|ch|tc|kr": "Fusio Artium aperta: duae artes martiales tuae una fieri possunt."
+	},
+	{
+		"id": "-1200001067",
+		"key": "doc_skillforge_story",
+		"en|ch|tc|kr": "Nocte post noctem artes a te creatas repetis. Subito fila qi duarum artium se tangunt et confluunt, sicut duo rivi in uno flumine concurrentes.\nDecem milia viarum ad unum redeunt: quod creavisti, etiam coniungere potes."
+	},
+	{
+		"id": "-1200001068",
+		"key": "doc_skillforge_story_opt",
+		"en|ch|tc|kr": "Fusionem Artium intellege"
+	},
+	{
+		"id": "-1200001070",
+		"key": "doc_skillforge_fusion_pick2",
+		"en|ch|tc|kr": "Elige duas artes martiales eiusdem generis."
+	},
+	{
+		"id": "-1200001071",
+		"key": "doc_skillforge_fusion_same_kind",
+		"en|ch|tc|kr": "Solae artes martiales eiusdem generis confundi possunt."
+	},
+	{
+		"id": "-1200001072",
+		"key": "doc_skillforge_fusion_none",
+		"en|ch|tc|kr": "Nullam artem martialem tuam didicisti. Primum librum Intellectu Dao factum disce."
+	},
+	{
+		"id": "-1200001075",
+		"key": "doc_skillforge_fusion_do",
+		"en|ch|tc|kr": "Confunde"
+	},
+	{
+		"id": "-1200001391",
+		"key": "doc_skillforge_p_fuse",
+		"en|ch|tc|kr": "Confunde"
+	},
+	{
+		"id": "-1200001424",
+		"key": "doc_help_fusems_t",
+		"en|ch|tc|kr": "Confunde"
+	},
+	{
+		"id": "-1200001520",
+		"key": "doc_form_fuse",
+		"en|ch|tc|kr": "Confunde"
+	},
+	{
+		"id": "-1200001076",
+		"key": "doc_skillforge_fusion_done",
+		"en|ch|tc|kr": "\"{0}\" natus est: {1} gradus, regnum {2}, qualitas {3}."
+	},
+	{
+		"id": "-1200001077",
+		"key": "doc_skillforge_kind_left",
+		"en|ch|tc|kr": "Ars"
+	},
+	{
+		"id": "-1200001078",
+		"key": "doc_skillforge_kind_right",
+		"en|ch|tc|kr": "Incantamentum"
+	},
+	{
+		"id": "-1200001312",
+		"key": "doc_opt_dmg_right",
+		"en|ch|tc|kr": "Incantamentum"
+	},
+	{
+		"id": "-1200001079",
+		"key": "doc_skillforge_kind_step",
+		"en|ch|tc|kr": "Gradus"
+	},
+	{
+		"id": "-1200001080",
+		"key": "doc_skillforge_kind_ultimate",
+		"en|ch|tc|kr": "Ars Suprema"
+	},
+	{
+		"id": "-1200001081",
+		"key": "doc_skillforge_pat_projectile",
+		"en|ch|tc|kr": "Volans"
+	},
+	{
+		"id": "-1200001082",
+		"key": "doc_skillforge_pat_strike",
+		"en|ch|tc|kr": "Frangens"
+	},
+	{
+		"id": "-1200001083",
+		"key": "doc_skillforge_pat_rain",
+		"en|ch|tc|kr": "Pluens"
+	},
+	{
+		"id": "-1200001084",
+		"key": "doc_skillforge_pat_area",
+		"en|ch|tc|kr": "Custodiens"
+	},
+	{
+		"id": "-1200001085",
+		"key": "doc_skillforge_el_fire",
+		"en|ch|tc|kr": "Ardens"
+	},
+	{
+		"id": "-1200001087",
+		"key": "doc_skillforge_el_frost",
+		"en|ch|tc|kr": "Pruina"
+	},
+	{
+		"id": "-1200001089",
+		"key": "doc_skillforge_el_earth",
+		"en|ch|tc|kr": "Mons"
+	},
+	{
+		"id": "-1200001090",
+		"key": "doc_skillforge_el_thunder",
+		"en|ch|tc|kr": "Tonitrus"
+	},
+	{
+		"id": "-1200001091",
+		"key": "doc_skillforge_el_wood",
+		"en|ch|tc|kr": "Viridis"
+	},
+	{
+		"id": "-1200001095",
+		"key": "doc_skillforge_el_wind",
+		"en|ch|tc|kr": "Procella"
+	},
+	{
+		"id": "-1200001096",
+		"key": "doc_skillforge_el_sword",
+		"en|ch|tc|kr": "Gladius"
+	},
+	{
+		"id": "-1200001140",
+		"key": "doc_skillforge_basissword",
+		"en|ch|tc|kr": "Gladius"
+	},
+	{
+		"id": "-1200001098",
+		"key": "doc_skillforge_el_blade",
+		"en|ch|tc|kr": "Lamina"
+	},
+	{
+		"id": "-1200001138",
+		"key": "doc_skillforge_basisblade",
+		"en|ch|tc|kr": "Lamina"
+	},
+	{
+		"id": "-1200001099",
+		"key": "doc_skillforge_el_spear",
+		"en|ch|tc|kr": "Hasta"
+	},
+	{
+		"id": "-1200001139",
+		"key": "doc_skillforge_basisspear",
+		"en|ch|tc|kr": "Hasta"
+	},
+	{
+		"id": "-1200001100",
+		"key": "doc_skillforge_el_fist",
+		"en|ch|tc|kr": "Pugnus"
+	},
+	{
+		"id": "-1200001141",
+		"key": "doc_skillforge_basisfist",
+		"en|ch|tc|kr": "Pugnus"
+	},
+	{
+		"id": "-1200001101",
+		"key": "doc_skillforge_el_palm",
+		"en|ch|tc|kr": "Palma"
+	},
+	{
+		"id": "-1200001142",
+		"key": "doc_skillforge_basispalm",
+		"en|ch|tc|kr": "Palma"
+	},
+	{
+		"id": "-1200001102",
+		"key": "doc_skillforge_el_finger",
+		"en|ch|tc|kr": "Digitus"
+	},
+	{
+		"id": "-1200001143",
+		"key": "doc_skillforge_basisfinger",
+		"en|ch|tc|kr": "Digitus"
+	},
+	{
+		"id": "-1200001103",
+		"key": "doc_skillforge_el_none",
+		"en|ch|tc|kr": "Sine nomine"
+	},
+	{
+		"id": "-1200001104",
+		"key": "doc_skillforge_essence",
+		"en|ch|tc|kr": "Essentia Dao"
+	},
+	{
+		"id": "-1200001307",
+		"key": "doc_opt_g_essence",
+		"en|ch|tc|kr": "Essentia Dao"
+	},
+	{
+		"id": "-1200001105",
+		"key": "doc_skillforge_none_found",
+		"en|ch|tc|kr": "Nullus effectus intellectus huic convenit. Artes martiales in proelio specta ut plura intellegas."
+	},
+	{
+		"id": "-1200001106",
+		"key": "doc_skillforge_page",
+		"en|ch|tc|kr": "{0}/{1} · {2} effectus"
+	},
+	{
+		"id": "-1200001107",
+		"key": "doc_skillforge_suits",
+		"en|ch|tc|kr": "Convenit"
+	},
+	{
+		"id": "-1200001108",
+		"key": "doc_skillforge_patterns_label",
+		"en|ch|tc|kr": "Formae"
+	},
+	{
+		"id": "-1200001109",
+		"key": "doc_skillforge_element_label",
+		"en|ch|tc|kr": "Elementum"
+	},
+	{
+		"id": "-1200001110",
+		"key": "doc_skillforge_usage_label",
+		"en|ch|tc|kr": "Ostendit"
+	},
+	{
+		"id": "-1200001112",
+		"key": "doc_skillforge_tags_label",
+		"en|ch|tc|kr": "Notae"
+	},
+	{
+		"id": "-1200001113",
+		"key": "doc_skillforge_ideas_label",
+		"en|ch|tc|kr": "Consilia"
+	},
+	{
+		"id": "-1200001114",
+		"key": "doc_skillforge_cost",
+		"en|ch|tc|kr": "Essentia Dao (pretium / habes)"
+	},
+	{
+		"id": "-1200001115",
+		"key": "doc_skillforge_hit_power",
+		"en|ch|tc|kr": "Vis"
+	},
+	{
+		"id": "-1200001157",
+		"key": "doc_skillforge_boost_power",
+		"en|ch|tc|kr": "Vis"
+	},
+	{
+		"id": "-1200001116",
+		"key": "doc_skillforge_hit_power_value",
+		"en|ch|tc|kr": "{0} x {1} = {2} (ante defensionem)"
+	},
+	{
+		"id": "-1200001117",
+		"key": "doc_skillforge_effect_kind",
+		"en|ch|tc|kr": "Effectus"
+	},
+	{
+		"id": "-1200001248",
+		"key": "doc_skillforge_effect_label",
+		"en|ch|tc|kr": "Effectus"
+	},
+	{
+		"id": "-1200001118",
+		"key": "doc_skillforge_step_note",
+		"en|ch|tc|kr": "motum ludi servat; effectus agitur cum gradus adhibetur"
+	},
+	{
+		"id": "-1200001119",
+		"key": "doc_skillforge_ability_note",
+		"en|ch|tc|kr": "passivum: proprietates artis basis et praefixorum eius; gradus suos sponte iacit (incitamentum)"
+	},
+	{
+		"id": "-1200001120",
+		"key": "doc_skillforge_realm",
+		"en|ch|tc|kr": "Regnum libri"
+	},
+	{
+		"id": "-1200001121",
+		"key": "doc_skillforge_insight_luck",
+		"en|ch|tc|kr": "Intellectus / fortuna"
+	},
+	{
+		"id": "-1200001122",
+		"key": "doc_skillforge_quality_odds",
+		"en|ch|tc|kr": "Casus qualitatis"
+	},
+	{
+		"id": "-1200001123",
+		"key": "doc_skillforge_attack",
+		"en|ch|tc|kr": "Impetus in proelio"
+	},
+	{
+		"id": "-1200001124",
+		"key": "doc_skillforge_likely_quality",
+		"en|ch|tc|kr": "qualitas probabilis"
+	},
+	{
+		"id": "-1200001125",
+		"key": "doc_skillforge_on_target",
+		"en|ch|tc|kr": "In scopo"
+	},
+	{
+		"id": "-1200001126",
+		"key": "doc_skillforge_on_target_value",
+		"en|ch|tc|kr": "{0}/{1} ictus, {2}"
+	},
+	{
+		"id": "-1200001127",
+		"key": "doc_skillforge_kind_ability",
+		"en|ch|tc|kr": "Cor"
+	},
+	{
+		"id": "-1200001130",
+		"key": "doc_skillforge_fusion_hint",
+		"en|ch|tc|kr": "Artes perceptae ad summum gradum exercitae confundi possunt"
+	},
+	{
+		"id": "-1200001131",
+		"key": "doc_skillforge_fusion_mastery",
+		"en|ch|tc|kr": "Ambae artes martiales ad summum gradum exerceri debent (qualitas + regnum + 1)."
+	},
+	{
+		"id": "-1200001132",
+		"key": "doc_skillforge_fusion_mastery_short",
+		"en|ch|tc|kr": "exercitatio {0}/{1}"
+	},
+	{
+		"id": "-1200001133",
+		"key": "doc_skillforge_quality",
+		"en|ch|tc|kr": "Qualitas"
+	},
+	{
+		"id": "-1200001378",
+		"key": "doc_help_overview_t",
+		"en|ch|tc|kr": "Qualitas"
+	},
+	{
+		"id": "-1200001134",
+		"key": "doc_skillforge_stages",
+		"en|ch|tc|kr": "Gradus"
+	},
+	{
+		"id": "-1200001135",
+		"key": "doc_skillforge_cooldown",
+		"en|ch|tc|kr": "Mora"
+	},
+	{
+		"id": "-1200001136",
+		"key": "doc_skillforge_err_basis",
+		"en|ch|tc|kr": "Tuum {0} nimis humile est: {1} opus est, nunc {2}."
+	},
+	{
+		"id": "-1200001137",
+		"key": "doc_skillforge_requires",
+		"en|ch|tc|kr": "Requirit"
+	},
+	{
+		"id": "-1200001144",
+		"key": "doc_skillforge_basisfire",
+		"en|ch|tc|kr": "Ignis"
+	},
+	{
+		"id": "-1200001145",
+		"key": "doc_skillforge_basisfroze",
+		"en|ch|tc|kr": "Aqua"
+	},
+	{
+		"id": "-1200001146",
+		"key": "doc_skillforge_basisthunder",
+		"en|ch|tc|kr": "Fulmen"
+	},
+	{
+		"id": "-1200001147",
+		"key": "doc_skillforge_basiswind",
+		"en|ch|tc|kr": "Ventus"
+	},
+	{
+		"id": "-1200001148",
+		"key": "doc_skillforge_basisearth",
+		"en|ch|tc|kr": "Terra"
+	},
+	{
+		"id": "-1200001149",
+		"key": "doc_skillforge_basiswood",
+		"en|ch|tc|kr": "Lignum"
+	},
+	{
+		"id": "-1200001150",
+		"key": "doc_skillforge_boosts",
+		"en|ch|tc|kr": "Optiones virium"
+	},
+	{
+		"id": "-1200001374",
+		"key": "doc_help_boosts_t",
+		"en|ch|tc|kr": "Optiones virium"
+	},
+	{
+		"id": "-1200001151",
+		"key": "doc_skillforge_b_mp",
+		"en|ch|tc|kr": "MP impensum"
+	},
+	{
+		"id": "-1200001152",
+		"key": "doc_skillforge_b_hp",
+		"en|ch|tc|kr": "Sacrificium sanguinis"
+	},
+	{
+		"id": "-1200001153",
+		"key": "doc_skillforge_b_delay",
+		"en|ch|tc|kr": "Iactus longior"
+	},
+	{
+		"id": "-1200001154",
+		"key": "doc_skillforge_b_cooldown",
+		"en|ch|tc|kr": "Mora longior"
+	},
+	{
+		"id": "-1200001155",
+		"key": "doc_skillforge_b_desperate",
+		"en|ch|tc|kr": "Desperatio (HP < 50%)"
+	},
+	{
+		"id": "-1200001156",
+		"key": "doc_skillforge_b_desperate_short",
+		"en|ch|tc|kr": "HP < 50%"
+	},
+	{
+		"id": "-1200001158",
+		"key": "doc_skillforge_price",
+		"en|ch|tc|kr": "Pretium iactus"
+	},
+	{
+		"id": "-1200001159",
+		"key": "doc_skillforge_desc_label",
+		"en|ch|tc|kr": "Descriptio"
+	},
+	{
+		"id": "-1200001160",
+		"key": "doc_skillforge_fstep1",
+		"en|ch|tc|kr": "① Prima ars"
+	},
+	{
+		"id": "-1200001161",
+		"key": "doc_skillforge_fstep2",
+		"en|ch|tc|kr": "② Secunda ars"
+	},
+	{
+		"id": "-1200001162",
+		"key": "doc_skillforge_fstep3",
+		"en|ch|tc|kr": "③ Confunde"
+	},
+	{
+		"id": "-1200001163",
+		"key": "doc_skillforge_fusion_back",
+		"en|ch|tc|kr": "< Retro"
+	},
+	{
+		"id": "-1200001164",
+		"key": "doc_skillforge_fusion_next",
+		"en|ch|tc|kr": "Porro >"
+	},
+	{
+		"id": "-1200001165",
+		"key": "doc_skillforge_fusion_hint1",
+		"en|ch|tc|kr": "Elige primam artem martialem tuam perceptam"
+	},
+	{
+		"id": "-1200001166",
+		"key": "doc_skillforge_fusion_hint2",
+		"en|ch|tc|kr": "Elige secundam, eiusdem generis"
+	},
+	{
+		"id": "-1200001167",
+		"key": "doc_skillforge_fusion_none_kind",
+		"en|ch|tc|kr": "Nulla alia ars martialis huius generis percepta"
+	},
+	{
+		"id": "-1200001168",
+		"key": "doc_skillforge_fusion_first",
+		"en|ch|tc|kr": "Prima ars"
+	},
+	{
+		"id": "-1200001169",
+		"key": "doc_skillforge_training",
+		"en|ch|tc|kr": "Exercitatio"
+	},
+	{
+		"id": "-1200001170",
+		"key": "doc_skillforge_icon",
+		"en|ch|tc|kr": "Imago (ars basis)"
+	},
+	{
+		"id": "-1200001171",
+		"key": "doc_skillforge_icon_random",
+		"en|ch|tc|kr": "fortuito"
+	},
+	{
+		"id": "-1200001172",
+		"key": "doc_skillforge_pattern_summon",
+		"en|ch|tc|kr": "Evocatio"
+	},
+	{
+		"id": "-1200001180",
+		"key": "doc_skillforge_summon_line",
+		"en|ch|tc|kr": "Evocatio"
+	},
+	{
+		"id": "-1200001354",
+		"key": "doc_help_summon_t",
+		"en|ch|tc|kr": "Evocatio"
+	},
+	{
+		"id": "-1200001173",
+		"key": "doc_skillforge_pattern_stance",
+		"en|ch|tc|kr": "Status"
+	},
+	{
+		"id": "-1200001175",
+		"key": "doc_skillforge_pat_stance",
+		"en|ch|tc|kr": "Status"
+	},
+	{
+		"id": "-1200001182",
+		"key": "doc_skillforge_stance_line",
+		"en|ch|tc|kr": "Status"
+	},
+	{
+		"id": "-1200001448",
+		"key": "doc_form_stance",
+		"en|ch|tc|kr": "Status"
+	},
+	{
+		"id": "-1200001174",
+		"key": "doc_skillforge_pat_summon",
+		"en|ch|tc|kr": "Vocatio"
+	},
+	{
+		"id": "-1200001176",
+		"key": "doc_skillforge_p_heal",
+		"en|ch|tc|kr": "Sanatio"
+	},
+	{
+		"id": "-1200001177",
+		"key": "doc_skillforge_p_attack",
+		"en|ch|tc|kr": "Impetus auctus"
+	},
+	{
+		"id": "-1200001178",
+		"key": "doc_skillforge_p_defense",
+		"en|ch|tc|kr": "Defensio aucta"
+	},
+	{
+		"id": "-1200001179",
+		"key": "doc_skillforge_summon_monster",
+		"en|ch|tc|kr": "Monstrum"
+	},
+	{
+		"id": "-1200001181",
+		"key": "doc_skillforge_summon_value",
+		"en|ch|tc|kr": "{0} x{1} per {2:0} s"
+	},
+	{
+		"id": "-1200001183",
+		"key": "doc_skillforge_stance_value",
+		"en|ch|tc|kr": "+{0}% HP, +{1}% impetus, +{2}% defensionis per {3:0} s"
+	},
+	{
+		"id": "-1200001184",
+		"key": "doc_skillforge_trigger",
+		"en|ch|tc|kr": "Incitamentum"
+	},
+	{
+		"id": "-1200001185",
+		"key": "doc_skillforge_trigger_value",
+		"en|ch|tc|kr": "{0} ({1}%, mora {2:0} s)"
+	},
+	{
+		"id": "-1200001186",
+		"key": "doc_skillforge_t_chance",
+		"en|ch|tc|kr": "Casus"
+	},
+	{
+		"id": "-1200001210",
+		"key": "doc_skillforge_status_chance",
+		"en|ch|tc|kr": "Casus"
+	},
+	{
+		"id": "-1200001187",
+		"key": "doc_skillforge_t_cooldown",
+		"en|ch|tc|kr": "Mora incitamenti"
+	},
+	{
+		"id": "-1200001188",
+		"key": "doc_skillforge_t_value",
+		"en|ch|tc|kr": "Valor"
+	},
+	{
+		"id": "-1200001189",
+		"key": "doc_skillforge_t_every",
+		"en|ch|tc|kr": "Quaeque"
+	},
+	{
+		"id": "-1200001190",
+		"key": "doc_skillforge_t_hits",
+		"en|ch|tc|kr": "Ictus necessarii"
+	},
+	{
+		"id": "-1200001191",
+		"key": "doc_skillforge_t_below",
+		"en|ch|tc|kr": "Infra"
+	},
+	{
+		"id": "-1200001192",
+		"key": "doc_skillforge_trigger_battlestart",
+		"en|ch|tc|kr": "Initium proelii"
+	},
+	{
+		"id": "-1200001193",
+		"key": "doc_skillforge_trigger_periodic",
+		"en|ch|tc|kr": "Periodicum"
+	},
+	{
+		"id": "-1200001194",
+		"key": "doc_skillforge_trigger_onhit",
+		"en|ch|tc|kr": "Cum percuteris"
+	},
+	{
+		"id": "-1200001195",
+		"key": "doc_skillforge_trigger_onkill",
+		"en|ch|tc|kr": "In nece"
+	},
+	{
+		"id": "-1200001196",
+		"key": "doc_skillforge_trigger_lowhp",
+		"en|ch|tc|kr": "HP humilis"
+	},
+	{
+		"id": "-1200001197",
+		"key": "doc_skillforge_trigger_afterskill",
+		"en|ch|tc|kr": "Post artem martialem"
+	},
+	{
+		"id": "-1200001198",
+		"key": "doc_skillforge_trigger_afterstep",
+		"en|ch|tc|kr": "Post gradum"
+	},
+	{
+		"id": "-1200001199",
+		"key": "doc_skillforge_trigger_lowmp",
+		"en|ch|tc|kr": "MP humile"
+	},
+	{
+		"id": "-1200001200",
+		"key": "doc_skillforge_trigger_everyhits",
+		"en|ch|tc|kr": "Quaeque N ictus"
+	},
+	{
+		"id": "-1200001201",
+		"key": "doc_skillforge_tab4",
+		"en|ch|tc|kr": "④ Ostende"
+	},
+	{
+		"id": "-1200001202",
+		"key": "doc_skillforge_next_trade",
+		"en|ch|tc|kr": "Pacta >"
+	},
+	{
+		"id": "-1200001203",
+		"key": "doc_skillforge_back_trade",
+		"en|ch|tc|kr": "< Pacta"
+	},
+	{
+		"id": "-1200001204",
+		"key": "doc_skillforge_points",
+		"en|ch|tc|kr": "Intellectus (usus / habes)"
+	},
+	{
+		"id": "-1200001205",
+		"key": "doc_skillforge_points_short",
+		"en|ch|tc|kr": "Intellectus"
+	},
+	{
+		"id": "-1200001206",
+		"key": "doc_skillforge_err_points",
+		"en|ch|tc|kr": "Intellectus non sufficit: haec ars {0} requirit, tu {1} habes"
+	},
+	{
+		"id": "-1200001207",
+		"key": "doc_skillforge_err_bound_desperate",
+		"en|ch|tc|kr": "'Vinctus' et 'Desperatio' simul sumi non possunt"
+	},
+	{
+		"id": "-1200001208",
+		"key": "doc_skillforge_status",
+		"en|ch|tc|kr": "Condicio"
+	},
+	{
+		"id": "-1200001370",
+		"key": "doc_help_status_t",
+		"en|ch|tc|kr": "Condicio"
+	},
+	{
+		"id": "-1200001209",
+		"key": "doc_skillforge_status_none",
+		"en|ch|tc|kr": "Nulla"
+	},
+	{
+		"id": "-1200001416",
+		"key": "doc_skillforge_mark_none",
+		"en|ch|tc|kr": "Nulla"
+	},
+	{
+		"id": "-1200001212",
+		"key": "doc_skillforge_status_value",
+		"en|ch|tc|kr": "{0} ({1}%, {2:0.#} s), damnum -{3}%"
+	},
+	{
+		"id": "-1200001213",
+		"key": "doc_skillforge_status_burn",
+		"en|ch|tc|kr": "Ustio"
+	},
+	{
+		"id": "-1200001214",
+		"key": "doc_skillforge_status_poison",
+		"en|ch|tc|kr": "Venenum"
+	},
+	{
+		"id": "-1200001215",
+		"key": "doc_skillforge_status_bleed",
+		"en|ch|tc|kr": "Sanguinatio"
+	},
+	{
+		"id": "-1200001216",
+		"key": "doc_skillforge_status_chill",
+		"en|ch|tc|kr": "Frigus"
+	},
+	{
+		"id": "-1200001217",
+		"key": "doc_skillforge_status_freeze",
+		"en|ch|tc|kr": "Gelatio"
+	},
+	{
+		"id": "-1200001218",
+		"key": "doc_skillforge_status_paralyze",
+		"en|ch|tc|kr": "Paralysis"
+	},
+	{
+		"id": "-1200001219",
+		"key": "doc_skillforge_status_stun",
+		"en|ch|tc|kr": "Stupor"
+	},
+	{
+		"id": "-1200001220",
+		"key": "doc_skillforge_status_armorbreak",
+		"en|ch|tc|kr": "Fractio loricae"
+	},
+	{
+		"id": "-1200001221",
+		"key": "doc_skillforge_status_weaken",
+		"en|ch|tc|kr": "Debilitatio"
+	},
+	{
+		"id": "-1200001222",
+		"key": "doc_skillforge_status_knockback",
+		"en|ch|tc|kr": "Repulsio"
+	},
+	{
+		"id": "-1200001223",
+		"key": "doc_skillforge_status_seal",
+		"en|ch|tc|kr": "Sigillum"
+	},
+	{
+		"id": "-1200001224",
+		"key": "doc_skillforge_flaws",
+		"en|ch|tc|kr": "Vitia"
+	},
+	{
+		"id": "-1200001376",
+		"key": "doc_help_flaws_t",
+		"en|ch|tc|kr": "Vitia"
+	},
+	{
+		"id": "-1200001225",
+		"key": "doc_skillforge_flaw_backlash",
+		"en|ch|tc|kr": "Repercussio"
+	},
+	{
+		"id": "-1200001226",
+		"key": "doc_skillforge_flaw_unstable",
+		"en|ch|tc|kr": "Instabilis"
+	},
+	{
+		"id": "-1200001227",
+		"key": "doc_skillforge_flaw_drained",
+		"en|ch|tc|kr": "Exhaustus"
+	},
+	{
+		"id": "-1200001228",
+		"key": "doc_skillforge_flaw_wild",
+		"en|ch|tc|kr": "Collimatio vaga"
+	},
+	{
+		"id": "-1200001229",
+		"key": "doc_skillforge_flaw_bound",
+		"en|ch|tc|kr": "Vinctus"
+	},
+	{
+		"id": "-1200001230",
+		"key": "doc_skillforge_flaw_rooted",
+		"en|ch|tc|kr": "Radicatus"
+	},
+	{
+		"id": "-1200001231",
+		"key": "doc_skillforge_flaw_selfhurt",
+		"en|ch|tc|kr": "Sui laesio"
+	},
+	{
+		"id": "-1200001232",
+		"key": "doc_skillforge_flaw_exposed",
+		"en|ch|tc|kr": "Expositus"
+	},
+	{
+		"id": "-1200001233",
+		"key": "doc_skillforge_cond_always",
+		"en|ch|tc|kr": "Semper"
+	},
+	{
+		"id": "-1200001234",
+		"key": "doc_skillforge_cond_prevhit",
+		"en|ch|tc|kr": "Gradus prior percussit"
+	},
+	{
+		"id": "-1200001235",
+		"key": "doc_skillforge_cond_targetlowhp",
+		"en|ch|tc|kr": "Scopus infra dimidium HP"
+	},
+	{
+		"id": "-1200001236",
+		"key": "doc_skillforge_cond_targethasstatus",
+		"en|ch|tc|kr": "Scopus condicionem habet"
+	},
+	{
+		"id": "-1200001237",
+		"key": "doc_skillforge_cond_stage",
+		"en|ch|tc|kr": "Gradus {0}"
+	},
+	{
+		"id": "-1200001238",
+		"key": "doc_skillforge_drafts",
+		"en|ch|tc|kr": "Adumbrationes ({0}/{1})"
+	},
+	{
+		"id": "-1200001239",
+		"key": "doc_skillforge_draft_back",
+		"en|ch|tc|kr": "< Effectus"
+	},
+	{
+		"id": "-1200001240",
+		"key": "doc_skillforge_draft_delete",
+		"en|ch|tc|kr": "Adumbrationem dele"
+	},
+	{
+		"id": "-1200001241",
+		"key": "doc_skillforge_draft_save",
+		"en|ch|tc|kr": "Adumbrationem serva"
+	},
+	{
+		"id": "-1200001242",
+		"key": "doc_skillforge_draft_saved",
+		"en|ch|tc|kr": "Adumbratio '{0}' servata ({1}/{2})"
+	},
+	{
+		"id": "-1200001243",
+		"key": "doc_skillforge_draft_full",
+		"en|ch|tc|kr": "Adumbrationes plenae sunt ({0}): unam in pagina Effectus dele"
+	},
+	{
+		"id": "-1200001244",
+		"key": "doc_skillforge_draft_none",
+		"en|ch|tc|kr": "Nulla adumbratio adhuc: unam in pagina Ostende serva"
+	},
+	{
+		"id": "-1200001245",
+		"key": "doc_skillforge_draft_hint",
+		"en|ch|tc|kr": "Elige adumbrationem, deinde Porro ut optiones eius oneres"
+	},
+	{
+		"id": "-1200001246",
+		"key": "doc_skillforge_draft_from",
+		"en|ch|tc|kr": "Ex arte {0} notatum"
+	},
+	{
+		"id": "-1200001247",
+		"key": "doc_skillforge_technique_noted",
+		"en|ch|tc|kr": "Structuram '{0}' ({1}) notavisti: nova adumbratio"
+	},
+	{
+		"id": "-1200001249",
+		"key": "doc_skillforge_price_base_mp",
+		"en|ch|tc|kr": "MP artis basis"
+	},
+	{
+		"id": "-1200001250",
+		"key": "doc_skillforge_price_max_mp",
+		"en|ch|tc|kr": "maximi MP"
+	},
+	{
+		"id": "-1200001251",
+		"key": "doc_skillforge_flaw_shortreach",
+		"en|ch|tc|kr": "Spatium breve"
+	},
+	{
+		"id": "-1200001252",
+		"key": "doc_skillforge_flaw_sluggish",
+		"en|ch|tc|kr": "Tardus"
+	},
+	{
+		"id": "-1200001253",
+		"key": "doc_skillforge_flaw_slowstart",
+		"en|ch|tc|kr": "Initium tardum"
+	},
+	{
+		"id": "-1200001254",
+		"key": "doc_skillforge_flaw_manaburn",
+		"en|ch|tc|kr": "Ustio manae"
+	},
+	{
+		"id": "-1200001255",
+		"key": "doc_skillforge_cond_label",
+		"en|ch|tc|kr": "Condicio"
+	},
+	{
+		"id": "-1200001256",
+		"key": "doc_skillforge_leftover",
+		"en|ch|tc|kr": "Aestimatio qualitatis"
+	},
+	{
+		"id": "-1200001257",
+		"key": "doc_skillforge_leftover_value",
+		"en|ch|tc|kr": "+{1} (intellectus reliquus {0}) +{2} (vitia)"
+	},
+	{
+		"id": "-1200001258",
+		"key": "doc_skillforge_pattern_trap",
+		"en|ch|tc|kr": "Insidiae"
+	},
+	{
+		"id": "-1200001452",
+		"key": "doc_form_trap",
+		"en|ch|tc|kr": "Insidiae"
+	},
+	{
+		"id": "-1200001259",
+		"key": "doc_skillforge_pattern_field",
+		"en|ch|tc|kr": "Campus"
+	},
+	{
+		"id": "-1200001260",
+		"key": "doc_skillforge_pat_trap",
+		"en|ch|tc|kr": "Laqueus"
+	},
+	{
+		"id": "-1200001261",
+		"key": "doc_skillforge_pat_field",
+		"en|ch|tc|kr": "Acies"
+	},
+	{
+		"id": "-1200001407",
+		"key": "doc_skillforge_field",
+		"en|ch|tc|kr": "Acies"
+	},
+	{
+		"id": "-1200001432",
+		"key": "doc_help_field_t",
+		"en|ch|tc|kr": "Acies"
+	},
+	{
+		"id": "-1200001476",
+		"key": "doc_form_field",
+		"en|ch|tc|kr": "Acies"
+	},
+	{
+		"id": "-1200001262",
+		"key": "doc_skillforge_fusion_mean",
+		"en|ch|tc|kr": "{0} (media {1} et {2})"
+	},
+	{
+		"id": "-1200001263",
+		"key": "doc_skillforge_fusion_cooldown",
+		"en|ch|tc|kr": "{0} s (longissima ex {1} s / {2} s x{3})"
+	},
+	{
+		"id": "-1200001264",
+		"key": "doc_skillforge_fusion_too_many",
+		"en|ch|tc|kr": "Nimis multi gradus: {0} (summum {1})"
+	},
+	{
+		"id": "-1200001265",
+		"key": "doc_skillforge_panel_overview",
+		"en|ch|tc|kr": "Conspectus"
+	},
+	{
+		"id": "-1200001266",
+		"key": "doc_skillforge_panel_combat",
+		"en|ch|tc|kr": "In proelio"
+	},
+	{
+		"id": "-1200001267",
+		"key": "doc_skillforge_panel_fused",
+		"en|ch|tc|kr": "Ars confusa"
+	},
+	{
+		"id": "-1200001268",
+		"key": "doc_skillforge_dmg_short",
+		"en|ch|tc|kr": "damnum"
+	},
+	{
+		"id": "-1200001269",
+		"key": "doc_skillforge_breakdown",
+		"en|ch|tc|kr": "Vis iactus"
+	},
+	{
+		"id": "-1200001270",
+		"key": "doc_skillforge_stage_mul",
+		"en|ch|tc|kr": "hic gradus"
+	},
+	{
+		"id": "-1200001271",
+		"key": "doc_skillforge_area",
+		"en|ch|tc|kr": "Ambitus"
+	},
+	{
+		"id": "-1200001272",
+		"key": "doc_skillforge_area_projectile",
+		"en|ch|tc|kr": "spatium {0}, latitudo {1}"
+	},
+	{
+		"id": "-1200001273",
+		"key": "doc_skillforge_area_radius",
+		"en|ch|tc|kr": "radius {0} (magnitudo x{1})"
+	},
+	{
+		"id": "-1200001274",
+		"key": "doc_skillforge_mp_now",
+		"en|ch|tc|kr": "= {0} MP tui nunc"
+	},
+	{
+		"id": "-1200001275",
+		"key": "doc_skillforge_ready",
+		"en|ch|tc|kr": "Paratum: liber fieri potest."
+	},
+	{
+		"id": "-1200001276",
+		"key": "doc_skillforge_fusion_ready",
+		"en|ch|tc|kr": "Paratum: duae artes confundi possunt."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "ars cordis similis est libro suo in ludo: nulla imago eligenda"
+	},
+	{
+		"id": "-1200001278",
+		"key": "doc_skillforge_stage_numbers",
+		"en|ch|tc|kr": "{0} x{1} ictus · {2}"
+	},
+	{
+		"id": "-1200001279",
+		"key": "doc_skillforge_flawd_backlash",
+		"en|ch|tc|kr": "quisque iactus {0}% maximi HP constat"
+	},
+	{
+		"id": "-1200001280",
+		"key": "doc_skillforge_flawd_unstable",
+		"en|ch|tc|kr": "{0}% casus ut iactus deficiat"
+	},
+	{
+		"id": "-1200001281",
+		"key": "doc_skillforge_flawd_drained",
+		"en|ch|tc|kr": "-{0}% defensionis dum iacitur et {1} s post"
+	},
+	{
+		"id": "-1200001282",
+		"key": "doc_skillforge_flawd_wild",
+		"en|ch|tc|kr": "collimatio usque ad {0}° aberrat"
+	},
+	{
+		"id": "-1200001283",
+		"key": "doc_skillforge_flawd_bound",
+		"en|ch|tc|kr": "iaci non potest infra dimidium HP"
+	},
+	{
+		"id": "-1200001284",
+		"key": "doc_skillforge_flawd_rooted",
+		"en|ch|tc|kr": "dum iacitur moveri non potest"
+	},
+	{
+		"id": "-1200001285",
+		"key": "doc_skillforge_flawd_selfhurt",
+		"en|ch|tc|kr": "{0}% cuiusque ictus etiam iacientem laedit"
+	},
+	{
+		"id": "-1200001286",
+		"key": "doc_skillforge_flawd_exposed",
+		"en|ch|tc|kr": "-{0}% defensionis in omni proelio dum instructum est"
+	},
+	{
+		"id": "-1200001287",
+		"key": "doc_skillforge_flawd_shortreach",
+		"en|ch|tc|kr": "spatium et radius -{0}%"
+	},
+	{
+		"id": "-1200001288",
+		"key": "doc_skillforge_flawd_sluggish",
+		"en|ch|tc|kr": "-{0}% celeritatis motus dum iacitur et {1} s post"
+	},
+	{
+		"id": "-1200001289",
+		"key": "doc_skillforge_flawd_slowstart",
+		"en|ch|tc|kr": "iaci non potest primis {1} s proelii"
+	},
+	{
+		"id": "-1200001290",
+		"key": "doc_skillforge_flawd_manaburn",
+		"en|ch|tc|kr": "+{0}% maximi MP quoque iactu"
+	},
+	{
+		"id": "-1200001291",
+		"key": "doc_skillforge_icon_pick",
+		"en|ch|tc|kr": "pagina {0}/{1} · {2} imagines effectibus conveniunt"
+	},
+	{
+		"id": "-1200001292",
+		"key": "doc_skillforge_icon_pick_random",
+		"en|ch|tc|kr": "fortuito (unam preme ut eligas) · pagina {0}/{1} · {2} effectibus conveniunt"
+	},
+	{
+		"id": "-1200001293",
+		"key": "doc_skillforge_summon_move",
+		"en|ch|tc|kr": "Motus"
+	},
+	{
+		"id": "-1200001294",
+		"key": "doc_skillforge_summon_moves",
+		"en|ch|tc|kr": "movetur ut pugnet"
+	},
+	{
+		"id": "-1200001295",
+		"key": "doc_skillforge_summon_stays",
+		"en|ch|tc|kr": "manet (locus fortuitus in radio)"
+	},
+	{
+		"id": "-1200001296",
+		"key": "doc_skillforge_summon_stay_line",
+		"en|ch|tc|kr": "manet, loca fortuita intra {0:0.#}"
+	},
+	{
+		"id": "-1200001297",
+		"key": "doc_skillforge_summon_still",
+		"en|ch|tc|kr": " (immotus)"
+	},
+	{
+		"id": "-1200001298",
+		"key": "doc_skillforge_dot_tick",
+		"en|ch|tc|kr": "Pulsus quaeque"
+	},
+	{
+		"id": "-1200001299",
+		"key": "doc_skillforge_dot_flat",
+		"en|ch|tc|kr": "Vis pulsus"
+	},
+	{
+		"id": "-1200001300",
+		"key": "doc_skillforge_dot_atk",
+		"en|ch|tc|kr": "% impetus pulsus"
+	},
+	{
+		"id": "-1200001301",
+		"key": "doc_skillforge_dot_line",
+		"en|ch|tc|kr": "{0} pulsus quaeque {1:0.##} s"
+	},
+	{
+		"id": "-1200001302",
+		"key": "doc_skillforge_taoist_mul",
+		"en|ch|tc|kr": "(Taoist x{0:0.#})"
+	},
+	{
+		"id": "-1200001303",
+		"key": "doc_opt_title",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200001304",
+		"key": "doc_opt_note",
+		"en|ch|tc|kr": "Intellectus Dao / Fusio Artium; pro omni servatione retinetur, ad proximam mundi onerationem adhibetur. Cum Taoist, quisque ictus, missile vel pulsus celerior additus constat x factorem Taoist (Taoist cuique ictui addit)."
+	},
+	{
+		"id": "-1200001305",
+		"key": "doc_opt_g_damage",
+		"en|ch|tc|kr": "Damnum"
+	},
+	{
+		"id": "-1200001380",
+		"key": "doc_help_combat_t",
+		"en|ch|tc|kr": "Damnum"
+	},
+	{
+		"id": "-1200001306",
+		"key": "doc_opt_g_insight",
+		"en|ch|tc|kr": "Intellectus (puncta creationis)"
+	},
+	{
+		"id": "-1200001308",
+		"key": "doc_opt_g_summon",
+		"en|ch|tc|kr": "Evocationes"
+	},
+	{
+		"id": "-1200001309",
+		"key": "doc_opt_g_dot",
+		"en|ch|tc|kr": "Damnum per tempus"
+	},
+	{
+		"id": "-1200001310",
+		"key": "doc_opt_x_attack",
+		"en|ch|tc|kr": "x vis regni"
+	},
+	{
+		"id": "-1200001311",
+		"key": "doc_opt_dmg_left",
+		"en|ch|tc|kr": "Ars impetus"
+	},
+	{
+		"id": "-1200001313",
+		"key": "doc_opt_dmg_ultimate",
+		"en|ch|tc|kr": "Ultima"
+	},
+	{
+		"id": "-1200001472",
+		"key": "doc_form_ultimate",
+		"en|ch|tc|kr": "Ultima"
+	},
+	{
+		"id": "-1200001314",
+		"key": "doc_opt_dmg_ability",
+		"en|ch|tc|kr": "Ars cordis"
+	},
+	{
+		"id": "-1200001315",
+		"key": "doc_opt_scale_pow",
+		"en|ch|tc|kr": "Magnitudo damnum spargit"
+	},
+	{
+		"id": "-1200001316",
+		"key": "doc_opt_insight_factor",
+		"en|ch|tc|kr": "Intellectus utilis"
+	},
+	{
+		"id": "-1200001317",
+		"key": "doc_opt_points_extra",
+		"en|ch|tc|kr": "Per ictum additum"
+	},
+	{
+		"id": "-1200001323",
+		"key": "doc_opt_cost_extra",
+		"en|ch|tc|kr": "Per ictum additum"
+	},
+	{
+		"id": "-1200001318",
+		"key": "doc_opt_points_projectile",
+		"en|ch|tc|kr": "Per missile additum"
+	},
+	{
+		"id": "-1200001324",
+		"key": "doc_opt_cost_projectile",
+		"en|ch|tc|kr": "Per missile additum"
+	},
+	{
+		"id": "-1200001319",
+		"key": "doc_opt_taoist_mul",
+		"en|ch|tc|kr": "Factor Taoist"
+	},
+	{
+		"id": "-1200001320",
+		"key": "doc_opt_taoist_mul_desc",
+		"en|ch|tc|kr": "x ictus additi, missilia, pulsus celeriores"
+	},
+	{
+		"id": "-1200001321",
+		"key": "doc_opt_max_essence",
+		"en|ch|tc|kr": "Summa Essentia Dao"
+	},
+	{
+		"id": "-1200001322",
+		"key": "doc_opt_yearly_essence",
+		"en|ch|tc|kr": "Annua per intellectum"
+	},
+	{
+		"id": "-1200001325",
+		"key": "doc_opt_fusion_cost",
+		"en|ch|tc|kr": "Fusio Artium (minimum)"
+	},
+	{
+		"id": "-1200001326",
+		"key": "doc_opt_max_drafts",
+		"en|ch|tc|kr": "Adumbrationes"
+	},
+	{
+		"id": "-1200001346",
+		"key": "doc_help_drafts_t",
+		"en|ch|tc|kr": "Adumbrationes"
+	},
+	{
+		"id": "-1200001327",
+		"key": "doc_opt_summon_hp",
+		"en|ch|tc|kr": "HP (x iaciens)"
+	},
+	{
+		"id": "-1200001328",
+		"key": "doc_opt_summon_atk",
+		"en|ch|tc|kr": "Impetus (x iaciens)"
+	},
+	{
+		"id": "-1200001329",
+		"key": "doc_opt_summon_def",
+		"en|ch|tc|kr": "Defensio (x iaciens)"
+	},
+	{
+		"id": "-1200001330",
+		"key": "doc_opt_dot_rate",
+		"en|ch|tc|kr": "Intellectus per x1 celeritatis pulsuum"
+	},
+	{
+		"id": "-1200001331",
+		"key": "doc_opt_dot_flat",
+		"en|ch|tc|kr": "Summum fixum pulsu"
+	},
+	{
+		"id": "-1200001332",
+		"key": "doc_opt_dot_atk",
+		"en|ch|tc|kr": "Summum % impetus pulsu"
+	},
+	{
+		"id": "-1200001333",
+		"key": "doc_skillforge_estimate",
+		"en|ch|tc|kr": "In scopo regni tui"
+	},
+	{
+		"id": "-1200001334",
+		"key": "doc_skillforge_estimate_value",
+		"en|ch|tc|kr": "≈ {0} ictu, {1} iactu ({2})"
+	},
+	{
+		"id": "-1200001335",
+		"key": "doc_skillforge_estimate_measured",
+		"en|ch|tc|kr": "ex {0} ictibus proeliorum tuorum"
+	},
+	{
+		"id": "-1200001336",
+		"key": "doc_skillforge_estimate_default",
+		"en|ch|tc|kr": "aestimatio, ante Taoist"
+	},
+	{
+		"id": "-1200001337",
+		"key": "doc_skillforge_p_homing",
+		"en|ch|tc|kr": "Persequens"
+	},
+	{
+		"id": "-1200001364",
+		"key": "doc_help_homingdeg_t",
+		"en|ch|tc|kr": "Persequens"
+	},
+	{
+		"id": "-1200001468",
+		"key": "doc_form_homing",
+		"en|ch|tc|kr": "Persequens"
+	},
+	{
+		"id": "-1200001338",
+		"key": "doc_skillforge_p_pierce",
+		"en|ch|tc|kr": "Perforans"
+	},
+	{
+		"id": "-1200001366",
+		"key": "doc_help_pierce_t",
+		"en|ch|tc|kr": "Perforans"
+	},
+	{
+		"id": "-1200001512",
+		"key": "doc_form_pierce",
+		"en|ch|tc|kr": "Perforans"
+	},
+	{
+		"id": "-1200001339",
+		"key": "doc_skillforge_hit_cap",
+		"en|ch|tc|kr": "Summum {0}% HP cultoris regni tui"
+	},
+	{
+		"id": "-1200001340",
+		"key": "doc_opt_hit_cap",
+		"en|ch|tc|kr": "Summum damnum iactu"
+	},
+	{
+		"id": "-1200001341",
+		"key": "doc_opt_hit_cap_desc",
+		"en|ch|tc|kr": "x HP cultoris, 0: nullus finis"
+	},
+	{
+		"id": "-1200001342",
+		"key": "doc_help_essence_t",
+		"en|ch|tc|kr": "Essentia Dao, intellectus"
+	},
+	{
+		"id": "-1200001343",
+		"key": "doc_help_essence",
+		"en|ch|tc|kr": "Essentia Dao impenditur ut ars martialis scribatur; lente redit, intellectu / 100 quotannis. Cultor decenniis numerat.\n\nPuncta intellectus: omne quod arti addis intellectum requirit, et ea summum intellectum tuum adhibere potest. Vitia aliquid reddunt. Intellectus non adhibitus meliorem qualitatem probabiliorem facit."
+	},
+	{
+		"id": "-1200001344",
+		"key": "doc_help_effects_t",
+		"en|ch|tc|kr": "Effectus"
+	},
+	{
+		"id": "-1200001345",
+		"key": "doc_help_effects",
+		"en|ch|tc|kr": "Omnis effectus visibilis artis martialis in proelio visae intellegi potest: parvus casus, melior cum intellectu, peior pro arte martiali supra regnum tuum vel altae qualitatis.\n\nEffectus proprietates habet (ignis, gladius...): artem martialem ex eo facere aliquid illius fundamenti requirit, plus pro magno effectu et pro ultima. Filtrum effectus servat qui generi artis martialis conveniunt."
+	},
+	{
+		"id": "-1200001347",
+		"key": "doc_help_drafts",
+		"en|ch|tc|kr": "Adumbratio artem martialem imperfectam (effectum, numeros, optiones, nomen) sine pretio servat; 'Codicem exscribe' / 'Codicem insere' adumbrationem cum aliis lusoribus communicant. Ab arte creata NPC percuti structuram eius ut adumbrationem notare potest: tamen effectu eius eges ut eam scribas."
+	},
+	{
+		"id": "-1200001348",
+		"key": "doc_help_type_t",
+		"en|ch|tc|kr": "Genus artis martialis"
+	},
+	{
+		"id": "-1200001349",
+		"key": "doc_help_type",
+		"en|ch|tc|kr": "Impetus: celer et vilis. Incantamentum: fortius, etiam evocare, statum capere, insidias vel campum ponere potest. Ultima: fortissima, mora longa. Gradus: sola species mutatur. Ars cordis: sponte iacitur cum incitamentum fit.\n\nGradus quos statuis iactum ludi substituunt."
+	},
+	{
+		"id": "-1200001350",
+		"key": "doc_help_pattern_t",
+		"en|ch|tc|kr": "Quomodo ferit"
+	},
+	{
+		"id": "-1200001351",
+		"key": "doc_help_pattern",
+		"en|ch|tc|kr": "Missile secundum collimationem tuam volat. Ictus punctum scopi ferit. Imber circa id cadit. Area in te manet. Insidiae hostem exspectant. Campus ferit quod in eo stat. Evocatio monstra vocat, status te firmat (nullum damnum).\n\nDamnum iactus inter ictus eius dividitur: plures ictus non plus damni sunt, sed solum melior casus aliquos attingendi."
+	},
+	{
+		"id": "-1200001352",
+		"key": "doc_help_trigger_t",
+		"en|ch|tc|kr": "Incitamentum artis cordis"
+	},
+	{
+		"id": "-1200001353",
+		"key": "doc_help_trigger",
+		"en|ch|tc|kr": "Cum incitamentum fit, ars cordis secundum casum suum iacitur, deinde per moram suam quiescit. Casus altior et mora brevis plus intellectus requirunt. HP humilis / MP humile semel in proelio incitant."
+	},
+	{
+		"id": "-1200001355",
+		"key": "doc_help_summon",
+		"en|ch|tc|kr": "Monstra partem HP, impetus et defensionis tuae habent et abeunt cum tempus eorum finitur. Monstra mobilia prope te pugnant et redeunt si nimis longe errant; quae manent in locis fortuitis intra radium apparent. Quaedam monstra numquam moventur."
+	},
+	{
+		"id": "-1200001357",
+		"key": "doc_help_delayms",
+		"en|ch|tc|kr": "Mora antequam hic gradus incipit. Nihil constat, sed hostis tempus habet abeundi."
+	},
+	{
+		"id": "-1200001359",
+		"key": "doc_help_scale",
+		"en|ch|tc|kr": "Effectus maior plures scopos attingit sed vis eius spargitur: minus damni, plus MP. Minor fortius in parvo loco ferit. Ambo intellectum requirunt."
+	},
+	{
+		"id": "-1200001361",
+		"key": "doc_help_lifems",
+		"en|ch|tc|kr": "Quamdiu effectus manet. Pro campo, insidiis, evocatione vel statu est quamdiu agit (campus saepius ferit, mora saltem tam longa est); pro ceteris est solum quod vides."
+	},
+	{
+		"id": "-1200001363",
+		"key": "doc_help_count",
+		"en|ch|tc|kr": "Missilia, ictus, insidiae vel monstra. Damnum iactus inter ea dividitur, et quodque ultra primum intellectum et Essentiam Dao requirit. Cum Taoist plus constant: damnum suum cuique ictui addit."
+	},
+	{
+		"id": "-1200001365",
+		"key": "doc_help_homingdeg",
+		"en|ch|tc|kr": "Gradus in secundo quibus missilia ad proximum hostem ante se vertuntur. Missile celere fortem persecutionem requirit ut in tempore vertatur."
+	},
+	{
+		"id": "-1200001367",
+		"key": "doc_help_pierce",
+		"en|ch|tc|kr": "Scopi quos missile post primum perforat; post quemque debilius est. Scopus semel ab eodem missili percutitur."
+	},
+	{
+		"id": "-1200001369",
+		"key": "doc_help_intervalms",
+		"en|ch|tc|kr": "Tempus inter duos ictus. Pro campo, intervallum brevius plures ictus in tempore suo significat (plus intellectus, quisque ictus debilior)."
+	},
+	{
+		"id": "-1200001371",
+		"key": "doc_help_status",
+		"en|ch|tc|kr": "Quod proprietates effectus scopo imponere possunt: ustio (ignis), venenum, gelatio (pruina), stupor... Damnum gradus minuit et intellectum, Essentiam Dao, interdum MP requirit. Casus in omni ictu sortitur. Coercitio in duce brevior est; dux protectus tardatur pro eo."
+	},
+	{
+		"id": "-1200001372",
+		"key": "doc_help_dot_t",
+		"en|ch|tc|kr": "Pulsus damni"
+	},
+	{
+		"id": "-1200001373",
+		"key": "doc_help_dot",
+		"en|ch|tc|kr": "Condicio damnum suum pulsibus infert. Celeritas maior damnum in secundo non mutat, sed cum modis qui cuique ictui addunt (Taoist) saepius numeratur: plus constat. Vis pulsus (% vis regni) et % impetus cuique pulsui adduntur; infra 0 intellectum reddunt."
+	},
+	{
+		"id": "-1200001375",
+		"key": "doc_help_boosts",
+		"en|ch|tc|kr": "Plus damni pro pretio quoque iactu soluto: MP, HP, iactus longior, mora longior, vel solum cum infra dimidium HP es (desperatus). Si pretium solvi non potest, nihil iacitur. Intellectum requirunt."
+	},
+	{
+		"id": "-1200001377",
+		"key": "doc_help_flaws",
+		"en|ch|tc|kr": "Incommodum in perpetuum acceptum: intellectum reddit, pretium Essentiae Dao minuit et qualitatem auget. Ars martialis confusa vitia amborum retinet. Singula cuiusque vitii electi in pagina 4 sunt."
+	},
+	{
+		"id": "-1200001379",
+		"key": "doc_help_overview",
+		"en|ch|tc|kr": "Qualitas (1-6) in creando sortitur: circa mediam ab intellectu, fortuna et regno tuo statutam, melior cum vitiis et intellectu non adhibito. Quaeque qualitas damnum addit. Regnum libri tuum est."
+	},
+	{
+		"id": "-1200001381",
+		"key": "doc_help_combat",
+		"en|ch|tc|kr": "Vis = vis regni artis x genus x qualitas x optiones, inter ictus divisa. 100 est totus impetus tuus; ludus defensionem (summum 70%) et resistentiam scopi detrahit. Aestimatio adhibet quod ictus tui hactenus fecerunt.\n\nUnus iactus numquam plus quam partem HP cultoris aufert (plus in regno inferiore, minus in superiore); monstra tali fine carent."
+	},
+	{
+		"id": "-1200001382",
+		"key": "doc_help_icon_t",
+		"en|ch|tc|kr": "Imago"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Imago est artis martialis ludi eiusdem generis et regni, basis libri tui: etiam affixa passiva ludi dat. Quae proprietatibus effectus conveniunt ostenduntur; nulla electa: una fortuito."
+	},
+	{
+		"id": "-1200001385",
+		"key": "doc_help_fusion",
+		"en|ch|tc|kr": "Duae artes martiales creatae eiusdem generis, perceptae et ad summum gradum exercitae, una fiunt: prima agit, deinde secunda. Ambae obliviscuntur. Constat Essentiam Dao, plus MP quoque iactu et moram longiorem, pro damno maiore et fortasse meliore qualitate."
+	},
+	{
+		"id": "-1200001386",
+		"key": "doc_help_condition_t",
+		"en|ch|tc|kr": "Condiciones"
+	},
+	{
+		"id": "-1200001387",
+		"key": "doc_help_condition",
+		"en|ch|tc|kr": "Gradus post primum condicionem exspectare potest: gradus prior percussit, scopus parum HP habet, scopus condicionem habet. Plus damni infert, sed nihil facit si condicio deficit. Condicio in primo gradu bene cum ultimo convenit."
+	},
+	{
+		"id": "-1200001388",
+		"key": "doc_help_fused_t",
+		"en|ch|tc|kr": "Ars martialis confusa"
+	},
+	{
+		"id": "-1200001389",
+		"key": "doc_help_fused",
+		"en|ch|tc|kr": "Regnum medium et qualitatem mediam duarum sumit (casus +1), gradus, vitia et optiones virium amborum. Mora est longior duarum, prolongata."
+	},
+	{
+		"id": "-1200001390",
+		"key": "doc_skillforge_p_scatter",
+		"en|ch|tc|kr": "Disperge"
+	},
+	{
+		"id": "-1200001422",
+		"key": "doc_help_scatter_t",
+		"en|ch|tc|kr": "Disperge"
+	},
+	{
+		"id": "-1200001516",
+		"key": "doc_form_scatter",
+		"en|ch|tc|kr": "Disperge"
+	},
+	{
+		"id": "-1200001392",
+		"key": "doc_skillforge_path",
+		"en|ch|tc|kr": "Via"
+	},
+	{
+		"id": "-1200001426",
+		"key": "doc_help_path_t",
+		"en|ch|tc|kr": "Via"
+	},
+	{
+		"id": "-1200001393",
+		"key": "doc_skillforge_path_straight",
+		"en|ch|tc|kr": "Recta"
+	},
+	{
+		"id": "-1200001394",
+		"key": "doc_skillforge_path_wave",
+		"en|ch|tc|kr": "Unda"
+	},
+	{
+		"id": "-1200001460",
+		"key": "doc_form_wave",
+		"en|ch|tc|kr": "Unda"
+	},
+	{
+		"id": "-1200001395",
+		"key": "doc_skillforge_path_arc",
+		"en|ch|tc|kr": "Forceps"
+	},
+	{
+		"id": "-1200001496",
+		"key": "doc_form_arc",
+		"en|ch|tc|kr": "Forceps"
+	},
+	{
+		"id": "-1200001396",
+		"key": "doc_skillforge_path_boomerang",
+		"en|ch|tc|kr": "Boomerangum"
+	},
+	{
+		"id": "-1200001500",
+		"key": "doc_form_boomerang",
+		"en|ch|tc|kr": "Boomerangum"
+	},
+	{
+		"id": "-1200001397",
+		"key": "doc_skillforge_path_bounce",
+		"en|ch|tc|kr": "Resultus"
+	},
+	{
+		"id": "-1200001504",
+		"key": "doc_form_bounce",
+		"en|ch|tc|kr": "Resultus"
+	},
+	{
+		"id": "-1200001398",
+		"key": "doc_skillforge_rhythm",
+		"en|ch|tc|kr": "Emissio"
+	},
+	{
+		"id": "-1200001428",
+		"key": "doc_help_rhythm_t",
+		"en|ch|tc|kr": "Emissio"
+	},
+	{
+		"id": "-1200001399",
+		"key": "doc_skillforge_rhythm_together",
+		"en|ch|tc|kr": "Omnia simul"
+	},
+	{
+		"id": "-1200001400",
+		"key": "doc_skillforge_rhythm_sequence",
+		"en|ch|tc|kr": "Singula"
+	},
+	{
+		"id": "-1200001401",
+		"key": "doc_skillforge_rhythm_hover",
+		"en|ch|tc|kr": "Collige, deinde emitte"
+	},
+	{
+		"id": "-1200001402",
+		"key": "doc_skillforge_layout",
+		"en|ch|tc|kr": "Dispositio"
+	},
+	{
+		"id": "-1200001430",
+		"key": "doc_help_layout_t",
+		"en|ch|tc|kr": "Dispositio"
+	},
+	{
+		"id": "-1200001403",
+		"key": "doc_skillforge_layout_ring",
+		"en|ch|tc|kr": "Anulus circa scopum"
+	},
+	{
+		"id": "-1200001404",
+		"key": "doc_skillforge_layout_line",
+		"en|ch|tc|kr": "Linea transversa"
+	},
+	{
+		"id": "-1200001405",
+		"key": "doc_skillforge_layout_path",
+		"en|ch|tc|kr": "Per viam"
+	},
+	{
+		"id": "-1200001406",
+		"key": "doc_skillforge_layout_caster",
+		"en|ch|tc|kr": "Circa te"
+	},
+	{
+		"id": "-1200001408",
+		"key": "doc_skillforge_field_steady",
+		"en|ch|tc|kr": "Stabilis"
+	},
+	{
+		"id": "-1200001409",
+		"key": "doc_skillforge_field_grow",
+		"en|ch|tc|kr": "Crescens"
+	},
+	{
+		"id": "-1200001410",
+		"key": "doc_skillforge_field_shrink",
+		"en|ch|tc|kr": "Contrahens"
+	},
+	{
+		"id": "-1200001411",
+		"key": "doc_skillforge_field_pull",
+		"en|ch|tc|kr": "Attrahens"
+	},
+	{
+		"id": "-1200001412",
+		"key": "doc_skillforge_field_heal",
+		"en|ch|tc|kr": "Sanatio (socii)"
+	},
+	{
+		"id": "-1200001413",
+		"key": "doc_skillforge_field_might",
+		"en|ch|tc|kr": "Impetus auctus (socii)"
+	},
+	{
+		"id": "-1200001414",
+		"key": "doc_skillforge_field_guard",
+		"en|ch|tc|kr": "Defensio aucta (socii)"
+	},
+	{
+		"id": "-1200001415",
+		"key": "doc_skillforge_mark",
+		"en|ch|tc|kr": "Signa"
+	},
+	{
+		"id": "-1200001524",
+		"key": "doc_form_mark",
+		"en|ch|tc|kr": "Signa"
+	},
+	{
+		"id": "-1200001417",
+		"key": "doc_skillforge_mark_apply",
+		"en|ch|tc|kr": "Signum impone"
+	},
+	{
+		"id": "-1200001418",
+		"key": "doc_skillforge_mark_detonate",
+		"en|ch|tc|kr": "Signa rumpe"
+	},
+	{
+		"id": "-1200001419",
+		"key": "doc_skillforge_react_conduct",
+		"en|ch|tc|kr": "Conductio: pruina paralysin circumfert"
+	},
+	{
+		"id": "-1200001420",
+		"key": "doc_skillforge_react_wildfire",
+		"en|ch|tc|kr": "Incendium: venenum ustionem spargit"
+	},
+	{
+		"id": "-1200001421",
+		"key": "doc_skillforge_react_firestorm",
+		"en|ch|tc|kr": "Tempestas ignea: flatus flammas rumpit"
+	},
+	{
+		"id": "-1200001423",
+		"key": "doc_help_scatter",
+		"en|ch|tc|kr": "Partem damni dimitte: missilia, ictus vel insidiae addita minus intellectus et Essentiae Dao constant, et plura permittuntur (unum per 10%). Cum Taoist remissio minor est, quia Taoist damnum cuique ictui addit."
+	},
+	{
+		"id": "-1200001425",
+		"key": "doc_help_fusems",
+		"en|ch|tc|kr": "Insidiae tactae, vel campus positus, exspectant antequam feriant: hostes qui animadvertunt abire possunt, sed quo diutius exspectat, eo fortius ferit."
+	},
+	{
+		"id": "-1200001427",
+		"key": "doc_help_path",
+		"en|ch|tc|kr": "Recta: secundum collimationem tuam (persequi potest). Unda: hinc illinc fluctuat. Forceps: in utramque partem exit, ad scopum se claudens. Boomerangum: per hostes volat et redit, bis ferire potest (damnum eius inter ambos dividitur). Resultus: ad proximum alium hostem salit, quoque tempore debilior."
+	},
+	{
+		"id": "-1200001429",
+		"key": "doc_help_rhythm",
+		"en|ch|tc|kr": "Omnia simul; singula (intervallum infra statuitur: difficilius omnia vitare); vel circa te colliguntur, deinde omnia ad punctum quod collimavisti proficiscuntur."
+	},
+	{
+		"id": "-1200001431",
+		"key": "doc_help_layout",
+		"en|ch|tc|kr": "Ubi insidiae ponuntur: circa punctum scopi, in linea transversa collimationi tuae, per viam ad id, vel circa te (custodia)."
+	},
+	{
+		"id": "-1200001433",
+		"key": "doc_help_field",
+		"en|ch|tc|kr": "Stabilis, crescens, contrahens, vel hostes ad centrum suum quoque ictu attrahens (non duces). Ultima tria neminem feriunt: circa te manent et sanant, vel impetum aut defensionem tuam et sociorum qui in eis stant augent."
+	},
+	{
+		"id": "-1200001434",
+		"key": "doc_help_mark_t",
+		"en|ch|tc|kr": "Signa, reactiones"
+	},
+	{
+		"id": "-1200001435",
+		"key": "doc_help_mark",
+		"en|ch|tc|kr": "Gradus signa imponere potest in ea quae ferit (paulo debilior); alius ea rumpit: plus damni per signum, deinde evanescunt. Bonum pro duabus artibus vicissim adhibitis, vel duobus gradibus confusis.\n\nReactiones sponte fiunt cum duae condiciones in scopo concurrunt: pruina + paralysis paralysin spargit, ustio + venenum ustionem spargit, ustio + repulsio eruptionem ignis facit."
+	},
+	{
+		"id": "-1200001436",
+		"key": "doc_form_ability",
+		"en|ch|tc|kr": "Ars Cordis"
+	},
+	{
+		"id": "-1200001437",
+		"key": "doc_formd_ability",
+		"en|ch|tc|kr": "Crea artes cordis quae sponte iaciuntur."
+	},
+	{
+		"id": "-1200001438",
+		"key": "item_name384472301",
+		"en|ch|tc|kr": "Manuale: Ars Cordis"
+	},
+	{
+		"id": "-1200001439",
+		"key": "item_desc384472301",
+		"en|ch|tc|kr": "Crea artes cordis quae sponte iaciuntur. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001441",
+		"key": "doc_formd_rain",
+		"en|ch|tc|kr": "Ictus qui circa scopum cadunt."
+	},
+	{
+		"id": "-1200001442",
+		"key": "item_name384472302",
+		"en|ch|tc|kr": "Manuale: Imber"
+	},
+	{
+		"id": "-1200001443",
+		"key": "item_desc384472302",
+		"en|ch|tc|kr": "Ictus qui circa scopum cadunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001445",
+		"key": "doc_formd_area",
+		"en|ch|tc|kr": "Effectus qui in te manet et circum ferit."
+	},
+	{
+		"id": "-1200001446",
+		"key": "item_name384472303",
+		"en|ch|tc|kr": "Manuale: Aura"
+	},
+	{
+		"id": "-1200001447",
+		"key": "item_desc384472303",
+		"en|ch|tc|kr": "Effectus qui in te manet et circum ferit. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001449",
+		"key": "doc_formd_stance",
+		"en|ch|tc|kr": "Status qui te sanat aut firmat."
+	},
+	{
+		"id": "-1200001450",
+		"key": "item_name384472304",
+		"en|ch|tc|kr": "Manuale: Status"
+	},
+	{
+		"id": "-1200001451",
+		"key": "item_desc384472304",
+		"en|ch|tc|kr": "Status qui te sanat aut firmat. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001453",
+		"key": "doc_formd_trap",
+		"en|ch|tc|kr": "Insidiae quae hostem exspectant."
+	},
+	{
+		"id": "-1200001454",
+		"key": "item_name384472305",
+		"en|ch|tc|kr": "Manuale: Insidiae"
+	},
+	{
+		"id": "-1200001455",
+		"key": "item_desc384472305",
+		"en|ch|tc|kr": "Insidiae quae hostem exspectant. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001456",
+		"key": "doc_form_layout",
+		"en|ch|tc|kr": "Dispositiones insidiarum"
+	},
+	{
+		"id": "-1200001457",
+		"key": "doc_formd_layout",
+		"en|ch|tc|kr": "Pone insidias in linea, per viam, circa te."
+	},
+	{
+		"id": "-1200001458",
+		"key": "item_name384472306",
+		"en|ch|tc|kr": "Manuale: Dispositiones insidiarum"
+	},
+	{
+		"id": "-1200001459",
+		"key": "item_desc384472306",
+		"en|ch|tc|kr": "Pone insidias in linea, per viam, circa te. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001461",
+		"key": "doc_formd_wave",
+		"en|ch|tc|kr": "Missilia quae hinc illinc fluctuant."
+	},
+	{
+		"id": "-1200001462",
+		"key": "item_name384472307",
+		"en|ch|tc|kr": "Manuale: Unda"
+	},
+	{
+		"id": "-1200001463",
+		"key": "item_desc384472307",
+		"en|ch|tc|kr": "Missilia quae hinc illinc fluctuant. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001464",
+		"key": "doc_form_sequence",
+		"en|ch|tc|kr": "Emissio successiva"
+	},
+	{
+		"id": "-1200001465",
+		"key": "doc_formd_sequence",
+		"en|ch|tc|kr": "Missilia quae singula proficiscuntur."
+	},
+	{
+		"id": "-1200001466",
+		"key": "item_name384472308",
+		"en|ch|tc|kr": "Manuale: Emissio successiva"
+	},
+	{
+		"id": "-1200001467",
+		"key": "item_desc384472308",
+		"en|ch|tc|kr": "Missilia quae singula proficiscuntur. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001469",
+		"key": "doc_formd_homing",
+		"en|ch|tc|kr": "Missilia quae ad hostem vertuntur."
+	},
+	{
+		"id": "-1200001470",
+		"key": "item_name384472309",
+		"en|ch|tc|kr": "Manuale: Persecutio"
+	},
+	{
+		"id": "-1200001471",
+		"key": "item_desc384472309",
+		"en|ch|tc|kr": "Missilia quae ad hostem vertuntur. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001473",
+		"key": "doc_formd_ultimate",
+		"en|ch|tc|kr": "Crea ultimas."
+	},
+	{
+		"id": "-1200001474",
+		"key": "item_name384472310",
+		"en|ch|tc|kr": "Manuale: Ultima"
+	},
+	{
+		"id": "-1200001475",
+		"key": "item_desc384472310",
+		"en|ch|tc|kr": "Crea ultimas. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001477",
+		"key": "doc_formd_field",
+		"en|ch|tc|kr": "Acies quae in solo manent."
+	},
+	{
+		"id": "-1200001478",
+		"key": "item_name384472311",
+		"en|ch|tc|kr": "Manuale: Acies"
+	},
+	{
+		"id": "-1200001479",
+		"key": "item_desc384472311",
+		"en|ch|tc|kr": "Acies quae in solo manent. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001480",
+		"key": "doc_form_fieldshape",
+		"en|ch|tc|kr": "Acies mobiles"
+	},
+	{
+		"id": "-1200001481",
+		"key": "doc_formd_fieldshape",
+		"en|ch|tc|kr": "Acies quae crescunt aut se contrahunt."
+	},
+	{
+		"id": "-1200001482",
+		"key": "item_name384472312",
+		"en|ch|tc|kr": "Manuale: Acies mobiles"
+	},
+	{
+		"id": "-1200001483",
+		"key": "item_desc384472312",
+		"en|ch|tc|kr": "Acies quae crescunt aut se contrahunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001484",
+		"key": "doc_form_fieldpull",
+		"en|ch|tc|kr": "Acies attrahens"
+	},
+	{
+		"id": "-1200001485",
+		"key": "doc_formd_fieldpull",
+		"en|ch|tc|kr": "Acies quae hostes attrahunt."
+	},
+	{
+		"id": "-1200001486",
+		"key": "item_name384472313",
+		"en|ch|tc|kr": "Manuale: Acies attrahens"
+	},
+	{
+		"id": "-1200001487",
+		"key": "item_desc384472313",
+		"en|ch|tc|kr": "Acies quae hostes attrahunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001488",
+		"key": "doc_form_fieldsupport",
+		"en|ch|tc|kr": "Acies custodes"
+	},
+	{
+		"id": "-1200001489",
+		"key": "doc_formd_fieldsupport",
+		"en|ch|tc|kr": "Acies quae socios sanant aut firmant."
+	},
+	{
+		"id": "-1200001490",
+		"key": "item_name384472314",
+		"en|ch|tc|kr": "Manuale: Acies custodes"
+	},
+	{
+		"id": "-1200001491",
+		"key": "item_desc384472314",
+		"en|ch|tc|kr": "Acies quae socios sanant aut firmant. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001492",
+		"key": "doc_form_summon",
+		"en|ch|tc|kr": "Evocatio"
+	},
+	{
+		"id": "-1200001493",
+		"key": "doc_formd_summon",
+		"en|ch|tc|kr": "Voca monstra quae pro te pugnent."
+	},
+	{
+		"id": "-1200001494",
+		"key": "item_name384472315",
+		"en|ch|tc|kr": "Manuale: Evocatio"
+	},
+	{
+		"id": "-1200001495",
+		"key": "item_desc384472315",
+		"en|ch|tc|kr": "Voca monstra quae pro te pugnent. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001497",
+		"key": "doc_formd_arc",
+		"en|ch|tc|kr": "Missilia quae ab utraque parte se claudunt."
+	},
+	{
+		"id": "-1200001498",
+		"key": "item_name384472316",
+		"en|ch|tc|kr": "Manuale: Forceps"
+	},
+	{
+		"id": "-1200001499",
+		"key": "item_desc384472316",
+		"en|ch|tc|kr": "Missilia quae ab utraque parte se claudunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001501",
+		"key": "doc_formd_boomerang",
+		"en|ch|tc|kr": "Missilia quae redeunt."
+	},
+	{
+		"id": "-1200001502",
+		"key": "item_name384472317",
+		"en|ch|tc|kr": "Manuale: Boomerangum"
+	},
+	{
+		"id": "-1200001503",
+		"key": "item_desc384472317",
+		"en|ch|tc|kr": "Missilia quae redeunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001505",
+		"key": "doc_formd_bounce",
+		"en|ch|tc|kr": "Missilia quae ad alios hostes saliunt."
+	},
+	{
+		"id": "-1200001506",
+		"key": "item_name384472318",
+		"en|ch|tc|kr": "Manuale: Resultus"
+	},
+	{
+		"id": "-1200001507",
+		"key": "item_desc384472318",
+		"en|ch|tc|kr": "Missilia quae ad alios hostes saliunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001508",
+		"key": "doc_form_hover",
+		"en|ch|tc|kr": "Emissio collecta"
+	},
+	{
+		"id": "-1200001509",
+		"key": "doc_formd_hover",
+		"en|ch|tc|kr": "Missilia quae colliguntur, deinde simul proficiscuntur."
+	},
+	{
+		"id": "-1200001510",
+		"key": "item_name384472319",
+		"en|ch|tc|kr": "Manuale: Emissio collecta"
+	},
+	{
+		"id": "-1200001511",
+		"key": "item_desc384472319",
+		"en|ch|tc|kr": "Missilia quae colliguntur, deinde simul proficiscuntur. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001513",
+		"key": "doc_formd_pierce",
+		"en|ch|tc|kr": "Missilia quae hostes perforant."
+	},
+	{
+		"id": "-1200001514",
+		"key": "item_name384472320",
+		"en|ch|tc|kr": "Manuale: Perforatio"
+	},
+	{
+		"id": "-1200001515",
+		"key": "item_desc384472320",
+		"en|ch|tc|kr": "Missilia quae hostes perforant. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001517",
+		"key": "doc_formd_scatter",
+		"en|ch|tc|kr": "Damnum pro pluribus missilibus commuta."
+	},
+	{
+		"id": "-1200001518",
+		"key": "item_name384472321",
+		"en|ch|tc|kr": "Manuale: Dispersio"
+	},
+	{
+		"id": "-1200001519",
+		"key": "item_desc384472321",
+		"en|ch|tc|kr": "Damnum pro pluribus missilibus commuta. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001521",
+		"key": "doc_formd_fuse",
+		"en|ch|tc|kr": "Insidiae et acies quae exspectant, deinde fortius feriunt."
+	},
+	{
+		"id": "-1200001522",
+		"key": "item_name384472322",
+		"en|ch|tc|kr": "Manuale: Funiculus"
+	},
+	{
+		"id": "-1200001523",
+		"key": "item_desc384472322",
+		"en|ch|tc|kr": "Insidiae et acies quae exspectant, deinde fortius feriunt. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001525",
+		"key": "doc_formd_mark",
+		"en|ch|tc|kr": "Signa imponenda et rumpenda."
+	},
+	{
+		"id": "-1200001526",
+		"key": "item_name384472323",
+		"en|ch|tc|kr": "Manuale: Signa"
+	},
+	{
+		"id": "-1200001527",
+		"key": "item_desc384472323",
+		"en|ch|tc|kr": "Signa imponenda et rumpenda. Stude eo ut hac forma in Intellectu Dao utaris."
+	},
+	{
+		"id": "-1200001528",
+		"key": "doc_form_locked",
+		"en|ch|tc|kr": "(manuale requiritur)"
+	},
+	{
+		"id": "-1200001529",
+		"key": "doc_form_manuals",
+		"en|ch|tc|kr": "Manualia Intellectus Dao"
+	},
+	{
+		"id": "-1200001530",
+		"key": "doc_form_manuals_button",
+		"en|ch|tc|kr": "Manualia ({0}/{1})"
+	},
+	{
+		"id": "-1200001531",
+		"key": "doc_form_study",
+		"en|ch|tc|kr": "Stude"
+	},
+	{
+		"id": "-1200001532",
+		"key": "doc_form_known",
+		"en|ch|tc|kr": "Iam scis: {0}"
+	},
+	{
+		"id": "-1200001533",
+		"key": "doc_form_learnt",
+		"en|ch|tc|kr": "Didicisti: {0}"
+	},
+	{
+		"id": "-1200001534",
+		"key": "doc_form_dropped",
+		"en|ch|tc|kr": "Dux manuale reliquit: {0}"
+	},
+	{
+		"id": "-1200001535",
+		"key": "doc_form_bought",
+		"en|ch|tc|kr": "Manuale emptum: {0}"
+	},
+	{
+		"id": "-1200001536",
+		"key": "doc_form_err",
+		"en|ch|tc|kr": "Primum manuali stude: {0}"
+	},
+	{
+		"id": "-1200001537",
+		"key": "doc_form_list_known",
+		"en|ch|tc|kr": "Notum: {0}"
+	},
+	{
+		"id": "-1200001538",
+		"key": "doc_form_list_basic",
+		"en|ch|tc|kr": "In urbibus venditur (et a ducibus relinquitur): {0}"
+	},
+	{
+		"id": "-1200001539",
+		"key": "doc_form_list_advanced",
+		"en|ch|tc|kr": "Solum a ducibus relinquitur: {0}"
+	},
+	{
+		"id": "-1200001540",
+		"key": "doc_form_shop_head",
+		"en|ch|tc|kr": "Manualia huius anni. Lapides spiritales tui: {0}"
+	},
+	{
+		"id": "-1200001541",
+		"key": "doc_form_shop_known",
+		"en|ch|tc|kr": "Notum"
+	},
+	{
+		"id": "-1200001542",
+		"key": "doc_help_manuals_t",
+		"en|ch|tc|kr": "Manualia"
+	},
+	{
+		"id": "-1200001544",
+		"key": "doc_opt_g_manuals",
+		"en|ch|tc|kr": "Manualia"
+	},
+	{
+		"id": "-1200001543",
+		"key": "doc_help_manuals",
+		"en|ch|tc|kr": "Impetus, incantamenta et gradus cum missilibus vel ictibus omnibus noti sunt. Ceterae formae ex manualibus discuntur: simplicia in urbibus venduntur (taberna libraria, forum; quotannis mutantur), cetera interdum a ducibus quos necas relinquuntur. Uni studere satis intellectus requirit, et regnum pro difficilioribus. Stude uni ex sacculo tuo, vel preme Manualia ut omnibus quae potes studeas et videas quid desit.\n\nOptio modi omnes formas sine manualibus reserat."
+	},
+	{
+		"id": "-1200001545",
+		"key": "doc_opt_manuals",
+		"en|ch|tc|kr": "Omnes formas resera"
+	},
+	{
+		"id": "-1200001546",
+		"key": "doc_opt_manuals_desc",
+		"en|ch|tc|kr": "activum: nulla manualia opus sunt"
+	},
+	{
+		"id": "-1200001547",
+		"key": "doc_opt_manual_boss",
+		"en|ch|tc|kr": "Casus in duce"
+	},
+	{
+		"id": "-1200001548",
+		"key": "doc_opt_manual_price",
+		"en|ch|tc|kr": "Pretium in urbe"
+	},
+	{
+		"id": "-1200001549",
+		"key": "doc_form_needs",
+		"en|ch|tc|kr": "intellectus {0}, regnum {1}"
+	},
+	{
+		"id": "-1200001550",
+		"key": "doc_form_cannot",
+		"en|ch|tc|kr": "Nondum {0} studere potes: {1}"
+	},
+	{
+		"id": "-1200001551",
+		"key": "doc_opt_g_stats",
+		"en|ch|tc|kr": "Numeri aequilibrii"
+	},
+	{
+		"id": "-1200001552",
+		"key": "doc_opt_stats",
+		"en|ch|tc|kr": "Numeros aequilibrii serva"
+	},
+	{
+		"id": "-1200001553",
+		"key": "doc_opt_stats_desc",
+		"en|ch|tc|kr": "solum in hoc computatro; mitte cum relatione aequilibrii"
+	},
+	{
+		"id": "-1200001554",
+		"key": "doc_skillforge_draft_copy",
+		"en|ch|tc|kr": "Codicem exscribe"
+	},
+	{
+		"id": "-1200001555",
+		"key": "doc_skillforge_draft_paste",
+		"en|ch|tc|kr": "Codicem insere"
+	},
+	{
+		"id": "-1200001556",
+		"key": "doc_skillforge_draft_copied",
+		"en|ch|tc|kr": "Codex '{0}' exscriptus: alius lusor eum adumbrationibus suis per Codicem insere addit"
+	},
+	{
+		"id": "-1200001557",
+		"key": "doc_skillforge_draft_imported",
+		"en|ch|tc|kr": "Adumbratio '{0}' ex codice addita"
+	},
+	{
+		"id": "-1200001558",
+		"key": "doc_skillforge_draft_bad_code",
+		"en|ch|tc|kr": "Tabula transcriptionis nullum codicem adumbrationis Dao of Creation continet"
+	},
+	{
+		"id": "-1200001559",
+		"key": "doc_skillforge_draft_unknown",
+		"en|ch|tc|kr": "Haec adumbratio genus vel effectum adhibet quem haec versio non habet"
+	},
+	{
+		"id": "-1200001560",
+		"key": "doc_npcart_title",
+		"en|ch|tc|kr": "Artes martiales a cultoribus creatae (singula exempla, semel quotannis)"
+	},
+	{
+		"id": "-1200001561",
+		"key": "doc_npcart_desc",
+		"en|ch|tc|kr": "{0}, regnum {1}, qualitas {2}; a {3}"
+	},
+	{
+		"id": "-1200001562",
+		"key": "doc_npcart_bought",
+		"en|ch|tc|kr": "Exemplum '{0}' emptum: in sacculo tuo"
+	},
+	{
+		"id": "-1200001563",
+		"key": "doc_npcart_sold",
+		"en|ch|tc|kr": "Hoc anno emptum"
+	},
+	{
+		"id": "-1200001564",
+		"key": "doc_skillforge_p_angle",
+		"en|ch|tc|kr": "Angulus effectus"
+	},
+	{
+		"id": "-1200001565",
+		"key": "doc_help_angledeg_t",
+		"en|ch|tc|kr": "Angulus effectus"
+	},
+	{
+		"id": "-1200001566",
+		"key": "doc_help_angledeg",
+		"en|ch|tc|kr": "Effectum a sua directione vertit. Quidam effectus a latere picti sunt (gladius volans iacens): verte eos donec quo volant spectent. Sola species: damnum et ictus non mutantur."
+	}
+]

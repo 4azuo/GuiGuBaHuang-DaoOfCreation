@@ -1,0 +1,2677 @@
+[
+	{
+		"id": "-1200001000",
+		"key": "doc_skillforge_button",
+		"en|ch|tc|kr": "หยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001001",
+		"key": "doc_skillforge_title",
+		"en|ch|tc|kr": "หยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001002",
+		"key": "doc_skillforge_close",
+		"en|ch|tc|kr": "ปิด"
+	},
+	{
+		"id": "-1200001003",
+		"key": "doc_skillforge_no_catalog",
+		"en|ch|tc|kr": "ไม่พบแคตตาล็อกเอฟเฟกต์ (skillforge_effectcatalog.json)"
+	},
+	{
+		"id": "-1200001004",
+		"key": "doc_skillforge_kind_all",
+		"en|ch|tc|kr": "วิชายุทธ์ทุกประเภท"
+	},
+	{
+		"id": "-1200001005",
+		"key": "doc_skillforge_search",
+		"en|ch|tc|kr": "ค้นหา"
+	},
+	{
+		"id": "-1200001008",
+		"key": "doc_skillforge_martial_type",
+		"en|ch|tc|kr": "วิชายุทธ์"
+	},
+	{
+		"id": "-1200001010",
+		"key": "doc_skillforge_create",
+		"en|ch|tc|kr": "สร้างคัมภีร์"
+	},
+	{
+		"id": "-1200001011",
+		"key": "doc_skillforge_no_preview",
+		"en|ch|tc|kr": "(ไม่มีตัวอย่าง: โหลดเอฟเฟกต์ไม่ได้)"
+	},
+	{
+		"id": "-1200001017",
+		"key": "doc_skillforge_failed",
+		"en|ch|tc|kr": "สร้างคัมภีร์ไม่สำเร็จ"
+	},
+	{
+		"id": "-1200001018",
+		"key": "doc_skillforge_created",
+		"en|ch|tc|kr": "\"{0}\" ({1}, ขอบเขต {2}, คุณภาพ {3}) ถูกเขียนเสร็จและใส่ไว้ในถุงของคุณแล้ว"
+	},
+	{
+		"id": "-1200001020",
+		"key": "doc_skillforge_tab1",
+		"en|ch|tc|kr": "① เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001021",
+		"key": "doc_skillforge_tab2",
+		"en|ch|tc|kr": "② ตั้งค่า"
+	},
+	{
+		"id": "-1200001022",
+		"key": "doc_skillforge_tab3",
+		"en|ch|tc|kr": "③ ข้อแลกเปลี่ยน"
+	},
+	{
+		"id": "-1200001028",
+		"key": "doc_skillforge_next_settings",
+		"en|ch|tc|kr": "ตั้งค่า >"
+	},
+	{
+		"id": "-1200001029",
+		"key": "doc_skillforge_next_show",
+		"en|ch|tc|kr": "แสดง >"
+	},
+	{
+		"id": "-1200001030",
+		"key": "doc_skillforge_back_effect",
+		"en|ch|tc|kr": "< เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001031",
+		"key": "doc_skillforge_back_settings",
+		"en|ch|tc|kr": "< ตั้งค่า"
+	},
+	{
+		"id": "-1200001032",
+		"key": "doc_skillforge_pattern",
+		"en|ch|tc|kr": "รูปแบบ"
+	},
+	{
+		"id": "-1200001033",
+		"key": "doc_skillforge_pattern_projectile",
+		"en|ch|tc|kr": "กระสุน"
+	},
+	{
+		"id": "-1200001034",
+		"key": "doc_skillforge_pattern_strike",
+		"en|ch|tc|kr": "โจมตีจุด"
+	},
+	{
+		"id": "-1200001035",
+		"key": "doc_skillforge_pattern_rain",
+		"en|ch|tc|kr": "ฝน"
+	},
+	{
+		"id": "-1200001440",
+		"key": "doc_form_rain",
+		"en|ch|tc|kr": "ฝน"
+	},
+	{
+		"id": "-1200001036",
+		"key": "doc_skillforge_pattern_area",
+		"en|ch|tc|kr": "ออร่า"
+	},
+	{
+		"id": "-1200001444",
+		"key": "doc_form_area",
+		"en|ch|tc|kr": "ออร่า"
+	},
+	{
+		"id": "-1200001037",
+		"key": "doc_skillforge_p_delay",
+		"en|ch|tc|kr": "เวลาร่าย"
+	},
+	{
+		"id": "-1200001356",
+		"key": "doc_help_delayms_t",
+		"en|ch|tc|kr": "เวลาร่าย"
+	},
+	{
+		"id": "-1200001038",
+		"key": "doc_skillforge_p_scale",
+		"en|ch|tc|kr": "ขนาด"
+	},
+	{
+		"id": "-1200001358",
+		"key": "doc_help_scale_t",
+		"en|ch|tc|kr": "ขนาด"
+	},
+	{
+		"id": "-1200001039",
+		"key": "doc_skillforge_p_life",
+		"en|ch|tc|kr": "ระยะเวลา"
+	},
+	{
+		"id": "-1200001111",
+		"key": "doc_skillforge_duration_label",
+		"en|ch|tc|kr": "ระยะเวลา"
+	},
+	{
+		"id": "-1200001211",
+		"key": "doc_skillforge_status_sec",
+		"en|ch|tc|kr": "ระยะเวลา"
+	},
+	{
+		"id": "-1200001360",
+		"key": "doc_help_lifems_t",
+		"en|ch|tc|kr": "ระยะเวลา"
+	},
+	{
+		"id": "-1200001040",
+		"key": "doc_skillforge_p_count",
+		"en|ch|tc|kr": "จำนวน"
+	},
+	{
+		"id": "-1200001362",
+		"key": "doc_help_count_t",
+		"en|ch|tc|kr": "จำนวน"
+	},
+	{
+		"id": "-1200001041",
+		"key": "doc_skillforge_p_spread",
+		"en|ch|tc|kr": "การกระจาย"
+	},
+	{
+		"id": "-1200001042",
+		"key": "doc_skillforge_p_speed",
+		"en|ch|tc|kr": "ความเร็ว"
+	},
+	{
+		"id": "-1200001043",
+		"key": "doc_skillforge_p_range",
+		"en|ch|tc|kr": "ระยะ"
+	},
+	{
+		"id": "-1200001044",
+		"key": "doc_skillforge_p_radius",
+		"en|ch|tc|kr": "รัศมี"
+	},
+	{
+		"id": "-1200001045",
+		"key": "doc_skillforge_p_hits",
+		"en|ch|tc|kr": "จำนวนครั้งที่โดน"
+	},
+	{
+		"id": "-1200001046",
+		"key": "doc_skillforge_p_interval",
+		"en|ch|tc|kr": "ช่วงห่าง"
+	},
+	{
+		"id": "-1200001368",
+		"key": "doc_help_intervalms_t",
+		"en|ch|tc|kr": "ช่วงห่าง"
+	},
+	{
+		"id": "-1200001047",
+		"key": "doc_skillforge_name_label",
+		"en|ch|tc|kr": "ชื่อ"
+	},
+	{
+		"id": "-1200001055",
+		"key": "doc_skillforge_name",
+		"en|ch|tc|kr": "{0} {1} {2}"
+	},
+	{
+		"id": "-1200001056",
+		"key": "doc_skillforge_comprehended",
+		"en|ch|tc|kr": "หยั่งรู้เอฟเฟกต์ {0} แล้ว!"
+	},
+	{
+		"id": "-1200001057",
+		"key": "doc_skillforge_err_no_effect",
+		"en|ch|tc|kr": "เลือกเอฟเฟกต์"
+	},
+	{
+		"id": "-1200001058",
+		"key": "doc_skillforge_err_locked",
+		"en|ch|tc|kr": "ยังไม่ได้หยั่งรู้เอฟเฟกต์นี้"
+	},
+	{
+		"id": "-1200001059",
+		"key": "doc_skillforge_err_too_big",
+		"en|ch|tc|kr": "เอฟเฟกต์นี้ครอบคลุมทั้งการต่อสู้: ใช้ไม่ได้"
+	},
+	{
+		"id": "-1200001060",
+		"key": "doc_skillforge_err_essence",
+		"en|ch|tc|kr": "แก่นเต๋าไม่พอ: ต้องใช้ {0} เหลือ {1}"
+	},
+	{
+		"id": "-1200001061",
+		"key": "doc_skillforge_fusion_button",
+		"en|ch|tc|kr": "หลอมรวมวิชา"
+	},
+	{
+		"id": "-1200001063",
+		"key": "doc_skillforge_fusion_title",
+		"en|ch|tc|kr": "หลอมรวมวิชา"
+	},
+	{
+		"id": "-1200001384",
+		"key": "doc_help_fusion_t",
+		"en|ch|tc|kr": "หลอมรวมวิชา"
+	},
+	{
+		"id": "-1200001062",
+		"key": "doc_skillforge_fusion_locked_button",
+		"en|ch|tc|kr": "หลอมรวมวิชา ({0}/{1})"
+	},
+	{
+		"id": "-1200001064",
+		"key": "doc_skillforge_fusion_requirements",
+		"en|ch|tc|kr": "การหลอมรวมวิชายังปิดอยู่สำหรับคุณ\nความเข้าใจ: {0}/{1} (ใช้วิชายุทธ์ของตัวเองในการต่อสู้)\nขอบเขตที่ต้องการ: {2} (ของคุณ: {3})"
+	},
+	{
+		"id": "-1200001065",
+		"key": "doc_skillforge_fusion_locked",
+		"en|ch|tc|kr": "การหลอมรวมวิชายังไม่เปิด"
+	},
+	{
+		"id": "-1200001066",
+		"key": "doc_skillforge_fusion_opened",
+		"en|ch|tc|kr": "เปิดการหลอมรวมวิชาแล้ว: วิชายุทธ์ของคุณเองสองวิชารวมเป็นหนึ่งได้"
+	},
+	{
+		"id": "-1200001067",
+		"key": "doc_skillforge_story",
+		"en|ch|tc|kr": "คืนแล้วคืนเล่า คุณทบทวนวิชาที่ตนสร้างขึ้น ทันใดนั้นสายลมปราณของสองกระบวนท่าก็แตะกันและหลอมรวม ดุจสองลำธารที่บรรจบเป็นแม่น้ำสายเดียว\nหมื่นวิถีคืนสู่หนึ่ง: สิ่งที่คุณสร้าง คุณก็รวมมันได้เช่นกัน"
+	},
+	{
+		"id": "-1200001068",
+		"key": "doc_skillforge_story_opt",
+		"en|ch|tc|kr": "หยั่งรู้การหลอมรวมวิชา"
+	},
+	{
+		"id": "-1200001070",
+		"key": "doc_skillforge_fusion_pick2",
+		"en|ch|tc|kr": "เลือกวิชายุทธ์ประเภทเดียวกันสองวิชา"
+	},
+	{
+		"id": "-1200001071",
+		"key": "doc_skillforge_fusion_same_kind",
+		"en|ch|tc|kr": "หลอมรวมได้เฉพาะวิชายุทธ์ประเภทเดียวกัน"
+	},
+	{
+		"id": "-1200001072",
+		"key": "doc_skillforge_fusion_none",
+		"en|ch|tc|kr": "ยังไม่มีวิชายุทธ์ของตัวเองที่เรียนแล้ว เรียนคัมภีร์ที่สร้างด้วยหยั่งรู้เต๋าก่อน"
+	},
+	{
+		"id": "-1200001075",
+		"key": "doc_skillforge_fusion_do",
+		"en|ch|tc|kr": "หลอมรวม"
+	},
+	{
+		"id": "-1200001391",
+		"key": "doc_skillforge_p_fuse",
+		"en|ch|tc|kr": "หลอมรวม"
+	},
+	{
+		"id": "-1200001424",
+		"key": "doc_help_fusems_t",
+		"en|ch|tc|kr": "หลอมรวม"
+	},
+	{
+		"id": "-1200001520",
+		"key": "doc_form_fuse",
+		"en|ch|tc|kr": "หลอมรวม"
+	},
+	{
+		"id": "-1200001076",
+		"key": "doc_skillforge_fusion_done",
+		"en|ch|tc|kr": "\"{0}\" ถือกำเนิด: {1} ขั้น ขอบเขต {2} คุณภาพ {3}"
+	},
+	{
+		"id": "-1200001077",
+		"key": "doc_skillforge_kind_left",
+		"en|ch|tc|kr": "วิชา"
+	},
+	{
+		"id": "-1200001078",
+		"key": "doc_skillforge_kind_right",
+		"en|ch|tc|kr": "เวท"
+	},
+	{
+		"id": "-1200001312",
+		"key": "doc_opt_dmg_right",
+		"en|ch|tc|kr": "เวท"
+	},
+	{
+		"id": "-1200001079",
+		"key": "doc_skillforge_kind_step",
+		"en|ch|tc|kr": "ก้าว"
+	},
+	{
+		"id": "-1200001080",
+		"key": "doc_skillforge_kind_ultimate",
+		"en|ch|tc|kr": "วิชาสูงสุด"
+	},
+	{
+		"id": "-1200001081",
+		"key": "doc_skillforge_pat_projectile",
+		"en|ch|tc|kr": "เหิน"
+	},
+	{
+		"id": "-1200001082",
+		"key": "doc_skillforge_pat_strike",
+		"en|ch|tc|kr": "ทลาย"
+	},
+	{
+		"id": "-1200001083",
+		"key": "doc_skillforge_pat_rain",
+		"en|ch|tc|kr": "โปรยปราย"
+	},
+	{
+		"id": "-1200001084",
+		"key": "doc_skillforge_pat_area",
+		"en|ch|tc|kr": "พิทักษ์"
+	},
+	{
+		"id": "-1200001085",
+		"key": "doc_skillforge_el_fire",
+		"en|ch|tc|kr": "เพลิงโหม"
+	},
+	{
+		"id": "-1200001087",
+		"key": "doc_skillforge_el_frost",
+		"en|ch|tc|kr": "น้ำค้างแข็ง"
+	},
+	{
+		"id": "-1200001089",
+		"key": "doc_skillforge_el_earth",
+		"en|ch|tc|kr": "ภูผา"
+	},
+	{
+		"id": "-1200001090",
+		"key": "doc_skillforge_el_thunder",
+		"en|ch|tc|kr": "อัสนี"
+	},
+	{
+		"id": "-1200001091",
+		"key": "doc_skillforge_el_wood",
+		"en|ch|tc|kr": "เขียวขจี"
+	},
+	{
+		"id": "-1200001095",
+		"key": "doc_skillforge_el_wind",
+		"en|ch|tc|kr": "พายุ"
+	},
+	{
+		"id": "-1200001096",
+		"key": "doc_skillforge_el_sword",
+		"en|ch|tc|kr": "กระบี่"
+	},
+	{
+		"id": "-1200001140",
+		"key": "doc_skillforge_basissword",
+		"en|ch|tc|kr": "กระบี่"
+	},
+	{
+		"id": "-1200001098",
+		"key": "doc_skillforge_el_blade",
+		"en|ch|tc|kr": "ดาบ"
+	},
+	{
+		"id": "-1200001138",
+		"key": "doc_skillforge_basisblade",
+		"en|ch|tc|kr": "ดาบ"
+	},
+	{
+		"id": "-1200001099",
+		"key": "doc_skillforge_el_spear",
+		"en|ch|tc|kr": "ทวน"
+	},
+	{
+		"id": "-1200001139",
+		"key": "doc_skillforge_basisspear",
+		"en|ch|tc|kr": "ทวน"
+	},
+	{
+		"id": "-1200001100",
+		"key": "doc_skillforge_el_fist",
+		"en|ch|tc|kr": "หมัด"
+	},
+	{
+		"id": "-1200001141",
+		"key": "doc_skillforge_basisfist",
+		"en|ch|tc|kr": "หมัด"
+	},
+	{
+		"id": "-1200001101",
+		"key": "doc_skillforge_el_palm",
+		"en|ch|tc|kr": "ฝ่ามือ"
+	},
+	{
+		"id": "-1200001142",
+		"key": "doc_skillforge_basispalm",
+		"en|ch|tc|kr": "ฝ่ามือ"
+	},
+	{
+		"id": "-1200001102",
+		"key": "doc_skillforge_el_finger",
+		"en|ch|tc|kr": "นิ้ว"
+	},
+	{
+		"id": "-1200001143",
+		"key": "doc_skillforge_basisfinger",
+		"en|ch|tc|kr": "นิ้ว"
+	},
+	{
+		"id": "-1200001103",
+		"key": "doc_skillforge_el_none",
+		"en|ch|tc|kr": "ไร้นาม"
+	},
+	{
+		"id": "-1200001104",
+		"key": "doc_skillforge_essence",
+		"en|ch|tc|kr": "แก่นเต๋า"
+	},
+	{
+		"id": "-1200001307",
+		"key": "doc_opt_g_essence",
+		"en|ch|tc|kr": "แก่นเต๋า"
+	},
+	{
+		"id": "-1200001105",
+		"key": "doc_skillforge_none_found",
+		"en|ch|tc|kr": "ไม่มีเอฟเฟกต์ที่หยั่งรู้แล้วที่เข้ากับสิ่งนี้ ดูวิชายุทธ์ในการต่อสู้เพื่อหยั่งรู้เพิ่ม"
+	},
+	{
+		"id": "-1200001106",
+		"key": "doc_skillforge_page",
+		"en|ch|tc|kr": "{0}/{1} · {2} เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001107",
+		"key": "doc_skillforge_suits",
+		"en|ch|tc|kr": "เข้ากับ"
+	},
+	{
+		"id": "-1200001108",
+		"key": "doc_skillforge_patterns_label",
+		"en|ch|tc|kr": "รูปแบบ"
+	},
+	{
+		"id": "-1200001109",
+		"key": "doc_skillforge_element_label",
+		"en|ch|tc|kr": "ธาตุ"
+	},
+	{
+		"id": "-1200001110",
+		"key": "doc_skillforge_usage_label",
+		"en|ch|tc|kr": "แสดง"
+	},
+	{
+		"id": "-1200001112",
+		"key": "doc_skillforge_tags_label",
+		"en|ch|tc|kr": "แท็ก"
+	},
+	{
+		"id": "-1200001113",
+		"key": "doc_skillforge_ideas_label",
+		"en|ch|tc|kr": "แนวคิด"
+	},
+	{
+		"id": "-1200001114",
+		"key": "doc_skillforge_cost",
+		"en|ch|tc|kr": "แก่นเต๋า (ใช้ / มี)"
+	},
+	{
+		"id": "-1200001115",
+		"key": "doc_skillforge_hit_power",
+		"en|ch|tc|kr": "พลัง"
+	},
+	{
+		"id": "-1200001157",
+		"key": "doc_skillforge_boost_power",
+		"en|ch|tc|kr": "พลัง"
+	},
+	{
+		"id": "-1200001116",
+		"key": "doc_skillforge_hit_power_value",
+		"en|ch|tc|kr": "{0} x {1} = {2} (ก่อนหักป้องกัน)"
+	},
+	{
+		"id": "-1200001117",
+		"key": "doc_skillforge_effect_kind",
+		"en|ch|tc|kr": "เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001248",
+		"key": "doc_skillforge_effect_label",
+		"en|ch|tc|kr": "เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001118",
+		"key": "doc_skillforge_step_note",
+		"en|ch|tc|kr": "คงการเคลื่อนที่ของเกม; เอฟเฟกต์เล่นเมื่อใช้ก้าว"
+	},
+	{
+		"id": "-1200001119",
+		"key": "doc_skillforge_ability_note",
+		"en|ch|tc|kr": "ติดตัว: ค่าสถานะจากวิชาพื้นฐานและคำนำหน้า; ร่ายขั้นต่างๆ เอง (เงื่อนไขกระตุ้น)"
+	},
+	{
+		"id": "-1200001120",
+		"key": "doc_skillforge_realm",
+		"en|ch|tc|kr": "ขอบเขตของคัมภีร์"
+	},
+	{
+		"id": "-1200001121",
+		"key": "doc_skillforge_insight_luck",
+		"en|ch|tc|kr": "ความหยั่งรู้ / โชค"
+	},
+	{
+		"id": "-1200001122",
+		"key": "doc_skillforge_quality_odds",
+		"en|ch|tc|kr": "โอกาสคุณภาพ"
+	},
+	{
+		"id": "-1200001123",
+		"key": "doc_skillforge_attack",
+		"en|ch|tc|kr": "การโจมตีในการต่อสู้"
+	},
+	{
+		"id": "-1200001124",
+		"key": "doc_skillforge_likely_quality",
+		"en|ch|tc|kr": "คุณภาพที่น่าจะได้"
+	},
+	{
+		"id": "-1200001125",
+		"key": "doc_skillforge_on_target",
+		"en|ch|tc|kr": "บนเป้าหมาย"
+	},
+	{
+		"id": "-1200001126",
+		"key": "doc_skillforge_on_target_value",
+		"en|ch|tc|kr": "{0}/{1} ครั้ง, {2}"
+	},
+	{
+		"id": "-1200001127",
+		"key": "doc_skillforge_kind_ability",
+		"en|ch|tc|kr": "ใจ"
+	},
+	{
+		"id": "-1200001130",
+		"key": "doc_skillforge_fusion_hint",
+		"en|ch|tc|kr": "วิชาที่เรียนและฝึกถึงระดับสูงสุดแล้วหลอมรวมได้"
+	},
+	{
+		"id": "-1200001131",
+		"key": "doc_skillforge_fusion_mastery",
+		"en|ch|tc|kr": "วิชายุทธ์ทั้งสองต้องฝึกถึงระดับสูงสุด (คุณภาพ + ขอบเขต + 1)"
+	},
+	{
+		"id": "-1200001132",
+		"key": "doc_skillforge_fusion_mastery_short",
+		"en|ch|tc|kr": "ฝึก {0}/{1}"
+	},
+	{
+		"id": "-1200001133",
+		"key": "doc_skillforge_quality",
+		"en|ch|tc|kr": "คุณภาพ"
+	},
+	{
+		"id": "-1200001378",
+		"key": "doc_help_overview_t",
+		"en|ch|tc|kr": "คุณภาพ"
+	},
+	{
+		"id": "-1200001134",
+		"key": "doc_skillforge_stages",
+		"en|ch|tc|kr": "ขั้น"
+	},
+	{
+		"id": "-1200001135",
+		"key": "doc_skillforge_cooldown",
+		"en|ch|tc|kr": "คูลดาวน์"
+	},
+	{
+		"id": "-1200001136",
+		"key": "doc_skillforge_err_basis",
+		"en|ch|tc|kr": "{0} ของคุณต่ำเกินไป: ต้องการ {1} ตอนนี้ {2}"
+	},
+	{
+		"id": "-1200001137",
+		"key": "doc_skillforge_requires",
+		"en|ch|tc|kr": "ต้องการ"
+	},
+	{
+		"id": "-1200001144",
+		"key": "doc_skillforge_basisfire",
+		"en|ch|tc|kr": "ไฟ"
+	},
+	{
+		"id": "-1200001145",
+		"key": "doc_skillforge_basisfroze",
+		"en|ch|tc|kr": "น้ำ"
+	},
+	{
+		"id": "-1200001146",
+		"key": "doc_skillforge_basisthunder",
+		"en|ch|tc|kr": "สายฟ้า"
+	},
+	{
+		"id": "-1200001147",
+		"key": "doc_skillforge_basiswind",
+		"en|ch|tc|kr": "ลม"
+	},
+	{
+		"id": "-1200001148",
+		"key": "doc_skillforge_basisearth",
+		"en|ch|tc|kr": "ดิน"
+	},
+	{
+		"id": "-1200001149",
+		"key": "doc_skillforge_basiswood",
+		"en|ch|tc|kr": "ไม้"
+	},
+	{
+		"id": "-1200001150",
+		"key": "doc_skillforge_boosts",
+		"en|ch|tc|kr": "ตัวเลือกพลัง"
+	},
+	{
+		"id": "-1200001374",
+		"key": "doc_help_boosts_t",
+		"en|ch|tc|kr": "ตัวเลือกพลัง"
+	},
+	{
+		"id": "-1200001151",
+		"key": "doc_skillforge_b_mp",
+		"en|ch|tc|kr": "MP ที่ใช้"
+	},
+	{
+		"id": "-1200001152",
+		"key": "doc_skillforge_b_hp",
+		"en|ch|tc|kr": "บูชายัญเลือด"
+	},
+	{
+		"id": "-1200001153",
+		"key": "doc_skillforge_b_delay",
+		"en|ch|tc|kr": "ร่ายนานขึ้น"
+	},
+	{
+		"id": "-1200001154",
+		"key": "doc_skillforge_b_cooldown",
+		"en|ch|tc|kr": "คูลดาวน์นานขึ้น"
+	},
+	{
+		"id": "-1200001155",
+		"key": "doc_skillforge_b_desperate",
+		"en|ch|tc|kr": "สิ้นหวัง (HP < 50%)"
+	},
+	{
+		"id": "-1200001156",
+		"key": "doc_skillforge_b_desperate_short",
+		"en|ch|tc|kr": "HP < 50%"
+	},
+	{
+		"id": "-1200001158",
+		"key": "doc_skillforge_price",
+		"en|ch|tc|kr": "ราคาต่อการร่าย"
+	},
+	{
+		"id": "-1200001159",
+		"key": "doc_skillforge_desc_label",
+		"en|ch|tc|kr": "คำอธิบาย"
+	},
+	{
+		"id": "-1200001160",
+		"key": "doc_skillforge_fstep1",
+		"en|ch|tc|kr": "① วิชาแรก"
+	},
+	{
+		"id": "-1200001161",
+		"key": "doc_skillforge_fstep2",
+		"en|ch|tc|kr": "② วิชาที่สอง"
+	},
+	{
+		"id": "-1200001162",
+		"key": "doc_skillforge_fstep3",
+		"en|ch|tc|kr": "③ หลอมรวม"
+	},
+	{
+		"id": "-1200001163",
+		"key": "doc_skillforge_fusion_back",
+		"en|ch|tc|kr": "< กลับ"
+	},
+	{
+		"id": "-1200001164",
+		"key": "doc_skillforge_fusion_next",
+		"en|ch|tc|kr": "ถัดไป >"
+	},
+	{
+		"id": "-1200001165",
+		"key": "doc_skillforge_fusion_hint1",
+		"en|ch|tc|kr": "เลือกวิชายุทธ์ของตัวเองที่เรียนแล้วเป็นวิชาแรก"
+	},
+	{
+		"id": "-1200001166",
+		"key": "doc_skillforge_fusion_hint2",
+		"en|ch|tc|kr": "เลือกวิชาที่สอง ประเภทเดียวกัน"
+	},
+	{
+		"id": "-1200001167",
+		"key": "doc_skillforge_fusion_none_kind",
+		"en|ch|tc|kr": "ไม่มีวิชายุทธ์อื่นประเภทนี้ที่เรียนแล้ว"
+	},
+	{
+		"id": "-1200001168",
+		"key": "doc_skillforge_fusion_first",
+		"en|ch|tc|kr": "วิชาแรก"
+	},
+	{
+		"id": "-1200001169",
+		"key": "doc_skillforge_training",
+		"en|ch|tc|kr": "การฝึก"
+	},
+	{
+		"id": "-1200001170",
+		"key": "doc_skillforge_icon",
+		"en|ch|tc|kr": "ไอคอน (วิชาพื้นฐาน)"
+	},
+	{
+		"id": "-1200001171",
+		"key": "doc_skillforge_icon_random",
+		"en|ch|tc|kr": "สุ่ม"
+	},
+	{
+		"id": "-1200001172",
+		"key": "doc_skillforge_pattern_summon",
+		"en|ch|tc|kr": "อัญเชิญ"
+	},
+	{
+		"id": "-1200001180",
+		"key": "doc_skillforge_summon_line",
+		"en|ch|tc|kr": "อัญเชิญ"
+	},
+	{
+		"id": "-1200001354",
+		"key": "doc_help_summon_t",
+		"en|ch|tc|kr": "อัญเชิญ"
+	},
+	{
+		"id": "-1200001173",
+		"key": "doc_skillforge_pattern_stance",
+		"en|ch|tc|kr": "ท่วงท่า"
+	},
+	{
+		"id": "-1200001175",
+		"key": "doc_skillforge_pat_stance",
+		"en|ch|tc|kr": "ท่วงท่า"
+	},
+	{
+		"id": "-1200001182",
+		"key": "doc_skillforge_stance_line",
+		"en|ch|tc|kr": "ท่วงท่า"
+	},
+	{
+		"id": "-1200001448",
+		"key": "doc_form_stance",
+		"en|ch|tc|kr": "ท่วงท่า"
+	},
+	{
+		"id": "-1200001174",
+		"key": "doc_skillforge_pat_summon",
+		"en|ch|tc|kr": "เรียกขาน"
+	},
+	{
+		"id": "-1200001176",
+		"key": "doc_skillforge_p_heal",
+		"en|ch|tc|kr": "รักษา"
+	},
+	{
+		"id": "-1200001177",
+		"key": "doc_skillforge_p_attack",
+		"en|ch|tc|kr": "เพิ่มโจมตี"
+	},
+	{
+		"id": "-1200001178",
+		"key": "doc_skillforge_p_defense",
+		"en|ch|tc|kr": "เพิ่มป้องกัน"
+	},
+	{
+		"id": "-1200001179",
+		"key": "doc_skillforge_summon_monster",
+		"en|ch|tc|kr": "อสูร"
+	},
+	{
+		"id": "-1200001181",
+		"key": "doc_skillforge_summon_value",
+		"en|ch|tc|kr": "{0} x{1} นาน {2:0} วินาที"
+	},
+	{
+		"id": "-1200001183",
+		"key": "doc_skillforge_stance_value",
+		"en|ch|tc|kr": "+{0}% HP, +{1}% โจมตี, +{2}% ป้องกัน นาน {3:0} วินาที"
+	},
+	{
+		"id": "-1200001184",
+		"key": "doc_skillforge_trigger",
+		"en|ch|tc|kr": "เงื่อนไขกระตุ้น"
+	},
+	{
+		"id": "-1200001185",
+		"key": "doc_skillforge_trigger_value",
+		"en|ch|tc|kr": "{0} ({1}%, คูลดาวน์ {2:0} วินาที)"
+	},
+	{
+		"id": "-1200001186",
+		"key": "doc_skillforge_t_chance",
+		"en|ch|tc|kr": "โอกาส"
+	},
+	{
+		"id": "-1200001210",
+		"key": "doc_skillforge_status_chance",
+		"en|ch|tc|kr": "โอกาส"
+	},
+	{
+		"id": "-1200001187",
+		"key": "doc_skillforge_t_cooldown",
+		"en|ch|tc|kr": "คูลดาวน์การกระตุ้น"
+	},
+	{
+		"id": "-1200001188",
+		"key": "doc_skillforge_t_value",
+		"en|ch|tc|kr": "ค่า"
+	},
+	{
+		"id": "-1200001189",
+		"key": "doc_skillforge_t_every",
+		"en|ch|tc|kr": "ทุก"
+	},
+	{
+		"id": "-1200001190",
+		"key": "doc_skillforge_t_hits",
+		"en|ch|tc|kr": "จำนวนครั้งที่ต้องโดน"
+	},
+	{
+		"id": "-1200001191",
+		"key": "doc_skillforge_t_below",
+		"en|ch|tc|kr": "ต่ำกว่า"
+	},
+	{
+		"id": "-1200001192",
+		"key": "doc_skillforge_trigger_battlestart",
+		"en|ch|tc|kr": "เริ่มการต่อสู้"
+	},
+	{
+		"id": "-1200001193",
+		"key": "doc_skillforge_trigger_periodic",
+		"en|ch|tc|kr": "เป็นระยะ"
+	},
+	{
+		"id": "-1200001194",
+		"key": "doc_skillforge_trigger_onhit",
+		"en|ch|tc|kr": "เมื่อถูกโจมตี"
+	},
+	{
+		"id": "-1200001195",
+		"key": "doc_skillforge_trigger_onkill",
+		"en|ch|tc|kr": "เมื่อสังหาร"
+	},
+	{
+		"id": "-1200001196",
+		"key": "doc_skillforge_trigger_lowhp",
+		"en|ch|tc|kr": "HP ต่ำ"
+	},
+	{
+		"id": "-1200001197",
+		"key": "doc_skillforge_trigger_afterskill",
+		"en|ch|tc|kr": "หลังใช้วิชายุทธ์"
+	},
+	{
+		"id": "-1200001198",
+		"key": "doc_skillforge_trigger_afterstep",
+		"en|ch|tc|kr": "หลังใช้ก้าว"
+	},
+	{
+		"id": "-1200001199",
+		"key": "doc_skillforge_trigger_lowmp",
+		"en|ch|tc|kr": "MP ต่ำ"
+	},
+	{
+		"id": "-1200001200",
+		"key": "doc_skillforge_trigger_everyhits",
+		"en|ch|tc|kr": "ทุก N ครั้งที่โดน"
+	},
+	{
+		"id": "-1200001201",
+		"key": "doc_skillforge_tab4",
+		"en|ch|tc|kr": "④ แสดง"
+	},
+	{
+		"id": "-1200001202",
+		"key": "doc_skillforge_next_trade",
+		"en|ch|tc|kr": "ข้อแลกเปลี่ยน >"
+	},
+	{
+		"id": "-1200001203",
+		"key": "doc_skillforge_back_trade",
+		"en|ch|tc|kr": "< ข้อแลกเปลี่ยน"
+	},
+	{
+		"id": "-1200001204",
+		"key": "doc_skillforge_points",
+		"en|ch|tc|kr": "ความหยั่งรู้ (ใช้ / มี)"
+	},
+	{
+		"id": "-1200001205",
+		"key": "doc_skillforge_points_short",
+		"en|ch|tc|kr": "ความหยั่งรู้"
+	},
+	{
+		"id": "-1200001206",
+		"key": "doc_skillforge_err_points",
+		"en|ch|tc|kr": "ความหยั่งรู้ไม่พอ: วิชานี้ต้องการ {0} คุณมี {1}"
+	},
+	{
+		"id": "-1200001207",
+		"key": "doc_skillforge_err_bound_desperate",
+		"en|ch|tc|kr": "เลือก 'ถูกพันธนาการ' กับ 'สิ้นหวัง' พร้อมกันไม่ได้"
+	},
+	{
+		"id": "-1200001208",
+		"key": "doc_skillforge_status",
+		"en|ch|tc|kr": "สถานะ"
+	},
+	{
+		"id": "-1200001370",
+		"key": "doc_help_status_t",
+		"en|ch|tc|kr": "สถานะ"
+	},
+	{
+		"id": "-1200001209",
+		"key": "doc_skillforge_status_none",
+		"en|ch|tc|kr": "ไม่มี"
+	},
+	{
+		"id": "-1200001416",
+		"key": "doc_skillforge_mark_none",
+		"en|ch|tc|kr": "ไม่มี"
+	},
+	{
+		"id": "-1200001212",
+		"key": "doc_skillforge_status_value",
+		"en|ch|tc|kr": "{0} ({1}%, {2:0.#} วินาที), ความเสียหาย -{3}%"
+	},
+	{
+		"id": "-1200001213",
+		"key": "doc_skillforge_status_burn",
+		"en|ch|tc|kr": "เผาไหม้"
+	},
+	{
+		"id": "-1200001214",
+		"key": "doc_skillforge_status_poison",
+		"en|ch|tc|kr": "พิษ"
+	},
+	{
+		"id": "-1200001215",
+		"key": "doc_skillforge_status_bleed",
+		"en|ch|tc|kr": "เลือดไหล"
+	},
+	{
+		"id": "-1200001216",
+		"key": "doc_skillforge_status_chill",
+		"en|ch|tc|kr": "หนาวเหน็บ"
+	},
+	{
+		"id": "-1200001217",
+		"key": "doc_skillforge_status_freeze",
+		"en|ch|tc|kr": "แช่แข็ง"
+	},
+	{
+		"id": "-1200001218",
+		"key": "doc_skillforge_status_paralyze",
+		"en|ch|tc|kr": "อัมพาต"
+	},
+	{
+		"id": "-1200001219",
+		"key": "doc_skillforge_status_stun",
+		"en|ch|tc|kr": "มึนงง"
+	},
+	{
+		"id": "-1200001220",
+		"key": "doc_skillforge_status_armorbreak",
+		"en|ch|tc|kr": "ทำลายเกราะ"
+	},
+	{
+		"id": "-1200001221",
+		"key": "doc_skillforge_status_weaken",
+		"en|ch|tc|kr": "อ่อนแรง"
+	},
+	{
+		"id": "-1200001222",
+		"key": "doc_skillforge_status_knockback",
+		"en|ch|tc|kr": "กระเด็น"
+	},
+	{
+		"id": "-1200001223",
+		"key": "doc_skillforge_status_seal",
+		"en|ch|tc|kr": "ผนึก"
+	},
+	{
+		"id": "-1200001224",
+		"key": "doc_skillforge_flaws",
+		"en|ch|tc|kr": "ข้อบกพร่อง"
+	},
+	{
+		"id": "-1200001376",
+		"key": "doc_help_flaws_t",
+		"en|ch|tc|kr": "ข้อบกพร่อง"
+	},
+	{
+		"id": "-1200001225",
+		"key": "doc_skillforge_flaw_backlash",
+		"en|ch|tc|kr": "แรงสะท้อนกลับ"
+	},
+	{
+		"id": "-1200001226",
+		"key": "doc_skillforge_flaw_unstable",
+		"en|ch|tc|kr": "ไม่เสถียร"
+	},
+	{
+		"id": "-1200001227",
+		"key": "doc_skillforge_flaw_drained",
+		"en|ch|tc|kr": "อ่อนล้า"
+	},
+	{
+		"id": "-1200001228",
+		"key": "doc_skillforge_flaw_wild",
+		"en|ch|tc|kr": "เล็งเพี้ยน"
+	},
+	{
+		"id": "-1200001229",
+		"key": "doc_skillforge_flaw_bound",
+		"en|ch|tc|kr": "ถูกพันธนาการ"
+	},
+	{
+		"id": "-1200001230",
+		"key": "doc_skillforge_flaw_rooted",
+		"en|ch|tc|kr": "ตรึงอยู่กับที่"
+	},
+	{
+		"id": "-1200001231",
+		"key": "doc_skillforge_flaw_selfhurt",
+		"en|ch|tc|kr": "ทำร้ายตนเอง"
+	},
+	{
+		"id": "-1200001232",
+		"key": "doc_skillforge_flaw_exposed",
+		"en|ch|tc|kr": "เปิดช่องโหว่"
+	},
+	{
+		"id": "-1200001233",
+		"key": "doc_skillforge_cond_always",
+		"en|ch|tc|kr": "เสมอ"
+	},
+	{
+		"id": "-1200001234",
+		"key": "doc_skillforge_cond_prevhit",
+		"en|ch|tc|kr": "ขั้นก่อนหน้าโดน"
+	},
+	{
+		"id": "-1200001235",
+		"key": "doc_skillforge_cond_targetlowhp",
+		"en|ch|tc|kr": "เป้าหมาย HP ต่ำกว่าครึ่ง"
+	},
+	{
+		"id": "-1200001236",
+		"key": "doc_skillforge_cond_targethasstatus",
+		"en|ch|tc|kr": "เป้าหมายมีสถานะ"
+	},
+	{
+		"id": "-1200001237",
+		"key": "doc_skillforge_cond_stage",
+		"en|ch|tc|kr": "ขั้นที่ {0}"
+	},
+	{
+		"id": "-1200001238",
+		"key": "doc_skillforge_drafts",
+		"en|ch|tc|kr": "แบบร่าง ({0}/{1})"
+	},
+	{
+		"id": "-1200001239",
+		"key": "doc_skillforge_draft_back",
+		"en|ch|tc|kr": "< เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001240",
+		"key": "doc_skillforge_draft_delete",
+		"en|ch|tc|kr": "ลบแบบร่าง"
+	},
+	{
+		"id": "-1200001241",
+		"key": "doc_skillforge_draft_save",
+		"en|ch|tc|kr": "บันทึกแบบร่าง"
+	},
+	{
+		"id": "-1200001242",
+		"key": "doc_skillforge_draft_saved",
+		"en|ch|tc|kr": "บันทึกแบบร่าง '{0}' แล้ว ({1}/{2})"
+	},
+	{
+		"id": "-1200001243",
+		"key": "doc_skillforge_draft_full",
+		"en|ch|tc|kr": "แบบร่างเต็มแล้ว ({0}): ลบหนึ่งอันในหน้าเอฟเฟกต์"
+	},
+	{
+		"id": "-1200001244",
+		"key": "doc_skillforge_draft_none",
+		"en|ch|tc|kr": "ยังไม่มีแบบร่าง: บันทึกได้ในหน้าแสดง"
+	},
+	{
+		"id": "-1200001245",
+		"key": "doc_skillforge_draft_hint",
+		"en|ch|tc|kr": "เลือกแบบร่าง แล้วกดถัดไปเพื่อโหลดการตั้งค่า"
+	},
+	{
+		"id": "-1200001246",
+		"key": "doc_skillforge_draft_from",
+		"en|ch|tc|kr": "จดจากวิชาของ {0}"
+	},
+	{
+		"id": "-1200001247",
+		"key": "doc_skillforge_technique_noted",
+		"en|ch|tc|kr": "คุณจดโครงสร้างของ '{0}' ({1}) ไว้: แบบร่างใหม่"
+	},
+	{
+		"id": "-1200001249",
+		"key": "doc_skillforge_price_base_mp",
+		"en|ch|tc|kr": "MP ของวิชาพื้นฐาน"
+	},
+	{
+		"id": "-1200001250",
+		"key": "doc_skillforge_price_max_mp",
+		"en|ch|tc|kr": "ของ MP สูงสุด"
+	},
+	{
+		"id": "-1200001251",
+		"key": "doc_skillforge_flaw_shortreach",
+		"en|ch|tc|kr": "ระยะสั้น"
+	},
+	{
+		"id": "-1200001252",
+		"key": "doc_skillforge_flaw_sluggish",
+		"en|ch|tc|kr": "เชื่องช้า"
+	},
+	{
+		"id": "-1200001253",
+		"key": "doc_skillforge_flaw_slowstart",
+		"en|ch|tc|kr": "เริ่มช้า"
+	},
+	{
+		"id": "-1200001254",
+		"key": "doc_skillforge_flaw_manaburn",
+		"en|ch|tc|kr": "เผามานา"
+	},
+	{
+		"id": "-1200001255",
+		"key": "doc_skillforge_cond_label",
+		"en|ch|tc|kr": "เงื่อนไข"
+	},
+	{
+		"id": "-1200001256",
+		"key": "doc_skillforge_leftover",
+		"en|ch|tc|kr": "คะแนนคุณภาพ"
+	},
+	{
+		"id": "-1200001257",
+		"key": "doc_skillforge_leftover_value",
+		"en|ch|tc|kr": "+{1} (ความหยั่งรู้เหลือ {0}) +{2} (ข้อบกพร่อง)"
+	},
+	{
+		"id": "-1200001258",
+		"key": "doc_skillforge_pattern_trap",
+		"en|ch|tc|kr": "กับดัก"
+	},
+	{
+		"id": "-1200001452",
+		"key": "doc_form_trap",
+		"en|ch|tc|kr": "กับดัก"
+	},
+	{
+		"id": "-1200001259",
+		"key": "doc_skillforge_pattern_field",
+		"en|ch|tc|kr": "อาณาเขต"
+	},
+	{
+		"id": "-1200001260",
+		"key": "doc_skillforge_pat_trap",
+		"en|ch|tc|kr": "บ่วง"
+	},
+	{
+		"id": "-1200001261",
+		"key": "doc_skillforge_pat_field",
+		"en|ch|tc|kr": "ค่ายกล"
+	},
+	{
+		"id": "-1200001407",
+		"key": "doc_skillforge_field",
+		"en|ch|tc|kr": "ค่ายกล"
+	},
+	{
+		"id": "-1200001432",
+		"key": "doc_help_field_t",
+		"en|ch|tc|kr": "ค่ายกล"
+	},
+	{
+		"id": "-1200001476",
+		"key": "doc_form_field",
+		"en|ch|tc|kr": "ค่ายกล"
+	},
+	{
+		"id": "-1200001262",
+		"key": "doc_skillforge_fusion_mean",
+		"en|ch|tc|kr": "{0} (ค่าเฉลี่ยของ {1} และ {2})"
+	},
+	{
+		"id": "-1200001263",
+		"key": "doc_skillforge_fusion_cooldown",
+		"en|ch|tc|kr": "{0} วินาที (นานที่สุดของ {1} วินาที / {2} วินาที x{3})"
+	},
+	{
+		"id": "-1200001264",
+		"key": "doc_skillforge_fusion_too_many",
+		"en|ch|tc|kr": "ขั้นมากเกินไป: {0} (สูงสุด {1})"
+	},
+	{
+		"id": "-1200001265",
+		"key": "doc_skillforge_panel_overview",
+		"en|ch|tc|kr": "ภาพรวม"
+	},
+	{
+		"id": "-1200001266",
+		"key": "doc_skillforge_panel_combat",
+		"en|ch|tc|kr": "ในการต่อสู้"
+	},
+	{
+		"id": "-1200001267",
+		"key": "doc_skillforge_panel_fused",
+		"en|ch|tc|kr": "วิชาที่หลอมรวม"
+	},
+	{
+		"id": "-1200001268",
+		"key": "doc_skillforge_dmg_short",
+		"en|ch|tc|kr": "ความเสียหาย"
+	},
+	{
+		"id": "-1200001269",
+		"key": "doc_skillforge_breakdown",
+		"en|ch|tc|kr": "พลังต่อการร่าย"
+	},
+	{
+		"id": "-1200001270",
+		"key": "doc_skillforge_stage_mul",
+		"en|ch|tc|kr": "ขั้นนี้"
+	},
+	{
+		"id": "-1200001271",
+		"key": "doc_skillforge_area",
+		"en|ch|tc|kr": "ระยะเอื้อม"
+	},
+	{
+		"id": "-1200001272",
+		"key": "doc_skillforge_area_projectile",
+		"en|ch|tc|kr": "ระยะ {0}, กว้าง {1}"
+	},
+	{
+		"id": "-1200001273",
+		"key": "doc_skillforge_area_radius",
+		"en|ch|tc|kr": "รัศมี {0} (ขนาด x{1})"
+	},
+	{
+		"id": "-1200001274",
+		"key": "doc_skillforge_mp_now",
+		"en|ch|tc|kr": "= {0} MP ของคุณตอนนี้"
+	},
+	{
+		"id": "-1200001275",
+		"key": "doc_skillforge_ready",
+		"en|ch|tc|kr": "พร้อม: สร้างคัมภีร์ได้"
+	},
+	{
+		"id": "-1200001276",
+		"key": "doc_skillforge_fusion_ready",
+		"en|ch|tc|kr": "พร้อม: หลอมรวมสองวิชาได้"
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "วิชาใจมีหน้าตาเหมือนคัมภีร์ในเกม: ไม่มีไอคอนให้เลือก"
+	},
+	{
+		"id": "-1200001278",
+		"key": "doc_skillforge_stage_numbers",
+		"en|ch|tc|kr": "{0} x{1} ครั้ง · {2}"
+	},
+	{
+		"id": "-1200001279",
+		"key": "doc_skillforge_flawd_backlash",
+		"en|ch|tc|kr": "ทุกการร่ายใช้ {0}% ของ HP สูงสุด"
+	},
+	{
+		"id": "-1200001280",
+		"key": "doc_skillforge_flawd_unstable",
+		"en|ch|tc|kr": "โอกาส {0}% ที่การร่ายล้มเหลว"
+	},
+	{
+		"id": "-1200001281",
+		"key": "doc_skillforge_flawd_drained",
+		"en|ch|tc|kr": "ป้องกัน -{0}% ระหว่างร่ายและอีก {1} วินาทีหลังจากนั้น"
+	},
+	{
+		"id": "-1200001282",
+		"key": "doc_skillforge_flawd_wild",
+		"en|ch|tc|kr": "การเล็งเพี้ยนได้ถึง {0}°"
+	},
+	{
+		"id": "-1200001283",
+		"key": "doc_skillforge_flawd_bound",
+		"en|ch|tc|kr": "ร่ายไม่ได้เมื่อ HP ต่ำกว่าครึ่ง"
+	},
+	{
+		"id": "-1200001284",
+		"key": "doc_skillforge_flawd_rooted",
+		"en|ch|tc|kr": "เคลื่อนที่ไม่ได้ระหว่างร่าย"
+	},
+	{
+		"id": "-1200001285",
+		"key": "doc_skillforge_flawd_selfhurt",
+		"en|ch|tc|kr": "{0}% ของแต่ละครั้งที่โดนทำร้ายผู้ร่ายด้วย"
+	},
+	{
+		"id": "-1200001286",
+		"key": "doc_skillforge_flawd_exposed",
+		"en|ch|tc|kr": "ป้องกัน -{0}% ในทุกการต่อสู้ขณะติดตั้ง"
+	},
+	{
+		"id": "-1200001287",
+		"key": "doc_skillforge_flawd_shortreach",
+		"en|ch|tc|kr": "ระยะและรัศมี -{0}%"
+	},
+	{
+		"id": "-1200001288",
+		"key": "doc_skillforge_flawd_sluggish",
+		"en|ch|tc|kr": "ความเร็วเคลื่อนที่ -{0}% ระหว่างร่ายและอีก {1} วินาทีหลังจากนั้น"
+	},
+	{
+		"id": "-1200001289",
+		"key": "doc_skillforge_flawd_slowstart",
+		"en|ch|tc|kr": "ร่ายไม่ได้ใน {1} วินาทีแรกของการต่อสู้"
+	},
+	{
+		"id": "-1200001290",
+		"key": "doc_skillforge_flawd_manaburn",
+		"en|ch|tc|kr": "+{0}% ของ MP สูงสุดต่อการร่าย"
+	},
+	{
+		"id": "-1200001291",
+		"key": "doc_skillforge_icon_pick",
+		"en|ch|tc|kr": "หน้า {0}/{1} · {2} ไอคอนเข้ากับเอฟเฟกต์"
+	},
+	{
+		"id": "-1200001292",
+		"key": "doc_skillforge_icon_pick_random",
+		"en|ch|tc|kr": "สุ่ม (คลิกเพื่อเลือก) · หน้า {0}/{1} · {2} เข้ากับเอฟเฟกต์"
+	},
+	{
+		"id": "-1200001293",
+		"key": "doc_skillforge_summon_move",
+		"en|ch|tc|kr": "การเคลื่อนที่"
+	},
+	{
+		"id": "-1200001294",
+		"key": "doc_skillforge_summon_moves",
+		"en|ch|tc|kr": "เคลื่อนที่เพื่อต่อสู้"
+	},
+	{
+		"id": "-1200001295",
+		"key": "doc_skillforge_summon_stays",
+		"en|ch|tc|kr": "อยู่กับที่ (จุดสุ่มในรัศมี)"
+	},
+	{
+		"id": "-1200001296",
+		"key": "doc_skillforge_summon_stay_line",
+		"en|ch|tc|kr": "อยู่กับที่ จุดสุ่มภายใน {0:0.#}"
+	},
+	{
+		"id": "-1200001297",
+		"key": "doc_skillforge_summon_still",
+		"en|ch|tc|kr": " (หยุดนิ่ง)"
+	},
+	{
+		"id": "-1200001298",
+		"key": "doc_skillforge_dot_tick",
+		"en|ch|tc|kr": "ติ๊กทุก"
+	},
+	{
+		"id": "-1200001299",
+		"key": "doc_skillforge_dot_flat",
+		"en|ch|tc|kr": "พลังต่อติ๊ก"
+	},
+	{
+		"id": "-1200001300",
+		"key": "doc_skillforge_dot_atk",
+		"en|ch|tc|kr": "% โจมตีต่อติ๊ก"
+	},
+	{
+		"id": "-1200001301",
+		"key": "doc_skillforge_dot_line",
+		"en|ch|tc|kr": "{0} หนึ่งติ๊กทุก {1:0.##} วินาที"
+	},
+	{
+		"id": "-1200001302",
+		"key": "doc_skillforge_taoist_mul",
+		"en|ch|tc|kr": "(Taoist x{0:0.#})"
+	},
+	{
+		"id": "-1200001303",
+		"key": "doc_opt_title",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200001304",
+		"key": "doc_opt_note",
+		"en|ch|tc|kr": "หยั่งรู้เต๋า / หลอมรวมวิชา; เก็บไว้สำหรับทุกเซฟ ใช้เมื่อโหลดโลกครั้งถัดไป เมื่อใช้ร่วมกับ Taoist ทุกครั้งที่โดนเพิ่ม กระสุนเพิ่ม หรือติ๊กที่เร็วขึ้นจะมีค่าใช้จ่าย x ตัวคูณ Taoist (Taoist เพิ่มให้ทุกครั้งที่โดน)"
+	},
+	{
+		"id": "-1200001305",
+		"key": "doc_opt_g_damage",
+		"en|ch|tc|kr": "ความเสียหาย"
+	},
+	{
+		"id": "-1200001380",
+		"key": "doc_help_combat_t",
+		"en|ch|tc|kr": "ความเสียหาย"
+	},
+	{
+		"id": "-1200001306",
+		"key": "doc_opt_g_insight",
+		"en|ch|tc|kr": "ความหยั่งรู้ (แต้มสร้างสรรค์)"
+	},
+	{
+		"id": "-1200001308",
+		"key": "doc_opt_g_summon",
+		"en|ch|tc|kr": "การอัญเชิญ"
+	},
+	{
+		"id": "-1200001309",
+		"key": "doc_opt_g_dot",
+		"en|ch|tc|kr": "ความเสียหายต่อเนื่อง"
+	},
+	{
+		"id": "-1200001310",
+		"key": "doc_opt_x_attack",
+		"en|ch|tc|kr": "x พลังของขอบเขต"
+	},
+	{
+		"id": "-1200001311",
+		"key": "doc_opt_dmg_left",
+		"en|ch|tc|kr": "วิชาโจมตี"
+	},
+	{
+		"id": "-1200001313",
+		"key": "doc_opt_dmg_ultimate",
+		"en|ch|tc|kr": "ท่าไม้ตาย"
+	},
+	{
+		"id": "-1200001472",
+		"key": "doc_form_ultimate",
+		"en|ch|tc|kr": "ท่าไม้ตาย"
+	},
+	{
+		"id": "-1200001314",
+		"key": "doc_opt_dmg_ability",
+		"en|ch|tc|kr": "วิชาใจ"
+	},
+	{
+		"id": "-1200001315",
+		"key": "doc_opt_scale_pow",
+		"en|ch|tc|kr": "ขนาดกระจายความเสียหาย"
+	},
+	{
+		"id": "-1200001316",
+		"key": "doc_opt_insight_factor",
+		"en|ch|tc|kr": "ความหยั่งรู้ที่ใช้ได้"
+	},
+	{
+		"id": "-1200001317",
+		"key": "doc_opt_points_extra",
+		"en|ch|tc|kr": "ต่อครั้งที่โดนเพิ่ม"
+	},
+	{
+		"id": "-1200001323",
+		"key": "doc_opt_cost_extra",
+		"en|ch|tc|kr": "ต่อครั้งที่โดนเพิ่ม"
+	},
+	{
+		"id": "-1200001318",
+		"key": "doc_opt_points_projectile",
+		"en|ch|tc|kr": "ต่อกระสุนเพิ่ม"
+	},
+	{
+		"id": "-1200001324",
+		"key": "doc_opt_cost_projectile",
+		"en|ch|tc|kr": "ต่อกระสุนเพิ่ม"
+	},
+	{
+		"id": "-1200001319",
+		"key": "doc_opt_taoist_mul",
+		"en|ch|tc|kr": "ตัวคูณ Taoist"
+	},
+	{
+		"id": "-1200001320",
+		"key": "doc_opt_taoist_mul_desc",
+		"en|ch|tc|kr": "x ครั้งที่โดนเพิ่ม กระสุน ติ๊กที่เร็วขึ้น"
+	},
+	{
+		"id": "-1200001321",
+		"key": "doc_opt_max_essence",
+		"en|ch|tc|kr": "แก่นเต๋าสูงสุด"
+	},
+	{
+		"id": "-1200001322",
+		"key": "doc_opt_yearly_essence",
+		"en|ch|tc|kr": "ต่อปีต่อความหยั่งรู้"
+	},
+	{
+		"id": "-1200001325",
+		"key": "doc_opt_fusion_cost",
+		"en|ch|tc|kr": "หลอมรวมวิชา (ขั้นต่ำ)"
+	},
+	{
+		"id": "-1200001326",
+		"key": "doc_opt_max_drafts",
+		"en|ch|tc|kr": "แบบร่าง"
+	},
+	{
+		"id": "-1200001346",
+		"key": "doc_help_drafts_t",
+		"en|ch|tc|kr": "แบบร่าง"
+	},
+	{
+		"id": "-1200001327",
+		"key": "doc_opt_summon_hp",
+		"en|ch|tc|kr": "HP (x ผู้ร่าย)"
+	},
+	{
+		"id": "-1200001328",
+		"key": "doc_opt_summon_atk",
+		"en|ch|tc|kr": "โจมตี (x ผู้ร่าย)"
+	},
+	{
+		"id": "-1200001329",
+		"key": "doc_opt_summon_def",
+		"en|ch|tc|kr": "ป้องกัน (x ผู้ร่าย)"
+	},
+	{
+		"id": "-1200001330",
+		"key": "doc_opt_dot_rate",
+		"en|ch|tc|kr": "ความหยั่งรู้ต่ออัตราติ๊ก x1"
+	},
+	{
+		"id": "-1200001331",
+		"key": "doc_opt_dot_flat",
+		"en|ch|tc|kr": "ค่าคงที่สูงสุดต่อติ๊ก"
+	},
+	{
+		"id": "-1200001332",
+		"key": "doc_opt_dot_atk",
+		"en|ch|tc|kr": "% โจมตีสูงสุดต่อติ๊ก"
+	},
+	{
+		"id": "-1200001333",
+		"key": "doc_skillforge_estimate",
+		"en|ch|tc|kr": "ต่อเป้าหมายขอบเขตเดียวกับคุณ"
+	},
+	{
+		"id": "-1200001334",
+		"key": "doc_skillforge_estimate_value",
+		"en|ch|tc|kr": "≈ {0} ต่อครั้งที่โดน, {1} ต่อการร่าย ({2})"
+	},
+	{
+		"id": "-1200001335",
+		"key": "doc_skillforge_estimate_measured",
+		"en|ch|tc|kr": "จาก {0} ครั้งที่โดนในการต่อสู้ของคุณ"
+	},
+	{
+		"id": "-1200001336",
+		"key": "doc_skillforge_estimate_default",
+		"en|ch|tc|kr": "ค่าประมาณ ก่อน Taoist"
+	},
+	{
+		"id": "-1200001337",
+		"key": "doc_skillforge_p_homing",
+		"en|ch|tc|kr": "ติดตาม"
+	},
+	{
+		"id": "-1200001364",
+		"key": "doc_help_homingdeg_t",
+		"en|ch|tc|kr": "ติดตาม"
+	},
+	{
+		"id": "-1200001468",
+		"key": "doc_form_homing",
+		"en|ch|tc|kr": "ติดตาม"
+	},
+	{
+		"id": "-1200001338",
+		"key": "doc_skillforge_p_pierce",
+		"en|ch|tc|kr": "ทะลุทะลวง"
+	},
+	{
+		"id": "-1200001366",
+		"key": "doc_help_pierce_t",
+		"en|ch|tc|kr": "ทะลุทะลวง"
+	},
+	{
+		"id": "-1200001512",
+		"key": "doc_form_pierce",
+		"en|ch|tc|kr": "ทะลุทะลวง"
+	},
+	{
+		"id": "-1200001339",
+		"key": "doc_skillforge_hit_cap",
+		"en|ch|tc|kr": "ไม่เกิน {0}% ของ HP ผู้บำเพ็ญในขอบเขตของคุณ"
+	},
+	{
+		"id": "-1200001340",
+		"key": "doc_opt_hit_cap",
+		"en|ch|tc|kr": "ความเสียหายสูงสุดต่อการร่าย"
+	},
+	{
+		"id": "-1200001341",
+		"key": "doc_opt_hit_cap_desc",
+		"en|ch|tc|kr": "x HP ของผู้บำเพ็ญ, 0: ไม่จำกัด"
+	},
+	{
+		"id": "-1200001342",
+		"key": "doc_help_essence_t",
+		"en|ch|tc|kr": "แก่นเต๋า ความหยั่งรู้"
+	},
+	{
+		"id": "-1200001343",
+		"key": "doc_help_essence",
+		"en|ch|tc|kr": "แก่นเต๋าถูกใช้เพื่อเขียนวิชายุทธ์ และคืนกลับมาอย่างช้าๆ ปีละ ความหยั่งรู้ / 100 ผู้บำเพ็ญนับกันเป็นทศวรรษ\n\nแต้มความหยั่งรู้: ทุกสิ่งที่คุณเพิ่มให้วิชาต้องใช้ความหยั่งรู้ และใช้ได้ไม่เกินความหยั่งรู้ของคุณ ข้อบกพร่องคืนให้บ้าง ความหยั่งรู้ที่เหลือไม่ได้ใช้ทำให้ได้คุณภาพดีขึ้นง่ายขึ้น"
+	},
+	{
+		"id": "-1200001344",
+		"key": "doc_help_effects_t",
+		"en|ch|tc|kr": "เอฟเฟกต์"
+	},
+	{
+		"id": "-1200001345",
+		"key": "doc_help_effects",
+		"en|ch|tc|kr": "เอฟเฟกต์ภาพทุกอย่างของวิชายุทธ์ที่เห็นในการต่อสู้สามารถหยั่งรู้ได้: โอกาสเล็กน้อย ดีขึ้นเมื่อมีความหยั่งรู้ และแย่ลงเมื่อวิชายุทธ์อยู่สูงกว่าขอบเขตของคุณหรือมีคุณภาพสูง\n\nเอฟเฟกต์มีคุณลักษณะ (ไฟ กระบี่...): การสร้างวิชายุทธ์จากมันต้องมีพื้นฐานนั้นบ้าง มากขึ้นสำหรับเอฟเฟกต์ใหญ่และท่าไม้ตาย ตัวกรองจะเก็บเอฟเฟกต์ที่เข้ากับประเภทวิชายุทธ์"
+	},
+	{
+		"id": "-1200001347",
+		"key": "doc_help_drafts",
+		"en|ch|tc|kr": "แบบร่างเก็บวิชายุทธ์ที่ยังไม่เสร็จ (เอฟเฟกต์ ตัวเลข ตัวเลือก ชื่อ) โดยไม่มีค่าใช้จ่าย; 'คัดลอกโค้ด' / 'วางโค้ด' ใช้แบ่งปันแบบร่างกับผู้เล่นอื่น การถูกโจมตีด้วยวิชาที่ NPC สร้างอาจจดโครงสร้างของมันเป็นแบบร่างได้: แต่คุณยังต้องมีเอฟเฟกต์ของมันจึงจะเขียนได้"
+	},
+	{
+		"id": "-1200001348",
+		"key": "doc_help_type_t",
+		"en|ch|tc|kr": "ประเภทวิชายุทธ์"
+	},
+	{
+		"id": "-1200001349",
+		"key": "doc_help_type",
+		"en|ch|tc|kr": "โจมตี: เร็วและถูก เวท: แรงกว่า อัญเชิญ ตั้งท่วงท่า วางกับดักหรืออาณาเขตได้ด้วย ท่าไม้ตาย: แรงที่สุด คูลดาวน์นาน ก้าว: เปลี่ยนแค่หน้าตา วิชาใจ: ร่ายเองเมื่อเงื่อนไขกระตุ้นเกิดขึ้น\n\nขั้นที่คุณตั้งจะแทนที่การยิงของเกม"
+	},
+	{
+		"id": "-1200001350",
+		"key": "doc_help_pattern_t",
+		"en|ch|tc|kr": "วิธีโจมตี"
+	},
+	{
+		"id": "-1200001351",
+		"key": "doc_help_pattern",
+		"en|ch|tc|kr": "กระสุนพุ่งไปตามทิศที่เล็ง โจมตีจุดกระทบจุดเป้าหมาย ฝนตกรอบจุดนั้น พื้นที่อยู่บนตัวคุณ กับดักรอศัตรู อาณาเขตโจมตีสิ่งที่ยืนอยู่ข้างใน อัญเชิญเรียกอสูร ท่วงท่าเสริมพลังคุณ (ไม่มีความเสียหาย)\n\nความเสียหายของการร่ายแบ่งให้แต่ละครั้งที่โดน: โดนหลายครั้งไม่ได้แปลว่าเสียหายมากขึ้น แค่มีโอกาสโดนบ้างมากขึ้น"
+	},
+	{
+		"id": "-1200001352",
+		"key": "doc_help_trigger_t",
+		"en|ch|tc|kr": "เงื่อนไขกระตุ้นของวิชาใจ"
+	},
+	{
+		"id": "-1200001353",
+		"key": "doc_help_trigger",
+		"en|ch|tc|kr": "เมื่อเงื่อนไขกระตุ้นเกิดขึ้น วิชาใจจะร่ายตามโอกาส แล้วพักตามคูลดาวน์ โอกาสสูงและคูลดาวน์สั้นต้องใช้ความหยั่งรู้มากขึ้น HP ต่ำ / MP ต่ำ กระตุ้นครั้งเดียวต่อการต่อสู้"
+	},
+	{
+		"id": "-1200001355",
+		"key": "doc_help_summon",
+		"en|ch|tc|kr": "อสูรได้ส่วนหนึ่งของ HP โจมตี และป้องกันของคุณ และจากไปเมื่อหมดเวลา อสูรที่เคลื่อนที่จะสู้ใกล้คุณและกลับมาเมื่อไปไกลเกินไป ส่วนที่อยู่กับที่จะปรากฏที่จุดสุ่มในรัศมี อสูรบางตัวไม่เคลื่อนที่เลย"
+	},
+	{
+		"id": "-1200001357",
+		"key": "doc_help_delayms",
+		"en|ch|tc|kr": "หน่วงเวลาก่อนขั้นนี้เริ่ม ไม่มีค่าใช้จ่าย แต่ศัตรูมีเวลาหลบไป"
+	},
+	{
+		"id": "-1200001359",
+		"key": "doc_help_scale",
+		"en|ch|tc|kr": "เอฟเฟกต์ที่ใหญ่ขึ้นถึงเป้าหมายได้มากขึ้นแต่พลังถูกกระจาย: ความเสียหายน้อยลง ใช้ MP มากขึ้น เอฟเฟกต์ที่เล็กลงโจมตีแรงขึ้นในจุดเล็ก ทั้งสองต้องใช้ความหยั่งรู้"
+	},
+	{
+		"id": "-1200001361",
+		"key": "doc_help_lifems",
+		"en|ch|tc|kr": "เอฟเฟกต์อยู่นานเท่าใด สำหรับอาณาเขต กับดัก การอัญเชิญ หรือท่วงท่า คือเวลาที่มันทำงาน (อาณาเขตโจมตีบ่อยขึ้น คูลดาวน์อย่างน้อยนานเท่ากัน) สำหรับอย่างอื่นเป็นเพียงสิ่งที่คุณเห็น"
+	},
+	{
+		"id": "-1200001363",
+		"key": "doc_help_count",
+		"en|ch|tc|kr": "กระสุน การโจมตีจุด กับดัก หรืออสูร ความเสียหายของการร่ายแบ่งกันในหมู่พวกมัน และแต่ละอันที่เกินอันแรกต้องใช้ความหยั่งรู้และแก่นเต๋า เมื่อใช้ Taoist จะแพงขึ้น: มันเพิ่มความเสียหายของตัวเองให้ทุกครั้งที่โดน"
+	},
+	{
+		"id": "-1200001365",
+		"key": "doc_help_homingdeg",
+		"en|ch|tc|kr": "องศาต่อวินาทีที่กระสุนเลี้ยวเข้าหาศัตรูที่ใกล้ที่สุดด้านหน้า กระสุนที่เร็วต้องติดตามแรงจึงจะเลี้ยวทัน"
+	},
+	{
+		"id": "-1200001367",
+		"key": "doc_help_pierce",
+		"en|ch|tc|kr": "จำนวนเป้าหมายที่กระสุนทะลุผ่านหลังเป้าหมายแรก อ่อนลงหลังแต่ละเป้าหมาย กระสุนเดียวกันโดนเป้าหมายหนึ่งได้ครั้งเดียว"
+	},
+	{
+		"id": "-1200001369",
+		"key": "doc_help_intervalms",
+		"en|ch|tc|kr": "เวลาระหว่างสองครั้งที่โดน สำหรับอาณาเขต ช่วงห่างที่สั้นลงหมายถึงโดนมากครั้งขึ้นในเวลาของมัน (ใช้ความหยั่งรู้มากขึ้น แต่ละครั้งอ่อนลง)"
+	},
+	{
+		"id": "-1200001371",
+		"key": "doc_help_status",
+		"en|ch|tc|kr": "สิ่งที่คุณลักษณะของเอฟเฟกต์ใส่ให้เป้าหมายได้: เผาไหม้ (ไฟ) พิษ แช่แข็ง (น้ำค้างแข็ง) มึนงง... ลดความเสียหายของขั้นและต้องใช้ความหยั่งรู้ แก่นเต๋า บางครั้งใช้ MP โอกาสจะสุ่มทุกครั้งที่โดน การควบคุมบนบอสสั้นลง บอสที่ได้รับการคุ้มกันจะถูกทำให้ช้าลงแทน"
+	},
+	{
+		"id": "-1200001372",
+		"key": "doc_help_dot_t",
+		"en|ch|tc|kr": "ติ๊กความเสียหาย"
+	},
+	{
+		"id": "-1200001373",
+		"key": "doc_help_dot",
+		"en|ch|tc|kr": "สถานะสร้างความเสียหายเป็นติ๊ก อัตราที่เร็วขึ้นไม่เปลี่ยนความเสียหายต่อวินาที แต่เมื่อมีม็อดที่เพิ่มให้ทุกครั้งที่โดน (Taoist) จะนับบ่อยขึ้น: จึงแพงขึ้น พลังต่อติ๊ก (% ของพลังขอบเขต) และ % โจมตีจะเพิ่มให้ทุกติ๊ก ต่ำกว่า 0 จะคืนความหยั่งรู้"
+	},
+	{
+		"id": "-1200001375",
+		"key": "doc_help_boosts",
+		"en|ch|tc|kr": "ความเสียหายมากขึ้นแลกกับราคาที่จ่ายทุกการร่าย: MP, HP, ร่ายนานขึ้น, คูลดาวน์นานขึ้น หรือเฉพาะเมื่อ HP ต่ำกว่าครึ่ง (สิ้นหวัง) ถ้าจ่ายราคาไม่ได้ จะไม่มีการร่าย ต้องใช้ความหยั่งรู้"
+	},
+	{
+		"id": "-1200001377",
+		"key": "doc_help_flaws",
+		"en|ch|tc|kr": "ข้อเสียที่ยอมรับอย่างถาวร: คืนความหยั่งรู้ ลดราคาแก่นเต๋า และเพิ่มคุณภาพ วิชายุทธ์ที่หลอมรวมจะคงข้อบกพร่องของทั้งสอง รายละเอียดของแต่ละข้อบกพร่องที่เลือกอยู่ในหน้า 4"
+	},
+	{
+		"id": "-1200001379",
+		"key": "doc_help_overview",
+		"en|ch|tc|kr": "คุณภาพ (1-6) สุ่มตอนสร้าง: รอบค่าเฉลี่ยที่กำหนดโดยความหยั่งรู้ โชค และขอบเขตของคุณ ดีขึ้นเมื่อมีข้อบกพร่องและความหยั่งรู้ที่เหลือ แต่ละระดับคุณภาพเพิ่มความเสียหาย ขอบเขตของคัมภีร์คือขอบเขตของคุณ"
+	},
+	{
+		"id": "-1200001381",
+		"key": "doc_help_combat",
+		"en|ch|tc|kr": "พลัง = พลังของขอบเขตของวิชา x ประเภท x คุณภาพ x ตัวเลือก แบ่งให้แต่ละครั้งที่โดน 100 คือพลังโจมตีทั้งหมดของคุณ เกมจะหักการป้องกัน (ไม่เกิน 70%) และค่าต้านทานของเป้าหมาย ค่าประมาณใช้ผลจากการโจมตีของคุณเองที่ผ่านมา\n\nการร่ายหนึ่งครั้งจะไม่ลด HP ของผู้บำเพ็ญเกินสัดส่วนหนึ่ง (มากขึ้นกับขอบเขตต่ำกว่า น้อยลงกับขอบเขตสูงกว่า) อสูรไม่มีขีดจำกัดนี้"
+	},
+	{
+		"id": "-1200001382",
+		"key": "doc_help_icon_t",
+		"en|ch|tc|kr": "ไอคอน"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "ไอคอนเป็นของวิชายุทธ์ในเกมประเภทและขอบเขตเดียวกัน ซึ่งเป็นฐานของคัมภีร์ของคุณ: มันให้คุณสมบัติติดตัวของเกมด้วย จะแสดงเฉพาะที่เข้ากับคุณลักษณะของเอฟเฟกต์ ถ้าไม่เลือก: สุ่มหนึ่งอัน"
+	},
+	{
+		"id": "-1200001385",
+		"key": "doc_help_fusion",
+		"en|ch|tc|kr": "วิชายุทธ์ที่สร้างเองสองวิชาประเภทเดียวกัน ที่เรียนและฝึกถึงระดับสูงสุดแล้ว จะรวมเป็นหนึ่ง: วิชาแรกเล่นก่อน แล้ววิชาที่สอง ทั้งสองจะถูกลืม ใช้แก่นเต๋า MP มากขึ้นทุกการร่าย และคูลดาวน์นานขึ้น แลกกับความเสียหายสูงขึ้นและอาจได้คุณภาพดีขึ้น"
+	},
+	{
+		"id": "-1200001386",
+		"key": "doc_help_condition_t",
+		"en|ch|tc|kr": "เงื่อนไข"
+	},
+	{
+		"id": "-1200001387",
+		"key": "doc_help_condition",
+		"en|ch|tc|kr": "ขั้นหลังขั้นแรกรอเงื่อนไขได้: ขั้นก่อนหน้าโดน เป้าหมาย HP ต่ำ เป้าหมายมีสถานะ สร้างความเสียหายมากขึ้น แต่ไม่ทำอะไรเลยถ้าเงื่อนไขไม่เป็นจริง สถานะในขั้นแรกเข้ากันดีกับขั้นสุดท้าย"
+	},
+	{
+		"id": "-1200001388",
+		"key": "doc_help_fused_t",
+		"en|ch|tc|kr": "วิชายุทธ์ที่หลอมรวม"
+	},
+	{
+		"id": "-1200001389",
+		"key": "doc_help_fused",
+		"en|ch|tc|kr": "ใช้ค่าเฉลี่ยของขอบเขตและคุณภาพของทั้งสอง (มีโอกาส +1) รวมขั้น ข้อบกพร่อง และตัวเลือกพลังของทั้งสอง คูลดาวน์ใช้อันที่นานกว่าแล้วยืดออกอีก"
+	},
+	{
+		"id": "-1200001390",
+		"key": "doc_skillforge_p_scatter",
+		"en|ch|tc|kr": "กระจาย"
+	},
+	{
+		"id": "-1200001422",
+		"key": "doc_help_scatter_t",
+		"en|ch|tc|kr": "กระจาย"
+	},
+	{
+		"id": "-1200001516",
+		"key": "doc_form_scatter",
+		"en|ch|tc|kr": "กระจาย"
+	},
+	{
+		"id": "-1200001392",
+		"key": "doc_skillforge_path",
+		"en|ch|tc|kr": "เส้นทาง"
+	},
+	{
+		"id": "-1200001426",
+		"key": "doc_help_path_t",
+		"en|ch|tc|kr": "เส้นทาง"
+	},
+	{
+		"id": "-1200001393",
+		"key": "doc_skillforge_path_straight",
+		"en|ch|tc|kr": "ตรง"
+	},
+	{
+		"id": "-1200001394",
+		"key": "doc_skillforge_path_wave",
+		"en|ch|tc|kr": "คลื่น"
+	},
+	{
+		"id": "-1200001460",
+		"key": "doc_form_wave",
+		"en|ch|tc|kr": "คลื่น"
+	},
+	{
+		"id": "-1200001395",
+		"key": "doc_skillforge_path_arc",
+		"en|ch|tc|kr": "คีมหนีบ"
+	},
+	{
+		"id": "-1200001496",
+		"key": "doc_form_arc",
+		"en|ch|tc|kr": "คีมหนีบ"
+	},
+	{
+		"id": "-1200001396",
+		"key": "doc_skillforge_path_boomerang",
+		"en|ch|tc|kr": "บูมเมอแรง"
+	},
+	{
+		"id": "-1200001500",
+		"key": "doc_form_boomerang",
+		"en|ch|tc|kr": "บูมเมอแรง"
+	},
+	{
+		"id": "-1200001397",
+		"key": "doc_skillforge_path_bounce",
+		"en|ch|tc|kr": "กระดอน"
+	},
+	{
+		"id": "-1200001504",
+		"key": "doc_form_bounce",
+		"en|ch|tc|kr": "กระดอน"
+	},
+	{
+		"id": "-1200001398",
+		"key": "doc_skillforge_rhythm",
+		"en|ch|tc|kr": "การปล่อย"
+	},
+	{
+		"id": "-1200001428",
+		"key": "doc_help_rhythm_t",
+		"en|ch|tc|kr": "การปล่อย"
+	},
+	{
+		"id": "-1200001399",
+		"key": "doc_skillforge_rhythm_together",
+		"en|ch|tc|kr": "พร้อมกันทั้งหมด"
+	},
+	{
+		"id": "-1200001400",
+		"key": "doc_skillforge_rhythm_sequence",
+		"en|ch|tc|kr": "ทีละอัน"
+	},
+	{
+		"id": "-1200001401",
+		"key": "doc_skillforge_rhythm_hover",
+		"en|ch|tc|kr": "รวมแล้วปล่อย"
+	},
+	{
+		"id": "-1200001402",
+		"key": "doc_skillforge_layout",
+		"en|ch|tc|kr": "การจัดวาง"
+	},
+	{
+		"id": "-1200001430",
+		"key": "doc_help_layout_t",
+		"en|ch|tc|kr": "การจัดวาง"
+	},
+	{
+		"id": "-1200001403",
+		"key": "doc_skillforge_layout_ring",
+		"en|ch|tc|kr": "วงรอบเป้าหมาย"
+	},
+	{
+		"id": "-1200001404",
+		"key": "doc_skillforge_layout_line",
+		"en|ch|tc|kr": "แนวขวาง"
+	},
+	{
+		"id": "-1200001405",
+		"key": "doc_skillforge_layout_path",
+		"en|ch|tc|kr": "ตามเส้นทาง"
+	},
+	{
+		"id": "-1200001406",
+		"key": "doc_skillforge_layout_caster",
+		"en|ch|tc|kr": "รอบตัวคุณ"
+	},
+	{
+		"id": "-1200001408",
+		"key": "doc_skillforge_field_steady",
+		"en|ch|tc|kr": "คงที่"
+	},
+	{
+		"id": "-1200001409",
+		"key": "doc_skillforge_field_grow",
+		"en|ch|tc|kr": "ขยายตัว"
+	},
+	{
+		"id": "-1200001410",
+		"key": "doc_skillforge_field_shrink",
+		"en|ch|tc|kr": "หดเข้า"
+	},
+	{
+		"id": "-1200001411",
+		"key": "doc_skillforge_field_pull",
+		"en|ch|tc|kr": "ดึงเข้า"
+	},
+	{
+		"id": "-1200001412",
+		"key": "doc_skillforge_field_heal",
+		"en|ch|tc|kr": "รักษา (พันธมิตร)"
+	},
+	{
+		"id": "-1200001413",
+		"key": "doc_skillforge_field_might",
+		"en|ch|tc|kr": "เพิ่มโจมตี (พันธมิตร)"
+	},
+	{
+		"id": "-1200001414",
+		"key": "doc_skillforge_field_guard",
+		"en|ch|tc|kr": "เพิ่มป้องกัน (พันธมิตร)"
+	},
+	{
+		"id": "-1200001415",
+		"key": "doc_skillforge_mark",
+		"en|ch|tc|kr": "ตรา"
+	},
+	{
+		"id": "-1200001524",
+		"key": "doc_form_mark",
+		"en|ch|tc|kr": "ตรา"
+	},
+	{
+		"id": "-1200001417",
+		"key": "doc_skillforge_mark_apply",
+		"en|ch|tc|kr": "ประทับตรา"
+	},
+	{
+		"id": "-1200001418",
+		"key": "doc_skillforge_mark_detonate",
+		"en|ch|tc|kr": "ระเบิดตรา"
+	},
+	{
+		"id": "-1200001419",
+		"key": "doc_skillforge_react_conduct",
+		"en|ch|tc|kr": "นำพา: น้ำค้างแข็งพาอัมพาตแผ่ออกไป"
+	},
+	{
+		"id": "-1200001420",
+		"key": "doc_skillforge_react_wildfire",
+		"en|ch|tc|kr": "ไฟลามทุ่ง: พิษทำให้การเผาไหม้ลุกลาม"
+	},
+	{
+		"id": "-1200001421",
+		"key": "doc_skillforge_react_firestorm",
+		"en|ch|tc|kr": "พายุเพลิง: ลมกระโชกทำให้เปลวไฟระเบิด"
+	},
+	{
+		"id": "-1200001423",
+		"key": "doc_help_scatter",
+		"en|ch|tc|kr": "สละความเสียหายส่วนหนึ่ง: กระสุน การโจมตีจุด หรือกับดักที่เพิ่มจะใช้ความหยั่งรู้และแก่นเต๋าน้อยลง และเพิ่มได้มากขึ้น (หนึ่งอันต่อ 10%) เมื่อใช้ Taoist ส่วนลดจะน้อยลง เพราะ Taoist เพิ่มความเสียหายให้ทุกครั้งที่โดน"
+	},
+	{
+		"id": "-1200001425",
+		"key": "doc_help_fusems",
+		"en|ch|tc|kr": "กับดักที่ถูกแตะ หรืออาณาเขตที่วางไว้ จะรอก่อนโจมตี: ศัตรูที่สังเกตเห็นอาจหนีไป แต่ยิ่งรอนานก็ยิ่งโจมตีแรง"
+	},
+	{
+		"id": "-1200001427",
+		"key": "doc_help_path",
+		"en|ch|tc|kr": "ตรง: ไปตามทิศที่เล็ง (ติดตามได้) คลื่น: ส่ายไปมา คีมหนีบ: ออกไปทั้งสองข้างแล้วหนีบเข้าหาเป้าหมาย บูมเมอแรง: พุ่งผ่านศัตรูแล้วกลับมา อาจโดนสองครั้ง (ความเสียหายแบ่งให้ทั้งสองครั้ง) กระดอน: กระโดดไปหาศัตรูอื่นที่ใกล้ที่สุด อ่อนลงทุกครั้ง"
+	},
+	{
+		"id": "-1200001429",
+		"key": "doc_help_rhythm",
+		"en|ch|tc|kr": "พร้อมกันทั้งหมด; ทีละอัน (ตั้งช่วงห่างด้านล่าง: หลบทั้งหมดได้ยากขึ้น); หรือรวมตัวรอบคุณ แล้วพุ่งไปยังจุดที่เล็งพร้อมกัน"
+	},
+	{
+		"id": "-1200001431",
+		"key": "doc_help_layout",
+		"en|ch|tc|kr": "ตำแหน่งวางกับดัก: รอบจุดเป้าหมาย เป็นแนวขวางกับทิศที่เล็ง ตามเส้นทางไปยังจุดนั้น หรือรอบตัวคุณ (เป็นการป้องกัน)"
+	},
+	{
+		"id": "-1200001433",
+		"key": "doc_help_field",
+		"en|ch|tc|kr": "คงที่ ขยายตัว หดเข้า หรือดึงศัตรูเข้าสู่ศูนย์กลางทุกครั้งที่โดน (ยกเว้นบอส) สามแบบสุดท้ายไม่โจมตีใคร: จะอยู่รอบตัวคุณและรักษา หรือเพิ่มโจมตีหรือป้องกันให้คุณและพันธมิตรที่ยืนอยู่ข้างใน"
+	},
+	{
+		"id": "-1200001434",
+		"key": "doc_help_mark_t",
+		"en|ch|tc|kr": "ตรา ปฏิกิริยา"
+	},
+	{
+		"id": "-1200001435",
+		"key": "doc_help_mark",
+		"en|ch|tc|kr": "ขั้นหนึ่งประทับตราลงบนสิ่งที่โดนได้ (อ่อนลงเล็กน้อย) อีกขั้นระเบิดตรา: ความเสียหายมากขึ้นตามจำนวนตรา แล้วตราจะหายไป เหมาะกับสองวิชาที่ใช้สลับกัน หรือสองขั้นที่หลอมรวม\n\nปฏิกิริยาเกิดขึ้นเองเมื่อสองสถานะพบกันบนเป้าหมาย: น้ำค้างแข็ง + อัมพาต แผ่อัมพาต, เผาไหม้ + พิษ ลามการเผาไหม้, เผาไหม้ + กระเด็น ทำให้เกิดระเบิดเพลิง"
+	},
+	{
+		"id": "-1200001436",
+		"key": "doc_form_ability",
+		"en|ch|tc|kr": "วิชาใจ"
+	},
+	{
+		"id": "-1200001437",
+		"key": "doc_formd_ability",
+		"en|ch|tc|kr": "สร้างวิชาใจที่ร่ายเอง"
+	},
+	{
+		"id": "-1200001438",
+		"key": "item_name384472301",
+		"en|ch|tc|kr": "ตำรา: วิชาใจ"
+	},
+	{
+		"id": "-1200001439",
+		"key": "item_desc384472301",
+		"en|ch|tc|kr": "สร้างวิชาใจที่ร่ายเอง ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001441",
+		"key": "doc_formd_rain",
+		"en|ch|tc|kr": "การโจมตีที่ตกรอบเป้าหมาย"
+	},
+	{
+		"id": "-1200001442",
+		"key": "item_name384472302",
+		"en|ch|tc|kr": "ตำรา: ฝน"
+	},
+	{
+		"id": "-1200001443",
+		"key": "item_desc384472302",
+		"en|ch|tc|kr": "การโจมตีที่ตกรอบเป้าหมาย ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001445",
+		"key": "doc_formd_area",
+		"en|ch|tc|kr": "เอฟเฟกต์ที่อยู่บนตัวคุณและโจมตีรอบด้าน"
+	},
+	{
+		"id": "-1200001446",
+		"key": "item_name384472303",
+		"en|ch|tc|kr": "ตำรา: ออร่า"
+	},
+	{
+		"id": "-1200001447",
+		"key": "item_desc384472303",
+		"en|ch|tc|kr": "เอฟเฟกต์ที่อยู่บนตัวคุณและโจมตีรอบด้าน ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001449",
+		"key": "doc_formd_stance",
+		"en|ch|tc|kr": "ท่วงท่าที่รักษาหรือเสริมพลังคุณ"
+	},
+	{
+		"id": "-1200001450",
+		"key": "item_name384472304",
+		"en|ch|tc|kr": "ตำรา: ท่วงท่า"
+	},
+	{
+		"id": "-1200001451",
+		"key": "item_desc384472304",
+		"en|ch|tc|kr": "ท่วงท่าที่รักษาหรือเสริมพลังคุณ ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001453",
+		"key": "doc_formd_trap",
+		"en|ch|tc|kr": "กับดักที่รอศัตรู"
+	},
+	{
+		"id": "-1200001454",
+		"key": "item_name384472305",
+		"en|ch|tc|kr": "ตำรา: กับดัก"
+	},
+	{
+		"id": "-1200001455",
+		"key": "item_desc384472305",
+		"en|ch|tc|kr": "กับดักที่รอศัตรู ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001456",
+		"key": "doc_form_layout",
+		"en|ch|tc|kr": "การจัดวางกับดัก"
+	},
+	{
+		"id": "-1200001457",
+		"key": "doc_formd_layout",
+		"en|ch|tc|kr": "วางกับดักเป็นแนว ตามเส้นทาง รอบตัวคุณ"
+	},
+	{
+		"id": "-1200001458",
+		"key": "item_name384472306",
+		"en|ch|tc|kr": "ตำรา: การจัดวางกับดัก"
+	},
+	{
+		"id": "-1200001459",
+		"key": "item_desc384472306",
+		"en|ch|tc|kr": "วางกับดักเป็นแนว ตามเส้นทาง รอบตัวคุณ ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001461",
+		"key": "doc_formd_wave",
+		"en|ch|tc|kr": "กระสุนที่ส่ายไปมา"
+	},
+	{
+		"id": "-1200001462",
+		"key": "item_name384472307",
+		"en|ch|tc|kr": "ตำรา: คลื่น"
+	},
+	{
+		"id": "-1200001463",
+		"key": "item_desc384472307",
+		"en|ch|tc|kr": "กระสุนที่ส่ายไปมา ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001464",
+		"key": "doc_form_sequence",
+		"en|ch|tc|kr": "ปล่อยต่อเนื่อง"
+	},
+	{
+		"id": "-1200001465",
+		"key": "doc_formd_sequence",
+		"en|ch|tc|kr": "กระสุนที่ออกไปทีละอัน"
+	},
+	{
+		"id": "-1200001466",
+		"key": "item_name384472308",
+		"en|ch|tc|kr": "ตำรา: ปล่อยต่อเนื่อง"
+	},
+	{
+		"id": "-1200001467",
+		"key": "item_desc384472308",
+		"en|ch|tc|kr": "กระสุนที่ออกไปทีละอัน ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001469",
+		"key": "doc_formd_homing",
+		"en|ch|tc|kr": "กระสุนที่เลี้ยวเข้าหาศัตรู"
+	},
+	{
+		"id": "-1200001470",
+		"key": "item_name384472309",
+		"en|ch|tc|kr": "ตำรา: ติดตาม"
+	},
+	{
+		"id": "-1200001471",
+		"key": "item_desc384472309",
+		"en|ch|tc|kr": "กระสุนที่เลี้ยวเข้าหาศัตรู ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001473",
+		"key": "doc_formd_ultimate",
+		"en|ch|tc|kr": "สร้างท่าไม้ตาย"
+	},
+	{
+		"id": "-1200001474",
+		"key": "item_name384472310",
+		"en|ch|tc|kr": "ตำรา: ท่าไม้ตาย"
+	},
+	{
+		"id": "-1200001475",
+		"key": "item_desc384472310",
+		"en|ch|tc|kr": "สร้างท่าไม้ตาย ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001477",
+		"key": "doc_formd_field",
+		"en|ch|tc|kr": "ค่ายกลที่อยู่บนพื้น"
+	},
+	{
+		"id": "-1200001478",
+		"key": "item_name384472311",
+		"en|ch|tc|kr": "ตำรา: ค่ายกล"
+	},
+	{
+		"id": "-1200001479",
+		"key": "item_desc384472311",
+		"en|ch|tc|kr": "ค่ายกลที่อยู่บนพื้น ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001480",
+		"key": "doc_form_fieldshape",
+		"en|ch|tc|kr": "ค่ายกลเคลื่อนไหว"
+	},
+	{
+		"id": "-1200001481",
+		"key": "doc_formd_fieldshape",
+		"en|ch|tc|kr": "ค่ายกลที่ขยายหรือหดเข้า"
+	},
+	{
+		"id": "-1200001482",
+		"key": "item_name384472312",
+		"en|ch|tc|kr": "ตำรา: ค่ายกลเคลื่อนไหว"
+	},
+	{
+		"id": "-1200001483",
+		"key": "item_desc384472312",
+		"en|ch|tc|kr": "ค่ายกลที่ขยายหรือหดเข้า ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001484",
+		"key": "doc_form_fieldpull",
+		"en|ch|tc|kr": "ค่ายกลดึงดูด"
+	},
+	{
+		"id": "-1200001485",
+		"key": "doc_formd_fieldpull",
+		"en|ch|tc|kr": "ค่ายกลที่ดึงศัตรูเข้ามา"
+	},
+	{
+		"id": "-1200001486",
+		"key": "item_name384472313",
+		"en|ch|tc|kr": "ตำรา: ค่ายกลดึงดูด"
+	},
+	{
+		"id": "-1200001487",
+		"key": "item_desc384472313",
+		"en|ch|tc|kr": "ค่ายกลที่ดึงศัตรูเข้ามา ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001488",
+		"key": "doc_form_fieldsupport",
+		"en|ch|tc|kr": "ค่ายกลพิทักษ์"
+	},
+	{
+		"id": "-1200001489",
+		"key": "doc_formd_fieldsupport",
+		"en|ch|tc|kr": "ค่ายกลที่รักษาหรือเสริมพลังพันธมิตร"
+	},
+	{
+		"id": "-1200001490",
+		"key": "item_name384472314",
+		"en|ch|tc|kr": "ตำรา: ค่ายกลพิทักษ์"
+	},
+	{
+		"id": "-1200001491",
+		"key": "item_desc384472314",
+		"en|ch|tc|kr": "ค่ายกลที่รักษาหรือเสริมพลังพันธมิตร ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001492",
+		"key": "doc_form_summon",
+		"en|ch|tc|kr": "การอัญเชิญ"
+	},
+	{
+		"id": "-1200001493",
+		"key": "doc_formd_summon",
+		"en|ch|tc|kr": "เรียกอสูรมาสู้แทนคุณ"
+	},
+	{
+		"id": "-1200001494",
+		"key": "item_name384472315",
+		"en|ch|tc|kr": "ตำรา: การอัญเชิญ"
+	},
+	{
+		"id": "-1200001495",
+		"key": "item_desc384472315",
+		"en|ch|tc|kr": "เรียกอสูรมาสู้แทนคุณ ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001497",
+		"key": "doc_formd_arc",
+		"en|ch|tc|kr": "กระสุนที่หนีบเข้ามาจากสองข้าง"
+	},
+	{
+		"id": "-1200001498",
+		"key": "item_name384472316",
+		"en|ch|tc|kr": "ตำรา: คีมหนีบ"
+	},
+	{
+		"id": "-1200001499",
+		"key": "item_desc384472316",
+		"en|ch|tc|kr": "กระสุนที่หนีบเข้ามาจากสองข้าง ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001501",
+		"key": "doc_formd_boomerang",
+		"en|ch|tc|kr": "กระสุนที่ย้อนกลับมา"
+	},
+	{
+		"id": "-1200001502",
+		"key": "item_name384472317",
+		"en|ch|tc|kr": "ตำรา: บูมเมอแรง"
+	},
+	{
+		"id": "-1200001503",
+		"key": "item_desc384472317",
+		"en|ch|tc|kr": "กระสุนที่ย้อนกลับมา ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001505",
+		"key": "doc_formd_bounce",
+		"en|ch|tc|kr": "กระสุนที่กระโดดไปหาศัตรูตัวอื่น"
+	},
+	{
+		"id": "-1200001506",
+		"key": "item_name384472318",
+		"en|ch|tc|kr": "ตำรา: กระดอน"
+	},
+	{
+		"id": "-1200001507",
+		"key": "item_desc384472318",
+		"en|ch|tc|kr": "กระสุนที่กระโดดไปหาศัตรูตัวอื่น ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001508",
+		"key": "doc_form_hover",
+		"en|ch|tc|kr": "ปล่อยแบบรวมตัว"
+	},
+	{
+		"id": "-1200001509",
+		"key": "doc_formd_hover",
+		"en|ch|tc|kr": "กระสุนที่รวมตัวกันแล้วออกไปพร้อมกัน"
+	},
+	{
+		"id": "-1200001510",
+		"key": "item_name384472319",
+		"en|ch|tc|kr": "ตำรา: ปล่อยแบบรวมตัว"
+	},
+	{
+		"id": "-1200001511",
+		"key": "item_desc384472319",
+		"en|ch|tc|kr": "กระสุนที่รวมตัวกันแล้วออกไปพร้อมกัน ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001513",
+		"key": "doc_formd_pierce",
+		"en|ch|tc|kr": "กระสุนที่ทะลุผ่านศัตรู"
+	},
+	{
+		"id": "-1200001514",
+		"key": "item_name384472320",
+		"en|ch|tc|kr": "ตำรา: ทะลุทะลวง"
+	},
+	{
+		"id": "-1200001515",
+		"key": "item_desc384472320",
+		"en|ch|tc|kr": "กระสุนที่ทะลุผ่านศัตรู ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001517",
+		"key": "doc_formd_scatter",
+		"en|ch|tc|kr": "แลกความเสียหายกับกระสุนที่มากขึ้น"
+	},
+	{
+		"id": "-1200001518",
+		"key": "item_name384472321",
+		"en|ch|tc|kr": "ตำรา: กระจาย"
+	},
+	{
+		"id": "-1200001519",
+		"key": "item_desc384472321",
+		"en|ch|tc|kr": "แลกความเสียหายกับกระสุนที่มากขึ้น ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001521",
+		"key": "doc_formd_fuse",
+		"en|ch|tc|kr": "กับดักและค่ายกลที่รอแล้วโจมตีแรงขึ้น"
+	},
+	{
+		"id": "-1200001522",
+		"key": "item_name384472322",
+		"en|ch|tc|kr": "ตำรา: ชนวน"
+	},
+	{
+		"id": "-1200001523",
+		"key": "item_desc384472322",
+		"en|ch|tc|kr": "กับดักและค่ายกลที่รอแล้วโจมตีแรงขึ้น ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001525",
+		"key": "doc_formd_mark",
+		"en|ch|tc|kr": "ตราสำหรับประทับและระเบิด"
+	},
+	{
+		"id": "-1200001526",
+		"key": "item_name384472323",
+		"en|ch|tc|kr": "ตำรา: ตรา"
+	},
+	{
+		"id": "-1200001527",
+		"key": "item_desc384472323",
+		"en|ch|tc|kr": "ตราสำหรับประทับและระเบิด ศึกษาเพื่อใช้รูปแบบนี้ในหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001528",
+		"key": "doc_form_locked",
+		"en|ch|tc|kr": "(ต้องมีตำรา)"
+	},
+	{
+		"id": "-1200001529",
+		"key": "doc_form_manuals",
+		"en|ch|tc|kr": "ตำราหยั่งรู้เต๋า"
+	},
+	{
+		"id": "-1200001530",
+		"key": "doc_form_manuals_button",
+		"en|ch|tc|kr": "ตำรา ({0}/{1})"
+	},
+	{
+		"id": "-1200001531",
+		"key": "doc_form_study",
+		"en|ch|tc|kr": "ศึกษา"
+	},
+	{
+		"id": "-1200001532",
+		"key": "doc_form_known",
+		"en|ch|tc|kr": "คุณรู้แล้ว: {0}"
+	},
+	{
+		"id": "-1200001533",
+		"key": "doc_form_learnt",
+		"en|ch|tc|kr": "เรียนแล้ว: {0}"
+	},
+	{
+		"id": "-1200001534",
+		"key": "doc_form_dropped",
+		"en|ch|tc|kr": "บอสทิ้งตำราไว้: {0}"
+	},
+	{
+		"id": "-1200001535",
+		"key": "doc_form_bought",
+		"en|ch|tc|kr": "ซื้อตำราแล้ว: {0}"
+	},
+	{
+		"id": "-1200001536",
+		"key": "doc_form_err",
+		"en|ch|tc|kr": "ศึกษาตำราก่อน: {0}"
+	},
+	{
+		"id": "-1200001537",
+		"key": "doc_form_list_known",
+		"en|ch|tc|kr": "รู้แล้ว: {0}"
+	},
+	{
+		"id": "-1200001538",
+		"key": "doc_form_list_basic",
+		"en|ch|tc|kr": "ขายในเมือง (และบอสทิ้งไว้): {0}"
+	},
+	{
+		"id": "-1200001539",
+		"key": "doc_form_list_advanced",
+		"en|ch|tc|kr": "บอสทิ้งไว้เท่านั้น: {0}"
+	},
+	{
+		"id": "-1200001540",
+		"key": "doc_form_shop_head",
+		"en|ch|tc|kr": "ตำราของปีนี้ ศิลาวิญญาณของคุณ: {0}"
+	},
+	{
+		"id": "-1200001541",
+		"key": "doc_form_shop_known",
+		"en|ch|tc|kr": "รู้แล้ว"
+	},
+	{
+		"id": "-1200001542",
+		"key": "doc_help_manuals_t",
+		"en|ch|tc|kr": "ตำรา"
+	},
+	{
+		"id": "-1200001544",
+		"key": "doc_opt_g_manuals",
+		"en|ch|tc|kr": "ตำรา"
+	},
+	{
+		"id": "-1200001543",
+		"key": "doc_help_manuals",
+		"en|ch|tc|kr": "ทุกคนรู้จักการโจมตี เวท และก้าวที่ใช้กระสุนหรือการโจมตีจุด รูปแบบอื่นเรียนจากตำรา: แบบพื้นฐานขายในเมือง (ร้านหนังสือ ตลาด เปลี่ยนทุกปี) แบบอื่นบางครั้งบอสที่คุณสังหารทิ้งไว้ การศึกษาต้องมีความหยั่งรู้พอ และต้องมีขอบเขตสำหรับแบบที่ยากกว่า ศึกษาได้จากถุงของคุณ หรือกดตำราเพื่อศึกษาทุกอย่างที่ทำได้และดูว่ายังขาดอะไร\n\nตัวเลือกของม็อดสามารถปลดล็อกทุกรูปแบบโดยไม่ต้องใช้ตำรา"
+	},
+	{
+		"id": "-1200001545",
+		"key": "doc_opt_manuals",
+		"en|ch|tc|kr": "ปลดล็อกทุกรูปแบบ"
+	},
+	{
+		"id": "-1200001546",
+		"key": "doc_opt_manuals_desc",
+		"en|ch|tc|kr": "เปิด: ไม่ต้องใช้ตำรา"
+	},
+	{
+		"id": "-1200001547",
+		"key": "doc_opt_manual_boss",
+		"en|ch|tc|kr": "โอกาสจากบอส"
+	},
+	{
+		"id": "-1200001548",
+		"key": "doc_opt_manual_price",
+		"en|ch|tc|kr": "ราคาในเมือง"
+	},
+	{
+		"id": "-1200001549",
+		"key": "doc_form_needs",
+		"en|ch|tc|kr": "ความหยั่งรู้ {0} ขอบเขต {1}"
+	},
+	{
+		"id": "-1200001550",
+		"key": "doc_form_cannot",
+		"en|ch|tc|kr": "คุณยังศึกษา {0} ไม่ได้: {1}"
+	},
+	{
+		"id": "-1200001551",
+		"key": "doc_opt_g_stats",
+		"en|ch|tc|kr": "ข้อมูลสมดุล"
+	},
+	{
+		"id": "-1200001552",
+		"key": "doc_opt_stats",
+		"en|ch|tc|kr": "เก็บข้อมูลสมดุล"
+	},
+	{
+		"id": "-1200001553",
+		"key": "doc_opt_stats_desc",
+		"en|ch|tc|kr": "เฉพาะในพีซีนี้; ส่งไปพร้อมรายงานสมดุล"
+	},
+	{
+		"id": "-1200001554",
+		"key": "doc_skillforge_draft_copy",
+		"en|ch|tc|kr": "คัดลอกโค้ด"
+	},
+	{
+		"id": "-1200001555",
+		"key": "doc_skillforge_draft_paste",
+		"en|ch|tc|kr": "วางโค้ด"
+	},
+	{
+		"id": "-1200001556",
+		"key": "doc_skillforge_draft_copied",
+		"en|ch|tc|kr": "คัดลอกโค้ดของ '{0}' แล้ว: ผู้เล่นอื่นเพิ่มลงในแบบร่างได้ด้วยวางโค้ด"
+	},
+	{
+		"id": "-1200001557",
+		"key": "doc_skillforge_draft_imported",
+		"en|ch|tc|kr": "เพิ่มแบบร่าง '{0}' จากโค้ดแล้ว"
+	},
+	{
+		"id": "-1200001558",
+		"key": "doc_skillforge_draft_bad_code",
+		"en|ch|tc|kr": "คลิปบอร์ดไม่มีโค้ดแบบร่างของ Dao of Creation"
+	},
+	{
+		"id": "-1200001559",
+		"key": "doc_skillforge_draft_unknown",
+		"en|ch|tc|kr": "แบบร่างนี้ใช้ประเภทหรือเอฟเฟกต์ที่เวอร์ชันนี้ไม่มี"
+	},
+	{
+		"id": "-1200001560",
+		"key": "doc_npcart_title",
+		"en|ch|tc|kr": "วิชายุทธ์ที่ผู้บำเพ็ญสร้าง (เล่มละหนึ่งสำเนา ปีละครั้ง)"
+	},
+	{
+		"id": "-1200001561",
+		"key": "doc_npcart_desc",
+		"en|ch|tc|kr": "{0} ขอบเขต {1} คุณภาพ {2}; โดย {3}"
+	},
+	{
+		"id": "-1200001562",
+		"key": "doc_npcart_bought",
+		"en|ch|tc|kr": "ซื้อสำเนาของ '{0}' แล้ว: อยู่ในถุงของคุณ"
+	},
+	{
+		"id": "-1200001563",
+		"key": "doc_npcart_sold",
+		"en|ch|tc|kr": "ซื้อแล้วปีนี้"
+	},
+	{
+		"id": "-1200001564",
+		"key": "doc_skillforge_p_angle",
+		"en|ch|tc|kr": "มุมเอฟเฟกต์"
+	},
+	{
+		"id": "-1200001565",
+		"key": "doc_help_angledeg_t",
+		"en|ch|tc|kr": "มุมเอฟเฟกต์"
+	},
+	{
+		"id": "-1200001566",
+		"key": "doc_help_angledeg",
+		"en|ch|tc|kr": "หมุนเอฟเฟกต์จากทิศทางเดิมของมัน เอฟเฟกต์บางอย่างวาดในแนวข้าง (กระบี่เหินที่นอนราบ): หมุนจนชี้ไปทางที่มันบิน เปลี่ยนแค่หน้าตา: ความเสียหายและการโดนไม่เปลี่ยน"
+	}
+]

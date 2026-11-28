@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} a ModLib {1} non sustinetur!\nQuaeso ModLib {2} vel superiorem institue."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Monitum"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Artes tuas cude: confunde, purga et finge artes in Dao quod tuum solum est. Auxilium tuum novas vias cudendi et effectus alit."
+	}
+]

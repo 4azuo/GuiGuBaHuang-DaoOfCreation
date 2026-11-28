@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} wird von ModLib {1} nicht unterstützt!\nBitte installiere ModLib {2} oder höher."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Warnung"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Schmiede deine eigenen Künste: verschmelze, verfeinere und forme Techniken zu einem Dao, das allein dir gehört. Deine Unterstützung finanziert neue Schmiedewege und Effekte."
+	}
+]
