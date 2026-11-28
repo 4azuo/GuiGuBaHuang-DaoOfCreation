@@ -17,16 +17,16 @@ Dao of Creation lets you create your own martial arts in Tale of Immortal (鬼�
 
 🔗 Links
 🎮 Game – Tale of Immortal on Steam: https://store.steampowered.com/app/1468810
-▶ Dao of Creation (download on Discord): https://discord.gg/XKaP3EYfw
+▶ Dao of Creation (free, Steam Workshop): https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387
+▶ Dao of Creation (Nexus Mods, manual download): https://www.nexusmods.com/taleofimmortal/mods/93
 ▶ Fouru's ModLib (required, Steam Workshop): https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759
 ▶ Taoist (optional, works together): https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078
 ♥ Support the work on Ko-fi: https://ko-fi.com/fouru
-💬 Discord (download, news, questions, bug reports): https://discord.gg/XKaP3EYfw
+💬 Discord (news, questions, bug reports): https://discord.gg/XKaP3EYfw
 
 ⚙ How to install
 1. Subscribe to Fouru's ModLib on the Steam Workshop and move it to the TOP of your mod list
-2. Download Dao of Creation on the Discord server: close the game, extract the zip and copy its Mod_rLvJjS folder into the ModExportData folder of the game (the folder of guigubahuang.exe)
-3. Become a member on Ko-fi (ko-fi.com/fouru, membership "ToL-DOC"), get your key on the claim page, then start the game
+2. Subscribe to Dao of Creation on the Steam Workshop, then start the game
 
 ⏱ Chapters
 0:00 Intro
@@ -34,7 +34,7 @@ Dao of Creation lets you create your own martial arts in Tale of Immortal (鬼�
 0:44 Into battle – volleys, rains of fire, frozen ground, summons, blades
 1:00 Arts Fusion – two arts forged into one
 
-Dao of Creation is a supporter mod, released on Discord: it runs with a key of the Ko-fi membership "ToL-DOC" (a one-off donation gets no key).
+Dao of Creation is free for everyone and open source (MIT).
 
 Music: "Fantasy" by NastelBom (Pixabay)
 

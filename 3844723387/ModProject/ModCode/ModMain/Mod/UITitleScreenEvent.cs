@@ -40,14 +40,24 @@ namespace MOD_rLvJjS.Mod
         public static string GetWorkshopDescription() => HttpHelper.GetWorkshopDescription(WORKSHOP_URL);
 
         /// <summary>
-        /// The Workshop description of the mod (the game's UITextInfoLong, as Taoist) when the game opens.
-        /// True when shown now (it waits for the other windows of its type: UICustom1.WhenFree).
+        /// The Workshop description of the mod (the game's UITextInfoLong, as Taoist) when the game opens; no window when
+        /// it is not reached (offline, no description on the page). True when shown now (it waits for the other windows of
+        /// its type: UICustom1.WhenFree).
         /// </summary>
-        public static bool ShowIntro() => UICustom1.WhenFree(() =>
+        public static bool ShowIntro()
         {
-            var ui = g.ui.OpenUISafe<UITextInfoLong>(UIType.TextInfoLong);
-            ui.InitData(VersionText, GetWorkshopDescription());
-        });
+            var desc = GetWorkshopDescription();
+            if (string.IsNullOrEmpty(desc))
+            {
+                DebugHelper.WriteLine("DaoOfCreation-Intro: no Workshop description (offline or empty page): no window");
+                return false;
+            }
+            return UICustom1.WhenFree(() =>
+            {
+                var ui = g.ui.OpenUISafe<UITextInfoLong>(UIType.TextInfoLong);
+                ui.InitData(VersionText, desc);
+            });
+        }
 
         /// <summary>
         /// Login UI: adds the version button and warns when ModLib is too old.

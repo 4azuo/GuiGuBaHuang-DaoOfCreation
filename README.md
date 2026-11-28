@@ -1,10 +1,11 @@
 # Dao of Creation — a mod for Gui Gu Ba Huang (鬼谷八荒 / Tale of Immortal)
 
 [![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387)
+[![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-Dao%20of%20Creation-d98f40)](https://www.nexusmods.com/taleofimmortal/mods/93)
 [![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/XKaP3EYfw)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 
-> v1.0.02: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them).
+> v1.0.03: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them).
 > The features are listed in [docs/DaoOfCreation/01-Features.md](docs/DaoOfCreation/01-Features.md).
 
 Dao of Creation is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.
@@ -12,9 +13,10 @@ Dao of Creation is **free for everyone** and open source (MIT). Support the work
 ## Install
 
 1. Subscribe to [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) on the Steam Workshop
-   (v2.3.06 or newer) and **move it to the TOP of your mod list**.
+   (v2.3.08 or newer) and **move it to the TOP of your mod list**.
 2. Subscribe to [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) on the Steam Workshop.
-   Manual install: download the zip of the [latest release](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation/releases/latest),
+   Manual install: download the zip of the [latest release](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation/releases/latest)
+   or [Nexus Mods](https://www.nexusmods.com/taleofimmortal/mods/93),
    close the game, extract it and copy its `Mod_rLvJjS` folder into the `ModExportData` folder of the game (the folder of
    `guigubahuang.exe`); do not subscribe on the Workshop too. Update: delete the old `Mod_rLvJjS` first.
 

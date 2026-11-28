@@ -221,9 +221,9 @@ const Outro: React.FC<{ dur: number }> = ({ dur }) => {
       <div style={{ opacity: a(0), fontFamily: DISPLAY, fontWeight: 800, fontSize: 112, letterSpacing: "0.12em", ...goldText(30) }}>DAO OF CREATION</div>
       <div style={{ opacity: a(0.5), fontFamily: DISPLAY, fontSize: 30, letterSpacing: "0.5em", color: GOLD, marginTop: 4 }}>A TALE OF IMMORTAL MOD · 鬼谷八荒</div>
       <div style={{ width: 520 * a(1), height: 2, margin: "34px 0", background: `linear-gradient(90deg, rgba(233,201,124,0), ${GOLD}, rgba(233,201,124,0))` }} />
-      <div style={{ opacity: a(2), fontFamily: SERIF, fontSize: 52, color: IVORY }}>Get it on Discord · discord.gg/XKaP3EYfw</div>
+      <div style={{ opacity: a(2), fontFamily: SERIF, fontSize: 52, color: IVORY }}>Free on the Steam Workshop</div>
       <div style={{ opacity: a(3), fontFamily: SANS, fontSize: 30, color: "#cfc4a8", marginTop: 16, letterSpacing: "0.04em" }}>
-        A supporter mod: your key on ko-fi.com/fouru
+        Free for everyone · support the work on ko-fi.com/fouru
       </div>
       <div style={{ opacity: a(4), fontFamily: SANS, fontSize: 28, color: "#cfc4a8", marginTop: 10, letterSpacing: "0.04em" }}>
         Requires Fouru's ModLib (Steam Workshop) · works with Taoist

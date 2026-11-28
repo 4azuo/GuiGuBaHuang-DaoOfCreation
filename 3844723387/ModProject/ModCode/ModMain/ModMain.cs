@@ -34,9 +34,6 @@ namespace MOD_rLvJjS
         public static ModLib.Object.ParameterStore Store => ModObj?.ParameterStore ?? ModLib.Mod.ModMaster.ModObj?.ParameterStore;
 
         /// <summary>
-        /// Loads mod_configs.json into ModSettings.
-        /// </summary>
-        /// <summary>
         /// mod_configs.json, then the options the player chose (ModConf/doc_options.json: Taoist S&amp;M Configs, or the
         /// values file of the global cache folder: ModOptionsHelper.ValuesFilePath). Again at every world load: the
         /// options may have been changed on the title screen.
