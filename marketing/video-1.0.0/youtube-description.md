@@ -21,6 +21,7 @@ Dao of Creation lets you create your own martial arts in Tale of Immortal (鬼�
 ▶ Dao of Creation (Nexus Mods, manual download): https://www.nexusmods.com/taleofimmortal/mods/93
 ▶ Fouru's ModLib (required, Steam Workshop): https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759
 ▶ Taoist (optional, works together): https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078
+💻 Source code (open source, MIT): https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation
 ♥ Support the work on Ko-fi: https://ko-fi.com/fouru
 💬 Discord (news, questions, bug reports): https://discord.gg/XKaP3EYfw
 
