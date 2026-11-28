@@ -27,8 +27,6 @@ Steam Workshop id 3844723387, mod id (soleID) `rLvJjS`: namespace `MOD_rLvJjS`, 
 - **3844723387/tests/** - `scenarios.json` (test scenarios + promo pictures), `scenario-status.json` (latest OK/NG)
 - **3844723387/scripts/** - `settings.json` + 3-line wrappers of the shared build/deploy scripts (`GuiGuBaHuang-ModLib/scripts/project/`), `update-effect-catalog.py`, `update-summon-list.py`
 - **scripts/** - `settings.json` (projects, dependencies: the ModLib of the submodule, and the mod for the shared tools: `modProject`, `modName`, `modId`), `setup/` (install, clone), `game/export-scenarios-doc.py`; every other script is shared in `GuiGuBaHuang-ModLib/scripts/` (run from this repository: it works on the git repository of the current folder)
-- **license-worker/** - Cloudflare Worker of the supporter keys (Ko-fi webhook, claim page, renewal, share detection, revocation;
-  `wrangler.toml`, `README.md`); ModLib `LicenseHelper` checks the keys, the private key never goes into the repository
 - **tests/UnitTests/** - Unit tests (no game; shared setup `GuiGuBaHuang-ModLib/tests/UnitTests.props`); viewers generated into `logs/test-viewer/`, `logs/promo-viewer/`; translation: `GuiGuBaHuang-ModLib/Translate/` (cache `.translate-cache/` here)
 
 ## Guidelines

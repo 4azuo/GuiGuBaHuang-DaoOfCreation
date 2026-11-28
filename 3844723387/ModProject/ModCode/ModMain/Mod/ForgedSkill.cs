@@ -37,7 +37,7 @@ namespace MOD_rLvJjS.Mod
         public override void OnCast(UnitCtrlBase cunit, SkillBase skill, StepBase step, PropItemBase prop)
         {
             base.OnCast(cunit, skill, step, prop);
-            if (cunit == null || !ModMain.Licensed || SkillForgeEvent.Instance == null) return;
+            if (cunit == null || SkillForgeEvent.Instance == null) return;
             // called for every cast of every unit, one skill after the other: an error must not stop the other skills
             try
             {

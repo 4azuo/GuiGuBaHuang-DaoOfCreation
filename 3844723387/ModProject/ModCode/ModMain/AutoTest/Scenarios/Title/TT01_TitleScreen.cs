@@ -73,25 +73,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
                 }, 800)
                 .Step("description window", c =>
                 {
-                    // not opened by itself in a run (UITitleScreenEvent.NoIntro): opened here, with the supporter of the key
+                    // not opened by itself in a run (UITitleScreenEvent.NoIntro): opened here
                     c.Assert(!UITitleScreenEvent.IntroShown, "not opened by itself during the autotest (it would come up in a scenario)");
                     CloseAll(UIType.TextInfoLong, UIType.TextInfo);
-                    c.Assert(UITitleScreenEvent.ReadDescription(ModMain.ModObj.ModId).Length > 1000, "the description of ModAssets is read");
-                    c.Assert(UITitleScreenEvent.ShowIntro(ModMain.ModObj.ModId), "opened now (no other window of its type)");
-                }, 1000)
-                .Step("description window: supporter", c =>
-                {
-                    c.Assert(g.ui.HasUI(UIType.TextInfoLong), "the window is open");
-                    c.Assert(UITitleScreenEvent.SupporterText != null, "the supporter of the key at the top right");
-                    c.Assert(UITitleScreenEvent.LicenseLink != null, "the link to the key window under it");
-                    var sp = UITitleScreenEvent.SupporterText?.Pos() ?? UnityEngine.Vector2.zero;
-                    var lp = UITitleScreenEvent.LicenseLink?.Pos() ?? UnityEngine.Vector2.zero;
-                    c.Assert(sp.x > 0f && sp.y > 0f, $"the supporter in the top right quarter, not the center ({sp})");
-                    c.Assert(lp.y < sp.y && lp.x > 0f, $"the link under the supporter ({lp})");
-                    c.Info($"supporter: {UITitleScreenEvent.SupporterText?.Item?.text?.Replace("\n", " | ")}; link: {UITitleScreenEvent.LicenseLink?.ButtonLabel?.text}");
-                    c.Snap("description");
-                    CloseAll(UIType.TextInfoLong);
-                }, 800);
+                    c.Assert(UITitleScreenEvent.GetWorkshopDescription().Length > 0, "the description of the Workshop page is downloaded");
+                    c.Assert(UITitleScreenEvent.ShowIntro(), "opened now (no other window of its type)");
+                }, 1000);
         }
 
         /// <summary>A static property of ModTitleEvent (null: not in the ModLib loaded).</summary>

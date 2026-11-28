@@ -1,5 +1,0 @@
-# the private key of the supporter keys, local files of wrangler
-*.jwk.json
-.wrangler/
-.dev.vars
-node_modules/

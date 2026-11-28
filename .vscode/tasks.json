@@ -149,7 +149,7 @@
             "problemMatcher": []
         },
 
-        // ===== Release (tag -> CI .github/workflows/release.yml: zip debug/<mod> attached to a private GitHub Release of the tag) =====
+        // ===== Release (tag -> CI .github/workflows/release.yml: zip debug/<mod>, GitHub Release, Nexus Mods) =====
         {
             "label": "Release: Tag DaoOfCreation",
             "detail": "Tag DaoOfCreation-<DAO_OF_CREATION_VERSION> on HEAD and push it: the CI zips debug/Mod_rLvJjS and publishes the release",
@@ -327,6 +327,25 @@
             "presentation": { "reveal": "silent" }
         },
         {
+            "label": "Marketing: Render Video",
+            "detail": "Remotion video from SteamImg and the promo clips (marketing/video-1.0.0): out/dao-of-creation-promo.mp4",
+            "type": "shell",
+            "command": "npm install --no-audit --no-fund && npm run render",
+            "options": { "cwd": "${workspaceFolder}/marketing/video-1.0.0" },
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Marketing: Video Studio",
+            "detail": "Remotion studio (preview / edit the marketing video) - stop it with the terminal",
+            "type": "shell",
+            "command": "npm install --no-audit --no-fund && npm run studio",
+            "options": { "cwd": "${workspaceFolder}/marketing/video-1.0.0" },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated" }
+        },
+        {
             "label": "Test: Autotest (selected scenarios)",
             "detail": "Run only the given scenario ids (no deploy)",
             "type": "process",
@@ -413,7 +432,7 @@
         },
         {
             "label": "Setup: Nexus Mods (CI)",
-            "detail": "Set the GitHub secret NEXUSMODS_API_KEY and variables NEXUS_<MOD>_FILE_ID / _URL used by the release CI (needs gh)",
+            "detail": "Set the GitHub secret NEXUSMODS_API_KEY and variables NEXUS_DAOOFCREATION_FILE_ID / _URL used by the release CI of this repository (needs gh)",
             "type": "process",
             "command": "powershell.exe",
             "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1", "-RepoPath", "${workspaceFolder}"],

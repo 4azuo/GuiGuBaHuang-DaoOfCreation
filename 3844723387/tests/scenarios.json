@@ -16,7 +16,7 @@
       "expected": [
         "Button 'Dao of Creation <version>' exists",
         "No 'not supported in ModLib' warning (ModLib >= MODLIB_REQUIRED_VERSION)",
-        "The description window does not open by itself during an autotest; opened, it shows the description of ModAssets, the supporter of the key at the top right and the 'License key' link"
+        "The description window does not open by itself during an autotest; opened, it shows the description of the Steam Workshop page"
       ],
       "promoVersion": "1.0.00",
       "promo": [

@@ -17,34 +17,10 @@
   },
   {
     "id": -1200000002,
-    "key": "doc_ui_license_inactive",
-    "en": "Dao of Creation is not active: it is a supporter mod and needs ModLib {0} or above to check its key.\nUpdate ModLib, then enter your key with the button \"Dao of Creation: enter key\" of the title screen.",
-    "ch": "Dao of Creation 未启用：这是支持者模组，需要 ModLib {0} 或更高版本来验证密钥。\n请更新 ModLib，然后在标题画面点击“Dao of Creation：输入密钥”输入你的密钥。",
-    "tc": "Dao of Creation 未啟用：這是支持者模組，需要 ModLib {0} 或更高版本來驗證金鑰。\n請更新 ModLib，然後在標題畫面點擊「Dao of Creation：輸入金鑰」輸入你的金鑰。",
-    "kr": "Dao of Creation이(가) 비활성 상태다: 후원자 모드이며 키를 확인하려면 ModLib {0} 이상이 필요하다.\nModLib을 업데이트한 뒤 타이틀 화면의 \"Dao of Creation: 키 입력\" 버튼으로 키를 입력하라."
-  },
-  {
-    "id": -1200000003,
-    "key": "doc_ui_license_info",
-    "en": "How to get a key: become a member on Ko-fi (ko-fi.com/fouru) with the membership \"ToL-DOC\" (a key for 60 days, a new one every month while it is paid). A one-off donation gets no key.\nThen press \"Get a key\" and enter the e-mail of your Ko-fi payment.",
-    "ch": "获取密钥：在 Ko-fi（ko-fi.com/fouru）订阅会员“ToL-DOC”（密钥有效 60 天，会员有效期间每月一个新密钥）。单次捐赠不提供密钥。\n然后点击“获取密钥”，输入你在 Ko-fi 付款时使用的邮箱。",
-    "tc": "取得金鑰：在 Ko-fi（ko-fi.com/fouru）訂閱會員「ToL-DOC」（金鑰有效 60 天，會員有效期間每月一個新金鑰）。單次捐贈不提供金鑰。\n然後點擊「取得金鑰」，輸入你在 Ko-fi 付款時使用的電子郵件。",
-    "kr": "키 받는 방법: Ko-fi(ko-fi.com/fouru)에서 \"ToL-DOC\" 멤버십에 가입하라(60일 키, 멤버십 유지 중 매달 새 키). 1회 후원에는 키가 없다.\n그다음 \"키 받기\"를 누르고 Ko-fi 결제에 사용한 이메일을 입력하라."
-  },
-  {
-    "id": -1200000004,
-    "key": "doc_ui_supporter",
-    "en": "Supporter: {0}\n{1}",
-    "ch": "支持者：{0}\n{1}",
-    "tc": "支持者：{0}\n{1}",
-    "kr": "후원자: {0}\n{1}"
-  },
-  {
-    "id": -1200000005,
-    "key": "doc_ui_license_link",
-    "en": "License key (until {0})",
-    "ch": "许可密钥（至 {0}）",
-    "tc": "授權金鑰（至 {0}）",
-    "kr": "라이선스 키 ({0}까지)"
+    "key": "doc_ui_support_info",
+    "en": "Forge your own skills: fuse, refine and shape techniques into a Dao that is yours alone. Your support funds new forging paths and effects.",
+    "ch": "锻造属于你自己的功法：融合、精炼、塑造，成就独一无二的大道。您的支持将带来新的锻造之路与效果。",
+    "tc": "鍛造屬於你自己的功法：融合、精煉、塑造，成就獨一無二的大道。您的支持將帶來新的鍛造之路與效果。",
+    "kr": "나만의 공법을 단조하라: 융합하고 정련하고 다듬어 오직 나만의 도를 이룬다. 여러분의 후원은 새로운 단조의 길과 효과로 이어집니다."
   }
 ]

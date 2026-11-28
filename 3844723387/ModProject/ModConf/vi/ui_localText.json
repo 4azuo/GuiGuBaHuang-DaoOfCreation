@@ -11,22 +11,7 @@
 	},
 	{
 		"id": "-1200000002",
-		"key": "doc_ui_license_inactive",
-		"en|ch|tc|kr": "Dao of Creation chưa được kích hoạt: đây là mod dành cho người ủng hộ, cần ModLib {0} trở lên để kiểm tra key.\nHãy cập nhật ModLib, rồi nhập key bằng nút \"Dao of Creation: nhập key\" ở màn hình tiêu đề."
-	},
-	{
-		"id": "-1200000003",
-		"key": "doc_ui_license_info",
-		"en|ch|tc|kr": "Cách nhận key: đăng ký membership \"ToL-DOC\" trên Ko-fi (ko-fi.com/fouru) (key dùng 60 ngày, mỗi tháng một key mới khi membership còn được trả). Donate một lần không nhận được key.\nSau đó bấm \"Lấy key\" và nhập email bạn đã dùng để thanh toán trên Ko-fi."
-	},
-	{
-		"id": "-1200000004",
-		"key": "doc_ui_supporter",
-		"en|ch|tc|kr": "Người ủng hộ: {0}\n{1}"
-	},
-	{
-		"id": "-1200000005",
-		"key": "doc_ui_license_link",
-		"en|ch|tc|kr": "License key (đến {0})"
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Rèn công pháp của riêng bạn: dung hợp, tinh luyện, nhào nặn thành một Đạo chỉ của riêng mình. Sự ủng hộ của bạn mang đến những con đường rèn và hiệu ứng mới."
 	}
 ]

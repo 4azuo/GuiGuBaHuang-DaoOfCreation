@@ -4,8 +4,8 @@
 # The zip is the folder 3844723387/debug/Mod_rLvJjS (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
 # the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
 # ModLib is not part of this package: players get it from the Steam Workshop (3385996759).
-# The zip goes to a GitHub Release of the tag (release notes as its body). The repository is private, so the Release is
-# only visible to its members: a download place, not a public page (no Nexus Mods; players use the Steam Workshop).
+# Then a GitHub Release of the tag (release notes as its body), and a new file version on Nexus Mods when set up
+# (VS Code task "Setup: Nexus Mods (CI)", GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1).
 name: Release
 
 on:
@@ -32,6 +32,8 @@ jobs:
       - name: Zip debug/<mod>
         id: pkg
         shell: pwsh
+        env:
+          NEXUS_DAOOFCREATION_URL: ${{ vars.NEXUS_DAOOFCREATION_URL }}
         run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -OutDir dist -GitHubOutput
 
       - name: GitHub Release (zip + release notes)
@@ -46,3 +48,16 @@ jobs:
           else
             gh release create "$TAG" dist/*.zip --title "$TAG" --notes-file dist/release-notes.md --verify-tag
           fi
+
+      - name: Nexus Mods - Dao of Creation
+        if: steps.pkg.outputs.daoofcreation_zip != '' && vars.NEXUS_DAOOFCREATION_FILE_ID != ''
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars.NEXUS_DAOOFCREATION_FILE_ID }}
+          filename: dist/${{ steps.pkg.outputs.daoofcreation_zip }}
+          version: ${{ steps.pkg.outputs.daoofcreation_version }}
+          display_name: Dao of Creation ${{ steps.pkg.outputs.daoofcreation_version }}
+          description: "Dao of Creation ${{ steps.pkg.outputs.daoofcreation_version }} (needs ModLib): ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}"
+          archive_existing_version: "true"
+          update_mod_version: "true"
