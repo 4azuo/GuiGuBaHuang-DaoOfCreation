@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dao of Creation Previews</title>
+<!--
+  Preview images of Dao of Creation, rendered by marketing/preview/render.ps1 (Edge headless, one URL per image;
+  same layout as the previews of Taoist, GuiGuBaHuang-Taoist/marketing/preview, in the night blue and gold of the video):
+    preview.html?kind=square  -> 3844723387/ModProject/SteamImg/Preview.png (Steam Workshop, 1024 x 1024)
+    preview.html?kind=banner  -> 3844723387/ModProject/ModProjectPreview.png (title in the game's mod list, 1092 x 300)
+-->
+<style>
+  :root { --night: #070d18; --ivory: #f1ead8; --gold: #e9c97c; --jade: #5fc9b8; --seal: #b8322a; }
+  html, body { margin: 0; padding: 0; background: var(--night); overflow: hidden; }
+  .card { position: relative; overflow: hidden; color: var(--ivory); font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(ellipse at 50% 40%, #1d3a52 0%, #0f1f33 50%, #050a12 100%); }
+  .square { width: 512px; height: 512px; }
+  .banner { width: 546px; height: 150px; }
+  svg.layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(95,201,184,.42) 0%, rgba(95,201,184,.10) 55%, rgba(95,201,184,0) 72%); }
+  .title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; line-height: 1;
+    background: linear-gradient(180deg, #fff3cf 0%, #e9c97c 55%, #b8883a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(233,201,124,.55)) drop-shadow(0 2px 0 #000); }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; font-family: 'Segoe UI', Arial, sans-serif; color: var(--jade); letter-spacing: .32em; text-transform: uppercase; }
+  .seal { position: absolute; border: 3px solid var(--seal); color: var(--seal); background: rgba(241,234,216,.93); font-weight: 700;
+    display: flex; align-items: center; justify-content: center; border-radius: 6px; transform: rotate(-6deg);
+    box-shadow: 0 2px 10px rgba(0,0,0,.6); font-family: 'KaiTi', 'STKaiti', 'SimSun', serif; }
+  .tags { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-family: 'Segoe UI', Arial, sans-serif; }
+  .tags span { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(5,10,18,.72); border: 1px solid rgba(233,201,124,.6); color: var(--ivory); }
+  .spark { position: absolute; width: 4px; height: 4px; border-radius: 4px; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const kind = new URLSearchParams(location.search).get('kind') || 'square';
+  const D = { title: ['DAO OF', 'CREATION'], sub: 'Forge your own arts', seal: '造',
+    tags: ['Dao Insight', 'Arts Fusion', 'Summons', 'Traps & fields', 'Statuses', 'Flaws'] };
+  const W = kind === 'square' ? 512 : 546, H = kind === 'square' ? 512 : 150;
+  const card = document.createElement('div');
+  card.className = 'card ' + kind;
+
+  // a ring of gold arcs (an art being forged) and its sword lights, behind the title
+  const cx = W / 2, cy = kind === 'square' ? H * .42 : H * .5, r = kind === 'square' ? 150 : 62;
+  const arc = (rad, a0, a1) => {
+    const p = (a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)].map(v => v.toFixed(1)).join(' ');
+    return `M${p(a0)} A${rad} ${rad} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p(a1)}`;
+  };
+  let rings = '';
+  for (let i = 0; i < 6; i++) {
+    const a0 = i * Math.PI / 3 + .18, a1 = a0 + Math.PI / 3 - .36;
+    rings += `<path d="${arc(r, a0, a1)}" stroke="#e9c97c" stroke-width="2" fill="none" opacity=".55"/>`;
+    rings += `<path d="${arc(r * .82, a0 + .5, a1 + .5)}" stroke="#5fc9b8" stroke-width="1.2" fill="none" opacity=".45"/>`;
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6, r0 = r * 1.08, r1 = r * (i % 2 ? 1.22 : 1.34);
+    rings += `<line x1="${(cx + r0 * Math.cos(a)).toFixed(1)}" y1="${(cy + r0 * Math.sin(a)).toFixed(1)}" x2="${(cx + r1 * Math.cos(a)).toFixed(1)}" y2="${(cy + r1 * Math.sin(a)).toFixed(1)}" stroke="#e9c97c" stroke-width="1.5" opacity=".4"/>`;
+  }
+  // far and near ink mountains, as on the previews of Taoist
+  const ridge = (seed, base, amp, n) => {
+    let d = `M0 ${H}`;
+    for (let i = 0; i <= n; i++) {
+      const x = i * W / n;
+      const y = base - amp * (0.5 + 0.5 * Math.sin(i * 1.7 + seed) * Math.cos(i * 0.6 + seed * 2));
+      d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return d + ` L${W} ${H} Z`;
+  };
+  let html = `<svg class="layer" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${rings}
+      <path d="${ridge(2, H * .8, H * .2, 9)}" fill="#16304a" opacity=".8"/>
+      <path d="${ridge(5, H * .92, H * .14, 7)}" fill="#08111d"/></svg>`;
+  for (let i = 0; i < 20; i++)
+    html += `<div class="spark" style="left:${(i * 137.5) % 100}%;top:${(i * 61.8) % 75}%;opacity:${.3 + (i % 3) * .2}"></div>`;
+  if (kind === 'square') {
+    html += `<div class="glow" style="width:320px;height:320px;left:96px;top:55px"></div>
+      <div class="title" style="top:150px;font-size:58px;letter-spacing:.16em">${D.title[0]}</div>
+      <div class="title" style="top:212px;font-size:66px;letter-spacing:.1em">${D.title[1]}</div>
+      <div class="sub" style="top:302px;font-size:16px">${D.sub}</div>
+      <div class="seal" style="width:64px;height:64px;font-size:44px;right:40px;top:40px">${D.seal}</div>
+      <div class="tags" style="top:346px;padding:0 50px">${D.tags.map(t => `<span>${t}</span>`).join('')}</div>`;
+  } else {
+    html += `<div class="glow" style="width:200px;height:200px;left:173px;top:-25px"></div>
+      <div class="title" style="top:40px;font-size:36px;letter-spacing:.06em;white-space:nowrap">${D.title.join(' ')}</div>
+      <div class="sub" style="top:96px;font-size:13px">${D.sub}</div>
+      <div class="seal" style="width:40px;height:40px;font-size:28px;right:14px;top:12px">${D.seal}</div>`;
+  }
+  card.innerHTML = html;
+  document.getElementById('root').appendChild(card);
+</script>
+</body>
+</html>

@@ -63,6 +63,8 @@ python GuiGuBaHuang-ModLib\promo-viewer\update-data.py --open               # lo
 
 The pictures go to `3844723387/ModProject/SteamImg/promo-<promoVersion>/promo_<scenario>_<name>.jpg` (Git LFS), then are
 uploaded with the mod editor of the game. The description of the Workshop page (also shown on the title screen): `marketing/workshop-description-doc.bbcode`.
+Preview images: `marketing/preview/preview.html` rendered by `marketing/preview/render.ps1` (Edge headless, 2x, as Taoist):
+`ModProject/SteamImg/Preview.png` (1024 square, Steam Workshop) and `ModProject/ModProjectPreview.png` (1092 x 300, the title in the game's mod list).
 
 Video clips: a step can film the game with `c.Clip(name, ms)` (ModLib `AutoTestContext.Clip`: ~30 frames a second, the scenario waits for "started"
 in the frame folder before it plays the effect, see `Film` of `TR01_Promo.cs`) and a `"promo"` entry `{ "name": "clip-<name>", "clip": true }`:
