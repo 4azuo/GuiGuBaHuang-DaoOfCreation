@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-27T10:41:40",
+  "updatedAt": "2026-11-29T20:16:17",
   "counts": {
-    "OK": 14,
+    "OK": 15,
     "NG": 0,
-    "SKIP": 1,
+    "SKIP": 0,
     "NOT RUN": 0,
     "-": 1
   },
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-11-29T20:16:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261129-201028",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -25,7 +25,10 @@
         "TT-01-04": "OK",
         "TT-01-05": "OK",
         "TT-01-06": "OK",
-        "TT-01-07": "OK"
+        "TT-01-07": "OK",
+        "TT-01-08": "OK",
+        "TT-01-09": "OK",
+        "TT-01-10": "OK"
       }
     },
     {
@@ -33,12 +36,27 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "SKIP",
-      "lastRun": "2026-11-27T10:41:40",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261127-103657",
+      "result": "OK",
+      "lastRun": "2026-11-29T20:16:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261129-201028",
       "tester": "autotest",
       "note": null,
-      "checks": {}
+      "checks": {
+        "TP-01-01": "OK",
+        "TP-01-02": "OK",
+        "TP-01-03": "OK",
+        "TP-01-04": "OK",
+        "TP-01-05": "OK",
+        "TP-01-06": "OK",
+        "TP-01-07": "OK",
+        "TP-01-08": "OK",
+        "TP-01-09": "OK",
+        "TP-01-10": "OK",
+        "TP-01-11": "OK",
+        "TP-01-12": "OK",
+        "TP-01-13": "OK",
+        "TP-01-14": "OK"
+      }
     },
     {
       "id": "TG-01",
@@ -254,8 +272,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-11-27T10:41:40",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261127-103657",
+      "lastRun": "2026-11-29T20:16:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261129-201028",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -332,8 +350,8 @@
       "feature": "ForgeStatuses",
       "title": "Statuses, flaws and noted techniques in a battle",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-11-29T20:16:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261129-201028",
       "tester": "autotest",
       "note": null,
       "checks": {

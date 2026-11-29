@@ -41,12 +41,14 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>
         /// The forged heart arts equipped by the units of the battle; battle start triggers fire. The flaw Exposed of an
-        /// equipped forged art lowers the defense of its unit for the battle.
+        /// equipped forged art lowers the defense of its unit for the battle. False (nothing done) while the battle scene
+        /// has no unit list yet (battle preparation): call it again on a later frame.
         /// </summary>
-        public static void Start()
+        public static bool Start()
         {
+            if (!ForgeBattle.UnitsReady) return false;
             _all.Clear();
-            foreach (var u in ModBattleEvent.BattleUnits.ToArray())
+            foreach (var u in ForgeBattle.Units())
             {
                 var ud = u?.GetWorldUnit()?.data?.unitData;
                 var slots = ud?.abilitys;
@@ -67,6 +69,7 @@ namespace MOD_rLvJjS.Helper
             }
             foreach (var p in _all.Where(x => x.Book.Trigger == ForgeTriggerEnum.BattleStart).ToList())
                 Fire(p, true);
+            return true;
         }
 
         public static void Clear() => _all.Clear();
@@ -142,7 +145,7 @@ namespace MOD_rLvJjS.Helper
             if (!ignoreChance && _rnd.Next(100) >= p.Book.TriggerChance) return false;
             var u = p.Unit;
             var from = (Vector2)u.transform.position;
-            var foe = ModBattleEvent.BattleUnits.ToArray().Where(x => x != null && !x.isDie && u.IsEnemy(x))
+            var foe = ForgeBattle.Units().Where(x => x != null && !x.isDie && u.IsEnemy(x))
                 .OrderBy(x => ((Vector2)x.transform.position - from).sqrMagnitude).FirstOrDefault();
             var dir = foe != null ? (Vector2)foe.transform.position - from : Vector2.right;
             if (ForgeBattle.Cast(u, p.Book, from, dir) == null) return false;

@@ -1,6 +1,7 @@
 using MOD_rLvJjS.Const;
 using ModLib.Attributes;
 using ModLib.AutoTest;
+using ModLib.Helper;
 
 namespace MOD_rLvJjS.Mod
 {
@@ -18,8 +19,22 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Dao of Creation version in results.json.</summary>
         protected override string ModVersion => ModConst.DAO_OF_CREATION_VERSION;
 
-        /// <summary>A run: no description window by itself on the title screen (TT-01 opens it to check it).</summary>
-        protected override void OnRequestLoaded(AutoTestRequest request) => UITitleScreenEvent.NoIntro = true;
+        /// <summary>
+        /// Local stand-in of BugSplat for the whole run: the errors the scenarios cause on purpose (e.g. TB-03, a banned
+        /// effect of Dao Insight) never reach the BugSplat database of the players' reports.
+        /// </summary>
+        private static MockBugSplatServer _bugSplat;
+
+        /// <summary>
+        /// A run: no description window by itself on the title screen (TT-01 opens it to check it); error reports go to
+        /// a local stand-in of BugSplat.
+        /// </summary>
+        protected override void OnRequestLoaded(AutoTestRequest request)
+        {
+            UITitleScreenEvent.NoIntro = true;
+            if (_bugSplat == null) _bugSplat = new MockBugSplatServer();
+            CrashReportHelper.ServerUrlOverride = _bugSplat.BaseUrl;
+        }
 
         /// <summary>TP-01 creates the test character when the run asks for it.</summary>
         protected override void OnNewCharacterRequested(bool on) => AutoTest.Scenarios.Title.TP01_NewCharacter.Requested = on;

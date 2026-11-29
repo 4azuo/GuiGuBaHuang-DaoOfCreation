@@ -9,7 +9,10 @@ in [Taoist 04-Autotest](https://github.com/4azuo/GuiGuBaHuang-Taoist/blob/main/d
 - TP-01 (new character) uses the `Common` difficulty (`TP01_NewCharacter.DIFFICULTY_NAME`), Sparse NPCs, no Taoist options;
 - the baseline restored before every game scenario (`AutoTestRunner.KeepAlive.cs` of ModLib) has no Dao of Creation data yet:
   the player records of new features go into `CaptureModState` / `RestoreModState` of `AutoTestEvent` (see the Taoist runner);
-- the effect galleries TE-01..03 of ModLib can run here too (`-Scenario TE-01`), they are not in `scenarios.json`.
+- the effect galleries TE-01..03 of ModLib can run here too (`-Scenario TE-01`), they are not in `scenarios.json`;
+- error reports of a run never reach BugSplat: `AutoTestEvent.OnRequestLoaded` points `CrashReportHelper.ServerUrlOverride`
+  at a local `MockBugSplatServer` (TB-03 reports a banned effect of Dao Insight on purpose; before 1.0.04 these reports
+  went to the players' database `daoofcreation-ggbh`).
 
 ## Pieces
 

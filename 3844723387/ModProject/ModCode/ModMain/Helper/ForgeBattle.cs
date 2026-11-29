@@ -130,7 +130,7 @@ namespace MOD_rLvJjS.Helper
             public IEnumerable<KeyValuePair<object, Vector2>> Targets()
             {
                 if (Caster == null) yield break;
-                foreach (var u in ModBattleEvent.BattleUnits.ToArray())
+                foreach (var u in Units())
                     if (u != null && !u.isDie && u.transform != null && Caster.IsEnemy(u))
                         yield return new KeyValuePair<object, Vector2>(u, u.transform.position);
             }
@@ -249,7 +249,7 @@ namespace MOD_rLvJjS.Helper
             {
                 var n = 0;
                 if (Caster?.data == null) return 0;
-                foreach (var u in ModBattleEvent.BattleUnits.ToArray())
+                foreach (var u in Units())
                 {
                     if (u == null || u.isDie || u.data == null || u.transform == null) continue;
                     // the caster, the units of its side
@@ -498,6 +498,19 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Something to do every frame (casts, monsters called).</summary>
         public static bool Busy => Active.Count > 0 || _toEnd.Count > 0;
 
+        /// <summary>
+        /// The units of the battle; empty while the battle scene has no unit list (battle preparation, scene loading or
+        /// closing: ModBattleEvent.BattleUnits throws there).
+        /// </summary>
+        public static UnitCtrlBase[] Units()
+        {
+            var list = ModBattleEvent.SceneBattle?.unit?.allUnit;
+            return list == null ? new UnitCtrlBase[0] : list.ToArray();
+        }
+
+        /// <summary>The battle scene has its unit list (the units can be read).</summary>
+        public static bool UnitsReady => ModBattleEvent.SceneBattle?.unit?.allUnit != null;
+
         /// <summary>The monsters called whose time is over leave the battle (they die, no reward).</summary>
         private static void EndSummons()
         {
@@ -542,7 +555,7 @@ namespace MOD_rLvJjS.Helper
                     var at = (Vector2)x.Unit.transform.position;
                     var home = (Vector2)x.Caster.transform.position;
                     if ((at - home).magnitude <= leash) continue;
-                    if (ModBattleEvent.BattleUnits.ToArray().Any(u => u != null && !u.isDie && x.Unit.IsEnemy(u) && ((Vector2)u.transform.position - at).magnitude <= leash / 2f)) continue;
+                    if (Units().Any(u => u != null && !u.isDie && x.Unit.IsEnemy(u) && ((Vector2)u.transform.position - at).magnitude <= leash / 2f)) continue;
                     x.Unit.MoveUnit(home + (at - home).normalized * 2f);
                     SummonsRecalled++;
                 }

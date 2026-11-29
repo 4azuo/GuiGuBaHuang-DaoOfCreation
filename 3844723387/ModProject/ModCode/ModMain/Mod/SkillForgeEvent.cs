@@ -316,6 +316,7 @@ namespace MOD_rLvJjS.Mod
         public override void OnBattleEnd(BattleEnd e)
         {
             base.OnBattleEnd(e);
+            _auraAt = -1f;
             DocStats.BattleEnd(Time.time - ForgeBattle.BattleStartTime, ForgeBattle.PlayerCasts - _castsAtStart);
             ForgeBattle.Clear();
             ForgePassives.Clear();
@@ -365,10 +366,11 @@ namespace MOD_rLvJjS.Mod
             base.OnMonoUpdate();
             var dt = Time.deltaTime;
             if (ForgeBattle.Busy) ForgeBattle.Update(dt);
+            // the battle may still be in its preparation (no unit list yet): Start waits for a later frame
             if (_auraAt > 0 && Time.realtimeSinceStartup >= _auraAt && GameHelper.IsInBattlle())
             {
-                _auraAt = -1f;
-                try { ForgePassives.Start(); } catch (Exception ex) { DebugHelper.WriteLine(ex); }
+                try { if (ForgePassives.Start()) _auraAt = -1f; }
+                catch (Exception ex) { _auraAt = -1f; DebugHelper.WriteLine(ex); }
             }
             if (ForgePassives.Count > 0) ForgePassives.Update();
             if (ForgeStatuses.Count > 0) ForgeStatuses.Update();

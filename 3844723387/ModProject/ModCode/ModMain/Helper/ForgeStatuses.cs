@@ -117,7 +117,7 @@ namespace MOD_rLvJjS.Helper
             try
             {
                 var centre = (Vector2)target.transform.position;
-                var near = ModBattleEvent.BattleUnits.ToArray().Where(u => u != null && !u.isDie && u.transform != null && u.Pointer != target.Pointer && caster.IsEnemy(u)
+                var near = ForgeBattle.Units().Where(u => u != null && !u.isDie && u.transform != null && u.Pointer != target.Pointer && caster.IsEnemy(u)
                     && ((Vector2)u.transform.position - centre).magnitude <= c.ReactionRadius).ToList();
                 var spread = stage.Clone();
                 spread.StatusChance = 100;
