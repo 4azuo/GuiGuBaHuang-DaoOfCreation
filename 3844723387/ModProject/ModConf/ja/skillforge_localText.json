@@ -2673,5 +2673,500 @@
 		"id": "-1200001566",
 		"key": "doc_help_angledeg",
 		"en|ch|tc|kr": "エフェクトを本来の向きから回転させる。横向きに描かれたエフェクト（寝かせた飛剣など）は、飛ぶ方向を向くまで回そう。見た目だけで、ダメージやヒットは変わらない。"
+	},
+	{
+		"id": "-1200001567",
+		"key": "doc_skillforge_status_stack",
+		"en|ch|tc|kr": "重ね掛け"
+	},
+	{
+		"id": "-1200001568",
+		"key": "doc_skillforge_status_stack_value",
+		"en|ch|tc|kr": "最大{0}回まで重複、1回ごとに状態の{1}%"
+	},
+	{
+		"id": "-1200001569",
+		"key": "doc_skillforge_err_mp",
+		"en|ch|tc|kr": "1回の発動に最大MPの{0}%が必要です：全量を超えています"
+	},
+	{
+		"id": "-1200001570",
+		"key": "doc_skillforge_err_slowstart_start",
+		"en|ch|tc|kr": "「遅発」と「戦闘開始」発動は同時に選べません：決して発動しません"
+	},
+	{
+		"id": "-1200001571",
+		"key": "doc_skillforge_err_bound_lowhp",
+		"en|ch|tc|kr": "「束縛」（HP半分以上）と半分以下の低HP発動は同時に選べません：決して発動しません"
+	},
+	{
+		"id": "-1200001641",
+		"key": "doc_skillforge_status_root",
+		"en|ch|tc|kr": "足止め"
+	},
+	{
+		"id": "-1200001600",
+		"key": "doc_form_fieldtime",
+		"en|ch|tc|kr": "遅時の陣"
+	},
+	{
+		"id": "-1200001601",
+		"key": "doc_formd_fieldtime",
+		"en|ch|tc|kr": "時の流れが遅くなる陣：陣の中の敵は移動、功法の回復、飛び道具がすべて遅くなる。"
+	},
+	{
+		"id": "-1200001602",
+		"key": "doc_form_fieldbind",
+		"en|ch|tc|kr": "定身の陣"
+	},
+	{
+		"id": "-1200001603",
+		"key": "doc_formd_fieldbind",
+		"en|ch|tc|kr": "踏み込んだ敵を縛る陣：しばらく動けないが、攻撃はしてくる。"
+	},
+	{
+		"id": "-1200001604",
+		"key": "doc_form_fieldgravity",
+		"en|ch|tc|kr": "引力の陣"
+	},
+	{
+		"id": "-1200001605",
+		"key": "doc_formd_fieldgravity",
+		"en|ch|tc|kr": "敵を絶えず中心へ引き寄せる陣。"
+	},
+	{
+		"id": "-1200001606",
+		"key": "doc_form_fieldgale",
+		"en|ch|tc|kr": "罡風の壁"
+	},
+	{
+		"id": "-1200001607",
+		"key": "doc_formd_fieldgale",
+		"en|ch|tc|kr": "敵を外へ押し出し、中に入らせない風の陣。"
+	},
+	{
+		"id": "-1200001608",
+		"key": "doc_form_seek",
+		"en|ch|tc|kr": "追魂"
+	},
+	{
+		"id": "-1200001609",
+		"key": "doc_formd_seek",
+		"en|ch|tc|kr": "追尾する飛び道具が目標を捕捉し、どこまでも追う：最も近い敵、最も弱い敵、または印のある敵。"
+	},
+	{
+		"id": "-1200001610",
+		"key": "doc_form_root",
+		"en|ch|tc|kr": "定身"
+	},
+	{
+		"id": "-1200001611",
+		"key": "doc_formd_root",
+		"en|ch|tc|kr": "土と木の状態：対象は移動も身法もできないが、功法は使える。"
+	},
+	{
+		"id": "-1200001612",
+		"key": "doc_form_clone",
+		"en|ch|tc|kr": "化身"
+	},
+	{
+		"id": "-1200001613",
+		"key": "doc_formd_clone",
+		"en|ch|tc|kr": "自分の分身を呼び出し、しばらく共に戦う。動き回るか、現れた場所に留まる。"
+	},
+	{
+		"id": "-1200001614",
+		"key": "item_name384472324",
+		"en|ch|tc|kr": "秘伝書：遅時の陣"
+	},
+	{
+		"id": "-1200001615",
+		"key": "item_desc384472324",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで時を遅らせる陣を作れる。"
+	},
+	{
+		"id": "-1200001616",
+		"key": "item_name384472325",
+		"en|ch|tc|kr": "秘伝書：定身の陣"
+	},
+	{
+		"id": "-1200001617",
+		"key": "item_desc384472325",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで定身の陣を作れる。"
+	},
+	{
+		"id": "-1200001618",
+		"key": "item_name384472326",
+		"en|ch|tc|kr": "秘伝書：引力の陣"
+	},
+	{
+		"id": "-1200001619",
+		"key": "item_desc384472326",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで敵を引き寄せる陣を作れる。"
+	},
+	{
+		"id": "-1200001620",
+		"key": "item_name384472327",
+		"en|ch|tc|kr": "秘伝書：罡風の壁"
+	},
+	{
+		"id": "-1200001621",
+		"key": "item_desc384472327",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで風の壁を作れる。"
+	},
+	{
+		"id": "-1200001622",
+		"key": "item_name384472328",
+		"en|ch|tc|kr": "秘伝書：追魂"
+	},
+	{
+		"id": "-1200001623",
+		"key": "item_desc384472328",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで目標を捕捉する飛び道具を作れる。"
+	},
+	{
+		"id": "-1200001624",
+		"key": "item_name384472329",
+		"en|ch|tc|kr": "秘伝書：定身"
+	},
+	{
+		"id": "-1200001625",
+		"key": "item_desc384472329",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで対象をその場に縛れる。"
+	},
+	{
+		"id": "-1200001626",
+		"key": "item_name384472330",
+		"en|ch|tc|kr": "秘伝書：化身"
+	},
+	{
+		"id": "-1200001627",
+		"key": "item_desc384472330",
+		"en|ch|tc|kr": "強大なボスが残した稀な秘術。研究すると道の悟りで自分の分身を呼び出せる。"
+	},
+	{
+		"id": "-1200001628",
+		"key": "doc_skillforge_field_timeslow",
+		"en|ch|tc|kr": "遅時"
+	},
+	{
+		"id": "-1200001629",
+		"key": "doc_skillforge_field_bind",
+		"en|ch|tc|kr": "定身"
+	},
+	{
+		"id": "-1200001630",
+		"key": "doc_skillforge_field_gravity",
+		"en|ch|tc|kr": "引力"
+	},
+	{
+		"id": "-1200001631",
+		"key": "doc_skillforge_field_gale",
+		"en|ch|tc|kr": "罡風"
+	},
+	{
+		"id": "-1200001632",
+		"key": "doc_skillforge_seek",
+		"en|ch|tc|kr": "目標"
+	},
+	{
+		"id": "-1200001633",
+		"key": "doc_skillforge_seek_front",
+		"en|ch|tc|kr": "前方の最寄り"
+	},
+	{
+		"id": "-1200001634",
+		"key": "doc_skillforge_seek_locknearest",
+		"en|ch|tc|kr": "捕捉：最寄り"
+	},
+	{
+		"id": "-1200001635",
+		"key": "doc_skillforge_seek_lockweakest",
+		"en|ch|tc|kr": "捕捉：最弱"
+	},
+	{
+		"id": "-1200001636",
+		"key": "doc_skillforge_seek_lockmarked",
+		"en|ch|tc|kr": "捕捉：印あり"
+	},
+	{
+		"id": "-1200001637",
+		"key": "doc_help_seek_t",
+		"en|ch|tc|kr": "追尾する飛び道具の目標"
+	},
+	{
+		"id": "-1200001638",
+		"key": "doc_help_seek",
+		"en|ch|tc|kr": "追尾する飛び道具は前方の最も近い敵へ向きを変え、決して引き返さない。追魂（稀な秘伝書）を習得すると、放たれた時に目標を捕捉し（最も近い敵、HPが最も低い敵、またはあなたの印がある敵）、倒れるまでどの方向でも追い、その後は次の目標へ。旋回の速さは追尾の度合いのまま。"
+	},
+	{
+		"id": "-1200001639",
+		"key": "doc_skillforge_pattern_clone",
+		"en|ch|tc|kr": "化身"
+	},
+	{
+		"id": "-1200001648",
+		"key": "doc_special_clone_line",
+		"en|ch|tc|kr": "化身"
+	},
+	{
+		"id": "-1200001640",
+		"key": "doc_skillforge_pat_clone",
+		"en|ch|tc|kr": "身"
+	},
+	{
+		"id": "-1200001642",
+		"key": "doc_special_err_misfit",
+		"en|ch|tc|kr": "このエフェクトは効果と見た目が合わない：{0}。合うエフェクトを選んでください。"
+	},
+	{
+		"id": "-1200001643",
+		"key": "doc_special_misfit_mark",
+		"en|ch|tc|kr": "（エフェクトに合わない）"
+	},
+	{
+		"id": "-1200001644",
+		"key": "doc_special_line",
+		"en|ch|tc|kr": "特殊効果"
+	},
+	{
+		"id": "-1200001645",
+		"key": "doc_special_value",
+		"en|ch|tc|kr": "{0}、{1}秒、毎秒維持 {2}% {3}"
+	},
+	{
+		"id": "-1200001646",
+		"key": "doc_special_mp",
+		"en|ch|tc|kr": "MP"
+	},
+	{
+		"id": "-1200001647",
+		"key": "doc_special_sp",
+		"en|ch|tc|kr": "SP"
+	},
+	{
+		"id": "-1200001649",
+		"key": "doc_special_clone_value",
+		"en|ch|tc|kr": "あなたのHP・攻撃・防御の {0}%、{1}秒"
+	},
+	{
+		"id": "-1200001650",
+		"key": "doc_special_clone_moves",
+		"en|ch|tc|kr": "動いて戦う"
+	},
+	{
+		"id": "-1200001651",
+		"key": "doc_special_clone_stays",
+		"en|ch|tc|kr": "現れた場所に留まる"
+	},
+	{
+		"id": "-1200001652",
+		"key": "doc_skillforge_p_resist",
+		"en|ch|tc|kr": "耐性"
+	},
+	{
+		"id": "-1200001653",
+		"key": "doc_skillforge_stance_resist",
+		"en|ch|tc|kr": "、有害効果を{0}%で無効化（状態異常・押し引き・領域）"
+	},
+	{
+		"id": "-1200001654",
+		"key": "doc_skillforge_status_blind",
+		"en|ch|tc|kr": "盲目"
+	},
+	{
+		"id": "-1200001655",
+		"key": "doc_skillforge_seal",
+		"en|ch|tc|kr": "封印"
+	},
+	{
+		"id": "-1200001656",
+		"key": "doc_skillforge_seal_all",
+		"en|ch|tc|kr": "全ての功法"
+	},
+	{
+		"id": "-1200001657",
+		"key": "doc_skillforge_seal_skillleft",
+		"en|ch|tc|kr": "武技枠"
+	},
+	{
+		"id": "-1200001658",
+		"key": "doc_skillforge_seal_skillright",
+		"en|ch|tc|kr": "霊技枠"
+	},
+	{
+		"id": "-1200001659",
+		"key": "doc_skillforge_seal_step",
+		"en|ch|tc|kr": "身法枠"
+	},
+	{
+		"id": "-1200001660",
+		"key": "doc_skillforge_seal_ultimate",
+		"en|ch|tc|kr": "絶技枠"
+	},
+	{
+		"id": "-1200001661",
+		"key": "doc_skillforge_seal_random",
+		"en|ch|tc|kr": "ランダムな一枠"
+	},
+	{
+		"id": "-1200001662",
+		"key": "doc_skillforge_seal_heart",
+		"en|ch|tc|kr": "心法"
+	},
+	{
+		"id": "-1200001663",
+		"key": "doc_skillforge_seal_treasure",
+		"en|ch|tc|kr": "法宝と丹薬"
+	},
+	{
+		"id": "-1200001664",
+		"key": "doc_skillforge_nocast_mp",
+		"en|ch|tc|kr": "{0}：霊力不足（必要{1}、残り{2}）"
+	},
+	{
+		"id": "-1200001665",
+		"key": "doc_skillforge_nocast_overmp",
+		"en|ch|tc|kr": "{0}は一回に霊力{1}%が必要で、全霊力を超える：鍛え直してください"
+	},
+	{
+		"id": "-1200001666",
+		"key": "doc_skillforge_nocast_hp",
+		"en|ch|tc|kr": "{0}：代償の体力不足（必要{1}、残り{2}）"
+	},
+	{
+		"id": "-1200001667",
+		"key": "doc_skillforge_nocast_bound",
+		"en|ch|tc|kr": "{0}は体力が半分以上の時のみ使用可"
+	},
+	{
+		"id": "-1200001668",
+		"key": "doc_skillforge_nocast_desperate",
+		"en|ch|tc|kr": "{0}は体力が半分以下の時のみ使用可"
+	},
+	{
+		"id": "-1200001669",
+		"key": "doc_skillforge_nocast_slowstart",
+		"en|ch|tc|kr": "{0}は{1}秒後に使用可"
+	},
+	{
+		"id": "-1200001670",
+		"key": "doc_skillforge_nocast_sealed",
+		"en|ch|tc|kr": "{0}は封印されている"
+	},
+	{
+		"id": "-1200001671",
+		"key": "doc_skillforge_cond_prevhit_no",
+		"en|ch|tc|kr": "前の段階は命中しない（構え・召喚・分身・補助領域）：「前段階が命中」は選べない"
+	},
+	{
+		"id": "-1200001672",
+		"key": "doc_skillforge_flaw_idle",
+		"en|ch|tc|kr": "（この功法には影響なし）"
+	},
+	{
+		"id": "-1200001673",
+		"key": "doc_bp_title",
+		"en|ch|tc|kr": "功法"
+	},
+	{
+		"id": "-1200001674",
+		"key": "doc_bp_ready",
+		"en|ch|tc|kr": "準備完了"
+	},
+	{
+		"id": "-1200001675",
+		"key": "doc_bp_cd",
+		"en|ch|tc|kr": "冷却 {0}秒"
+	},
+	{
+		"id": "-1200001676",
+		"key": "doc_bp_waiting",
+		"en|ch|tc|kr": "待機：{0}"
+	},
+	{
+		"id": "-1200001677",
+		"key": "doc_bp_sealed",
+		"en|ch|tc|kr": "封印中"
+	},
+	{
+		"id": "-1200001678",
+		"key": "doc_bp_noctrl",
+		"en|ch|tc|kr": "行動不能"
+	},
+	{
+		"id": "-1200001679",
+		"key": "doc_skillforge_nocast_noctrl",
+		"en|ch|tc|kr": "{0}：行動不能（気絶・麻痺）"
+	},
+	{
+		"id": "-1200001680",
+		"key": "doc_bp_mp",
+		"en|ch|tc|kr": "霊力 {1}/{0}"
+	},
+	{
+		"id": "-1200001681",
+		"key": "doc_bp_overmp",
+		"en|ch|tc|kr": "霊力{0}%必要"
+	},
+	{
+		"id": "-1200001682",
+		"key": "doc_bp_hp",
+		"en|ch|tc|kr": "体力不足"
+	},
+	{
+		"id": "-1200001683",
+		"key": "doc_bp_bound",
+		"en|ch|tc|kr": "体力>1/2が必要"
+	},
+	{
+		"id": "-1200001684",
+		"key": "doc_bp_desperate",
+		"en|ch|tc|kr": "体力<1/2が必要"
+	},
+	{
+		"id": "-1200001685",
+		"key": "doc_bp_slowstart",
+		"en|ch|tc|kr": "{0}秒後"
+	},
+	{
+		"id": "-1200001686",
+		"key": "doc_bp_mp_cast",
+		"en|ch|tc|kr": "一回の霊力"
+	},
+	{
+		"id": "-1200001687",
+		"key": "doc_bp_cooldown",
+		"en|ch|tc|kr": "冷却"
+	},
+	{
+		"id": "-1200001688",
+		"key": "doc_bp_trigger",
+		"en|ch|tc|kr": "発動"
+	},
+	{
+		"id": "-1200001689",
+		"key": "doc_bp_state",
+		"en|ch|tc|kr": "状態："
+	},
+	{
+		"id": "-1200001690",
+		"key": "doc_opt_battle_panel",
+		"en|ch|tc|kr": "戦闘の功法パネル"
+	},
+	{
+		"id": "-1200001691",
+		"key": "doc_opt_battle_panel_desc",
+		"en|ch|tc|kr": "戦闘中の画面右端：能動から受動までの功法、状態、使えない理由；マウスを重ねると詳細；タイトルをクリックで折りたたみ。"
+	},
+	{
+		"id": "-1200001692",
+		"key": "doc_opt_g_battle",
+		"en|ch|tc|kr": "戦闘"
+	},
+	{
+		"id": "-1200001693",
+		"key": "doc_bp_damage",
+		"en|ch|tc|kr": "一回の威力（単体）"
 	}
 ]

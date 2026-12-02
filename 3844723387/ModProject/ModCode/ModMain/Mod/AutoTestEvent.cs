@@ -38,5 +38,19 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>TP-01 creates the test character when the run asks for it.</summary>
         protected override void OnNewCharacterRequested(bool on) => AutoTest.Scenarios.Title.TP01_NewCharacter.Requested = on;
+
+        /// <summary>Called on every frame while set (a scenario that measures something frame by frame, TB-09); an error
+        /// clears it.</summary>
+        public static System.Action EveryFrame { get; set; }
+
+        /// <summary>The runner's frame work, then <see cref="EveryFrame"/>.</summary>
+        public override void OnMonoUpdate()
+        {
+            base.OnMonoUpdate();
+            var f = EveryFrame;
+            if (f == null) return;
+            try { f(); }
+            catch (System.Exception ex) { EveryFrame = null; DebugHelper.WriteLine($"[AUTOTEST] frame hook: {ex.Message}"); }
+        }
     }
 }

@@ -99,6 +99,58 @@ namespace MOD_rLvJjS.AutoTest
             return after;
         }
 
+        /// <summary>Monsters of the place cleared by ClearWildMonsters since the game started (tests).</summary>
+        public static int WildCleared { get; private set; }
+
+        /// <summary>
+        /// The monsters of the place (hostile, not cultivators) within <paramref name="range"/> of the player (0: anywhere in the
+        /// battle) die, but those kept: a start spot of a new character may be full of them (some shoot from afar), their hits
+        /// stop the player's arts, draw the heart arts and take the shots.
+        /// </summary>
+        public static int ClearWildMonsters(float range = 0f, params UnitCtrlBase[] keep)
+        {
+            var p = ModLib.Mod.ModBattleEvent.PlayerUnit;
+            if (p == null) return 0;
+            var n = 0;
+            foreach (var o in ForgeBattle.Units())
+            {
+                if (o == null || o.isDie || !p.IsEnemy(o) || o.data?.TryCast<UnitDataHuman>() != null) continue;
+                if (keep != null && keep.Any(k => k != null && k.Pointer == o.Pointer)) continue;
+                if (range > 0f && ((UnityEngine.Vector2)o.transform.position - (UnityEngine.Vector2)p.transform.position).magnitude > range) continue;
+                try { o.Die(false, new MartialTool.HitData(o, null, 0, 0, 0)); n++; } catch { }
+            }
+            WildCleared += n;
+            if (n > 0) ForgeBattle.UnitsChanged();
+            return n;
+        }
+
+        /// <summary>
+        /// Why the player may not use an art now (tests: a shot of the game not made): the states of the game that refuse arts,
+        /// and each attack of the player (soleID, the game lets it be used, created now, in use, its cooldown left).
+        /// </summary>
+        public static string ArtsProbe(UnitCtrlBase p)
+        {
+            if (p == null) return "no player unit";
+            var states = new[] { UnitStateType.NotUserAllSkill, UnitStateType.NotUserSkilll, UnitStateType.NotUserSkilllLeft, UnitStateType.NotUserSkilllRight,
+                UnitStateType.NotUserUltimate, UnitStateType.NotUserStep, UnitStateType.LoseControl, UnitStateType.NotMove }
+                .Where(s => { try { return p.IsState(s); } catch { return false; } }).Select(s => s.ToString());
+            var skills = new List<string>();
+            try
+            {
+                foreach (var s in p.skills)
+                {
+                    var a = s?.TryCast<SkillAttack>();
+                    if (a?.data == null) continue;
+                    string create, cost;
+                    try { create = a.IsCreate().ToString(); } catch (System.Exception ex) { create = "error " + ex.Message; }
+                    try { cost = a.IsCost().ToString(); } catch (System.Exception ex) { cost = "error " + ex.Message; }
+                    skills.Add($"{a.skillData?.data?.soleID}: enabled {a.enableUseSkill}, disableCreate {a.disableCreate}, IsCreate {create}, IsCost {cost}, mpCost {a.data.mpCost?.value} (mp {p.data.mp}, sp {p.data.sp}), isUse {a.data.isUse}, createOne {a.data.isCreateOne}, cdUse {a.data.cdUseTime:0.0}, ignore condition {a.data.ingoreCondition?.value}, left {System.Math.Max(0f, a.data.lastShotTime + a.data.cdTime - UnityEngine.Time.time):0.0}/{a.data.cdTime:0.0} s");
+                }
+            }
+            catch (System.Exception ex) { skills.Add("skills: " + ex.Message); }
+            return $"states [{string.Join(", ", states)}]; dead {p.isDie}; skills: {string.Join(" | ", skills)}";
+        }
+
         /// <summary>The prop of a book in the bag.</summary>
         public static DataProps.PropsData BookProp(ForgedBook book) => book == null ? null : Player.GetUnitProps().FirstOrDefault(x => x.soleID == book.SoleId);
 

@@ -21,5 +21,8 @@ namespace MOD_rLvJjS.Enum
         Trap = 6,
         /// <summary>A field at the target point for a while (radius, duration, interval): it hits what stands in it at every interval.</summary>
         Field = 7,
+        /// <summary>A double of the caster (made from its own data: its look, its martial arts) fights for it a while, moving or
+        /// bound where it appears (special effect: own manual, upkeep).</summary>
+        Clone = 8,
     }
 }

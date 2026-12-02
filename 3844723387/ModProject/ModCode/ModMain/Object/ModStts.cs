@@ -30,6 +30,39 @@ namespace MOD_rLvJjS.Object
             public float DefaultSec { get; set; } = 3f;
             public float MaxSec { get; set; } = 6f;
             public string Effect { get; set; }
+            /// <summary>Height of its effect above the feet of its unit (world units: 1 = about its head).</summary>
+            public float EffectY { get; set; }
+        }
+
+        /// <summary>
+        /// A special effect of SkillForge.Specials (zones, lock-on, clone): creation points and Dao Essence (+ per second of its
+        /// duration), longest duration (s), upkeep (% of the max MP - or SP for the weapon arts - every second while it lasts),
+        /// strength (Value: % slower, bound seconds, pull / push a second, % of the caster's values), a second number (Sec:
+        /// seconds a unit cannot be bound again), and the effects it suits: one of Usages and (NeedBoth) one of Elements / Tags,
+        /// or (not NeedBoth) one of any of them (ForgeFormula.SpecialFits).
+        /// </summary>
+        public class _Special
+        {
+            public float Points { get; set; }
+            public float Essence { get; set; }
+            public float PointsPerSec { get; set; }
+            public float EssencePerSec { get; set; }
+            public float MaxSec { get; set; } = 8f;
+            public float UpkeepPercent { get; set; }
+            public float Value { get; set; }
+            public float Sec { get; set; }
+            public List<string> Usages { get; set; } = new List<string>();
+            public List<string> Elements { get; set; } = new List<string>();
+            public List<string> Tags { get; set; } = new List<string>();
+            public bool NeedBoth { get; set; } = true;
+        }
+
+        /// <summary>A kind of seal of SkillForge.SealKinds: share of the price of Seal (points, Dao Essence, MP, damage cut), its
+        /// durations x SecMul.</summary>
+        public class _SealKind
+        {
+            public float Price { get; set; } = 1f;
+            public float SecMul { get; set; } = 1f;
         }
 
         /// <summary>A flaw of SkillForge.Flaws.</summary>
@@ -136,10 +169,17 @@ namespace MOD_rLvJjS.Object
             /// <summary>Balance numbers of the play kept in balance-stats.json of the global cache folder (Helper/DocStats, ModLib
             /// BalanceStatsHelper; only on the player's computer): an option of the player.</summary>
             public bool BalanceStats { get; set; } = true;
+            /// <summary>The panel of the player's arts in a battle (right edge: icons, states, reasons; an option of the player).</summary>
+            public bool BattlePanel { get; set; } = true;
+            /// <summary>Most hits of the game the forged arts make in one frame (casts, status ticks); the others wait for the next
+            /// frames (0: no limit).</summary>
+            public int MaxHitsPerFrame { get; set; } = 8;
+            /// <summary>Hits waiting are made within about this many frames (more than MaxHitsPerFrame a frame then).</summary>
+            public int HitCatchUpFrames { get; set; } = 4;
             /// <summary>Manuals: forms (kinds, patterns, paths...) are learnt from a manual, unless UnlockAllForms; chance of one on a boss (any
             /// of them, a known one too); price of a basic one in a city, how many a city sells a year.</summary>
             public bool UnlockAllForms { get; set; } = false;
-            public float ManualBossChance { get; set; } = 0.05f;
+            public float ManualBossChance { get; set; } = 0.02f;
             /// <summary>Insight / realm needed to study a manual: basic, advanced, master ones (ForgeForms.MASTER).</summary>
             public int ManualInsightBasic { get; set; } = 60;
             public int ManualInsightAdvanced { get; set; } = 85;
@@ -147,6 +187,19 @@ namespace MOD_rLvJjS.Object
             public int ManualRealmBasic { get; set; } = 1;
             public int ManualRealmAdvanced { get; set; } = 2;
             public int ManualRealmMaster { get; set; } = 4;
+            /// <summary>Manuals of the special effects (ForgeForms.SPECIAL): never sold; a share of the manuals of a boss of this
+            /// realm or above; insight / realm to study one; the effects of time and space (TimeSpaceForms) need a higher realm.
+            /// A boss leaves only manuals of its realm or below (ForgeForms.Draw).</summary>
+            public float ManualSpecialChance { get; set; } = 0.1f;
+            public int ManualSpecialMinGrade { get; set; } = 5;
+            public int ManualInsightSpecial { get; set; } = 130;
+            public int ManualRealmSpecial { get; set; } = 5;
+            public int ManualRealmTimeSpace { get; set; } = 8;
+            /// <summary>A boss leaves no manual of a realm more than this below its own (nor above it).</summary>
+            public int ManualRealmBelow { get; set; } = 2;
+            public List<string> TimeSpaceForms { get; set; } = new List<string> { "FieldTime" };
+            /// <summary>The special zones and the root on the player (an NPC's forged art): strength / time x this.</summary>
+            public float ZonePlayerFactor { get; set; } = 0.6f;
             public int ManualPrice { get; set; } = 2000;
             public int ManualStock { get; set; } = 4;
             /// <summary>Martial arts created by NPCs sold as a copy in the manual shop of a city: how many a year (of NPCs alive,
@@ -202,8 +255,39 @@ namespace MOD_rLvJjS.Object
             public float ReactionCooldown { get; set; } = 3f;
             public float ReactionSec { get; set; } = 1.5f;
             public float ReactionBurst { get; set; } = 0.5f;
+            /// <summary>Stacking statuses (ForgeStage.StatusStack: lowered values, damage ticks): most stacks on a target, share of
+            /// the status each stack gives, creation points and Dao Essence of the status x these.</summary>
+            public int StatusStackMax { get; set; } = 5;
+            public float StatusStackValue { get; set; } = 0.3f;
+            public float StatusStackPoints { get; set; } = 1.75f;
+            public float StatusStackEssence { get; set; } = 1.75f;
+            /// <summary>Kinds of the status Seal (ForgeSealEnum name): share of its price, its durations x this.</summary>
+            public Dictionary<string, _SealKind> SealKinds { get; set; } = new Dictionary<string, _SealKind>
+            {
+                ["All"] = new _SealKind { Price = 1f, SecMul = 1f },
+                ["SkillLeft"] = new _SealKind { Price = 0.4f, SecMul = 2f },
+                ["SkillRight"] = new _SealKind { Price = 0.45f, SecMul = 2f },
+                ["Step"] = new _SealKind { Price = 0.35f, SecMul = 2f },
+                ["Ultimate"] = new _SealKind { Price = 0.35f, SecMul = 2f },
+                ["Random"] = new _SealKind { Price = 0.3f, SecMul = 2f },
+                ["Heart"] = new _SealKind { Price = 0.4f, SecMul = 2f },
+                ["Treasure"] = new _SealKind { Price = 0.3f, SecMul = 2f },
+            };
             /// <summary>A moving monster called comes back beside its caster when farther than this and no enemy is within half of it.</summary>
             public float SummonLeash { get; set; } = 10f;
+            /// <summary>MP of a cast per monster it calls (% of max MP); most monsters called by one unit alive at once (the oldest
+            /// leaves the battle for a new one; 0: no limit).</summary>
+            public int SummonMpPercent { get; set; } = 3;
+            /// <summary>A unit whose body (UnitCtrlBase.size, width x height: a cultivator 0.44) is above this is never pushed /
+            /// pulled by a forged art (0: any size); bosses and units the game protects from control never are.</summary>
+            public float PushMaxBodySize { get; set; } = 2f;
+            /// <summary>A body up to this is pushed / pulled the whole distance; a larger one by this / its body (a bear 0.6: 73 %,
+            /// a body of 1: 44 %).</summary>
+            public float PushRefBodySize { get; set; } = 0.44f;
+            public int SummonMaxAlive { get; set; } = 6;
+            /// <summary>Price of a monster called (insight, Dao Essence, MP) x (1 + this x log2 of its HP rank in the catalog): a
+            /// stronger monster costs more (0: all the same).</summary>
+            public float SummonTierCost { get; set; } = 0.25f;
             /// <summary>A status that takes the control of the target lasts this share on a boss; a boss the game protects (Stoic)
             /// is slowed for that time instead.</summary>
             public float BossControlFactor { get; set; } = 0.5f;
@@ -214,6 +298,8 @@ namespace MOD_rLvJjS.Object
             /// <summary>Dao Essence of a summon / stance stage: per monster called, per 10% of heal / attack / defense.</summary>
             public float CostPerSummon { get; set; } = 6f;
             public float CostPerStance10 { get; set; } = 2f;
+            /// <summary>A % of resistance of a stance (ForgeStage.ResistPercent) is priced as this many % of attack.</summary>
+            public float StanceResistWeight { get; set; } = 1.5f;
             /// <summary>Level of the monsters called = realm x this (the game scales monsters by level).</summary>
             public int SummonLevelPerGrade { get; set; } = 5;
             /// <summary>A monster called has at least this share of the caster's max HP / attack.</summary>
@@ -296,6 +382,29 @@ namespace MOD_rLvJjS.Object
                 ["Weaken"] = new _Status { Points = 10, Essence = 7, DamageCut = 0.1f, Value = 25f, DefaultSec = 4, MaxSec = 8, Effect = "Effect\\Battle\\Unit\\huoyanhei" },
                 ["Knockback"] = new _Status { Points = 8, Essence = 5, DamageCut = 0.1f, Value = 2.5f, DefaultSec = 1, MaxSec = 1, Effect = "" },
                 ["Seal"] = new _Status { Points = 15, Essence = 10, DamageCut = 0.2f, MpPercent = 3, DefaultSec = 2, MaxSec = 3, Effect = "Effect\\Battle\\Unit\\jiansuwuji" },
+                ["Blind"] = new _Status { Points = 12, Essence = 8, DamageCut = 0.15f, MpPercent = 2, Value = 40f, DefaultSec = 3, MaxSec = 5, Effect = "Effect\\Battle\\Unit\\mingshou1_fengyin", EffectY = 1f },
+                ["Root"] = new _Status { Points = 24, Essence = 16, DamageCut = 0.25f, MpPercent = 5, DefaultSec = 2, MaxSec = 3, Effect = "Effect\\Battle\\Unit\\chanrao" },
+            };
+
+            /// <summary>Special effects (ForgeForms.SPECIAL names but Root, a status): see _Special.</summary>
+            public Dictionary<string, _Special> Specials { get; set; } = new Dictionary<string, _Special>
+            {
+                ["FieldTime"] = new _Special { Points = 60, Essence = 40, PointsPerSec = 4, EssencePerSec = 1.5f, MaxSec = 8, UpkeepPercent = 2, Value = 50,
+                    Usages = new List<string> { "field", "aura", "debuff" }, Elements = new List<string> { "frost" },
+                    Tags = new List<string> { "slow", "mist", "haze", "time", "clock", "freeze", "bubble", "dome", "ice-crystal" } },
+                ["FieldBind"] = new _Special { Points = 55, Essence = 35, PointsPerSec = 4, EssencePerSec = 1.5f, MaxSec = 8, UpkeepPercent = 2, Value = 1.5f, Sec = 4,
+                    Usages = new List<string> { "field", "debuff", "aura", "aoe" },
+                    Tags = new List<string> { "vines", "entangle", "chain", "tether", "seal", "rune", "formation", "array", "freeze", "icicle", "ice", "crystal", "crystals", "rocks", "rock", "spikes", "spike", "quicksand", "bamboo", "glyph", "talisman", "erosion" } },
+                ["FieldGravity"] = new _Special { Points = 45, Essence = 30, PointsPerSec = 3, EssencePerSec = 1, MaxSec = 8, UpkeepPercent = 1.5f, Value = 6,
+                    Usages = new List<string> { "field", "aoe", "aura", "debuff" },
+                    Tags = new List<string> { "vortex", "swirl", "black-hole", "pull", "gathering", "converging", "spinning", "whirlwind", "dark-core", "black-orb", "void-bomb", "portal", "quicksand", "circling", "spin" } },
+                ["FieldGale"] = new _Special { Points = 40, Essence = 25, PointsPerSec = 3, EssencePerSec = 1, MaxSec = 8, UpkeepPercent = 1.5f, Value = 6,
+                    Usages = new List<string> { "field", "aoe", "aura" }, Elements = new List<string> { "wind" },
+                    Tags = new List<string> { "whirlwind", "shockwave", "palm-wind", "tornado", "fire-tornado", "breath", "roar", "storm-cloud", "wind", "gust" } },
+                ["Seek"] = new _Special { Points = 35, Essence = 20, Usages = new List<string> { "projectile", "slash", "thrust", "chain", "beam" } },
+                ["Clone"] = new _Special { Points = 70, Essence = 45, PointsPerSec = 4, EssencePerSec = 2, MaxSec = 15, UpkeepPercent = 2.5f, Value = 40, NeedBoth = false,
+                    Usages = new List<string> { "teleport", "summon" },
+                    Tags = new List<string> { "afterimage", "spirit-figure", "figure", "transform", "blink", "ghost" } },
             };
 
             /// <summary>
@@ -321,6 +430,17 @@ namespace MOD_rLvJjS.Object
             public float QualityPerLeftoverPoint { get; set; } = 0.2f;
             /// <summary>The Dao Essence of a book is at least this share of its price without flaws.</summary>
             public float FlawMinEssence { get; set; } = 0.4f;
+            /// <summary>
+            /// What a flaw gives back is x how much it hurts the art (ForgeFormula.FlawRelevance): a homing projectile turned by
+            /// a wild aim (share), the casting time at which Rooted hurts fully (s) and its least share, a slow start of a heart
+            /// art fired by low HP (share); the FlawFullCount dearest flaws give back in full, the others FlawExtraShare.
+            /// </summary>
+            public float FlawHomingShare { get; set; } = 0.3f;
+            public float FlawRootedFullSec { get; set; } = 1.5f;
+            public float FlawRootedMin { get; set; } = 0.2f;
+            public float FlawLateShare { get; set; } = 0.2f;
+            public int FlawFullCount { get; set; } = 2;
+            public float FlawExtraShare { get; set; } = 0.5f;
 
             /// <summary>
             /// Arts Fusion: MP % of the max added at every cast by each fusion (the MP of both arts), cooldown = the longest of
@@ -334,6 +454,12 @@ namespace MOD_rLvJjS.Object
             public float ConditionPrevHit { get; set; } = 1.2f;
             public float ConditionTargetLowHp { get; set; } = 1.35f;
             public float ConditionTargetHasStatus { get; set; } = 1.3f;
+            /// <summary>A condition TargetHasStatus that an earlier stage of the art makes sure of (its status chance at least
+            /// ConditionSelfChance %): this share of its bonus. The conditions read the enemies within ConditionReach of where
+            /// the stage acts (its radius + this; at least this).</summary>
+            public int ConditionSelfChance { get; set; } = 50;
+            public float ConditionSelfShare { get; set; } = 0.5f;
+            public float ConditionReach { get; set; } = 1.5f;
 
             /// <summary>Drafts the player keeps (Dao Insight); chance to note the structure of an NPC's forged art that hits the player (x the comprehension chance).</summary>
             public int MaxDrafts { get; set; } = 10;

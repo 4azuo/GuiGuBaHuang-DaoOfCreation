@@ -115,7 +115,9 @@ namespace MOD_rLvJjS.Mod
             if (player == null || !(killer.IsPlayer() || !player.IsEnemy(killer)) || !player.IsEnemy(dead)) return null;
             if (_random.NextDouble() >= (ManualChanceOverride ?? Cfg.ManualBossChance)) return null;
             var w = g.world.playerUnit;
-            var form = ForgeForms.Draw(_random);
+            var form = ForgeForms.Draw(_random, dead.GetGradeLvl());
+            // no manual of its realm band
+            if (form == null) return null;
             w.AddUnitProp(ForgeForms.ItemOf(form), 1);
             ManualsDropped++;
             LastManual = form;

@@ -39,6 +39,9 @@ namespace MOD_rLvJjS.Helper
             }
         }
 
+        /// <summary>Unit tests (no game): the list to use.</summary>
+        public static void Use(List<Summon> list) => _all = list;
+
         /// <summary>Name of a monster in the language of the game (its config), else the English name of the list.</summary>
         public static string NameOf(int id) => BattleHelper.GetMonsterName(id) ?? All.FirstOrDefault(x => x.Id == id)?.Name ?? id.ToString();
     }

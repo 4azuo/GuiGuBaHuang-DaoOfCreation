@@ -2673,5 +2673,500 @@
 		"id": "-1200001566",
 		"key": "doc_help_angledeg",
 		"en|ch|tc|kr": "Effectum a sua directione vertit. Quidam effectus a latere picti sunt (gladius volans iacens): verte eos donec quo volant spectent. Sola species: damnum et ictus non mutantur."
+	},
+	{
+		"id": "-1200001567",
+		"key": "doc_skillforge_status_stack",
+		"en|ch|tc|kr": "Cumulatio"
+	},
+	{
+		"id": "-1200001568",
+		"key": "doc_skillforge_status_stack_value",
+		"en|ch|tc|kr": "cumulatur usque ad {0} vices, singulae {1}% status"
+	},
+	{
+		"id": "-1200001569",
+		"key": "doc_skillforge_err_mp",
+		"en|ch|tc|kr": "Singulus usus {0}% MP maximi postularet: plus quam totum"
+	},
+	{
+		"id": "-1200001570",
+		"key": "doc_skillforge_err_slowstart_start",
+		"en|ch|tc|kr": "'Initium tardum' et incitamentum initii pugnae simul sumi non possunt: numquam incitaretur"
+	},
+	{
+		"id": "-1200001571",
+		"key": "doc_skillforge_err_bound_lowhp",
+		"en|ch|tc|kr": "'Vinctus' (supra dimidium vitae) et incitamentum vitae humilis ad dimidium vel infra simul sumi non possunt: numquam incitaretur"
+	},
+	{
+		"id": "-1200001641",
+		"key": "doc_skillforge_status_root",
+		"en|ch|tc|kr": "Radicatus"
+	},
+	{
+		"id": "-1200001600",
+		"key": "doc_form_fieldtime",
+		"en|ch|tc|kr": "Acies temporis tardati"
+	},
+	{
+		"id": "-1200001601",
+		"key": "doc_formd_fieldtime",
+		"en|ch|tc|kr": "Acies ubi tempus lente fluit: hostes intus tardius moventur, artes recuperant et tela emittunt."
+	},
+	{
+		"id": "-1200001602",
+		"key": "doc_form_fieldbind",
+		"en|ch|tc|kr": "Acies vinciens"
+	},
+	{
+		"id": "-1200001603",
+		"key": "doc_formd_fieldbind",
+		"en|ch|tc|kr": "Acies quae hostes ingredientes vincit: paulisper moveri nequeunt, sed tamen pugnant."
+	},
+	{
+		"id": "-1200001604",
+		"key": "doc_form_fieldgravity",
+		"en|ch|tc|kr": "Acies gravitatis"
+	},
+	{
+		"id": "-1200001605",
+		"key": "doc_formd_fieldgravity",
+		"en|ch|tc|kr": "Acies quae hostes semper ad medium trahit."
+	},
+	{
+		"id": "-1200001606",
+		"key": "doc_form_fieldgale",
+		"en|ch|tc|kr": "Murus procellae"
+	},
+	{
+		"id": "-1200001607",
+		"key": "doc_formd_fieldgale",
+		"en|ch|tc|kr": "Acies venti quae hostes foras pellit nec intrare sinit."
+	},
+	{
+		"id": "-1200001608",
+		"key": "doc_form_seek",
+		"en|ch|tc|kr": "Venatio animae"
+	},
+	{
+		"id": "-1200001609",
+		"key": "doc_formd_seek",
+		"en|ch|tc|kr": "Tela persequentia scopum capiunt et ubique sequuntur: proximum, infirmissimum vel signatum."
+	},
+	{
+		"id": "-1200001610",
+		"key": "doc_form_root",
+		"en|ch|tc|kr": "Radicatio"
+	},
+	{
+		"id": "-1200001611",
+		"key": "doc_formd_root",
+		"en|ch|tc|kr": "Status terrae et ligni: scopus nec moveri nec gradi potest, sed artibus tamen utitur."
+	},
+	{
+		"id": "-1200001612",
+		"key": "doc_form_clone",
+		"en|ch|tc|kr": "Clon avatar"
+	},
+	{
+		"id": "-1200001613",
+		"key": "doc_formd_clone",
+		"en|ch|tc|kr": "Voca duplicem tui qui paulisper tecum pugnat, movens vel manens ubi apparet."
+	},
+	{
+		"id": "-1200001614",
+		"key": "item_name384472324",
+		"en|ch|tc|kr": "Manuale: Acies temporis tardati"
+	},
+	{
+		"id": "-1200001615",
+		"key": "item_desc384472324",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao acies tempus tardantes facias."
+	},
+	{
+		"id": "-1200001616",
+		"key": "item_name384472325",
+		"en|ch|tc|kr": "Manuale: Acies vinciens"
+	},
+	{
+		"id": "-1200001617",
+		"key": "item_desc384472325",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao acies vincientes facias."
+	},
+	{
+		"id": "-1200001618",
+		"key": "item_name384472326",
+		"en|ch|tc|kr": "Manuale: Acies gravitatis"
+	},
+	{
+		"id": "-1200001619",
+		"key": "item_desc384472326",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao acies hostes trahentes facias."
+	},
+	{
+		"id": "-1200001620",
+		"key": "item_name384472327",
+		"en|ch|tc|kr": "Manuale: Murus procellae"
+	},
+	{
+		"id": "-1200001621",
+		"key": "item_desc384472327",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao muros venti facias."
+	},
+	{
+		"id": "-1200001622",
+		"key": "item_name384472328",
+		"en|ch|tc|kr": "Manuale: Venatio animae"
+	},
+	{
+		"id": "-1200001623",
+		"key": "item_desc384472328",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao tela scopum capientia facias."
+	},
+	{
+		"id": "-1200001624",
+		"key": "item_name384472329",
+		"en|ch|tc|kr": "Manuale: Radicatio"
+	},
+	{
+		"id": "-1200001625",
+		"key": "item_desc384472329",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao scopos tuos in loco radices."
+	},
+	{
+		"id": "-1200001626",
+		"key": "item_name384472330",
+		"en|ch|tc|kr": "Manuale: Clon avatar"
+	},
+	{
+		"id": "-1200001627",
+		"key": "item_desc384472330",
+		"en|ch|tc|kr": "Ars arcana rara a ducibus fortibus relicta. Disce ut in Intellectu Dao duplicem tui voces."
+	},
+	{
+		"id": "-1200001628",
+		"key": "doc_skillforge_field_timeslow",
+		"en|ch|tc|kr": "Tempus tardatum"
+	},
+	{
+		"id": "-1200001629",
+		"key": "doc_skillforge_field_bind",
+		"en|ch|tc|kr": "Vinculum"
+	},
+	{
+		"id": "-1200001630",
+		"key": "doc_skillforge_field_gravity",
+		"en|ch|tc|kr": "Gravitas"
+	},
+	{
+		"id": "-1200001631",
+		"key": "doc_skillforge_field_gale",
+		"en|ch|tc|kr": "Murus procellae"
+	},
+	{
+		"id": "-1200001632",
+		"key": "doc_skillforge_seek",
+		"en|ch|tc|kr": "Scopus"
+	},
+	{
+		"id": "-1200001633",
+		"key": "doc_skillforge_seek_front",
+		"en|ch|tc|kr": "Proximus ante"
+	},
+	{
+		"id": "-1200001634",
+		"key": "doc_skillforge_seek_locknearest",
+		"en|ch|tc|kr": "Captio: proximus"
+	},
+	{
+		"id": "-1200001635",
+		"key": "doc_skillforge_seek_lockweakest",
+		"en|ch|tc|kr": "Captio: infirmissimus"
+	},
+	{
+		"id": "-1200001636",
+		"key": "doc_skillforge_seek_lockmarked",
+		"en|ch|tc|kr": "Captio: signatus"
+	},
+	{
+		"id": "-1200001637",
+		"key": "doc_help_seek_t",
+		"en|ch|tc|kr": "Scopus teli persequentis"
+	},
+	{
+		"id": "-1200001638",
+		"key": "doc_help_seek",
+		"en|ch|tc|kr": "Telum persequens ad hostem proximum ante se vertitur nec umquam revertitur. Cum Venatione animae (manuale rarum) scopum capit cum emittitur - proximum, eum cui minima vita est, vel eum qui signa tua gerit - et quamlibet in partem sequitur donec moriatur, deinde proximum. Tamen non celerius vertitur quam persecutio sinit."
+	},
+	{
+		"id": "-1200001639",
+		"key": "doc_skillforge_pattern_clone",
+		"en|ch|tc|kr": "Clon"
+	},
+	{
+		"id": "-1200001648",
+		"key": "doc_special_clone_line",
+		"en|ch|tc|kr": "Clon"
+	},
+	{
+		"id": "-1200001640",
+		"key": "doc_skillforge_pat_clone",
+		"en|ch|tc|kr": "Avatar"
+	},
+	{
+		"id": "-1200001642",
+		"key": "doc_special_err_misfit",
+		"en|ch|tc|kr": "Hic effectus non videtur ut facit: {0}. Elige effectum congruentem."
+	},
+	{
+		"id": "-1200001643",
+		"key": "doc_special_misfit_mark",
+		"en|ch|tc|kr": "(effectui non congruit)"
+	},
+	{
+		"id": "-1200001644",
+		"key": "doc_special_line",
+		"en|ch|tc|kr": "Effectus specialis"
+	},
+	{
+		"id": "-1200001645",
+		"key": "doc_special_value",
+		"en|ch|tc|kr": "{0}, {1} s, sustentatio {2}% {3} in secundo"
+	},
+	{
+		"id": "-1200001646",
+		"key": "doc_special_mp",
+		"en|ch|tc|kr": "MP"
+	},
+	{
+		"id": "-1200001647",
+		"key": "doc_special_sp",
+		"en|ch|tc|kr": "SP"
+	},
+	{
+		"id": "-1200001649",
+		"key": "doc_special_clone_value",
+		"en|ch|tc|kr": "{0}% vitae, impetus et defensionis tuae, {1} s"
+	},
+	{
+		"id": "-1200001650",
+		"key": "doc_special_clone_moves",
+		"en|ch|tc|kr": "movetur et pugnat"
+	},
+	{
+		"id": "-1200001651",
+		"key": "doc_special_clone_stays",
+		"en|ch|tc|kr": "manet ubi apparet"
+	},
+	{
+		"id": "-1200001652",
+		"key": "doc_skillforge_p_resist",
+		"en|ch|tc|kr": "Resistentia"
+	},
+	{
+		"id": "-1200001653",
+		"key": "doc_skillforge_stance_resist",
+		"en|ch|tc|kr": ", {0}% effectuum noxiorum repellit (status, pulsus / tractus, zonae)"
+	},
+	{
+		"id": "-1200001654",
+		"key": "doc_skillforge_status_blind",
+		"en|ch|tc|kr": "Caecitas"
+	},
+	{
+		"id": "-1200001655",
+		"key": "doc_skillforge_seal",
+		"en|ch|tc|kr": "Signat"
+	},
+	{
+		"id": "-1200001656",
+		"key": "doc_skillforge_seal_all",
+		"en|ch|tc|kr": "Omnes artes"
+	},
+	{
+		"id": "-1200001657",
+		"key": "doc_skillforge_seal_skillleft",
+		"en|ch|tc|kr": "Locus artis martialis"
+	},
+	{
+		"id": "-1200001658",
+		"key": "doc_skillforge_seal_skillright",
+		"en|ch|tc|kr": "Locus artis spiritualis"
+	},
+	{
+		"id": "-1200001659",
+		"key": "doc_skillforge_seal_step",
+		"en|ch|tc|kr": "Locus motus"
+	},
+	{
+		"id": "-1200001660",
+		"key": "doc_skillforge_seal_ultimate",
+		"en|ch|tc|kr": "Locus artis summae"
+	},
+	{
+		"id": "-1200001661",
+		"key": "doc_skillforge_seal_random",
+		"en|ch|tc|kr": "Unus locus fortuitus"
+	},
+	{
+		"id": "-1200001662",
+		"key": "doc_skillforge_seal_heart",
+		"en|ch|tc|kr": "Artes cordis"
+	},
+	{
+		"id": "-1200001663",
+		"key": "doc_skillforge_seal_treasure",
+		"en|ch|tc|kr": "Thesauri et pilulae"
+	},
+	{
+		"id": "-1200001664",
+		"key": "doc_skillforge_nocast_mp",
+		"en|ch|tc|kr": "{0}: MP non satis ({1} opus, {2} reliqua)"
+	},
+	{
+		"id": "-1200001665",
+		"key": "doc_skillforge_nocast_overmp",
+		"en|ch|tc|kr": "{0} {1}% MP singulis usibus postulat, plus quam omnia: iterum fabrica"
+	},
+	{
+		"id": "-1200001666",
+		"key": "doc_skillforge_nocast_hp",
+		"en|ch|tc|kr": "{0}: vita non satis ad pretium ({1} opus, {2} reliqua)"
+	},
+	{
+		"id": "-1200001667",
+		"key": "doc_skillforge_nocast_bound",
+		"en|ch|tc|kr": "{0} tantum supra dimidiam vitam valet"
+	},
+	{
+		"id": "-1200001668",
+		"key": "doc_skillforge_nocast_desperate",
+		"en|ch|tc|kr": "{0} tantum infra dimidiam vitam valet"
+	},
+	{
+		"id": "-1200001669",
+		"key": "doc_skillforge_nocast_slowstart",
+		"en|ch|tc|kr": "{0} post {1} s utilis erit"
+	},
+	{
+		"id": "-1200001670",
+		"key": "doc_skillforge_nocast_sealed",
+		"en|ch|tc|kr": "{0} signata est"
+	},
+	{
+		"id": "-1200001671",
+		"key": "doc_skillforge_cond_prevhit_no",
+		"en|ch|tc|kr": "Gradus prior numquam ferit (habitus, evocatio, imago, campus auxilii): «gradus prior percussit» eligi non potest"
+	},
+	{
+		"id": "-1200001672",
+		"key": "doc_skillforge_flaw_idle",
+		"en|ch|tc|kr": "(huic arti nihil nocet)"
+	},
+	{
+		"id": "-1200001673",
+		"key": "doc_bp_title",
+		"en|ch|tc|kr": "Artes"
+	},
+	{
+		"id": "-1200001674",
+		"key": "doc_bp_ready",
+		"en|ch|tc|kr": "Parata"
+	},
+	{
+		"id": "-1200001675",
+		"key": "doc_bp_cd",
+		"en|ch|tc|kr": "Mora {0} s"
+	},
+	{
+		"id": "-1200001676",
+		"key": "doc_bp_waiting",
+		"en|ch|tc|kr": "Exspectat: {0}"
+	},
+	{
+		"id": "-1200001677",
+		"key": "doc_bp_sealed",
+		"en|ch|tc|kr": "Signata"
+	},
+	{
+		"id": "-1200001678",
+		"key": "doc_bp_noctrl",
+		"en|ch|tc|kr": "Sine imperio"
+	},
+	{
+		"id": "-1200001679",
+		"key": "doc_skillforge_nocast_noctrl",
+		"en|ch|tc|kr": "{0}: sine imperio es (attonitus, paralyticus)"
+	},
+	{
+		"id": "-1200001680",
+		"key": "doc_bp_mp",
+		"en|ch|tc|kr": "MP {1}/{0}"
+	},
+	{
+		"id": "-1200001681",
+		"key": "doc_bp_overmp",
+		"en|ch|tc|kr": "{0}% MP postulat"
+	},
+	{
+		"id": "-1200001682",
+		"key": "doc_bp_hp",
+		"en|ch|tc|kr": "Vita deest"
+	},
+	{
+		"id": "-1200001683",
+		"key": "doc_bp_bound",
+		"en|ch|tc|kr": "Vita > 1/2 opus"
+	},
+	{
+		"id": "-1200001684",
+		"key": "doc_bp_desperate",
+		"en|ch|tc|kr": "Vita < 1/2 opus"
+	},
+	{
+		"id": "-1200001685",
+		"key": "doc_bp_slowstart",
+		"en|ch|tc|kr": "Post {0} s"
+	},
+	{
+		"id": "-1200001686",
+		"key": "doc_bp_mp_cast",
+		"en|ch|tc|kr": "MP singulis"
+	},
+	{
+		"id": "-1200001687",
+		"key": "doc_bp_cooldown",
+		"en|ch|tc|kr": "Mora"
+	},
+	{
+		"id": "-1200001688",
+		"key": "doc_bp_trigger",
+		"en|ch|tc|kr": "Incitamentum"
+	},
+	{
+		"id": "-1200001689",
+		"key": "doc_bp_state",
+		"en|ch|tc|kr": "Status:"
+	},
+	{
+		"id": "-1200001690",
+		"key": "doc_opt_battle_panel",
+		"en|ch|tc|kr": "Tabula artium in pugna"
+	},
+	{
+		"id": "-1200001691",
+		"key": "doc_opt_battle_panel_desc",
+		"en|ch|tc|kr": "In margine dextro pugnae: artes tuae ab activis ad passivas, status earum et cur una nunc uti non possit; mus superpositus singula ostendit; titulum preme ut complices."
+	},
+	{
+		"id": "-1200001692",
+		"key": "doc_opt_g_battle",
+		"en|ch|tc|kr": "Pugna"
+	},
+	{
+		"id": "-1200001693",
+		"key": "doc_bp_damage",
+		"en|ch|tc|kr": "Damnum singulis usibus (uni)"
 	}
 ]

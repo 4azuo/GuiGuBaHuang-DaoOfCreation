@@ -175,12 +175,177 @@ namespace UnitTests.DaoOfCreation
             }
         }
 
+        [TestMethod, Description("Stacking statuses: off by default; only lowered values and damage ticks; dearer in insight and Dao Essence; each stack weaker, bounded")]
+        public void Statuses_StackingIsAnOption()
+        {
+            var cfg = ForgeFormula.Cfg;
+            var s = Stage();
+            s.Status = ForgeStatusEnum.Chill;
+            s.StatusChance = 100;
+            Check.False(new ForgeStage().StatusStack, "off by default (books of before: renewed only)");
+            Check.False(ForgeFormula.Stacks(s), "not asked: no stack");
+            Check.Eq(1, ForgeFormula.StackMax(s), "renewed only");
+            Check.Eq(1.0, ForgeFormula.StackShare(s), 1e-6, "the whole status");
+            var points = ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { s });
+            var cost = ForgeFormula.Cost(ForgeFormula.SKILL_LEFT, new[] { s });
+
+            s.StatusStack = true;
+            Check.True(ForgeFormula.Stacks(s), "chill stacks");
+            Check.Eq(cfg.StatusStackMax, ForgeFormula.StackMax(s), "most stacks");
+            Check.True(ForgeFormula.StackShare(s) < 1f, "each stack weaker than the status");
+            Check.True(ForgeFormula.StackShare(s) * cfg.Statuses["Chill"].Value * cfg.StatusStackMax < 100f, "all stacks never stop a unit");
+            Check.True(ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { s }) > points, "dearer in insight");
+            Check.True(ForgeFormula.Cost(ForgeFormula.SKILL_LEFT, new[] { s }) > cost, "dearer in Dao Essence");
+
+            foreach (var st in new[] { ForgeStatusEnum.Burn, ForgeStatusEnum.Poison, ForgeStatusEnum.Bleed, ForgeStatusEnum.ArmorBreak, ForgeStatusEnum.Weaken })
+                Check.True(ForgeFormula.CanStack(st), $"{st} may stack");
+            foreach (var st in new[] { ForgeStatusEnum.Freeze, ForgeStatusEnum.Paralyze, ForgeStatusEnum.Stun, ForgeStatusEnum.Seal, ForgeStatusEnum.Knockback })
+            {
+                s.Status = st;
+                Check.False(ForgeFormula.Stacks(s), $"{st} never stacks (option ignored)");
+            }
+
+            var burn = Stage(ForgePatternEnum.Strike, 1);
+            burn.Status = ForgeStatusEnum.Burn;
+            burn.StatusChance = 100;
+            var dotPoints = ForgeFormula.StatusPoints(burn) + ForgeFormula.DotPoints(burn);
+            burn.StatusStack = true;
+            Check.Eq(dotPoints * cfg.StatusStackPoints, ForgeFormula.StatusPoints(burn) + ForgeFormula.DotPoints(burn), 0.05, "a damage status and its ticks x StatusStackPoints");
+        }
+
+        [TestMethod, Description("Choices that cannot work together are refused (art and fusion): Bound + Desperation, MP above 100 %, a heart art trigger its flaw blocks")]
+        public void Conflict_RefusesWhatNeverWorks()
+        {
+            var plain = new[] { Stage() };
+            Check.Eq(null, ForgeFormula.Conflict(ForgeFormula.SKILL_LEFT, plain, null, null, null, 0), "nothing chosen");
+            Check.Eq("doc_skillforge_err_bound_desperate", ForgeFormula.Conflict(ForgeFormula.SKILL_LEFT, plain, new ForgeBoosts { Desperate = true }, new[] { ForgeFlawEnum.Bound }, null, 0), "Bound + Desperation");
+            Check.Eq("doc_skillforge_err_mp", ForgeFormula.Conflict(ForgeFormula.SKILL_LEFT, plain, new ForgeBoosts { MpPercent = 60 }, null, null, 0, 50), "60 % + 50 % of a fusion");
+            Check.Eq(null, ForgeFormula.Conflict(ForgeFormula.SKILL_LEFT, plain, new ForgeBoosts { MpPercent = 50 }, null, null, 0, 50), "100 %: still castable");
+            var heart = new[] { Stage(ForgePatternEnum.Strike, 1) };
+            Check.Eq("doc_skillforge_err_slowstart_start", ForgeFormula.Conflict(ForgeFormula.ABILITY, heart, null, new[] { ForgeFlawEnum.SlowStart }, ForgeTriggerEnum.BattleStart, 0), "SlowStart + battle start");
+            Check.Eq(null, ForgeFormula.Conflict(ForgeFormula.ABILITY, heart, null, new[] { ForgeFlawEnum.SlowStart }, ForgeTriggerEnum.Periodic, 10), "SlowStart + periodic");
+            Check.Eq("doc_skillforge_err_bound_lowhp", ForgeFormula.Conflict(ForgeFormula.ABILITY, heart, null, new[] { ForgeFlawEnum.Bound }, ForgeTriggerEnum.LowHp, 30), "Bound + HP below 30 %");
+            Check.Eq(null, ForgeFormula.Conflict(ForgeFormula.ABILITY, heart, null, new[] { ForgeFlawEnum.Bound }, ForgeTriggerEnum.LowHp, 70), "Bound + HP below 70 %: between 50 and 70");
+            Check.Eq(null, ForgeFormula.Conflict(ForgeFormula.SKILL_LEFT, plain, null, new[] { ForgeFlawEnum.SlowStart }, ForgeTriggerEnum.BattleStart, 0), "a trigger only matters for a heart art");
+        }
+
+        [TestMethod, Description("Monsters called cost MP at every cast (a heart art too); the MP of a cast adds its parts")]
+        public void Summons_CostMp()
+        {
+            var cfg = ForgeFormula.Cfg;
+            var summon = Stage(ForgePatternEnum.Summon, 2);
+            Check.Eq(2 * cfg.SummonMpPercent, ForgeFormula.StageMpPercent(new[] { summon }), "two monsters");
+            Check.True(cfg.SummonMaxAlive > 0, "a limit of monsters alive");
+            var total = ForgeFormula.TotalMpPercent(new ForgeBoosts { MpPercent = 10 }, new[] { summon }, 5, new[] { ForgeFlawEnum.ManaBurn });
+            Check.Eq(10 + 2 * cfg.SummonMpPercent + 5 + (int)ForgeFormula.FlawValue(ForgeFlawEnum.ManaBurn), total, "option + stages + extra + ManaBurn");
+        }
+
+        [TestMethod, Description("The resistance of a stance costs insight and Dao Essence (StanceResistWeight per %)")]
+        public void Stance_ResistancePriced()
+        {
+            var plain = Stage(ForgePatternEnum.Stance, 1); plain.HealPercent = 0; plain.AttackPercent = 20; plain.DefensePercent = 0;
+            var ward = plain.Clone(); ward.ResistPercent = 30;
+            Check.Eq(20f + 30f * ForgeFormula.Cfg.StanceResistWeight, ForgeFormula.StancePercent(ward), "priced percents");
+            Check.True(ForgeFormula.Points(ForgeFormula.SKILL_RIGHT, new[] { ward }) > ForgeFormula.Points(ForgeFormula.SKILL_RIGHT, new[] { plain }), "insight");
+            Check.True(ForgeFormula.Cost(ForgeFormula.SKILL_RIGHT, new[] { ward }) > ForgeFormula.Cost(ForgeFormula.SKILL_RIGHT, new[] { plain }), "Dao Essence");
+        }
+
+        [TestMethod, Description("A plain status and stacks of the same kind: the stronger part counts, whatever came first")]
+        public void Statuses_MixedStrength()
+        {
+            var share = 0.3f;
+            Check.Eq(1f, ForgeFormula.MixedStrength(true, 0, share), "plain alone: 1");
+            Check.Eq(0.3f, ForgeFormula.MixedStrength(false, 1, share), "one stack alone");
+            Check.Eq(1f, ForgeFormula.MixedStrength(true, 2, share), "plain over 2 stacks: the plain counts (stacks never weaken it)");
+            Check.Eq(1.5f, ForgeFormula.MixedStrength(true, 5, share), "5 stacks over plain: the stacks count");
+            Check.Eq(0f, ForgeFormula.MixedStrength(false, 0, share), "nothing left");
+        }
+
+        [TestMethod, Description("A condition its own art makes sure of gives half its bonus; 'previous stage hit' needs a stage before that hits")]
+        public void Conditions_SelfFedAndPrevHit()
+        {
+            var first = Stage(ForgePatternEnum.Strike, 1); first.Status = ForgeStatusEnum.Chill; first.StatusChance = 100;
+            var second = Stage(ForgePatternEnum.Strike, 1); second.Condition = ForgeConditionEnum.TargetHasStatus;
+            var full = ForgeFormula.ConditionMul(ForgeConditionEnum.TargetHasStatus);
+            var fed = ForgeFormula.ConditionBonus(new[] { first, second }, second);
+            Check.True(fed > 1f && fed < full, $"made sure by the stage before: a part of the bonus ({fed} < {full})");
+            var plain = first.Clone(); plain.Status = ForgeStatusEnum.None;
+            Check.Eq(full, ForgeFormula.ConditionBonus(new[] { plain, second }, second), "not made sure: the whole bonus");
+            var low = first.Clone(); low.StatusChance = 20;
+            Check.Eq(full, ForgeFormula.ConditionBonus(new[] { low, second }, second), "a rare status: the whole bonus");
+            Check.True(ForgeFormula.PerHit(1000, new[] { first, second }, second) < ForgeFormula.PerHit(1000, new[] { plain, second }, second), "its hits softer when made sure");
+            var stance = Stage(ForgePatternEnum.Stance, 1);
+            Check.True(!ForgeFormula.PrevHitAllowed(new[] { stance, second }, 1), "after a stance: no 'previous stage hit'");
+            Check.True(ForgeFormula.PrevHitAllowed(new[] { first, second }, 1), "after a strike: allowed");
+        }
+
+        [TestMethod, Description("A flaw gives back by how much it hurts the art; beyond the 2 dearest, half")]
+        public void Flaws_ByRelevance()
+        {
+            var area = Stage(ForgePatternEnum.Area, 1);
+            var shot = Stage(ForgePatternEnum.Projectile, 1);
+            var stance = Stage(ForgePatternEnum.Stance, 1); stance.HealPercent = 20;
+            Check.Eq(0f, ForgeFormula.FlawRelevance(ForgeFlawEnum.Wild, ForgeFormula.SKILL_LEFT, new[] { area }), "a wild aim on an area around the caster: nothing");
+            Check.Eq(1f, ForgeFormula.FlawRelevance(ForgeFlawEnum.Wild, ForgeFormula.SKILL_LEFT, new[] { shot }), "on a projectile: all");
+            Check.Eq(0f, ForgeFormula.FlawRelevance(ForgeFlawEnum.ShortReach, ForgeFormula.SKILL_RIGHT, new[] { stance }), "a short reach on a stance: nothing");
+            Check.Eq(0f, ForgeFormula.FlawRelevance(ForgeFlawEnum.Backlash, ForgeFormula.SKILL_RIGHT, new[] { stance }), "backlash healed back by its own stance: nothing");
+            Check.True(ForgeFormula.FlawRelevance(ForgeFlawEnum.SlowStart, ForgeFormula.ABILITY, new[] { shot }, ForgeTriggerEnum.LowHp) < 0.5f, "a slow start of a heart art fired at low HP: little");
+            Check.Eq(1f, ForgeFormula.FlawRelevance(ForgeFlawEnum.Unstable, ForgeFormula.SKILL_LEFT, new[] { area }), "unstable: always");
+            Check.Eq(0f, ForgeFormula.FlawPoints(new[] { ForgeFlawEnum.Wild }, ForgeFormula.SKILL_LEFT, new[] { area }), "a flaw that does not hurt gives nothing back");
+            Check.True(ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { area }, null, new[] { ForgeFlawEnum.Wild }) == ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { area }), "the points of the art unchanged");
+            // beyond the 2 dearest: half
+            var three = new[] { ForgeFlawEnum.Backlash, ForgeFlawEnum.Unstable, ForgeFlawEnum.Exposed };
+            var sum = three.Sum(f => ForgeFormula.FlawCfg(f).Points);
+            var cheapest = three.Min(f => ForgeFormula.FlawCfg(f).Points);
+            Check.Eq(sum - cheapest * (1f - ForgeFormula.Cfg.FlawExtraShare), ForgeFormula.FlawPoints(three, ForgeFormula.SKILL_LEFT, new[] { shot }), "the third gives back half");
+            Check.Eq(sum - cheapest * (1f - ForgeFormula.Cfg.FlawExtraShare), ForgeFormula.FlawPoints(three), "no art known: relevance 1, the third half");
+        }
+
+        [TestMethod, Description("A seal of one slot / the heart arts / the treasures is cheaper than a seal of every art and may last longer")]
+        public void Seal_KindsPriced()
+        {
+            var all = Stage(ForgePatternEnum.Strike, 1); all.Status = ForgeStatusEnum.Seal; all.StatusChance = 100; all.StatusSec = 2f;
+            var left = all.Clone(); left.SealKind = ForgeSealEnum.SkillLeft;
+            Check.Eq(1f, ForgeFormula.StatusPriceMul(all), "every art: full price");
+            Check.True(ForgeFormula.StatusPoints(left) < ForgeFormula.StatusPoints(all) * 0.6f, "one slot: cheaper insight");
+            Check.True(ForgeFormula.StatusMpPercent(new[] { left }) < ForgeFormula.StatusMpPercent(new[] { all }), "one slot: less MP");
+            Check.True(ForgeFormula.StageMul(left) > ForgeFormula.StageMul(all), "one slot: less damage cut");
+            Check.Eq(ForgeFormula.StatusCfg(ForgeStatusEnum.Seal).MaxSec * 2f, ForgeFormula.StatusMaxSec(left), "one slot: twice as long at most");
+            left.StatusSec = 99f;
+            Check.Eq(ForgeFormula.StatusMaxSec(left), ForgeFormula.StatusSec(left), "within its longest");
+            var chill = Stage(ForgePatternEnum.Strike, 1); chill.Status = ForgeStatusEnum.Chill; chill.SealKind = ForgeSealEnum.Heart;
+            Check.Eq(1f, ForgeFormula.StatusPriceMul(chill), "another status: a seal kind means nothing");
+        }
+
+        [TestMethod, Description("A stronger monster (HP rank of the catalog) costs more insight, Dao Essence and MP")]
+        public void Summons_PricedByTier()
+        {
+            SummonCatalogHelper.Use(new List<SummonCatalogHelper.Summon>
+            {
+                new SummonCatalogHelper.Summon { Id = 1, Hp = 1, Atk = 100, MoveSpeed = 100 },
+                new SummonCatalogHelper.Summon { Id = 2, Hp = 8, Atk = 100, MoveSpeed = 100 },
+                new SummonCatalogHelper.Summon { Id = 3, Hp = 100, Atk = 100, MoveSpeed = 0 },
+            });
+            try
+            {
+                Check.Eq(1f, ForgeFormula.SummonTier(1), "the weakest: x1");
+                Check.Eq(1f, ForgeFormula.SummonTier(99), "unknown: x1");
+                Check.True(ForgeFormula.SummonTier(2) > 1.5f && ForgeFormula.SummonTier(3) > ForgeFormula.SummonTier(2), "stronger, dearer");
+                var weak = Stage(ForgePatternEnum.Summon, 1); weak.SummonId = 1;
+                var strong = Stage(ForgePatternEnum.Summon, 1); strong.SummonId = 3;
+                Check.True(ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { strong }) > ForgeFormula.Points(ForgeFormula.SKILL_LEFT, new[] { weak }), "insight");
+                Check.True(ForgeFormula.Cost(ForgeFormula.SKILL_LEFT, new[] { strong }) > ForgeFormula.Cost(ForgeFormula.SKILL_LEFT, new[] { weak }), "Dao Essence");
+                Check.True(ForgeFormula.StageMpPercent(new[] { strong }) > ForgeFormula.StageMpPercent(new[] { weak }), "MP");
+            }
+            finally { SummonCatalogHelper.Use(null); }
+        }
+
         [TestMethod, Description("Statuses by the elements of the effect; Weaken when none; a step takes no flaw")]
         public void Statuses_ByElement()
         {
             Check.Seq(new[] { ForgeStatusEnum.Burn }, ForgeFormula.StatusesFor(Effect("fire")), "fire");
             Check.Seq(new[] { ForgeStatusEnum.Chill, ForgeStatusEnum.Freeze }, ForgeFormula.StatusesFor(Effect("frost")), "frost");
-            Check.Seq(new[] { ForgeStatusEnum.Paralyze, ForgeStatusEnum.Seal, ForgeStatusEnum.Burn }, ForgeFormula.StatusesFor(Effect("thunder", "fire")), "thunder + fire");
+            Check.Seq(new[] { ForgeStatusEnum.Paralyze, ForgeStatusEnum.Seal, ForgeStatusEnum.Blind, ForgeStatusEnum.Burn }, ForgeFormula.StatusesFor(Effect("thunder", "fire")), "thunder + fire");
             Check.Seq(new[] { ForgeStatusEnum.Weaken }, ForgeFormula.StatusesFor(Effect()), "no element");
             Check.True(ForgeFormula.IsControl(ForgeStatusEnum.Freeze) && !ForgeFormula.IsControl(ForgeStatusEnum.Burn), "freeze controls, burn does not");
             Check.Eq(0, ForgeFormula.FlawsFor(ForgeFormula.STEP).Count, "no flaw for a step");
@@ -202,7 +367,11 @@ namespace UnitTests.DaoOfCreation
             var cut = ForgeFormula.Cost(ForgeFormula.SKILL_RIGHT, new[] { Stage() }, new[] { ForgeFlawEnum.Exposed });
             Check.Eq(System.Math.Round(plain * (1 - cfg.Flaws["Exposed"].EssenceCut), 1), cut, 0.05, "a flaw cuts the price");
             var all = ForgeFormula.Cost(ForgeFormula.SKILL_RIGHT, new[] { Stage() }, ForgeFormula.FLAWS);
-            Check.Eq(System.Math.Round(plain * cfg.FlawMinEssence, 1), all, 0.05, "at most 1 - FlawMinEssence off");
+            // every flaw: beyond the 2 dearest each cuts half (FlawExtraShare), never more than 1 - FlawMinEssence
+            Check.True(all < cut && all >= System.Math.Round(plain * cfg.FlawMinEssence, 1) - 0.05, $"more flaws, cheaper, at most 1 - FlawMinEssence off ({all} of {plain})");
+            var weights = ForgeFormula.FlawWeights(ForgeFormula.FLAWS, ForgeFormula.SKILL_RIGHT, new[] { Stage() });
+            var expectCut = System.Math.Min(1f - cfg.FlawMinEssence, weights.Sum(x => cfg.Flaws[x.Key.ToString()].EssenceCut * x.Value));
+            Check.Eq(System.Math.Round(plain * (1 - expectCut), 1), all, 0.05, "the cut of every flaw, weighted");
             Check.True(ForgeFormula.FlawQuality(new[] { ForgeFlawEnum.Backlash }) > 0, "a flaw raises the quality score");
         }
 

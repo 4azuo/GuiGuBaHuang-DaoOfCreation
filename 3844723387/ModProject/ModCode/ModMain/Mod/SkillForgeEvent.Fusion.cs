@@ -120,6 +120,10 @@ namespace MOD_rLvJjS.Mod
             if (ba.MartialType != bb.MartialType) return GameTool.LS("doc_skillforge_fusion_same_kind");
             if (Mastery(w, a) < MaxMasteryOf(w, a) || Mastery(w, b) < MaxMasteryOf(w, b)) return GameTool.LS("doc_skillforge_fusion_mastery");
             if (ba.Stages.Count + bb.Stages.Count > Math.Max(1, Cfg.MaxStages)) return LocalTextHelper.LSF("doc_skillforge_fusion_too_many", ba.Stages.Count + bb.Stages.Count, Cfg.MaxStages);
+            // the choices of both must work together (Bound of one, Desperation of the other; the MP of both...)
+            var conflict = ConflictText(ba.MartialType, FusedStages(ba, bb), ForgeFormula.IsAttack(ba.MartialType) ? FusedBoosts(ba, bb) : null, FusedFlaws(ba, bb),
+                ba.Trigger, ba.TriggerValue, FusedMpPercent(ba, bb));
+            if (conflict != null) return conflict;
             var cost = FusionEssence(ba, bb);
             if (GetEssence(w) + 0.001f < cost) return LocalTextHelper.LSF("doc_skillforge_err_essence", cost.ToString("0.0"), GetEssence(w).ToString("0.0"));
             // the fused art may need at most the player's insight
@@ -131,7 +135,7 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>Creation points of the fusion of two books (stages of both, power options of the first, flaws of both).</summary>
         public static float FusedPoints(ForgedBook a, ForgedBook b) =>
-            ForgeFormula.Points(a.MartialType, FusedStages(a, b), FusedBoosts(a, b), FusedFlaws(a, b), a.TriggerChance, a.TriggerCooldown);
+            ForgeFormula.Points(a.MartialType, FusedStages(a, b), FusedBoosts(a, b), FusedFlaws(a, b), a.TriggerChance, a.TriggerCooldown, a.Trigger, a.TriggerValue);
 
         /// <summary>The power options of a fusion: the higher of each of the two.</summary>
         public static ForgeBoosts FusedBoosts(ForgedBook a, ForgedBook b)
@@ -163,7 +167,7 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>Dao Essence of a fusion: the price of the fused art (its stages, statuses, flaws) x FusionEssenceFactor, at least FusionCost.</summary>
         public static float FusionEssence(ForgedBook a, ForgedBook b) =>
-            (float)Math.Round(Math.Max(Cfg.FusionCost, ForgeFormula.Cost(a.MartialType, FusedStages(a, b), FusedFlaws(a, b)) * Cfg.FusionEssenceFactor), 1);
+            (float)Math.Round(Math.Max(Cfg.FusionCost, ForgeFormula.Cost(a.MartialType, FusedStages(a, b), FusedFlaws(a, b), a.Trigger, a.TriggerValue) * Cfg.FusionEssenceFactor), 1);
 
         /// <summary>The elements of the effects of the stages of a fusion (icons that suit it).</summary>
         public static EffectCatalogItem FusedLook(ForgedBook a, ForgedBook b) => new EffectCatalogItem
@@ -187,6 +191,9 @@ namespace MOD_rLvJjS.Mod
             if (conditions != null)
                 for (var i = 1; i < rs.Count; i++)
                     rs[i].Condition = i - 1 < conditions.Count ? conditions[i - 1] : ForgeConditionEnum.Always;
+            // "the previous stage hit" after a stage that never hits: always skipped - played always instead
+            for (var i = 1; i < rs.Count; i++)
+                if (rs[i].Condition == ForgeConditionEnum.PrevHit && !ForgeFormula.PrevHitAllowed(rs, i)) rs[i].Condition = ForgeConditionEnum.Always;
             return rs;
         }
 
@@ -204,7 +211,7 @@ namespace MOD_rLvJjS.Mod
             var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, FusedGrade(ba, bb)));
             var mean = FusedLevel(ba, bb);
             var flaws = FusedFlaws(ba, bb);
-            var score = QualityScore(w) + ForgeFormula.FlawQuality(flaws) + ForgeFormula.LeftoverQuality(FusedPoints(ba, bb), ForgeFormula.PointsLimit(Talent(w)));
+            var score = QualityScore(w) + ForgeFormula.FlawQuality(flaws, ba.MartialType, FusedStages(ba, bb), ba.Trigger, ba.TriggerValue) + ForgeFormula.LeftoverQuality(FusedPoints(ba, bb), ForgeFormula.PointsLimit(Talent(w)));
             var level = Math.Min(MAX_LEVEL, mean + (ForgeFormula.RollQuality(score, _random) > mean ? 1 : 0));
             var type = (MartialType)ba.MartialType;
             // the base chosen (its icon) when it exists at the realm, else the base of the first
@@ -507,11 +514,22 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Icons shown in step 3 (tests).</summary>
         public static int FusionIconsShown => _fusionIconImages.Count(x => x.IsActive() && x.Item.sprite != null);
 
+        /// <summary>"The previous stage hit" refused after a stage that never hits (tests).</summary>
+        public static int PrevHitRefused { get; private set; }
+
         /// <summary>The condition of stage <paramref name="index"/> + 2 of the fusion (step 3, tests).</summary>
         public static void SetFusionCondition(int index, int value)
         {
             if (_condLoading || index < 0 || value < 0 || value >= CONDITIONS.Length) return;
             while (FusionConditions.Count <= index) FusionConditions.Add(ForgeConditionEnum.Always);
+            // "the previous stage hit" after a stage that never hits (stance, summon, clone, support field): refused
+            if (CONDITIONS[value] == ForgeConditionEnum.PrevHit && FusionPicks.Count == 2 && Book(FusionPicks[0]) != null && Book(FusionPicks[1]) != null
+                && !ForgeFormula.PrevHitAllowed(FusedStages(Book(FusionPicks[0]), Book(FusionPicks[1])), index + 1))
+            {
+                PrevHitRefused++;
+                try { UITipItem.AddTip(GameTool.LS("doc_skillforge_cond_prevhit_no")); } catch { }
+                value = Array.IndexOf(CONDITIONS, ForgeConditionEnum.Always);
+            }
             FusionConditions[index] = CONDITIONS[value];
             if (index < _condSelects.Count)
             {
@@ -774,7 +792,7 @@ namespace MOD_rLvJjS.Mod
                 // the conditions of the later stages and how much harder they hit
                 for (var i = 1; i < stages.Count; i++)
                     if (stages[i].Condition != ForgeConditionEnum.Always)
-                        lines.Add($"   {LocalTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}: {ForgeUIHelper.ConditionText(stages[i].Condition)} (x{ForgeFormula.ConditionMul(stages[i].Condition):0.##} {GameTool.LS("doc_skillforge_dmg_short")})");
+                        lines.Add($"   {LocalTextHelper.LSF("doc_skillforge_cond_stage", i + 1)}: {ForgeUIHelper.ConditionText(stages[i].Condition)} (x{ForgeFormula.ConditionBonus(stages, stages[i]):0.##} {GameTool.LS("doc_skillforge_dmg_short")})");
                 lines.Add("");
                 var points = FusedPoints(picked[0], picked[1]);
                 var limit = ForgeFormula.PointsLimit(Talent(w));
@@ -784,7 +802,7 @@ namespace MOD_rLvJjS.Mod
                 if (ForgeFormula.IsAttack(picked[0].MartialType))
                     lines.Add(ForgeUIHelper.Line("shanghaiweili", GameTool.LS("doc_skillforge_hit_power"), $"{budget} (x{Cfg.FusionDamageBonus:0.##})"));
                 // MP: the base art's (game) + both arts' + the options; cooldown: the longest x FusionCooldownMul
-                var mp = FusedMpPercent(picked[0], picked[1]) + boosts.MpPercent + ForgeFormula.StageMpPercent(stages);
+                var mp = ForgeFormula.TotalMpPercent(boosts, stages, FusedMpPercent(picked[0], picked[1]), flaws);
                 lines.Add(ForgeUIHelper.Line("lingli", GameTool.LS("doc_skillforge_price"), $"{GameTool.LS("doc_skillforge_price_base_mp")} +{mp}% {GameTool.LS("doc_skillforge_price_max_mp")}"));
                 var maxMp = w.GetDynProperty(ModLib.Enum.UnitDynPropertyEnum.MpMax)?.value ?? 0;
                 if (mp > 0 && maxMp > 0) lines.Add($"   {ForgeUIHelper.Paint(ForgeUIHelper.LABEL, LocalTextHelper.LSF("doc_skillforge_mp_now", maxMp * mp / 100))}");
@@ -807,7 +825,7 @@ namespace MOD_rLvJjS.Mod
         }
 
         /// <summary>What a forged martial art is (steps 1-2).</summary>
-        private static string BookLines(WorldUnitBase w, ForgedBook b)
+        public static string BookLines(WorldUnitBase w, ForgedBook b)
         {
             var m = Mastery(w, b.SoleId);
             var max = MaxMasteryOf(w, b.SoleId);
@@ -832,7 +850,7 @@ namespace MOD_rLvJjS.Mod
         public static string StageText(ForgeStage s)
         {
             var cond = s.Condition == ForgeConditionEnum.Always ? "" : $"[{ForgeUIHelper.ConditionText(s.Condition)}] ";
-            var status = s.Status == ForgeStatusEnum.None ? "" : $" {ForgeUIHelper.Icon(ForgeUIHelper.StatusIcon(s.Status))}{ForgeUIHelper.StatusText(s.Status)}";
+            var status = s.Status == ForgeStatusEnum.None ? "" : $" {ForgeUIHelper.Icon(ForgeUIHelper.StatusIcon(s.Status))}{ForgeUIHelper.StatusText(s)}";
             return $"{cond}{PatternName(s.Pattern)} x{s.ExpectedHits}{status}";
         }
 

@@ -220,6 +220,143 @@
       ]
     },
     {
+      "id": "TB-08",
+      "kind": "tool",
+      "feature": "SpecialEffectsProbe",
+      "title": "Probe: game members for special effects (slowed time, binding, control, upkeep)",
+      "description": "Tool, not a feature test (run only by id): measures in a duel what members of the game really do before special effects are built on them (docs/DaoOfCreation/06-Special-Effects-Survey.md section 5): game projectiles (BattleMartialMgr.allBullet: speed set, Reflect, Destroy), MissileDataBase.speed, animation speed, skillCDRate, each control state alone and the control statuses of the mod (opponent's moves and shots), a NotMove renewed every 0.5 s, a pull every tick, tauntUnits, isAttackFriend, MP / SP drained every tick, GameTool.AddTimeScale. Results are INFO lines.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Duel the weakest NPC (both kept alive)",
+        "One window of a few seconds per measure, the opponent near the player",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "Game projectiles seen in allBullet",
+        "One INFO line per window: opponent moved, its shots, projectile speed, aim, player MP / SP"
+      ]
+    },
+    {
+      "id": "TB-09",
+      "kind": "tool",
+      "feature": "SpecialEffectsProbe",
+      "title": "Probe 2: projectiles art by art, taunt, pull / push every frame, clones",
+      "description": "Tool, not a feature test (run only by id): the second probe of docs/DaoOfCreation/06-Special-Effects-Survey.md, measured frame by frame (AutoTestEvent.EveryFrame) in a duel: the speed of the game projectiles art by art, MissileDataBase.speed at the source, a flying projectile moved back every frame (MovePosi / its transform), tauntUnits over 12 s, a pull and a push every frame, a clone of the player (BattleUnitMgr.CreateUnitHuman with the player's data: moving, then bound, then killed: the battle goes on), a monster given the player's values (EffectTool.CopyUnitAttr) and afterimages (UnitAnimBase.CreateGhost). Results are INFO lines.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Duel the weakest NPC (both kept alive)",
+        "Windows of 5-12 s, measured on every frame",
+        "Clone of the player, monster copy",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "One INFO line per window",
+        "The clone is made and its death does not end the battle nor hurt the player"
+      ]
+    },
+    {
+      "id": "TB-10",
+      "kind": "auto",
+      "feature": "ForgeZones",
+      "title": "Special effects in a battle: zones, lock-on, root, clones",
+      "description": "The player (insight raised for the test: the special effects are dear) makes a spell of each special zone (slowed time, binding, gravity, gale) with an effect that suits it, a projectile locked on its target (Soul Chase) and the same one homing only in front, clones (moving, bound). An effect that does not suit its special is refused (a fire burst cannot slow time). In a duel with the weakest NPC: each zone acts on the opponent standing in it; the locked projectile shot away from the opponent turns back and hits, the plain homing one does not; the root status binds without sealing; clones are made on the player's side, weaker, gone after their time or when their upkeep cannot be paid; a zone is refused without MP; the battle is won with a clone alive.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make the books (insight raised), check a misfit is refused",
+        "Duel the weakest NPC (kept alive)",
+        "Cast each zone on the opponent, the two projectiles away from it, root it",
+        "Cast the clones; take the MP away for the bound one",
+        "Cast a zone without MP",
+        "Cast a clone, win the battle, back to the map"
+      ],
+      "expected": [
+        "Slowed time: the opponent slowed (cooldown rate lower), upkeep paid, back to normal after",
+        "Binding: the opponent bound (NotMove)",
+        "Gravity: pulled back to the centre; Gale: pushed out",
+        "Soul Chase: locked and hits after turning back; front homing: no hit",
+        "Root: NotMove + NotUserStep, arts still usable",
+        "Clone: player's side, weaker, moving one not bound, gone after its time; bound one gone at once when its upkeep cannot be paid",
+        "No zone without MP",
+        "The player alive on the map, no zone nor clone left"
+      ]
+    },
+    {
+      "id": "TB-11",
+      "kind": "tool",
+      "feature": "CombosProbe",
+      "title": "Probe of the combos: uses told twice, control put again, stacking, summons, low HP chance",
+      "description": "Tool, not a feature test (run only by id): measures in a duel what the combos of Dao Insight really do (docs/DaoOfCreation/05-Backlog.md, Combos): a use of a forged attack told to the heart arts by the game's event and by ForgeBattle.Cast (ForgePassives.UseLog: how many, how far apart; NPC AI and player); a control state of the game put again while it lasts (AddState twice; DelState + AddState): when it really ends; chill stacked 6 times, a plain weaken 6 times, the values back after, burn stacked against a plain burn; 9 monsters called in 3 casts (SummonMaxAlive) and their MP; a heart art on low HP with a 10 % chance drawn once a cooldown. Results are INFO lines (SUMMARY at the end).",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make the books (player spell, heart art on low HP, summons; the NPC's forged attack in its left slot)",
+        "Duel the weakest NPC (kept alive)",
+        "Windows: uses, control A / B, stacking, summons, low HP",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "One INFO line per measure, a SUMMARY at the end",
+        "At most StatusStackMax stacks, values back after; a plain status only renewed",
+        "At most SummonMaxAlive monsters alive",
+        "Low HP chance drawn about once a cooldown"
+      ]
+    },
+    {
+      "id": "TB-12",
+      "kind": "auto",
+      "feature": "ForgePassives",
+      "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
+      "description": "A duel, the opponent sent far away and bound, a hostile monster beside the player (kept alive). A heart art every hit with a field of many hits: one plain hit fires it once; with the guard off (ForgePassives.HeartHitsFire) its own field fires it again and again (the loop shown). The player and the monster each with a heart art when hit: the monster answers a plain hit once; guard off they answer each other. A full resistance shrugs off a chill and a knockback; a stance with 60 % resistance gives it to its caster. A knockback pushes a small monster the whole distance, a bear and the guardian shield less (PushRefBodySize / their body), none above PushMaxBodySize. Blind on the player darkens the screen but a circle around them, a blinded monster's forged cast is aimed wide, the screen clear when it ends; its effect follows a blinded monster (pictures). Seal by kind: one slot puts only its state of the game, its forged art is refused and the player told; treasures; at random one of the four slots; the heart arts only; a frozen unit's heart art not cast. A refused cast is told to the player once in a while (MP short with the MP needed; a book dearer than all the MP, nothing paid).",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make the books (plain hit, heart art every hit, heart arts when hit, stance with resistance)",
+        "Duel the weakest NPC, sent far and bound; a hostile monster beside the player",
+        "Every hit: guard on, then off (6 s each)",
+        "When hit, player and monster: guard on, then off",
+        "Resistance: chill and knockback on a warded monster; the stance cast",
+        "Knockback on a small monster, a bear, the largest monster",
+        "Blind on the player and the monster; the monster casts",
+        "Blind on the monster alone: pictures of its effect",
+        "Seal of the martial art slot on the player, its forged art cast; seals of the treasures, at random, of the heart arts; a frozen player's heart art",
+        "The battle panel while the martial art slot is sealed; folded, unfolded",
+        "Chill plain then stacking (6), then stacking (2) then plain, on the monster",
+        "Casts of the player short of MP (twice), then dearer than all the MP",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "A forged hit on the monster raises the game's hit event",
+        "Every hit: fired once with the guard; 3 times or more without it",
+        "When hit: one answer with the guard; 4 or more without it",
+        "Full resistance: no chill, not pushed (2 shrugged off); the stance gives 60 %",
+        "Pushed by body: whole up to PushRefBodySize, PushRefBodySize / body above, none above PushMaxBodySize",
+        "Blind: the overlay shown, the monster's cast aimed wide, the overlay gone after; the effect made on the monster",
+        "Seal: its slot only (state of the game, forged art refused and told); treasures; one of four at random; heart arts only; frozen: no heart art",
+        "Battle panel: shown with the forged martial art, its row sealed and its tip telling why; folded by its title",
+        "Mixed statuses: plain then 2 stacks 1; 6 stacks 1.5; 2 stacks 0.6 then plain 1; the speed lowered with them",
+        "Refused casts told once in a while, with the MP needed; a book dearer than all the MP refused, nothing paid",
+        "The player back on the map"
+      ]
+    },
+    {
+      "id": "TB-13",
+      "kind": "auto",
+      "feature": "Performance",
+      "title": "Load: the time of the mod in a crowded battle of forged arts",
+      "description": "A duel, the opponent sent far away and bound, 20 hostile monsters around the player, each with a heart art when hit (a strike that poisons, stacking). A baseline window of 5 s (the monsters standing), then 15 s of load: the player casts every 0.4 s a rain of burning stacking projectiles, a gravity zone, a slowed time zone, a wide chilling strike; the monsters answer. The frames of the game and the time of the mod by section (ProfileHelper of ModLib: casts, heart arts, statuses, zones, blind, the hooks of a hit, its damage, a use, an effect made) are noted.",
+      "preconditions": "Test save loaded (world map), an NPC alive",
+      "steps": [
+        "Make the books (rain, gravity, slowed time, strike; the answer of the monsters)",
+        "Duel the weakest NPC, sent far and bound; 20 monsters around the player",
+        "Baseline: 5 s",
+        "Load: 15 s of casts",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "20 monsters placed",
+        "Dao of Creation takes less than 4 ms a frame on average and less than 30 ms in 95 % of the frames (its own time: the other mods and the game apart); at most MaxHitsPerFrame game hits a frame unless hits wait (none waits 3 s after the casts); the status ticks made; the unit list read once a frame at most",
+        "The player back on the map"
+      ]
+    },
+    {
       "id": "TG-04",
       "kind": "auto",
       "feature": "SkillForgeEvent",

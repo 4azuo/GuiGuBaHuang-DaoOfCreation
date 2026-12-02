@@ -30,5 +30,10 @@ namespace MOD_rLvJjS.Enum
         Knockback = 10,
         /// <summary>Thunder, finger, light, spirit: cannot use martial arts.</summary>
         Seal = 11,
+        /// <summary>Earth, wood: cannot move nor step, still uses martial arts (special effect: own manual).</summary>
+        Root = 12,
+        /// <summary>Thunder, wind: blinded - the player's screen dark but a circle around them; another unit's forged casts
+        /// aimed wide (Value: degrees at most).</summary>
+        Blind = 13,
     }
 }

@@ -37,7 +37,7 @@ namespace MOD_rLvJjS.Helper
         /// stays there (<paramref name="stay"/>) or moves to fight.</summary>
         void Summon(int monsterId, Vector2 pos, float lifeSec, bool stay);
         /// <summary>A stance on the caster: heal, attack and defense up (%) for <paramref name="lifeSec"/>.</summary>
-        void Stance(int healPercent, int attackPercent, int defensePercent, float lifeSec);
+        void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec);
         /// <summary>The status of <paramref name="stage"/> put on a target hit by <paramref name="hitDamage"/>.</summary>
         void Status(object target, ForgeStage stage, long hitDamage);
         /// <summary>HP of a target (share of its max, 0..1); a status on it (conditions of the stages).</summary>
@@ -50,6 +50,15 @@ namespace MOD_rLvJjS.Helper
         void Pull(object target, Vector2 to, float distance);
         /// <summary>The caster and its allies within a circle helped (a field) for <paramref name="sec"/>; how many.</summary>
         int Support(ForgeFieldEnum field, Vector2 centre, float radius, float sec);
+        /// <summary>A special zone of <paramref name="stage"/> (slowed time, binding, gravity, gale) at a point for
+        /// <paramref name="sec"/>: its id, 0 when its upkeep cannot be paid (it does not start).</summary>
+        int Zone(ForgeStage stage, Vector2 centre, float radius, float sec);
+        /// <summary>The zone still acts (its time not over, its upkeep paid).</summary>
+        bool ZoneOn(int id);
+        /// <summary>A double of the caster at <paramref name="pos"/> for <paramref name="lifeSec"/>, moving or bound there.</summary>
+        void Clone(ForgeStage stage, Vector2 pos, float lifeSec, bool stay);
+        /// <summary>Marks of the caster on a target (a lock on the marked).</summary>
+        int MarksOn(object target);
     }
 
     /// <summary>
@@ -110,6 +119,9 @@ namespace MOD_rLvJjS.Helper
             /// <summary>Turns to the nearest enemy (degrees a second); targets it still goes through; targets already hit.</summary>
             public float Homing;
             public int Pierce;
+            /// <summary>How it chooses its target; the target it is locked on (its id; null: none yet).</summary>
+            public ForgeSeekEnum Seek;
+            public object Lock;
             public readonly HashSet<object> Hit = new HashSet<object>();
             public ForgePathEnum Path;
             /// <summary>Where it would be without its sway (Wave), how far it went; its side (Wave, Arc).</summary>
@@ -137,7 +149,7 @@ namespace MOD_rLvJjS.Helper
             var s = new Shot
             {
                 Fx = fx, Pos = from, Base = from, Dir = d, Speed = Math.Max(0.1f, st.Speed), Left = st.Range, HitRadius = HitRadiusOf(st), Damage = perHit, Stage = st, Index = idx,
-                Homing = ForgeFormula.HomingOf(st), Pierce = ForgeFormula.PierceOf(st), Path = st.Path, Side = side,
+                Homing = ForgeFormula.HomingOf(st), Pierce = ForgeFormula.PierceOf(st), Seek = ForgeFormula.SeekOf(st), Path = st.Path, Side = side,
                 From = from, To = target, Bend = from + chord * 0.45f + perp * side * Math.Max(2f, chord.magnitude * 0.5f),
                 Bounces = st.Path == ForgePathEnum.Bounce ? ForgeFormula.Cfg.BounceCount : 0, Wait = hover, Aim = target,
             };
@@ -152,6 +164,8 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Bounces, turns back, pulls, helps of the cast (tests).</summary>
         public int Bounced { get; private set; }
         public int TurnedBack { get; private set; }
+        /// <summary>Frames a locked projectile turned straight at its target (inside its turning circle; tests).</summary>
+        public int Steered { get; private set; }
         public int Helped { get; private set; }
         public int MarksPut { get; private set; }
         public int MarksBurst { get; private set; }
@@ -256,6 +270,22 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Hits of each stage; the decision of each stage (null: not yet).</summary>
         private readonly Dictionary<int, int> _stageHits = new Dictionary<int, int>();
         private readonly Dictionary<int, bool> _stageOn = new Dictionary<int, bool>();
+        /// <summary>Where the cast starts and the point it aims at (the reach of a condition). Floats: a field of a Unity type
+        /// in this class would load UnityEngine with it (the unit tests use it without the game).</summary>
+        private float _ox, _oy, _tx, _ty;
+
+        /// <summary>
+        /// The enemies a condition of a stage reads: those within reach of where it acts - around the caster for an area (its
+        /// radius) or a projectile (its range), around the target point for the others (their radius) - + ConditionReach.
+        /// </summary>
+        private IEnumerable<KeyValuePair<object, Vector2>> InReach(ForgeStage st)
+        {
+            var extra = Math.Max(0.5f, ForgeFormula.Cfg.ConditionReach);
+            var around = st.Pattern == ForgePatternEnum.Area || st.Pattern == ForgePatternEnum.Projectile ? new Vector2(_ox, _oy) : new Vector2(_tx, _ty);
+            var r = st.Pattern == ForgePatternEnum.Projectile ? Math.Max(st.Range, st.AreaRadius) + extra : Math.Max(extra, st.AreaRadius + extra);
+            foreach (var t in _world.Targets())
+                if ((t.Value - around).magnitude <= r) yield return t;
+        }
         /// <summary>When the last action is due (s).</summary>
         public double EndTime { get; private set; }
         public bool IsDone => _time > EndTime && _shots.Count == 0 && _traps.Count == 0;
@@ -290,6 +320,8 @@ namespace MOD_rLvJjS.Helper
             _rnd = seed == 0 ? new System.Random() : new System.Random(seed);
             if (dir.sqrMagnitude < 0.0001f) dir = Vector2.right;
             dir.Normalize();
+            _ox = origin.x; _oy = origin.y;
+            _tx = target.x; _ty = target.y;
             // a longer casting (power option) before the first stage
             double t = Math.Max(0, extraDelayMs) / 1000.0;
             for (var idx = 0; idx < stages.Count; idx++)
@@ -320,6 +352,7 @@ namespace MOD_rLvJjS.Helper
                 case ForgePatternEnum.Summon:
                 case ForgePatternEnum.Stance:
                 case ForgePatternEnum.Trap:
+                case ForgePatternEnum.Clone:
                 case ForgePatternEnum.Field: return 0.4;
                 case ForgePatternEnum.Rain: return Math.Max(0, st.Count - 1) * st.IntervalMs / 1000.0 + 0.2;
                 default: return Math.Max(0, st.Hits - 1) * st.IntervalMs / 1000.0 + 0.2;
@@ -328,7 +361,7 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>How long a stage acts (s): a trap waits, a field stays; the others as StageLength.</summary>
         public static double StageLasting(ForgeStage st) =>
-            st.Pattern == ForgePatternEnum.Trap || st.Pattern == ForgePatternEnum.Field ? Math.Max(StageLength(st), (st.LifeMs + ForgeFormula.FuseOf(st)) / 1000.0) : StageLength(st);
+            st.Pattern == ForgePatternEnum.Trap || st.Pattern == ForgePatternEnum.Field ? Math.Max(StageLength(st), (ForgeFormula.PlayedLifeMs(st) + ForgeFormula.FuseOf(st)) / 1000.0) : StageLength(st);
 
         private void At(double t, Action a)
         {
@@ -349,10 +382,10 @@ namespace MOD_rLvJjS.Helper
                     on = _stageHits.TryGetValue(idx - 1, out var h) && h > 0;
                     break;
                 case ForgeConditionEnum.TargetLowHp:
-                    on = _world.Targets().Any(x => _world.HpRatio(x.Key) * 100f <= st.ConditionValue);
+                    on = InReach(st).Any(x => _world.HpRatio(x.Key) * 100f <= st.ConditionValue);
                     break;
                 case ForgeConditionEnum.TargetHasStatus:
-                    on = _world.Targets().Any(x => _world.HasStatus(x.Key));
+                    on = InReach(st).Any(x => _world.HasStatus(x.Key));
                     break;
                 default:
                     on = true;
@@ -432,7 +465,17 @@ namespace MOD_rLvJjS.Helper
                         var fx = Spawn(st, _world.CasterPos, 0, life);
                         _follow.Add(new KeyValuePair<double, IForgeFx>(_time + life, fx));
                         StanceCount++;
-                        _world.Stance(st.HealPercent, st.AttackPercent, st.DefensePercent, life);
+                        _world.Stance(st.HealPercent, st.AttackPercent, st.DefensePercent, st.ResistPercent, life);
+                    });
+                    break;
+                case ForgePatternEnum.Clone:
+                    At(t0, () =>
+                    {
+                        // beside the caster, on the side of the aim
+                        var p = _world.CasterPos + dir * 1.5f + new Vector2(-dir.y, dir.x) * 1.2f;
+                        Spawn(st, p, 0, Math.Min(life, 2f));
+                        CloneCount++;
+                        _world.Clone(st, p, life, st.SummonStay);
                     });
                     break;
                 case ForgePatternEnum.Trap:
@@ -456,6 +499,8 @@ namespace MOD_rLvJjS.Helper
                         // the effect again at every interval (a field that lasts), its hits on what stands in it
                         var ticks = st.FieldTicks;
                         var fuse = ForgeFormula.FuseOf(st) / 1000.0;
+                        // a special zone: made at the first tick (0: its upkeep could not be paid), it stops the field when it ends
+                        var zone = -1;
                         if (fuse > 0) At(t0, () => { _world.Spawn(st.EffectPath, target, st.Scale * 0.45f, st.AngleDeg, (float)fuse); SpawnCount++; });
                         for (var h = 0; h < ticks; h++)
                         {
@@ -463,6 +508,11 @@ namespace MOD_rLvJjS.Helper
                             At(t0 + fuse + h * Math.Max(100, st.IntervalMs) / 1000.0, () =>
                             {
                                 var every = Math.Max(100, st.IntervalMs) / 1000f;
+                                if (st.IsZone)
+                                {
+                                    if (zone < 0) { zone = _world.Zone(st, target, st.AreaRadius, ticks * every + 0.1f); if (zone > 0) ZonesMade++; }
+                                    if (zone <= 0 || !_world.ZoneOn(zone)) return;
+                                }
                                 var f = ticks <= 1 ? 1f : FieldFactor(st.Field, k / (float)(ticks - 1));
                                 // a field that helps stays around its caster
                                 var centre = st.IsSupport ? _world.CasterPos : target;
@@ -493,18 +543,51 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Targets a projectile went through; degrees the homing projectiles turned (tests).</summary>
         public int Pierced { get; private set; }
         public float Turned { get; private set; }
+        /// <summary>Doubles made, special zones made, targets locked on by projectiles (tests).</summary>
+        public int CloneCount { get; private set; }
+        public int ZonesMade { get; private set; }
+        public int Locks { get; private set; }
 
-        /// <summary>A homing projectile turns to the nearest target not hit yet in front of it (90 degrees each side).</summary>
+        /// <summary>
+        /// The target a homing projectile turns to: in front, the nearest not hit yet (Front); locked (any direction), kept
+        /// until it dies, then the next by the same rule: the nearest, the lowest on HP, one with marks of the caster.
+        /// </summary>
+        private Vector2? SeekTarget(Shot s)
+        {
+            var all = _world.Targets().Where(t => !s.Hit.Contains(_world.IdOf(t.Key))).ToList();
+            if (s.Seek == ForgeSeekEnum.Front)
+                return all.Where(t => Vector2.Dot(t.Value - s.Pos, s.Dir) > 0f).OrderBy(t => (t.Value - s.Pos).sqrMagnitude).Select(t => (Vector2?)t.Value).FirstOrDefault();
+            if (s.Lock != null)
+                foreach (var t in all)
+                    if (Equals(_world.IdOf(t.Key), s.Lock)) return t.Value;
+            if (all.Count == 0) return null;
+            IEnumerable<KeyValuePair<object, Vector2>> order = all.OrderBy(t => (t.Value - s.Pos).sqrMagnitude);
+            if (s.Seek == ForgeSeekEnum.LockWeakest) order = all.OrderBy(t => _world.HpRatio(t.Key)).ThenBy(t => (t.Value - s.Pos).sqrMagnitude);
+            else if (s.Seek == ForgeSeekEnum.LockMarked) order = all.OrderByDescending(t => _world.MarksOn(t.Key) > 0).ThenBy(t => (t.Value - s.Pos).sqrMagnitude);
+            var pick = order.First();
+            s.Lock = _world.IdOf(pick.Key);
+            Locks++;
+            return pick.Value;
+        }
+
+        /// <summary>A homing projectile turns to its target (SeekTarget) by at most Homing degrees a second.</summary>
         private void Turn(Shot s, float dt)
         {
-            var best = _world.Targets().Where(t => !s.Hit.Contains(_world.IdOf(t.Key)) && Vector2.Dot(t.Value - s.Pos, s.Dir) > 0f)
-                .OrderBy(t => (t.Value - s.Pos).sqrMagnitude).Select(t => (Vector2?)t.Value).FirstOrDefault();
+            var best = SeekTarget(s);
             if (best == null) return;
             var want = VectorHelper.AngleDeg(best.Value - s.Pos);
             var diff = want - VectorHelper.AngleDeg(s.Dir);
             while (diff > 180f) diff -= 360f;
             while (diff < -180f) diff += 360f;
-            var turn = Math.Max(-s.Homing * dt, Math.Min(s.Homing * dt, diff));
+            var max = s.Homing * dt;
+            // a projectile locked on its target (Soul Chase) inside its turning circle (speed / turn rate) would circle it for
+            // ever: it turns straight at it there
+            if (s.Lock != null && s.Homing > 0f)
+            {
+                var radius = s.Speed / (s.Homing * (float)Math.PI / 180f);
+                if ((best.Value - s.Pos).magnitude <= radius * 1.5f) { max = 180f; Steered++; }
+            }
+            var turn = Math.Max(-max, Math.Min(max, diff));
             if (Math.Abs(turn) < 0.01f) return;
             s.Dir = VectorHelper.Rotate(s.Dir, turn);
             Turned += Math.Abs(turn);

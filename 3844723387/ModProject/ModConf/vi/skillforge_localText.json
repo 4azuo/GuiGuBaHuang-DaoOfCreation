@@ -2673,5 +2673,500 @@
     "id": "-1200001566",
     "key": "doc_help_angledeg",
     "en|ch|tc|kr": "Xoay hiệu ứng lệch khỏi hướng gốc của nó. Một số hiệu ứng được vẽ nằm ngang (phi kiếm nằm dọc thân): xoay đến khi nó chỉ đúng hướng bay. Chỉ đổi hình dạng: sát thương và trúng đích không đổi."
-  }
+  },
+	{
+		"id": "-1200001567",
+		"key": "doc_skillforge_status_stack",
+		"en|ch|tc|kr": "Cộng dồn"
+	},
+	{
+		"id": "-1200001568",
+		"key": "doc_skillforge_status_stack_value",
+		"en|ch|tc|kr": "cộng dồn tối đa {0} lần, mỗi lần {1}% hiệu ứng"
+	},
+	{
+		"id": "-1200001569",
+		"key": "doc_skillforge_err_mp",
+		"en|ch|tc|kr": "Mỗi lần thi triển cần {0}% MP tối đa: nhiều hơn toàn bộ MP"
+	},
+	{
+		"id": "-1200001570",
+		"key": "doc_skillforge_err_slowstart_start",
+		"en|ch|tc|kr": "Không thể chọn cùng lúc 'Khởi động chậm' và kích hoạt 'Đầu trận': sẽ không bao giờ kích hoạt"
+	},
+	{
+		"id": "-1200001571",
+		"key": "doc_skillforge_err_bound_lowhp",
+		"en|ch|tc|kr": "Không thể chọn cùng lúc 'Trói buộc' (HP trên một nửa) và kích hoạt HP thấp ở mức một nửa trở xuống: sẽ không bao giờ kích hoạt"
+	},
+	{
+		"id": "-1200001600",
+		"key": "doc_form_fieldtime",
+		"en|ch|tc|kr": "Trì Thời Trận"
+	},
+	{
+		"id": "-1200001601",
+		"key": "doc_formd_fieldtime",
+		"en|ch|tc|kr": "Trận pháp làm thời gian trôi chậm: kẻ địch trong trận di chuyển, hồi chiêu và bắn đạn đều chậm lại."
+	},
+	{
+		"id": "-1200001602",
+		"key": "doc_form_fieldbind",
+		"en|ch|tc|kr": "Định Thân Trận"
+	},
+	{
+		"id": "-1200001603",
+		"key": "doc_formd_fieldbind",
+		"en|ch|tc|kr": "Trận pháp trói kẻ địch bước vào: chúng không thể di chuyển trong chốc lát, nhưng vẫn ra chiêu."
+	},
+	{
+		"id": "-1200001604",
+		"key": "doc_form_fieldgravity",
+		"en|ch|tc|kr": "Hấp Lực Trận"
+	},
+	{
+		"id": "-1200001605",
+		"key": "doc_formd_fieldgravity",
+		"en|ch|tc|kr": "Trận pháp liên tục hút kẻ địch về tâm."
+	},
+	{
+		"id": "-1200001606",
+		"key": "doc_form_fieldgale",
+		"en|ch|tc|kr": "Cương Phong Bích"
+	},
+	{
+		"id": "-1200001607",
+		"key": "doc_formd_fieldgale",
+		"en|ch|tc|kr": "Trận pháp gió đẩy kẻ địch ra ngoài và không cho chúng bước vào."
+	},
+	{
+		"id": "-1200001608",
+		"key": "doc_form_seek",
+		"en|ch|tc|kr": "Truy Hồn"
+	},
+	{
+		"id": "-1200001609",
+		"key": "doc_formd_seek",
+		"en|ch|tc|kr": "Đạn tự dẫn khóa một mục tiêu và đuổi theo khắp nơi: kẻ gần nhất, kẻ yếu nhất hoặc kẻ mang dấu ấn."
+	},
+	{
+		"id": "-1200001610",
+		"key": "doc_form_root",
+		"en|ch|tc|kr": "Định Thân"
+	},
+	{
+		"id": "-1200001611",
+		"key": "doc_formd_root",
+		"en|ch|tc|kr": "Trạng thái hệ thổ và mộc: mục tiêu không thể di chuyển hay dùng thân pháp, nhưng vẫn dùng công pháp."
+	},
+	{
+		"id": "-1200001612",
+		"key": "doc_form_clone",
+		"en|ch|tc|kr": "Hóa Thân"
+	},
+	{
+		"id": "-1200001613",
+		"key": "doc_formd_clone",
+		"en|ch|tc|kr": "Gọi một phân thân của chính mình cùng chiến đấu một lúc, di chuyển hoặc đứng yên tại chỗ xuất hiện."
+	},
+	{
+		"id": "-1200001614",
+		"key": "item_name384472324",
+		"en|ch|tc|kr": "Sách: Trì Thời Trận"
+	},
+	{
+		"id": "-1200001615",
+		"key": "item_desc384472324",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để tạo trận pháp làm chậm thời gian trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001616",
+		"key": "item_name384472325",
+		"en|ch|tc|kr": "Sách: Định Thân Trận"
+	},
+	{
+		"id": "-1200001617",
+		"key": "item_desc384472325",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để tạo trận pháp định thân trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001618",
+		"key": "item_name384472326",
+		"en|ch|tc|kr": "Sách: Hấp Lực Trận"
+	},
+	{
+		"id": "-1200001619",
+		"key": "item_desc384472326",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để tạo trận pháp hút kẻ địch trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001620",
+		"key": "item_name384472327",
+		"en|ch|tc|kr": "Sách: Cương Phong Bích"
+	},
+	{
+		"id": "-1200001621",
+		"key": "item_desc384472327",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để tạo bức tường gió trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001622",
+		"key": "item_name384472328",
+		"en|ch|tc|kr": "Sách: Truy Hồn"
+	},
+	{
+		"id": "-1200001623",
+		"key": "item_desc384472328",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để tạo đạn khóa mục tiêu trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001624",
+		"key": "item_name384472329",
+		"en|ch|tc|kr": "Sách: Định Thân"
+	},
+	{
+		"id": "-1200001625",
+		"key": "item_desc384472329",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để định thân mục tiêu trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001626",
+		"key": "item_name384472330",
+		"en|ch|tc|kr": "Sách: Hóa Thân"
+	},
+	{
+		"id": "-1200001627",
+		"key": "item_desc384472330",
+		"en|ch|tc|kr": "Bí thuật hiếm do boss mạnh để lại. Nghiên cứu để gọi phân thân của mình trong Ngộ Pháp."
+	},
+	{
+		"id": "-1200001628",
+		"key": "doc_skillforge_field_timeslow",
+		"en|ch|tc|kr": "Trì thời"
+	},
+	{
+		"id": "-1200001629",
+		"key": "doc_skillforge_field_bind",
+		"en|ch|tc|kr": "Định thân"
+	},
+	{
+		"id": "-1200001630",
+		"key": "doc_skillforge_field_gravity",
+		"en|ch|tc|kr": "Hấp lực"
+	},
+	{
+		"id": "-1200001631",
+		"key": "doc_skillforge_field_gale",
+		"en|ch|tc|kr": "Cương phong"
+	},
+	{
+		"id": "-1200001632",
+		"key": "doc_skillforge_seek",
+		"en|ch|tc|kr": "Mục tiêu"
+	},
+	{
+		"id": "-1200001633",
+		"key": "doc_skillforge_seek_front",
+		"en|ch|tc|kr": "Gần nhất phía trước"
+	},
+	{
+		"id": "-1200001634",
+		"key": "doc_skillforge_seek_locknearest",
+		"en|ch|tc|kr": "Khóa: gần nhất"
+	},
+	{
+		"id": "-1200001635",
+		"key": "doc_skillforge_seek_lockweakest",
+		"en|ch|tc|kr": "Khóa: yếu nhất"
+	},
+	{
+		"id": "-1200001636",
+		"key": "doc_skillforge_seek_lockmarked",
+		"en|ch|tc|kr": "Khóa: có dấu ấn"
+	},
+	{
+		"id": "-1200001637",
+		"key": "doc_help_seek_t",
+		"en|ch|tc|kr": "Mục tiêu của đạn tự dẫn"
+	},
+	{
+		"id": "-1200001638",
+		"key": "doc_help_seek",
+		"en|ch|tc|kr": "Đạn tự dẫn quay về kẻ địch gần nhất phía trước và không bao giờ quay đầu. Khi đã học Truy Hồn (sách hiếm), đạn khóa một mục tiêu lúc bay ra - kẻ gần nhất, kẻ ít HP nhất hoặc kẻ mang dấu ấn của bạn - và đuổi theo mọi hướng cho tới khi nó chết, rồi sang mục tiêu kế tiếp. Tốc độ quay vẫn theo độ tự dẫn."
+	},
+	{
+		"id": "-1200001639",
+		"key": "doc_skillforge_pattern_clone",
+		"en|ch|tc|kr": "Hóa thân"
+	},
+	{
+		"id": "-1200001648",
+		"key": "doc_special_clone_line",
+		"en|ch|tc|kr": "Hóa thân"
+	},
+	{
+		"id": "-1200001640",
+		"key": "doc_skillforge_pat_clone",
+		"en|ch|tc|kr": "Thân"
+	},
+	{
+		"id": "-1200001641",
+		"key": "doc_skillforge_status_root",
+		"en|ch|tc|kr": "Định thân"
+	},
+	{
+		"id": "-1200001642",
+		"key": "doc_special_err_misfit",
+		"en|ch|tc|kr": "Hiệu ứng này không hợp với tác dụng của nó: {0}. Hãy chọn hiệu ứng phù hợp."
+	},
+	{
+		"id": "-1200001643",
+		"key": "doc_special_misfit_mark",
+		"en|ch|tc|kr": "(không hợp hiệu ứng)"
+	},
+	{
+		"id": "-1200001644",
+		"key": "doc_special_line",
+		"en|ch|tc|kr": "Hiệu ứng đặc biệt"
+	},
+	{
+		"id": "-1200001645",
+		"key": "doc_special_value",
+		"en|ch|tc|kr": "{0}, {1} giây, duy trì {2}% {3} mỗi giây"
+	},
+	{
+		"id": "-1200001646",
+		"key": "doc_special_mp",
+		"en|ch|tc|kr": "MP"
+	},
+	{
+		"id": "-1200001647",
+		"key": "doc_special_sp",
+		"en|ch|tc|kr": "SP"
+	},
+	{
+		"id": "-1200001649",
+		"key": "doc_special_clone_value",
+		"en|ch|tc|kr": "{0}% HP, công và thủ của bạn, {1} giây"
+	},
+	{
+		"id": "-1200001650",
+		"key": "doc_special_clone_moves",
+		"en|ch|tc|kr": "di chuyển và chiến đấu"
+	},
+	{
+		"id": "-1200001651",
+		"key": "doc_special_clone_stays",
+		"en|ch|tc|kr": "đứng yên tại chỗ xuất hiện"
+	},
+	{
+		"id": "-1200001652",
+		"key": "doc_skillforge_p_resist",
+		"en|ch|tc|kr": "Kháng"
+	},
+	{
+		"id": "-1200001653",
+		"key": "doc_skillforge_stance_resist",
+		"en|ch|tc|kr": ", kháng {0}% hiệu ứng xấu (trạng thái, đẩy / kéo, vùng)"
+	},
+	{
+		"id": "-1200001654",
+		"key": "doc_skillforge_status_blind",
+		"en|ch|tc|kr": "Mù"
+	},
+	{
+		"id": "-1200001655",
+		"key": "doc_skillforge_seal",
+		"en|ch|tc|kr": "Phong ấn"
+	},
+	{
+		"id": "-1200001656",
+		"key": "doc_skillforge_seal_all",
+		"en|ch|tc|kr": "Toàn bộ"
+	},
+	{
+		"id": "-1200001657",
+		"key": "doc_skillforge_seal_skillleft",
+		"en|ch|tc|kr": "Ô võ kỹ"
+	},
+	{
+		"id": "-1200001658",
+		"key": "doc_skillforge_seal_skillright",
+		"en|ch|tc|kr": "Ô linh kỹ"
+	},
+	{
+		"id": "-1200001659",
+		"key": "doc_skillforge_seal_step",
+		"en|ch|tc|kr": "Ô thân pháp"
+	},
+	{
+		"id": "-1200001660",
+		"key": "doc_skillforge_seal_ultimate",
+		"en|ch|tc|kr": "Ô tuyệt kỹ"
+	},
+	{
+		"id": "-1200001661",
+		"key": "doc_skillforge_seal_random",
+		"en|ch|tc|kr": "Ngẫu nhiên một ô"
+	},
+	{
+		"id": "-1200001662",
+		"key": "doc_skillforge_seal_heart",
+		"en|ch|tc|kr": "Tâm pháp"
+	},
+	{
+		"id": "-1200001663",
+		"key": "doc_skillforge_seal_treasure",
+		"en|ch|tc|kr": "Pháp bảo và đan dược"
+	},
+	{
+		"id": "-1200001664",
+		"key": "doc_skillforge_nocast_mp",
+		"en|ch|tc|kr": "{0}: không đủ MP (cần {1}, còn {2})"
+	},
+	{
+		"id": "-1200001665",
+		"key": "doc_skillforge_nocast_overmp",
+		"en|ch|tc|kr": "{0} cần {1}% MP mỗi lần, vượt quá toàn bộ MP: hãy rèn lại"
+	},
+	{
+		"id": "-1200001666",
+		"key": "doc_skillforge_nocast_hp",
+		"en|ch|tc|kr": "{0}: không đủ HP để trả giá (cần {1}, còn {2})"
+	},
+	{
+		"id": "-1200001667",
+		"key": "doc_skillforge_nocast_bound",
+		"en|ch|tc|kr": "{0} chỉ dùng được khi HP trên một nửa"
+	},
+	{
+		"id": "-1200001668",
+		"key": "doc_skillforge_nocast_desperate",
+		"en|ch|tc|kr": "{0} chỉ dùng được khi HP dưới một nửa"
+	},
+	{
+		"id": "-1200001669",
+		"key": "doc_skillforge_nocast_slowstart",
+		"en|ch|tc|kr": "{0} dùng được sau {1} giây"
+	},
+	{
+		"id": "-1200001670",
+		"key": "doc_skillforge_nocast_sealed",
+		"en|ch|tc|kr": "{0} bị phong ấn"
+	},
+	{
+		"id": "-1200001671",
+		"key": "doc_skillforge_cond_prevhit_no",
+		"en|ch|tc|kr": "Giai đoạn trước không bao giờ đánh trúng (thế, triệu hồi, phân thân, vực hỗ trợ): không chọn được \"giai đoạn trước trúng\""
+	},
+	{
+		"id": "-1200001672",
+		"key": "doc_skillforge_flaw_idle",
+		"en|ch|tc|kr": "(không ảnh hưởng chiêu này)"
+	},
+	{
+		"id": "-1200001673",
+		"key": "doc_bp_title",
+		"en|ch|tc|kr": "Kỹ năng"
+	},
+	{
+		"id": "-1200001674",
+		"key": "doc_bp_ready",
+		"en|ch|tc|kr": "Sẵn sàng"
+	},
+	{
+		"id": "-1200001675",
+		"key": "doc_bp_cd",
+		"en|ch|tc|kr": "Hồi {0}s"
+	},
+	{
+		"id": "-1200001676",
+		"key": "doc_bp_waiting",
+		"en|ch|tc|kr": "Chờ: {0}"
+	},
+	{
+		"id": "-1200001677",
+		"key": "doc_bp_sealed",
+		"en|ch|tc|kr": "Bị phong ấn"
+	},
+	{
+		"id": "-1200001678",
+		"key": "doc_bp_noctrl",
+		"en|ch|tc|kr": "Mất khống chế"
+	},
+	{
+		"id": "-1200001679",
+		"key": "doc_skillforge_nocast_noctrl",
+		"en|ch|tc|kr": "{0}: đang mất khống chế (choáng, tê liệt)"
+	},
+	{
+		"id": "-1200001680",
+		"key": "doc_bp_mp",
+		"en|ch|tc|kr": "Thiếu MP {1}/{0}"
+	},
+	{
+		"id": "-1200001681",
+		"key": "doc_bp_overmp",
+		"en|ch|tc|kr": "Cần {0}% MP"
+	},
+	{
+		"id": "-1200001682",
+		"key": "doc_bp_hp",
+		"en|ch|tc|kr": "Thiếu HP"
+	},
+	{
+		"id": "-1200001683",
+		"key": "doc_bp_bound",
+		"en|ch|tc|kr": "Cần HP > 1/2"
+	},
+	{
+		"id": "-1200001684",
+		"key": "doc_bp_desperate",
+		"en|ch|tc|kr": "Cần HP < 1/2"
+	},
+	{
+		"id": "-1200001685",
+		"key": "doc_bp_slowstart",
+		"en|ch|tc|kr": "Sau {0}s"
+	},
+	{
+		"id": "-1200001686",
+		"key": "doc_bp_mp_cast",
+		"en|ch|tc|kr": "MP mỗi lần"
+	},
+	{
+		"id": "-1200001687",
+		"key": "doc_bp_cooldown",
+		"en|ch|tc|kr": "Hồi chiêu"
+	},
+	{
+		"id": "-1200001688",
+		"key": "doc_bp_trigger",
+		"en|ch|tc|kr": "Kích hoạt"
+	},
+	{
+		"id": "-1200001689",
+		"key": "doc_bp_state",
+		"en|ch|tc|kr": "Trạng thái:"
+	},
+	{
+		"id": "-1200001690",
+		"key": "doc_opt_battle_panel",
+		"en|ch|tc|kr": "Bảng kỹ năng trong trận"
+	},
+	{
+		"id": "-1200001691",
+		"key": "doc_opt_battle_panel_desc",
+		"en|ch|tc|kr": "Mép phải màn hình khi đánh: các kỹ năng từ chủ động đến bị động, trạng thái và lý do không dùng được; rê chuột để xem chi tiết; bấm tiêu đề để thu gọn."
+	},
+	{
+		"id": "-1200001692",
+		"key": "doc_opt_g_battle",
+		"en|ch|tc|kr": "Trận đấu"
+	},
+	{
+		"id": "-1200001693",
+		"key": "doc_bp_damage",
+		"en|ch|tc|kr": "Sát thương mỗi lần (một mục tiêu)"
+	}
 ]

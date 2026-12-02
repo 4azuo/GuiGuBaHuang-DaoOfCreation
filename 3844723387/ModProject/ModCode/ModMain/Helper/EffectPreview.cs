@@ -104,14 +104,14 @@ namespace MOD_rLvJjS.Helper
             public object IdOf(object target) => target;
             public void Hit(object target, long damage, ForgeStage stage) => P.ShowNumber(damage <= 0 ? 0 : Mod.SkillForgeEvent.EstimateOfHit(damage));
             public void Summon(int monsterId, Vector2 pos, float lifeSec, bool stay) => P.ShowLabel(SummonCatalogHelper.NameOf(monsterId), pos, new Color(0.55f, 0.85f, 1f, 1f));
-            public void Stance(int healPercent, int attackPercent, int defensePercent, float lifeSec) =>
-                P.ShowLabel(string.Join(" ", new[] { healPercent > 0 ? $"+{healPercent}% HP" : null, attackPercent > 0 ? $"+{attackPercent}% ATK" : null, defensePercent > 0 ? $"+{defensePercent}% DEF" : null }.Where(x => x != null)), SIM_CASTER, new Color(0.5f, 1f, 0.5f, 1f));
+            public void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec) =>
+                P.ShowLabel(string.Join(" ", new[] { healPercent > 0 ? $"+{healPercent}% HP" : null, attackPercent > 0 ? $"+{attackPercent}% ATK" : null, defensePercent > 0 ? $"+{defensePercent}% DEF" : null, resistPercent > 0 ? $"{resistPercent}% RES" : null }.Where(x => x != null)), SIM_CASTER, new Color(0.5f, 1f, 0.5f, 1f));
             /// <summary>The name of the status rises over the target; later stages see it (condition "has a status").</summary>
             public void Status(object target, ForgeStage stage, long hitDamage)
             {
                 P._statusThisRun = true;
                 P.StatusesShown++;
-                P.ShowLabel(ForgeUIHelper.StatusText(stage.Status), SIM_TARGET + new Vector2(0f, 0.6f), new Color(0.85f, 0.55f, 1f, 1f));
+                P.ShowLabel(ForgeUIHelper.StatusText(stage), SIM_TARGET + new Vector2(0f, 0.6f), new Color(0.85f, 0.55f, 1f, 1f));
             }
             /// <summary>The target of the preview is at 40 % HP (a condition "low HP" of 50 % plays).</summary>
             public float HpRatio(object target) => 0.4f;
@@ -119,6 +119,16 @@ namespace MOD_rLvJjS.Helper
             public int AddMark(object target) { P._marks = Math.Min(ForgeFormula.Cfg.MarkMax, P._marks + 1); return P._marks; }
             public int TakeMarks(object target) { var n = P._marks; P._marks = 0; return n; }
             public void Pull(object target, Vector2 to, float distance) { }
+            /// <summary>A special zone: its name rises over its centre (the preview has no units to act on).</summary>
+            public int Zone(ForgeStage stage, Vector2 centre, float radius, float sec)
+            {
+                P.ShowLabel(Mod.SkillForgeEvent.FormName(ForgeFormula.SpecialOf(stage) ?? "Field"), centre + new Vector2(0f, 0.8f), new Color(0.6f, 0.8f, 1f, 1f));
+                return 1;
+            }
+            public bool ZoneOn(int id) => true;
+            public void Clone(ForgeStage stage, Vector2 pos, float lifeSec, bool stay) =>
+                P.ShowLabel(Mod.SkillForgeEvent.FormName("Clone"), pos, new Color(0.8f, 0.8f, 1f, 1f));
+            public int MarksOn(object target) => P._marks;
             public int Support(Enum.ForgeFieldEnum field, Vector2 centre, float radius, float sec)
             {
                 P.ShowLabel(field == Enum.ForgeFieldEnum.Heal ? $"+{ForgeFormula.Cfg.FieldHealPercent}% HP" : $"+{ForgeFormula.Cfg.FieldBuffPercent}% {(field == Enum.ForgeFieldEnum.Might ? "ATK" : "DEF")}", SIM_CASTER, new Color(0.5f, 1f, 0.5f, 1f));

@@ -2673,5 +2673,500 @@
 		"id": "-1200001566",
 		"key": "doc_help_angledeg",
 		"en|ch|tc|kr": "Tourne l'effet par rapport à sa propre direction. Certains effets sont dessinés de côté (une épée volante couchée) : tournez-les jusqu'à ce qu'ils pointent dans le sens de leur vol. Seulement l'apparence : les dégâts et les coups ne changent pas."
+	},
+	{
+		"id": "-1200001567",
+		"key": "doc_skillforge_status_stack",
+		"en|ch|tc|kr": "Cumul"
+	},
+	{
+		"id": "-1200001568",
+		"key": "doc_skillforge_status_stack_value",
+		"en|ch|tc|kr": "se cumule jusqu'à {0} fois, {1}% de l'état chacune"
+	},
+	{
+		"id": "-1200001569",
+		"key": "doc_skillforge_err_mp",
+		"en|ch|tc|kr": "Un lancer demanderait {0}% du MP max : plus que tout"
+	},
+	{
+		"id": "-1200001570",
+		"key": "doc_skillforge_err_slowstart_start",
+		"en|ch|tc|kr": "'Départ lent' et le déclencheur de début de combat ne vont pas ensemble : il ne se déclencherait jamais"
+	},
+	{
+		"id": "-1200001571",
+		"key": "doc_skillforge_err_bound_lowhp",
+		"en|ch|tc|kr": "'Lié' (plus de la moitié des PV) et un déclencheur de PV bas à la moitié ou moins ne vont pas ensemble : il ne se déclencherait jamais"
+	},
+	{
+		"id": "-1200001641",
+		"key": "doc_skillforge_status_root",
+		"en|ch|tc|kr": "Enraciné"
+	},
+	{
+		"id": "-1200001600",
+		"key": "doc_form_fieldtime",
+		"en|ch|tc|kr": "Formation du temps ralenti"
+	},
+	{
+		"id": "-1200001601",
+		"key": "doc_formd_fieldtime",
+		"en|ch|tc|kr": "Une formation où le temps s'écoule lentement : les ennemis qui s'y trouvent se déplacent, récupèrent leurs arts et lancent leurs projectiles plus lentement."
+	},
+	{
+		"id": "-1200001602",
+		"key": "doc_form_fieldbind",
+		"en|ch|tc|kr": "Formation d'entrave"
+	},
+	{
+		"id": "-1200001603",
+		"key": "doc_formd_fieldbind",
+		"en|ch|tc|kr": "Une formation qui entrave les ennemis qui y entrent : ils ne peuvent plus bouger un instant, mais combattent toujours."
+	},
+	{
+		"id": "-1200001604",
+		"key": "doc_form_fieldgravity",
+		"en|ch|tc|kr": "Formation de gravité"
+	},
+	{
+		"id": "-1200001605",
+		"key": "doc_formd_fieldgravity",
+		"en|ch|tc|kr": "Une formation qui attire sans cesse les ennemis vers son centre."
+	},
+	{
+		"id": "-1200001606",
+		"key": "doc_form_fieldgale",
+		"en|ch|tc|kr": "Mur de bourrasque"
+	},
+	{
+		"id": "-1200001607",
+		"key": "doc_formd_fieldgale",
+		"en|ch|tc|kr": "Une formation de vent qui repousse les ennemis et les empêche d'entrer."
+	},
+	{
+		"id": "-1200001608",
+		"key": "doc_form_seek",
+		"en|ch|tc|kr": "Chasse d'âme"
+	},
+	{
+		"id": "-1200001609",
+		"key": "doc_formd_seek",
+		"en|ch|tc|kr": "Les projectiles autoguidés verrouillent une cible et la poursuivent partout : la plus proche, la plus faible ou la marquée."
+	},
+	{
+		"id": "-1200001610",
+		"key": "doc_form_root",
+		"en|ch|tc|kr": "Enracinement"
+	},
+	{
+		"id": "-1200001611",
+		"key": "doc_formd_root",
+		"en|ch|tc|kr": "Un état de terre et de bois : la cible ne peut ni bouger ni utiliser ses pas, mais utilise toujours ses arts."
+	},
+	{
+		"id": "-1200001612",
+		"key": "doc_form_clone",
+		"en|ch|tc|kr": "Clone avatar"
+	},
+	{
+		"id": "-1200001613",
+		"key": "doc_formd_clone",
+		"en|ch|tc|kr": "Appelle un double de toi-même qui combat à tes côtés un moment, en se déplaçant ou en restant là où il apparaît."
+	},
+	{
+		"id": "-1200001614",
+		"key": "item_name384472324",
+		"en|ch|tc|kr": "Manuel : Formation du temps ralenti"
+	},
+	{
+		"id": "-1200001615",
+		"key": "item_desc384472324",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour créer dans l'Intuition du Dao des formations qui ralentissent le temps."
+	},
+	{
+		"id": "-1200001616",
+		"key": "item_name384472325",
+		"en|ch|tc|kr": "Manuel : Formation d'entrave"
+	},
+	{
+		"id": "-1200001617",
+		"key": "item_desc384472325",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour créer des formations d'entrave dans l'Intuition du Dao."
+	},
+	{
+		"id": "-1200001618",
+		"key": "item_name384472326",
+		"en|ch|tc|kr": "Manuel : Formation de gravité"
+	},
+	{
+		"id": "-1200001619",
+		"key": "item_desc384472326",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour créer dans l'Intuition du Dao des formations qui attirent les ennemis."
+	},
+	{
+		"id": "-1200001620",
+		"key": "item_name384472327",
+		"en|ch|tc|kr": "Manuel : Mur de bourrasque"
+	},
+	{
+		"id": "-1200001621",
+		"key": "item_desc384472327",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour créer des murs de vent dans l'Intuition du Dao."
+	},
+	{
+		"id": "-1200001622",
+		"key": "item_name384472328",
+		"en|ch|tc|kr": "Manuel : Chasse d'âme"
+	},
+	{
+		"id": "-1200001623",
+		"key": "item_desc384472328",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour créer dans l'Intuition du Dao des projectiles qui verrouillent leur cible."
+	},
+	{
+		"id": "-1200001624",
+		"key": "item_name384472329",
+		"en|ch|tc|kr": "Manuel : Enracinement"
+	},
+	{
+		"id": "-1200001625",
+		"key": "item_desc384472329",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour enraciner tes cibles dans l'Intuition du Dao."
+	},
+	{
+		"id": "-1200001626",
+		"key": "item_name384472330",
+		"en|ch|tc|kr": "Manuel : Clone avatar"
+	},
+	{
+		"id": "-1200001627",
+		"key": "item_desc384472330",
+		"en|ch|tc|kr": "Un art secret rare laissé par des boss puissants. Étudie-le pour appeler un double de toi-même dans l'Intuition du Dao."
+	},
+	{
+		"id": "-1200001628",
+		"key": "doc_skillforge_field_timeslow",
+		"en|ch|tc|kr": "Temps ralenti"
+	},
+	{
+		"id": "-1200001629",
+		"key": "doc_skillforge_field_bind",
+		"en|ch|tc|kr": "Entrave"
+	},
+	{
+		"id": "-1200001630",
+		"key": "doc_skillforge_field_gravity",
+		"en|ch|tc|kr": "Gravité"
+	},
+	{
+		"id": "-1200001631",
+		"key": "doc_skillforge_field_gale",
+		"en|ch|tc|kr": "Mur de bourrasque"
+	},
+	{
+		"id": "-1200001632",
+		"key": "doc_skillforge_seek",
+		"en|ch|tc|kr": "Cible"
+	},
+	{
+		"id": "-1200001633",
+		"key": "doc_skillforge_seek_front",
+		"en|ch|tc|kr": "La plus proche devant"
+	},
+	{
+		"id": "-1200001634",
+		"key": "doc_skillforge_seek_locknearest",
+		"en|ch|tc|kr": "Verrou : la plus proche"
+	},
+	{
+		"id": "-1200001635",
+		"key": "doc_skillforge_seek_lockweakest",
+		"en|ch|tc|kr": "Verrou : la plus faible"
+	},
+	{
+		"id": "-1200001636",
+		"key": "doc_skillforge_seek_lockmarked",
+		"en|ch|tc|kr": "Verrou : marquée"
+	},
+	{
+		"id": "-1200001637",
+		"key": "doc_help_seek_t",
+		"en|ch|tc|kr": "Cible d'un projectile autoguidé"
+	},
+	{
+		"id": "-1200001638",
+		"key": "doc_help_seek",
+		"en|ch|tc|kr": "Un projectile autoguidé se tourne vers l'ennemi le plus proche devant lui et ne fait jamais demi-tour. Avec Chasse d'âme (un manuel rare), il verrouille une cible au départ - la plus proche, celle qui a le moins de PV ou une qui porte tes marques - et la poursuit dans toutes les directions jusqu'à sa mort, puis la suivante. Il ne tourne toujours qu'aussi vite que son guidage le permet."
+	},
+	{
+		"id": "-1200001639",
+		"key": "doc_skillforge_pattern_clone",
+		"en|ch|tc|kr": "Clone"
+	},
+	{
+		"id": "-1200001648",
+		"key": "doc_special_clone_line",
+		"en|ch|tc|kr": "Clone"
+	},
+	{
+		"id": "-1200001640",
+		"key": "doc_skillforge_pat_clone",
+		"en|ch|tc|kr": "Avatar"
+	},
+	{
+		"id": "-1200001642",
+		"key": "doc_special_err_misfit",
+		"en|ch|tc|kr": "Cet effet ne ressemble pas à ce qu'il fait : {0}. Choisis un effet qui lui convient."
+	},
+	{
+		"id": "-1200001643",
+		"key": "doc_special_misfit_mark",
+		"en|ch|tc|kr": "(ne convient pas à l'effet)"
+	},
+	{
+		"id": "-1200001644",
+		"key": "doc_special_line",
+		"en|ch|tc|kr": "Effet spécial"
+	},
+	{
+		"id": "-1200001645",
+		"key": "doc_special_value",
+		"en|ch|tc|kr": "{0}, {1} s, entretien {2}% {3} par seconde"
+	},
+	{
+		"id": "-1200001646",
+		"key": "doc_special_mp",
+		"en|ch|tc|kr": "MP"
+	},
+	{
+		"id": "-1200001647",
+		"key": "doc_special_sp",
+		"en|ch|tc|kr": "SP"
+	},
+	{
+		"id": "-1200001649",
+		"key": "doc_special_clone_value",
+		"en|ch|tc|kr": "{0}% de tes PV, attaque et défense, {1} s"
+	},
+	{
+		"id": "-1200001650",
+		"key": "doc_special_clone_moves",
+		"en|ch|tc|kr": "se déplace et combat"
+	},
+	{
+		"id": "-1200001651",
+		"key": "doc_special_clone_stays",
+		"en|ch|tc|kr": "reste là où il apparaît"
+	},
+	{
+		"id": "-1200001652",
+		"key": "doc_skillforge_p_resist",
+		"en|ch|tc|kr": "Résistance"
+	},
+	{
+		"id": "-1200001653",
+		"key": "doc_skillforge_stance_resist",
+		"en|ch|tc|kr": ", résiste à {0}% des effets néfastes (états, poussée / attraction, zones)"
+	},
+	{
+		"id": "-1200001654",
+		"key": "doc_skillforge_status_blind",
+		"en|ch|tc|kr": "Aveuglement"
+	},
+	{
+		"id": "-1200001655",
+		"key": "doc_skillforge_seal",
+		"en|ch|tc|kr": "Scelle"
+	},
+	{
+		"id": "-1200001656",
+		"key": "doc_skillforge_seal_all",
+		"en|ch|tc|kr": "Tous les arts"
+	},
+	{
+		"id": "-1200001657",
+		"key": "doc_skillforge_seal_skillleft",
+		"en|ch|tc|kr": "Emplacement art martial"
+	},
+	{
+		"id": "-1200001658",
+		"key": "doc_skillforge_seal_skillright",
+		"en|ch|tc|kr": "Emplacement art spirituel"
+	},
+	{
+		"id": "-1200001659",
+		"key": "doc_skillforge_seal_step",
+		"en|ch|tc|kr": "Emplacement déplacement"
+	},
+	{
+		"id": "-1200001660",
+		"key": "doc_skillforge_seal_ultimate",
+		"en|ch|tc|kr": "Emplacement ultime"
+	},
+	{
+		"id": "-1200001661",
+		"key": "doc_skillforge_seal_random",
+		"en|ch|tc|kr": "Un emplacement au hasard"
+	},
+	{
+		"id": "-1200001662",
+		"key": "doc_skillforge_seal_heart",
+		"en|ch|tc|kr": "Arts du cœur"
+	},
+	{
+		"id": "-1200001663",
+		"key": "doc_skillforge_seal_treasure",
+		"en|ch|tc|kr": "Trésors et pilules"
+	},
+	{
+		"id": "-1200001664",
+		"key": "doc_skillforge_nocast_mp",
+		"en|ch|tc|kr": "{0} : PM insuffisants ({1} requis, {2} restants)"
+	},
+	{
+		"id": "-1200001665",
+		"key": "doc_skillforge_nocast_overmp",
+		"en|ch|tc|kr": "{0} demande {1}% de vos PM par lancer, plus que le total : forgez-le à nouveau"
+	},
+	{
+		"id": "-1200001666",
+		"key": "doc_skillforge_nocast_hp",
+		"en|ch|tc|kr": "{0} : PV insuffisants pour payer ({1} requis, {2} restants)"
+	},
+	{
+		"id": "-1200001667",
+		"key": "doc_skillforge_nocast_bound",
+		"en|ch|tc|kr": "{0} ne fonctionne qu’au-dessus de la moitié des PV"
+	},
+	{
+		"id": "-1200001668",
+		"key": "doc_skillforge_nocast_desperate",
+		"en|ch|tc|kr": "{0} ne fonctionne qu’en dessous de la moitié des PV"
+	},
+	{
+		"id": "-1200001669",
+		"key": "doc_skillforge_nocast_slowstart",
+		"en|ch|tc|kr": "{0} utilisable dans {1} s"
+	},
+	{
+		"id": "-1200001670",
+		"key": "doc_skillforge_nocast_sealed",
+		"en|ch|tc|kr": "{0} est scellé"
+	},
+	{
+		"id": "-1200001671",
+		"key": "doc_skillforge_cond_prevhit_no",
+		"en|ch|tc|kr": "L’étape précédente ne touche jamais (posture, invocation, clone, champ de soutien) : « étape précédente touchée » impossible"
+	},
+	{
+		"id": "-1200001672",
+		"key": "doc_skillforge_flaw_idle",
+		"en|ch|tc|kr": "(sans effet sur cet art)"
+	},
+	{
+		"id": "-1200001673",
+		"key": "doc_bp_title",
+		"en|ch|tc|kr": "Arts"
+	},
+	{
+		"id": "-1200001674",
+		"key": "doc_bp_ready",
+		"en|ch|tc|kr": "Prêt"
+	},
+	{
+		"id": "-1200001675",
+		"key": "doc_bp_cd",
+		"en|ch|tc|kr": "Recharge {0} s"
+	},
+	{
+		"id": "-1200001676",
+		"key": "doc_bp_waiting",
+		"en|ch|tc|kr": "Attend : {0}"
+	},
+	{
+		"id": "-1200001677",
+		"key": "doc_bp_sealed",
+		"en|ch|tc|kr": "Scellé"
+	},
+	{
+		"id": "-1200001678",
+		"key": "doc_bp_noctrl",
+		"en|ch|tc|kr": "Hors de contrôle"
+	},
+	{
+		"id": "-1200001679",
+		"key": "doc_skillforge_nocast_noctrl",
+		"en|ch|tc|kr": "{0} : vous êtes hors de contrôle (étourdi, paralysé)"
+	},
+	{
+		"id": "-1200001680",
+		"key": "doc_bp_mp",
+		"en|ch|tc|kr": "PM {1}/{0}"
+	},
+	{
+		"id": "-1200001681",
+		"key": "doc_bp_overmp",
+		"en|ch|tc|kr": "Requiert {0}% PM"
+	},
+	{
+		"id": "-1200001682",
+		"key": "doc_bp_hp",
+		"en|ch|tc|kr": "PV insuffisants"
+	},
+	{
+		"id": "-1200001683",
+		"key": "doc_bp_bound",
+		"en|ch|tc|kr": "Requiert PV > 1/2"
+	},
+	{
+		"id": "-1200001684",
+		"key": "doc_bp_desperate",
+		"en|ch|tc|kr": "Requiert PV < 1/2"
+	},
+	{
+		"id": "-1200001685",
+		"key": "doc_bp_slowstart",
+		"en|ch|tc|kr": "Dans {0} s"
+	},
+	{
+		"id": "-1200001686",
+		"key": "doc_bp_mp_cast",
+		"en|ch|tc|kr": "PM par lancer"
+	},
+	{
+		"id": "-1200001687",
+		"key": "doc_bp_cooldown",
+		"en|ch|tc|kr": "Recharge"
+	},
+	{
+		"id": "-1200001688",
+		"key": "doc_bp_trigger",
+		"en|ch|tc|kr": "Déclencheur"
+	},
+	{
+		"id": "-1200001689",
+		"key": "doc_bp_state",
+		"en|ch|tc|kr": "État :"
+	},
+	{
+		"id": "-1200001690",
+		"key": "doc_opt_battle_panel",
+		"en|ch|tc|kr": "Panneau des arts en combat"
+	},
+	{
+		"id": "-1200001691",
+		"key": "doc_opt_battle_panel_desc",
+		"en|ch|tc|kr": "Au bord droit en combat : vos arts de l’actif au passif, leur état et pourquoi l’un est indisponible ; la souris dessus affiche le détail ; cliquez le titre pour le replier."
+	},
+	{
+		"id": "-1200001692",
+		"key": "doc_opt_g_battle",
+		"en|ch|tc|kr": "Combat"
+	},
+	{
+		"id": "-1200001693",
+		"key": "doc_bp_damage",
+		"en|ch|tc|kr": "Dégâts par lancer (une cible)"
 	}
 ]

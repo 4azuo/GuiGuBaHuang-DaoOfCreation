@@ -50,6 +50,7 @@ namespace MOD_rLvJjS.Helper
                 case ForgePatternEnum.Area: return "hudun";
                 case ForgePatternEnum.Trap: return "fengshui";
                 case ForgePatternEnum.Field: return "fanwei";
+                case ForgePatternEnum.Clone: return "zhaohuanwu";
                 default: return "zhijieshanghai";
             }
         }
@@ -85,6 +86,13 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Icon of the element of an effect (spiritual roots, weapon arts), else spirit power.</summary>
         /// <summary>Name of a status / flaw / condition (texts of the mod).</summary>
         public static string StatusText(Enum.ForgeStatusEnum s) => GameTool.LS($"doc_skillforge_status_{s.ToString().ToLowerInvariant()}");
+
+        /// <summary>The status of a stage: its name, and what a Seal seals when it is not every art.</summary>
+        public static string StatusText(Object.ForgeStage s) =>
+            s == null ? "" : StatusText(s.Status) + (s.Status == Enum.ForgeStatusEnum.Seal && s.SealKind != Enum.ForgeSealEnum.All ? $" ({SealText(s.SealKind)})" : "");
+
+        /// <summary>What a seal seals.</summary>
+        public static string SealText(Enum.ForgeSealEnum k) => GameTool.LS($"doc_skillforge_seal_{k.ToString().ToLowerInvariant()}");
         public static string FlawText(Enum.ForgeFlawEnum f) => GameTool.LS($"doc_skillforge_flaw_{f.ToString().ToLowerInvariant()}");
         public static string ConditionText(Enum.ForgeConditionEnum c) => GameTool.LS($"doc_skillforge_cond_{c.ToString().ToLowerInvariant()}");
 

@@ -206,6 +206,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     // frost + paralysis on the opponent: it spreads to an enemy near
                     var m = ModBattleEvent.SceneBattle.unit.CreateUnitMonst(SummonCatalogHelper.All.First(x => !x.StandsStill).Id, (Vector2)foe.transform.position + new Vector2(1f, 1f), foe.data.unitType, 10);
                     if (m != null) BattleHelper.KeepAlive(m);
+                    // a unit made this frame: the units read again (ForgeBattle reads them once a frame)
+                    ForgeBattle.UnitsChanged();
                     ForgeStatuses.ReactionsDone.TryGetValue("conduct", out var before);
                     ForgeStatuses.Apply(p, foe, new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = ForgeStatusEnum.Chill, StatusChance = 100, StatusSec = 3f }, 100);
                     ForgeStatuses.Apply(p, foe, new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = ForgeStatusEnum.Paralyze, StatusChance = 100, StatusSec = 1f }, 100);

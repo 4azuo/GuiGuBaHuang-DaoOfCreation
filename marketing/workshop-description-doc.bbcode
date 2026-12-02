@@ -1,10 +1,10 @@
-[h1]Dao of Creation — v1.0.04[/h1]
+[h1]Dao of Creation — v1.1.0[/h1]
 [b]Create your own martial arts.[/b] Every effect you see in battle can be comprehended, and every comprehended effect can become a martial art of your own: its pattern, its numbers, its status, its flaws, its icon, its name. Then [b]fuse two of them[/b] into one art with several stages.
 Free for everyone (open source, MIT). News, updates, questions and bug reports: the Discord server (discord.gg/XKaP3EYfw).
 
 [h2]Requirements and install[/h2]
 [list]
-[*]Fouru's ModLib v2.3.08 or newer (Steam Workshop, id 3385996759); [b]move ModLib to the TOP of your mod list[/b], then [b]restart the game[/b]
+[*]Fouru's ModLib v2.3.12 or newer (Steam Workshop, id 3385996759); [b]move ModLib to the TOP of your mod list[/b], then [b]restart the game[/b]
 [*]Dao of Creation: subscribe on the Steam Workshop (id 3844723387); manual install: the zip of a GitHub release, its Mod_rLvJjS folder copied into the ModExportData folder of the game (the folder of guigubahuang.exe), without the Workshop subscription
 [/list]
 
@@ -22,14 +22,18 @@ A button in the martial art tab of your character window, right of "Unlearn".
 [*]One slider per number of the pattern: count, spread, speed, range, radius, hits, interval, duration
 [*][b]Size[/b]: a larger effect covers a wider area but hits softer (its power is spread) and costs more MP; a small one hits harder
 [*][b]Effect angle[/b]: turn an effect drawn sideways (a flying sword lying flat) until it points where it flies; only its look
-[*]Summons: monsters of the game fight for you; choose whether they move to fight or stay where they are called
+[*]Summons: monsters of the game fight for you; choose whether they move to fight or stay where they are called. A stronger monster costs more insight, Dao Essence and MP
+[*]Stances can also give a [b]resistance[/b]: a chance to shrug off statuses, pushes, pulls and binding zones
 [*]Heart arts cast by themselves: battle start, periodic, when hit, on a kill, low HP, low MP, after a martial art...
 [/list]
 [b]3. Trade-offs[/b]
 [list]
-[*][b]A status of its attribute[/b]: burn, poison, bleed, chill, freeze, paralyze, stun, armor break, weaken, knockback, seal. A damage status has its own tick rate and extra damage a tick
+[*][b]A status of its attribute[/b]: burn, poison, bleed, chill, freeze, paralyze, stun, armor break, weaken, knockback, seal, root, [b]blind[/b] (the screen goes dark but a small circle around you; a blinded foe's arts go wide). A damage status has its own tick rate and extra damage a tick
+[*][b]Stacking[/b] statuses grow with every hit; a plain status and stacks of the same kind never weaken each other
+[*][b]Seal[/b] what you choose: every art, one slot (martial art, spirit art, movement, ultimate), one slot at random, the heart arts, or treasures and pills. A narrower seal is cheaper and lasts longer
+[*]Pushes and pulls move a larger body less; the largest monsters and bosses stand firm
 [*][b]Power options[/b]: spend MP, sacrifice HP, cast longer, cool down longer, desperation
-[*][b]Flaws[/b] give insight back and raise the quality: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish, slow start, mana burn
+[*][b]Flaws[/b] give insight back and raise the quality: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish, slow start, mana burn. A flaw gives back as much as it really hurts the art (a wild aim on an aura gives nothing)
 [/list]
 [b]4. Show[/b]
 [list]
@@ -48,8 +52,15 @@ A button in the martial art tab of your character window, right of "Unlearn".
 [list]
 [*]Opened by your comprehension of the Dao (uses of your forged arts in battle) and your realm, then a story
 [*]Two learnt forged arts of one kind, trained to their highest level, become one: both stages, played one after the other
-[*]A later stage can wait for a condition and hits harder when it is met: the previous stage hit, the target below half HP, the target has a status
+[*]A later stage can wait for a condition and hits harder when it is met: the previous stage hit, the target below half HP, the target has a status (read on the enemies within its reach; a status the art puts itself gives half the bonus)
 [*]Realm and quality the mean of the two, flaws and MP of both, the longest cooldown, at most 4 stages
+[/list]
+
+[h2]In battle[/h2]
+[list]
+[*][b]Arts panel[/b] at the right edge: your arts from active to passive, ready or not and why (cooldown, sealed, MP short...); the mouse over one shows it in detail. Fold it by its title, or turn it off in the options
+[*]A cast that cannot be made tells you why (MP short, sealed, a flaw that holds it)
+[*]Crowded battles stay smooth: the hits of a cast are spread over a few frames
 [/list]
 
 [h2]The world creates too[/h2]

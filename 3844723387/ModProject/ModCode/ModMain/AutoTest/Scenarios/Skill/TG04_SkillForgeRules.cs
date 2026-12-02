@@ -35,7 +35,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
             public object IdOf(object target) => target;
             public void Hit(object target, long damage, Object.ForgeStage stage) => Hits.Add(new KeyHit { Target = (int)target, Damage = damage });
             public void Summon(int monsterId, UnityEngine.Vector2 pos, float lifeSec, bool stay) { }
-            public void Stance(int healPercent, int attackPercent, int defensePercent, float lifeSec) { }
+            public void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec) { }
             public void Status(object target, Object.ForgeStage stage, long hitDamage) { }
             public float HpRatio(object target) => 1f;
             public bool HasStatus(object target) => false;
@@ -46,6 +46,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
             public int TakeMarks(object target) { var n = Marks; Marks = 0; return n; }
             public void Pull(object target, UnityEngine.Vector2 to, float distance) { Pulls += distance; }
             public int Support(Enum.ForgeFieldEnum field, UnityEngine.Vector2 centre, float radius, float sec) { Helps++; return 1; }
+            public int Zone(Object.ForgeStage stage, UnityEngine.Vector2 centre, float radius, float sec) { Zones++; return Zones; }
+            public bool ZoneOn(int id) => true;
+            public void Clone(Object.ForgeStage stage, UnityEngine.Vector2 pos, float lifeSec, bool stay) { Clones++; }
+            public int MarksOn(object target) => Marks;
+            public int Zones, Clones;
         }
 
         private static Range Fly(float homing, int pierce, UnityEngine.Vector2 aim, out ForgeSim sim, params UnityEngine.Vector2[] targets)

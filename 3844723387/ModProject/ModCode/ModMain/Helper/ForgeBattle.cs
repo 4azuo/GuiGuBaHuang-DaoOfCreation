@@ -49,6 +49,40 @@ namespace MOD_rLvJjS.Helper
             caster != null && book != null && _readyAt.TryGetValue($"{caster.Pointer}:{book.SoleId}", out var t) && Time.time < t;
 
         /// <summary>Tests and promotion runs: the forged attack of the unit ready again (its cooldown over).</summary>
+        /// <summary>Seconds before the forged attack of the unit is ready again (0: ready).</summary>
+        public static float CooldownLeft(UnitCtrlBase caster, ForgedBook book) =>
+            caster != null && book != null && _readyAt.TryGetValue($"{caster.Pointer}:{book.SoleId}", out var t) ? Math.Max(0f, t - Time.time) : 0f;
+
+        /// <summary>A slot of the unit sealed by a state of the game (every art, or that slot: NotUserSkilllLeft...).</summary>
+        public static bool SealedByGame(UnitCtrlBase u, int martialType)
+        {
+            if (u == null) return false;
+            try
+            {
+                if (u.IsState(UnitStateType.NotUserAllSkill)) return true;
+                var st = martialType == ForgeFormula.SKILL_LEFT ? UnitStateType.NotUserSkilllLeft : martialType == ForgeFormula.SKILL_RIGHT ? UnitStateType.NotUserSkilllRight
+                    : martialType == ForgeFormula.STEP ? UnitStateType.NotUserStep : martialType == ForgeFormula.ULTIMATE ? UnitStateType.NotUserUltimate : (UnitStateType?)null;
+                return st.HasValue && u.IsState(st.Value);
+            }
+            catch { return false; }
+        }
+
+        /// <summary>
+        /// Why a forged art of the unit cannot be cast now (null: it can, once its cooldown is over), nothing paid: sealed
+        /// (a seal of the mod, a state of the game), out of control, its price (MP, HP, Bound, Desperation, SlowStart, more
+        /// than all the MP); <paramref name="cooldownLeft"/>: its cooldown left (s; a heart art: its trigger's).
+        /// </summary>
+        public static Refusal Check(UnitCtrlBase caster, ForgedBook book, out float cooldownLeft)
+        {
+            cooldownLeft = 0f;
+            if (caster == null || book == null) return null;
+            if (ForgeStatuses.Blocks(caster, book.MartialType) || SealedByGame(caster, book.MartialType)) return new Refusal("doc_skillforge_nocast_sealed");
+            if (ForgeStatuses.OutOfControl(caster)) return new Refusal("doc_skillforge_nocast_noctrl");
+            cooldownLeft = book.MartialType == ForgeFormula.ABILITY ? ForgePassives.ReadyIn(caster, book) : CooldownLeft(caster, book);
+            PayPrice(caster, book.Boosts, book, out var why, false);
+            return why;
+        }
+
         public static void Ready(UnitCtrlBase caster, ForgedBook book)
         {
             if (caster != null && book != null) _readyAt.Remove($"{caster.Pointer}:{book.SoleId}");
@@ -93,17 +127,87 @@ namespace MOD_rLvJjS.Helper
         /// <summary>An effect of the battle (no damage of its own, no camera control), removed after <paramref name="lifeSec"/>.</summary>
         public static GameObject SpawnEffect(string path, Vector2 pos, float lifeSec)
         {
-            var go = BattleEffectHelper.CreateEffectSafe(path, pos, lifeSec, out var parts, out var first, x =>
+            var t = ProfileHelper.Now();
+            GameObject go;
+            int parts;
+            bool first;
+            try
             {
-                if (!SpawnedComponents.ContainsKey(path)) SpawnedComponents[path] = BattleEffectHelper.GetComponentSummary(x);
-            });
+                go = BattleEffectHelper.CreateEffectSafe(path, pos, lifeSec, out parts, out first, x =>
+                {
+                    if (!SpawnedComponents.ContainsKey(path)) SpawnedComponents[path] = BattleEffectHelper.GetComponentSummary(x);
+                });
+            }
+            finally { ProfileHelper.Add("effect made", t, true); }
             UnitPartsRemoved += parts;
             if (first) ReportUnitEffect(path);
             return go;
         }
 
+        /// <summary>
+        /// A unit a forged art may push / pull (knockback, a pulling field): not a boss, not protected from control by the game
+        /// (Stoic...), its body (UnitCtrlBase.size: width x height) not larger than PushMaxBodySize (0: any size; a cultivator
+        /// 0.4 x 1.1 = 0.44, a bear 0.6, a guardian shield 0.8 x 2.5 = 2 - TB-11). A bound unit (NotMove) still can be.
+        /// </summary>
+        public static bool CanBeMoved(UnitCtrlBase u, bool count = true)
+        {
+            var max = ForgeFormula.Cfg.PushMaxBodySize;
+            var ok = u != null && !u.isDie && !CUnitHelper.IsBoss(u) && !CUnitHelper.IsControlImmune(u) && !(max > 0f && BodySize(u) > max);
+            if (!ok && count) NotMoved++;
+            return ok;
+        }
+
+        /// <summary>Share of a push / pull a unit takes: 1 up to PushRefBodySize, then PushRefBodySize / its body (a larger
+        /// unit is moved less; unknown size: 1).</summary>
+        public static float PushFactor(UnitCtrlBase u)
+        {
+            var r = ForgeFormula.Cfg.PushRefBodySize;
+            var b = u == null ? 0f : BodySize(u);
+            return r <= 0f || b <= r ? 1f : r / b;
+        }
+
+        /// <summary>The body of a unit: width x height of UnitCtrlBase.size (0: unknown).</summary>
+        public static float BodySize(UnitCtrlBase u)
+        {
+            try { var v = u.size; return Math.Abs(v.x * v.y); } catch { return 0f; }
+        }
+
+        /// <summary>The last turn of an aim (degrees: blind, wild; tests).</summary>
+        public static float LastTurn { get; private set; }
+
+        /// <summary>Casts aimed wide by a blinded caster (tests).</summary>
+        public static int BlindCasts { get; private set; }
+
+        /// <summary>Pushes / pulls refused (boss, protected, too large: tests).</summary>
+        public static int NotMoved { get; private set; }
+
         /// <summary>+percent (or -) of a battle value until end (ModLib CUnitHelper.AddPercentUntil). Returns the value added (shown).</summary>
         public static int AddFor(DynInt v, int percent, float end) => CUnitHelper.AddPercentUntil(v, percent, end, "DOC_Forge");
+
+        /// <summary>
+        /// +percent (or -) of a battle value (of its value now) x <paramref name="times"/>() - 0 when over: one handler that
+        /// its owner renews / stacks by itself (a status hit again adds no other handler). Returns one percent's value.
+        /// </summary>
+        /// <summary>As AddWhile, x a strength (a status of two parts: ForgeStatuses).</summary>
+        public static int AddScaled(DynInt v, int percent, Func<float> strength)
+        {
+            if (v == null || percent == 0 || strength == null) return 0;
+            var scale = Math.Max(1, v.scaleGetValue);
+            var add = v.value / (double)scale * percent / 100.0;
+            if (Math.Abs(add) < 0.5) return 0;
+            v.AddValue((DynInt.DynObjectAddHandler)(() => (int)Math.Round(add * strength())), "DOC_Forge");
+            return (int)Math.Round(add * scale);
+        }
+
+        public static int AddWhile(DynInt v, int percent, Func<int> times)
+        {
+            if (v == null || percent == 0 || times == null) return 0;
+            var scale = Math.Max(1, v.scaleGetValue);
+            var add = (int)Math.Round(v.value / (double)scale * percent / 100.0);
+            if (add == 0) return 0;
+            v.AddValue((DynInt.DynObjectAddHandler)(() => add * times()), "DOC_Forge");
+            return add * scale;
+        }
 
         private class World : IForgeWorld
         {
@@ -150,7 +254,15 @@ namespace MOD_rLvJjS.Helper
                     var level = Math.Max(1, (Caster.data?.grade?.value ?? 1) * ForgeFormula.Cfg.SummonLevelPerGrade);
                     var unit = ModBattleEvent.SceneBattle?.unit?.CreateUnitMonst(monsterId, pos, side, level);
                     if (unit == null) { DebugHelper.WriteLine($"Dao Insight: summon {monsterId}: no unit"); return; }
-                    _toEnd.Add(new Called { End = Time.time + lifeSec, Unit = unit, Caster = Caster, Stay = stay });
+                    UnitsChanged();
+                    // at most SummonMaxAlive monsters of one caster: the oldest leaves the battle
+                    var maxAlive = ForgeFormula.Cfg.SummonMaxAlive;
+                    if (maxAlive > 0)
+                    {
+                        var mine = _toEnd.Where(x => x.Caster != null && x.Caster.Pointer == Caster.Pointer && x.Unit != null && !x.Unit.isDie && x.End > 0f).OrderBy(x => x.Born).ToList();
+                        foreach (var old in mine.Take(Math.Max(0, mine.Count - maxAlive + 1))) { old.End = 0f; SummonsDismissed++; }
+                    }
+                    _toEnd.Add(new Called { Born = Time.time, End = Time.time + lifeSec, Unit = unit, Caster = Caster, Stay = stay });
                     // a monster of the game is weak for the realm of the caster: HP / attack raised to a share of the caster's
                     var d = unit.data;
                     var end = Time.time + lifeSec + 5f;
@@ -174,8 +286,9 @@ namespace MOD_rLvJjS.Helper
                 catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: summon {monsterId}: {ex.Message}"); }
             }
 
-            /// <summary>A stance on the caster: HP healed now, attack / defense up while it lasts (DynInt add handlers).</summary>
-            public void Stance(int healPercent, int attackPercent, int defensePercent, float lifeSec)
+            /// <summary>A stance on the caster: HP healed now, attack / defense up and a resistance while it lasts (DynInt add
+            /// handlers, ForgeStatuses.Ward).</summary>
+            public void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec)
             {
                 var d = Caster?.data;
                 if (d == null) return;
@@ -183,47 +296,78 @@ namespace MOD_rLvJjS.Helper
                 if (healPercent > 0) d.hp = Math.Min(d.maxHP.value, d.hp + (int)(d.maxHP.value * healPercent / 100L));
                 if (attackPercent > 0) LastStanceAttack = AddFor(d.attack, attackPercent, end);
                 if (defensePercent > 0) AddFor(d.defense, defensePercent, end);
+                if (resistPercent > 0) ForgeStatuses.Ward(Caster, resistPercent, end);
                 StanceCount++;
             }
 
+            /// <summary>Its hits made at once (a hit of a test), never sent to a later frame.</summary>
+            public bool Immediate;
+
             public void Hit(object target, long damage, ForgeStage stage)
+            {
+                if (Immediate) DoHit(target, damage, stage);
+                else HitOrLater(() => DoHit(target, damage, stage), true);
+            }
+
+            private void DoHit(object target, long damage, ForgeStage stage)
             {
                 var u = target as UnitCtrlBase;
                 if (u == null || u.isDie || Caster == null) return;
                 var hp = u.data?.hp ?? 0;
-                var cap = Book == null || !(u.data is UnitDataBase ud) || ud.TryCast<UnitDataHuman>() == null ? 0f
-                    : ForgeFormula.HitCap(Book.MartialType, Book.Level, Book.Fused, Book.Boosts, Caster.GetGradeLvl() - u.GetGradeLvl());
+                // what does not change in a battle read once a unit (Il2Cpp calls: realm, boss, cultivator, player)
+                var ci = InfoOf(Caster);
+                var ti = InfoOf(u);
+                var cap = Book == null || u.data == null || !ti.Human ? 0f
+                    : ForgeFormula.HitCap(Book.MartialType, Book.Level, Book.Fused, Book.Boosts, ci.Grade - ti.Grade);
                 _taken.TryGetValue(u.Pointer, out var taken);
                 var max = cap <= 0f ? 0L : Math.Max(1L, (long)(u.data.maxHP.value * cap) - taken);
+                var capped = CappedHits;
                 HitCapped(HitDataOf(Caster, stage, damage, Skill), u, max, Book);
+                // cut by the cap: what follows from the hit (its status ticks, a reaction burst) is cut by the same share
+                _lastShare = CappedHits != capped && LastCapFrom > 0 ? Math.Max(0.0, Math.Min(1.0, LastCapTo / (double)LastCapFrom)) : 1.0;
                 if (u.data != null && hp > u.data.hp) _taken[u.Pointer] = taken + hp - u.data.hp;
-                if (u.data != null)
-                    DocStats.Hit(Book, Caster.IsPlayer(), u.IsPlayer(), CUnitHelper.IsBoss(u) ? "boss" : u.data.TryCast<UnitDataHuman>() != null ? "cultivator" : "monster",
-                        u.GetGradeLvl() - Caster.GetGradeLvl(), hp - u.data.hp, u.data.maxHP.value);
-                // what the target lost (the estimate on a target): the player's hits that did not kill (an overkill tells nothing)
-                if (Caster.IsPlayer() && damage > 0 && !u.isDie && u.data != null && u.data.hp > 0)
+                var tn = ProfileHelper.Now();
+                // the numbers of the player's hits only (an NPC's hit on an NPC tells nothing): read once (Il2Cpp calls)
+                var byPlayer = ci.Player;
+                var onPlayer = !byPlayer && ti.Player;
+                if ((byPlayer || onPlayer) && u.data != null)
                 {
-                    var lost = hp - u.data.hp;
-                    // of power x attack (what the game would deal without defense)
-                    var bare = damage * (double)Caster.data.attack.value / 10000.0;
-                    if (lost > 0 && bare >= 1) SkillForgeEvent.Instance?.NoteLanded(u.GetGradeLvl() - Caster.GetGradeLvl(), lost / bare);
+                    var hpNow = u.data.hp;
+                    var gap = ti.Grade - ci.Grade;
+                    if (ForgeFormula.Cfg.BalanceStats)
+                        DocStats.Hit(Book, byPlayer, onPlayer, ti.Boss ? "boss" : ti.Human ? "cultivator" : "monster", gap, hp - hpNow, u.data.maxHP.value);
+                    // what the target lost (the estimate on a target): the player's hits that did not kill (an overkill tells nothing)
+                    if (byPlayer && damage > 0 && !u.isDie && hpNow > 0)
+                    {
+                        var lost = hp - hpNow;
+                        // of power x attack (what the game would deal without defense)
+                        var bare = damage * (double)Caster.data.attack.value / 10000.0;
+                        if (lost > 0 && bare >= 1) SkillForgeEvent.Instance?.NoteLanded(gap, lost / bare);
+                    }
                 }
+                ProfileHelper.Add("numbers noted", tn);
                 HitCount++;
                 DamageDone += damage;
-                // flaw: the caster is hurt by a share of the damage it deals (never below 1 HP)
-                if (Book != null && Book.HasFlaw(ForgeFlawEnum.SelfHurt) && Caster.data != null)
+                // flaw: the caster is hurt by a share of the HP the hit really took (never below 1 HP)
+                if (Book != null && Book.HasFlaw(ForgeFlawEnum.SelfHurt) && Caster.data != null && u.data != null)
                 {
-                    var self = (int)Math.Round(damage * ForgeFormula.FlawValue(ForgeFlawEnum.SelfHurt) / 100.0);
+                    var self = (int)Math.Round(Math.Max(0, hp - u.data.hp) * ForgeFormula.FlawValue(ForgeFlawEnum.SelfHurt) / 100.0);
                     if (self > 0) { Caster.data.hp = Math.Max(1, Caster.data.hp - self); SelfHurt += self; }
                 }
                 // the player hit by an NPC's forged art may note its structure (a draft)
-                if (Book != null && u.IsPlayer() && !Caster.IsPlayer()) SkillForgeEvent.Instance?.SeeTechnique(Book, Caster);
+                if (Book != null && onPlayer) SkillForgeEvent.Instance?.SeeTechnique(Book, Caster);
             }
 
             public void Status(object target, ForgeStage stage, long hitDamage)
             {
-                if (target is UnitCtrlBase u) ForgeStatuses.Apply(Caster, u, stage, hitDamage, Book);
+                // after its hit (which may wait for a later frame: the share it kept is known then)
+                if (!(target is UnitCtrlBase u)) return;
+                if (Immediate) ForgeStatuses.Apply(Caster, u, stage, Math.Max(1L, (long)Math.Round(hitDamage * _lastShare)), Book);
+                else HitOrLater(() => ForgeStatuses.Apply(Caster, u, stage, Math.Max(1L, (long)Math.Round(hitDamage * _lastShare)), Book), false);
             }
+
+            /// <summary>Share of the last hit the cap kept (1: not cut).</summary>
+            private double _lastShare = 1.0;
 
             public float HpRatio(object target)
             {
@@ -232,16 +376,20 @@ namespace MOD_rLvJjS.Helper
             }
 
             public bool HasStatus(object target) => ForgeStatuses.Has(target as UnitCtrlBase);
+            public int Zone(ForgeStage stage, Vector2 centre, float radius, float sec) => ForgeZones.Add(Caster, stage, centre, radius, sec);
+            public bool ZoneOn(int id) => ForgeZones.On(id);
+            public void Clone(ForgeStage stage, Vector2 pos, float lifeSec, bool stay) => ForgeZones.AddClone(Caster, stage, pos, lifeSec, stay);
+            public int MarksOn(object target) => ForgeStatuses.MarksOf(Caster, target as UnitCtrlBase);
             public int AddMark(object target) => ForgeStatuses.AddMark(Caster, target as UnitCtrlBase);
             public int TakeMarks(object target) => ForgeStatuses.TakeMarks(Caster, target as UnitCtrlBase);
 
             public void Pull(object target, Vector2 to, float distance)
             {
-                if (!(target is UnitCtrlBase u) || u.isDie || CUnitHelper.IsBoss(u) || CUnitHelper.IsControlImmune(u)) return;
+                if (!(target is UnitCtrlBase u) || !CanBeMoved(u) || ForgeStatuses.Resists(u)) return;
                 var at = (Vector2)u.transform.position;
                 var d = to - at;
                 if (d.magnitude < 0.3f) return;
-                u.MoveUnit(at + d.normalized * Math.Min(distance, d.magnitude));
+                u.MoveUnit(at + d.normalized * Math.Min(distance * PushFactor(u), d.magnitude));
                 Pulled++;
             }
 
@@ -253,7 +401,7 @@ namespace MOD_rLvJjS.Helper
                 {
                     if (u == null || u.isDie || u.data == null || u.transform == null) continue;
                     // the caster, the units of its side
-                    if (u.Pointer != Caster.Pointer && (Caster.IsEnemy(u) || u.data.unitType != Caster.data.unitType)) continue;
+                    if (u.Pointer != Caster.Pointer && Caster.IsEnemy(u)) continue;
                     if (((Vector2)u.transform.position - centre).magnitude > radius + ForgeSim.BODY_RADIUS) continue;
                     var d = u.data;
                     var c = ForgeFormula.Cfg;
@@ -278,12 +426,34 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>A hit of the game whose damage, after every mod, is at most <paramref name="max"/> (0: no cap).</summary>
         public static void HitCapped(MartialTool.HitData hit, UnitCtrlBase target, long max, ForgedBook book = null)
+            => HitCapped(hit, target, max, book, HitSource.Cast, book);
+
+        /// <summary>What a forged hit comes from: a cast, a tick of a status, a reaction of two statuses.</summary>
+        public enum HitSource { None, Cast, Tick, Reaction }
+
+        /// <summary>The forged hit being made now (None: a hit of the game): its source and the book behind it (a tick, a
+        /// reaction: the book of the stage that put the status). Read by the heart arts (ForgePassives.OnHit).</summary>
+        public static HitSource CurrentSource { get; private set; }
+        public static ForgedBook CurrentBook { get; private set; }
+
+        /// <summary>
+        /// A hit of the game whose damage, after every mod, is at most <paramref name="max"/> (0: no cap); its source and book
+        /// told to the handlers of the hit (<see cref="CurrentSource"/>, <see cref="CurrentBook"/>).
+        /// </summary>
+        public static void HitCapped(MartialTool.HitData hit, UnitCtrlBase target, long max, ForgedBook capBook, HitSource source, ForgedBook from)
         {
+            var book = capBook;
+            var (oldSource, oldFrom) = (CurrentSource, CurrentBook);
+            CurrentSource = source;
+            CurrentBook = from;
+            // a hit made inside another (another mod's handler): the outer one's cap comes back after it
+            var (oldMax, oldTarget, oldBook) = (_hitMax, _hitTarget, _hitBook);
             _hitMax = max;
             _hitTarget = target.Pointer;
             _hitBook = book;
+            var t = ProfileHelper.Now();
             try { MartialTool.HitDanagePow(hit, target); }
-            finally { _hitMax = 0; _hitTarget = IntPtr.Zero; _hitBook = null; }
+            finally { ProfileHelper.Add("game hit", t, true); _hitMax = oldMax; _hitTarget = oldTarget; _hitBook = oldBook; CurrentSource = oldSource; CurrentBook = oldFrom; }
         }
 
         /// <summary>The last handler of the damage of a hit (ForgeHitEvent): the hit of a forged art is cut to its cap.</summary>
@@ -312,22 +482,33 @@ namespace MOD_rLvJjS.Helper
         /// The price of a cast of <paramref name="book"/>: its power options, the MP of its statuses, its flaws (Bound:
         /// only above half HP; Backlash: HP lost, never below 1).
         /// </summary>
-        public static bool PayPrice(UnitCtrlBase caster, ForgeBoosts b, ForgedBook book)
+        public static bool PayPrice(UnitCtrlBase caster, ForgeBoosts b, ForgedBook book) => PayPrice(caster, b, book, out _);
+
+        /// <summary>The price of a cast (as above); <paramref name="why"/>: why it was not paid (a localText key, its numbers).</summary>
+        public static bool PayPrice(UnitCtrlBase caster, ForgeBoosts b, ForgedBook book, out Refusal why) => PayPrice(caster, b, book, out why, true);
+
+        /// <summary>The price of a cast checked (<paramref name="pay"/> false: nothing taken - the battle panel).</summary>
+        public static bool PayPrice(UnitCtrlBase caster, ForgeBoosts b, ForgedBook book, out Refusal why, bool pay)
         {
+            why = null;
             if (caster?.data == null) return true;
             b = b ?? new ForgeBoosts();
             var d = caster.data;
             var maxHp = d.maxHP.value;
-            if (b.Desperate && d.hp * 2 > maxHp) return false;
-            if (book != null && book.HasFlaw(ForgeFlawEnum.Bound) && d.hp * 2 < maxHp) return false;
+            if (b.Desperate && d.hp * 2 > maxHp) { why = new Refusal("doc_skillforge_nocast_desperate"); return false; }
+            if (book != null && book.HasFlaw(ForgeFlawEnum.Bound) && d.hp * 2 < maxHp) { why = new Refusal("doc_skillforge_nocast_bound"); return false; }
             // flaw: not in the first seconds of the battle
-            if (book != null && book.HasFlaw(ForgeFlawEnum.SlowStart) && Time.time - BattleStartTime < (ForgeFormula.FlawCfg(ForgeFlawEnum.SlowStart)?.Sec ?? 0f)) return false;
-            var mpPercent = b.MpPercent + (book == null ? 0 : ForgeFormula.StageMpPercent(book.Stages) + book.ExtraMpPercent)
-                + (book != null && book.HasFlaw(ForgeFlawEnum.ManaBurn) ? (int)ForgeFormula.FlawValue(ForgeFlawEnum.ManaBurn) : 0);
+            var slow = ForgeFormula.FlawCfg(ForgeFlawEnum.SlowStart)?.Sec ?? 0f;
+            if (book != null && book.HasFlaw(ForgeFlawEnum.SlowStart) && Time.time - BattleStartTime < slow)
+            { why = new Refusal("doc_skillforge_nocast_slowstart", Math.Ceiling(slow - (Time.time - BattleStartTime))); return false; }
+            var mpPercent = ForgeFormula.TotalMpPercent(b, book?.Stages, book?.ExtraMpPercent ?? 0, book?.Flaws);
             var mp = (int)Math.Ceiling(d.maxMP.value * mpPercent / 100.0);
             var hp = (int)Math.Ceiling(maxHp * b.HpPercent / 100.0);
-            if (mp > 0 && d.mp < mp) return false;
-            if (hp > 0 && d.hp - hp < 1) return false;
+            // more than all the MP (a book forged before a price went up): never castable
+            if (mpPercent > 100) { why = new Refusal("doc_skillforge_nocast_overmp", mpPercent); return false; }
+            if (mp > 0 && d.mp < mp) { why = new Refusal("doc_skillforge_nocast_mp", mp, d.mp); return false; }
+            if (hp > 0 && d.hp - hp < 1) { why = new Refusal("doc_skillforge_nocast_hp", hp, d.hp); return false; }
+            if (!pay) return true;
             if (mp > 0) d.mp -= mp;
             if (hp > 0) d.hp -= hp;
             if (book != null && book.HasFlaw(ForgeFlawEnum.Backlash))
@@ -337,6 +518,40 @@ namespace MOD_rLvJjS.Helper
                 Backlash += back;
             }
             return true;
+        }
+
+        /// <summary>Why a cast was refused: a localText key (its {0} the name of the art) and its numbers ({1}...).</summary>
+        public class Refusal
+        {
+            public string Key;
+            public object[] Args;
+            public Refusal(string key, params object[] args) { Key = key; Args = args; }
+        }
+
+        /// <summary>Casts refused by a seal; refusals told to the player, the last one (tests).</summary>
+        public static int SealRefused { get; private set; }
+        public static int Told { get; private set; }
+        public static string LastTold { get; private set; }
+        private static readonly Dictionary<string, float> _toldAt = new Dictionary<string, float>();
+        /// <summary>A refusal of the same art for the same reason is told again after this (s).</summary>
+        public const float TELL_EVERY = 3f;
+
+        /// <summary>A cast of the player refused: told by a tip (once in TELL_EVERY for an art and a reason).</summary>
+        private static void Tell(UnitCtrlBase caster, ForgedBook book, Refusal why)
+        {
+            if (why == null || caster == null || book == null || !caster.IsPlayer()) return;
+            var key = $"{book.SoleId}:{why.Key}";
+            if (_toldAt.TryGetValue(key, out var at) && Time.time < at) return;
+            _toldAt[key] = Time.time + TELL_EVERY;
+            try
+            {
+                var name = string.IsNullOrEmpty(book.Name) ? ((MartialType)book.MartialType).GetMartialTypeName() : book.Name;
+                var text = LocalTextHelper.LSF(why.Key, new object[] { name }.Concat(why.Args ?? new object[0]).ToArray());
+                LastTold = text;
+                Told++;
+                UITipItem.AddTip(text);
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: tell {why.Key}: {ex.Message}"); }
         }
 
         /// <summary>Flaws met since the game started (tests): HP lost by backlash / self hurt, failed casts, drained, rooted.</summary>
@@ -398,7 +613,9 @@ namespace MOD_rLvJjS.Helper
         {
             if (caster == null || book == null || book.Stages.Count == 0) return null;
             if (IsCooling(caster, book)) { Refused++; return null; }
-            if (!PayPrice(caster, book.Boosts, book)) { Unpaid++; return null; }
+            // sealed (status Seal on its slot; a heart art also while frozen / stunned)
+            if (ForgeStatuses.Blocks(caster, book.MartialType)) { SealRefused++; Tell(caster, book, new Refusal("doc_skillforge_nocast_sealed")); return null; }
+            if (!PayPrice(caster, book.Boosts, book, out var why)) { Unpaid++; Tell(caster, book, why); return null; }
             // a heart art: its trigger has its own cooldown (ForgePassives)
             var length = ForgeFormula.BookCooldown(book);
             _readyAt[$"{caster.Pointer}:{book.SoleId}"] = Time.time + (book.MartialType == ForgeFormula.ABILITY ? 0.3f : length);
@@ -420,12 +637,24 @@ namespace MOD_rLvJjS.Helper
             }
             if (dire.sqrMagnitude < 0.0001f) dire = Vector2.right;
             dire.Normalize();
-            // flaws: a wild aim, rooted while casting, drained after it
-            if (book.HasFlaw(ForgeFlawEnum.Wild))
+            // the target point where the caster aims (the enemy nearest the aim), before the aim is turned
+            var target = AimTarget(world, origin, dire);
+            // blinded (status Blind), a wild aim (flaw): the aim turned at most their Value (degrees) either way - the target
+            // point too (a strike, a rain, a field land beside the enemy, not on it)
+            var turn = 0f;
+            if (ForgeStatuses.Has(caster, ForgeStatusEnum.Blind))
             {
-                var w = ForgeFormula.FlawValue(ForgeFlawEnum.Wild);
-                dire = VectorHelper.Rotate(dire, (float)(_rnd.NextDouble() * 2 - 1) * w);
+                turn += (float)(_rnd.NextDouble() * 2 - 1) * (ForgeFormula.StatusCfg(ForgeStatusEnum.Blind)?.Value ?? 0f);
+                BlindCasts++;
             }
+            if (book.HasFlaw(ForgeFlawEnum.Wild)) turn += (float)(_rnd.NextDouble() * 2 - 1) * ForgeFormula.FlawValue(ForgeFlawEnum.Wild);
+            if (Math.Abs(turn) > 0.01f)
+            {
+                dire = VectorHelper.Rotate(dire, turn);
+                target = origin + (Vector2)VectorHelper.Rotate(target - origin, turn);
+                LastTurn = turn;
+            }
+            // flaws: rooted while casting, drained after it
             var castSec = (float)book.Stages.Sum(s => Math.Max(0, s.DelayMs) / 1000.0 + ForgeSim.StageLength(s)) + (book.Boosts?.ExtraDelayMs ?? 0) / 1000f;
             try
             {
@@ -444,7 +673,6 @@ namespace MOD_rLvJjS.Helper
                 }
             }
             catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: flaws of {book.SoleId}: {ex.Message}"); }
-            var target = AimTarget(world, origin, dire);
             var budget = ForgeFormula.Budget(book.Grade, book.MartialType, book.Level, book.Fused, book.Boosts);
             var sim = new ForgeSim(world, ForgeFormula.PlayedStages(book.Stages, book.Flaws), origin, dire, target, budget, 0, book.Boosts?.ExtraDelayMs ?? 0);
             Active.Add(sim);
@@ -454,7 +682,7 @@ namespace MOD_rLvJjS.Helper
             if (caster.IsPlayer()) { PlayerCasts++; if (ForgeFormula.IsAttack(book.MartialType)) LastPlayerSoleId = book.SoleId; }
             else NpcCasts++;
             // heart arts that fire after a martial art (not after another heart art)
-            if (ForgeFormula.IsAttack(book.MartialType)) ForgePassives.OnUse(caster, false);
+            if (ForgeFormula.IsAttack(book.MartialType)) ForgePassives.OnUse(caster, false, true, book.SoleId);
             return sim;
         }
 
@@ -480,32 +708,42 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>One forged hit of a stage on a target, at once (tests: measures).</summary>
         public static void Hit(UnitCtrlBase caster, UnitCtrlBase target, ForgeStage stage, long damage, ForgedBook book = null) =>
-            new World { Caster = caster, Book = book }.Hit(target, damage, stage);
+            new World { Caster = caster, Book = book, Immediate = true }.Hit(target, damage, stage);
 
         /// <summary>A hit of a reaction (ForgeStatuses) on a unit: under the cap of a tick x 4.</summary>
         public static void HitReaction(UnitCtrlBase caster, UnitCtrlBase target, ForgeStage stage, long damage, ForgedBook book)
         {
             var cap = target.data?.TryCast<UnitDataHuman>() != null ? 4f * ForgeFormula.TickCap(0.5f, caster.GetGradeLvl() - target.GetGradeLvl()) : 0f;
-            HitCapped(HitDataOf(caster, stage, damage), target, cap <= 0f ? 0L : Math.Max(1L, (long)(target.data.maxHP.value * cap)));
+            HitCapped(HitDataOf(caster, stage, damage), target, cap <= 0f ? 0L : Math.Max(1L, (long)(target.data.maxHP.value * cap)), null, HitSource.Reaction, book);
         }
 
         /// <summary>Monsters called and when their time ends.</summary>
-        private class Called { public float End, NextCheck; public UnitCtrlBase Unit, Caster; public bool Stay; }
+        private class Called { public float Born, End, NextCheck; public UnitCtrlBase Unit, Caster; public bool Stay; }
         private static readonly List<Called> _toEnd = new List<Called>();
         /// <summary>Monsters called that are still in the battle (tests).</summary>
         public static int SummonsAlive => _toEnd.Count(x => x.Unit != null && !x.Unit.isDie);
         public static int SummonsEnded { get; private set; }
+        /// <summary>Monsters sent away because their caster called more than SummonMaxAlive (tests).</summary>
+        public static int SummonsDismissed { get; private set; }
         /// <summary>Something to do every frame (casts, monsters called).</summary>
-        public static bool Busy => Active.Count > 0 || _toEnd.Count > 0;
+        public static bool Busy => Active.Count > 0 || _toEnd.Count > 0 || _pending.Count > 0;
 
         /// <summary>
         /// The units of the battle; empty while the battle scene has no unit list (battle preparation, scene loading or
         /// closing: ModBattleEvent.BattleUnits throws there).
         /// </summary>
+        /// <summary>Reads of the unit list of the game (tests: once a frame at most).</summary>
+        public static int UnitReads => BattleHelper.UnitReads;
+
+        /// <summary>A unit made or removed by the mod this frame: the units read again.</summary>
+        public static void UnitsChanged() => BattleHelper.UnitsChanged();
+
+        /// <summary>The units of the battle, read once a frame (ModLib BattleHelper.UnitsThisFrame).</summary>
         public static UnitCtrlBase[] Units()
         {
-            var list = ModBattleEvent.SceneBattle?.unit?.allUnit;
-            return list == null ? new UnitCtrlBase[0] : list.ToArray();
+            var t = ProfileHelper.Now();
+            try { return BattleHelper.UnitsThisFrame(); }
+            finally { ProfileHelper.Add("units read", t); }
         }
 
         /// <summary>The battle scene has its unit list (the units can be read).</summary>
@@ -527,6 +765,9 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>Tests and promotion runs: every cast stopped (its effects gone) and the monsters called sent away; the
         /// battle goes on.</summary>
+        /// <summary>Tests: every cooldown of a forged art over.</summary>
+        public static void ResetCooldowns() => _readyAt.Clear();
+
         public static void StopAll()
         {
             foreach (var s in Active) s.Stop();
@@ -566,6 +807,7 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Every cast moved on (every frame of a battle).</summary>
         public static void Update(float dt)
         {
+            PumpHits();
             EndSummons();
             LeashSummons();
             if (Active.Count == 0) return;
@@ -584,9 +826,92 @@ namespace MOD_rLvJjS.Helper
             }
         }
 
+        // ------------------------------------------------------------------ units of a battle
+
+        /// <summary>What a hit reads of a unit and does not change in a battle.</summary>
+        public struct UnitInfo
+        {
+            public int Grade;
+            public bool Boss, Human, Player;
+        }
+
+        private static readonly Dictionary<IntPtr, UnitInfo> _info = new Dictionary<IntPtr, UnitInfo>();
+
+        /// <summary>The realm, boss, cultivator and player of a unit, read once a battle (each read is an Il2Cpp call).</summary>
+        public static UnitInfo InfoOf(UnitCtrlBase u)
+        {
+            if (u == null) return default(UnitInfo);
+            if (_info.TryGetValue(u.Pointer, out var i)) return i;
+            i = new UnitInfo { Grade = u.GetGradeLvl(), Boss = CUnitHelper.IsBoss(u), Human = u.data?.TryCast<UnitDataHuman>() != null, Player = u.IsPlayer() };
+            _info[u.Pointer] = i;
+            return i;
+        }
+
+        // ------------------------------------------------------------------ game hits a frame
+
+        /// <summary>A hit (true) or what follows it (its status: false) waiting for a later frame.</summary>
+        private static readonly Queue<KeyValuePair<Action, bool>> _pending = new Queue<KeyValuePair<Action, bool>>();
+        private static int _hitFrame = -1, _hitsThisFrame, _hitsAllowed;
+        /// <summary>Hits sent to a later frame, most game hits made in one frame, waiting now (tests).</summary>
+        public static int Deferred { get; private set; }
+        public static int MostHitsInFrame { get; private set; }
+        public static int Pending => _pending.Count;
+
+        /// <summary>
+        /// A hit of the game may be made this frame (counted): at most MaxHitsPerFrame (0: no limit) - a field / rain hitting
+        /// 20 enemies at once is spread over a few frames instead of stopping one (the game takes some ms a hit) -, more when
+        /// hits wait: those waiting at the start of the frame / HitCatchUpFrames (none waits more than a few frames).
+        /// </summary>
+        public static bool TakeHitBudget()
+        {
+            var f = Time.frameCount;
+            if (f != _hitFrame)
+            {
+                _hitFrame = f;
+                _hitsThisFrame = 0;
+                var cfg = ForgeFormula.Cfg;
+                _hitsAllowed = cfg.MaxHitsPerFrame <= 0 ? int.MaxValue : Math.Max(cfg.MaxHitsPerFrame, (int)Math.Ceiling(_pending.Count(x => x.Value) / (double)Math.Max(1, cfg.HitCatchUpFrames)));
+            }
+            if (_hitsThisFrame >= _hitsAllowed) return false;
+            _hitsThisFrame++;
+            if (_hitsThisFrame > MostHitsInFrame) MostHitsInFrame = _hitsThisFrame;
+            return true;
+        }
+
+        /// <summary>A hit of the game made now whatever the frame has left (a status tick): counted in the frame's hits.</summary>
+        public static void CountHit()
+        {
+            if (TakeHitBudget()) return;
+            _hitsThisFrame++;
+            if (_hitsThisFrame > MostHitsInFrame) MostHitsInFrame = _hitsThisFrame;
+        }
+
+        /// <summary>A hit (or what follows a hit) made now, or later in its turn when hits wait / the frame has its hits.</summary>
+        private static void HitOrLater(Action a, bool hit)
+        {
+            if (_pending.Count == 0 && (!hit || TakeHitBudget())) { a(); return; }
+            _pending.Enqueue(new KeyValuePair<Action, bool>(a, hit));
+            if (hit) Deferred++;
+        }
+
+        /// <summary>The hits waiting, in their order, while the frame has hits left.</summary>
+        private static void PumpHits()
+        {
+            while (_pending.Count > 0)
+            {
+                var next = _pending.Peek();
+                if (next.Value && !TakeHitBudget()) return;
+                _pending.Dequeue();
+                try { next.Key(); } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: hit later: {ex.Message}"); }
+            }
+        }
+
         /// <summary>Battle over: every cast stopped.</summary>
         public static void Clear()
         {
+            _pending.Clear();
+            _info.Clear();
+            BattleHelper.UnitsChanged();
             _toEnd.Clear();
             foreach (var s in Active) s.Stop();
             Active.Clear();

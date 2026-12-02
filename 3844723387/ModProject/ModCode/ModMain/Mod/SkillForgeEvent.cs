@@ -303,6 +303,7 @@ namespace MOD_rLvJjS.Mod
             _techniquesThisBattle.Clear();
             _insightThisBattle = 0;
             ForgeStatuses.Clear();
+            ForgeZones.Clear();
             ForgeBattle.Clear();
             ForgeBattle.BattleStartTime = Time.time;
             _castsAtStart = ForgeBattle.PlayerCasts;
@@ -321,13 +322,17 @@ namespace MOD_rLvJjS.Mod
             ForgeBattle.Clear();
             ForgePassives.Clear();
             ForgeStatuses.Clear();
+            ForgeZones.Clear();
+            BattlePanel.Clear();
         }
 
         /// <summary>Heart arts that fire when a unit is hit / hits.</summary>
         public override void OnBattleUnitHit(UnitHit e)
         {
             base.OnBattleUnitHit(e);
-            ForgePassives.OnHit(e);
+            var t = ProfileHelper.Now();
+            try { ForgePassives.OnHit(e); }
+            finally { ProfileHelper.Add("hook hit", t); }
         }
 
         /// <summary>Heart arts that fire when their unit kills.</summary>
@@ -342,7 +347,12 @@ namespace MOD_rLvJjS.Mod
         public override void OnBattleUnitUseSkill(UnitUseSkill e)
         {
             base.OnBattleUnitUseSkill(e);
-            ForgePassives.OnUse(e.unit, false);
+            var t = ProfileHelper.Now();
+            string soleId = null;
+            if (ForgePassives.UseLog != null)
+                try { soleId = e?.skill?.TryCast<SkillAttack>()?.skillData?.data?.soleID; } catch { }
+            ForgePassives.OnUse(e.unit, false, false, soleId);
+            ProfileHelper.Add("hook use", t);
         }
 
         /// <summary>Heart arts that fire after a step.</summary>
@@ -365,16 +375,32 @@ namespace MOD_rLvJjS.Mod
         {
             base.OnMonoUpdate();
             var dt = Time.deltaTime;
+            var t = ProfileHelper.Now();
             if (ForgeBattle.Busy) ForgeBattle.Update(dt);
+            ProfileHelper.Add("casts", t);
             // the battle may still be in its preparation (no unit list yet): Start waits for a later frame
             if (_auraAt > 0 && Time.realtimeSinceStartup >= _auraAt && GameHelper.IsInBattlle())
             {
                 try { if (ForgePassives.Start()) _auraAt = -1f; }
                 catch (Exception ex) { _auraAt = -1f; DebugHelper.WriteLine(ex); }
             }
+            t = ProfileHelper.Now();
             if (ForgePassives.Count > 0) ForgePassives.Update();
+            ProfileHelper.Add("heart arts", t);
+            t = ProfileHelper.Now();
             if (ForgeStatuses.Count > 0) ForgeStatuses.Update();
+            ProfileHelper.Add("statuses", t);
+            t = ProfileHelper.Now();
+            try { BlindOverlay.Update(); } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: blind overlay: {ex.Message}"); BlindOverlay.Clear(); }
+            ProfileHelper.Add("blind", t);
+            t = ProfileHelper.Now();
+            try { BattlePanel.Update(); } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: battle panel: {ex.Message}"); BattlePanel.Clear(); }
+            ProfileHelper.Add("panel", t);
+            t = ProfileHelper.Now();
+            if (ForgeZones.Count > 0) ForgeZones.Update();
+            ProfileHelper.Add("zones", t);
             Preview?.Update(dt);
+            ProfileHelper.Frame(Time.unscaledDeltaTime);
         }
 
         // ------------------------------------------------------------------ books
@@ -405,7 +431,7 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>Why a unit cannot forge this martial art now (null: it can): effects, basis, creation points, Dao Essence.</summary>
         public string CannotForge(WorldUnitBase w, int type, IList<ForgeStage> stages, bool checkUnlocked, ForgeBoosts boosts, IList<ForgeFlawEnum> flaws,
-            int triggerChance, float triggerCooldown)
+            int triggerChance, float triggerCooldown, ForgeTriggerEnum? trigger = null, int triggerValue = 0)
         {
             if (w == null || stages == null || stages.Count == 0 || stages.Any(s => string.IsNullOrEmpty(s.EffectPath))) return GameTool.LS("doc_skillforge_err_no_effect");
             if (stages.Any(s => !EffectCatalogHelper.IsForgeable(EffectCatalogHelper.Find(s.EffectPath)))) return GameTool.LS("doc_skillforge_err_too_big");
@@ -423,13 +449,28 @@ namespace MOD_rLvJjS.Mod
                 var forms = MissingForms(type, stages);
                 if (forms.Count > 0) return LocalTextHelper.LSF("doc_form_err", string.Join(", ", forms.Select(FormName)));
             }
-            if (flaws != null && flaws.Contains(ForgeFlawEnum.Bound) && (boosts?.Desperate ?? false)) return GameTool.LS("doc_skillforge_err_bound_desperate");
+            var conflict = ConflictText(type, stages, boosts, flaws, trigger, triggerValue);
+            if (conflict != null) return conflict;
+            // a special effect must suit the look of its effect (a fire burst cannot slow time)
+            var misfits = ForgeFormula.Misfits(stages);
+            if (misfits.Count > 0) return LocalTextHelper.LSF("doc_special_err_misfit", string.Join(", ", misfits.Select(FormName)));
             var points = ForgeFormula.Points(type, stages, boosts, flaws, triggerChance, triggerCooldown);
             var limit = ForgeFormula.PointsLimit(Talent(w));
             if (points > limit + 0.001f) return LocalTextHelper.LSF("doc_skillforge_err_points", points.ToString("0.#"), limit.ToString("0.#"));
-            var cost = ForgeFormula.Cost(type, stages, flaws);
+            var cost = ForgeFormula.Cost(type, stages, flaws, trigger, triggerValue);
             if (GetEssence(w) + 0.001f < cost) return LocalTextHelper.LSF("doc_skillforge_err_essence", cost.ToString("0.0"), GetEssence(w).ToString("0.0"));
             return null;
+        }
+
+        /// <summary>The text of ForgeFormula.Conflict (null: the choices work together): the MP of a cast shown with it.</summary>
+        public static string ConflictText(int type, IEnumerable<ForgeStage> stages, ForgeBoosts boosts, IEnumerable<ForgeFlawEnum> flaws,
+            ForgeTriggerEnum? trigger, int triggerValue, int extraMpPercent = 0)
+        {
+            var key = ForgeFormula.Conflict(type, stages, boosts, flaws, trigger, triggerValue, extraMpPercent);
+            if (key == null) return null;
+            return key == "doc_skillforge_err_mp"
+                ? LocalTextHelper.LSF(key, ForgeFormula.TotalMpPercent(boosts, stages, extraMpPercent, flaws))
+                : GameTool.LS(key);
         }
 
         /// <summary>
@@ -443,13 +484,13 @@ namespace MOD_rLvJjS.Mod
             flaws = ForgeFormula.CastsStages(type) ? (flaws ?? new List<ForgeFlawEnum>()).Distinct().ToList() : new List<ForgeFlawEnum>();
             if (!ForgeFormula.CastsStages(type)) stages = stages?.Select(x => { var c = x.Clone(); c.Status = ForgeStatusEnum.None; return c; }).ToList();
             var keptBoosts = ForgeFormula.IsAttack(type) ? boosts : null;
-            error = CannotForge(w, type, stages, checkUnlocked, keptBoosts, flaws, triggerChance, triggerCooldown);
+            error = CannotForge(w, type, stages, checkUnlocked, keptBoosts, flaws, triggerChance, triggerCooldown, trigger, triggerValue);
             if (error != null) return null;
             var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, w.GetGradeLvl()));
             // flaws: a better quality
             // flaws and the insight left unused: a better quality
-            var points = ForgeFormula.Points(type, stages, keptBoosts, flaws, triggerChance, triggerCooldown);
-            var level = ForgeFormula.RollQuality(QualityScore(w) + ForgeFormula.FlawQuality(flaws) + ForgeFormula.LeftoverQuality(points, ForgeFormula.PointsLimit(Talent(w))), _random);
+            var points = ForgeFormula.Points(type, stages, keptBoosts, flaws, triggerChance, triggerCooldown, trigger, triggerValue);
+            var level = ForgeFormula.RollQuality(QualityScore(w) + ForgeFormula.FlawQuality(flaws, type, stages, trigger, triggerValue) + ForgeFormula.LeftoverQuality(points, ForgeFormula.PointsLimit(Talent(w))), _random);
             var bases = SkillHelper.GetMartialBaseIds((MartialType)type, grade);
             if (bases.Count == 0) { error = GameTool.LS("doc_skillforge_failed"); return null; }
             // the base chosen by the player (its icon), else a random one
@@ -458,7 +499,7 @@ namespace MOD_rLvJjS.Mod
             var prop = SkillHelper.NewMartial((MartialType)type, bases.Contains(baseId) ? baseId : suited[_random.Next(suited.Count)], grade, level);
             if (prop == null) { error = GameTool.LS("doc_skillforge_failed"); return null; }
             w.AddUnitProp(prop);
-            SetEssence(w, GetEssence(w) - ForgeFormula.Cost(type, stages, flaws));
+            SetEssence(w, GetEssence(w) - ForgeFormula.Cost(type, stages, flaws, trigger, triggerValue));
             var book = new ForgedBook
             {
                 SoleId = prop.soleID,

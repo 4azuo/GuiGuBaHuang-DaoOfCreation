@@ -226,7 +226,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                         c.Assert(!SkillForgeEvent.SummonStays && SkillForgeEvent.SummonMoveEnabled, "a monster that moves: the movement can be chosen again");
                     }
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Stance);
-                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
+                    c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent", "ResistPercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     c.Info($"stance: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
                     // trap: count (at most 5), trigger radius, how long it waits; field: radius, duration, interval
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Trap);

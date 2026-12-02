@@ -239,6 +239,13 @@
    "Label": "doc_opt_stats",
    "Group": "doc_opt_g_stats",
    "Desc": "doc_opt_stats_desc"
+  },
+  {
+   "Key": "SkillForge.BattlePanel",
+   "Type": "bool",
+   "Label": "doc_opt_battle_panel",
+   "Group": "doc_opt_g_battle",
+   "Desc": "doc_opt_battle_panel_desc"
   }
  ]
 }

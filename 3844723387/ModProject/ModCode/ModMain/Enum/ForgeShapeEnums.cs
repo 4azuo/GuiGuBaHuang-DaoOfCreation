@@ -55,6 +55,28 @@ namespace MOD_rLvJjS.Enum
         Might = 5,
         /// <summary>Defense up.</summary>
         Guard = 6,
+        // special zones (own manuals, upkeep): they act on the enemies standing in them, and hit as a steady field
+        /// <summary>Slowed time: moves, cooldowns and the projectiles they cast slower.</summary>
+        TimeSlow = 7,
+        /// <summary>Binding: an enemy that comes in is bound (cannot move, still casts) for a while, then not again for a while.</summary>
+        Bind = 8,
+        /// <summary>Gravity: pulled to its centre all the time.</summary>
+        Gravity = 9,
+        /// <summary>Gale: pushed out to its edge, cannot walk in.</summary>
+        Gale = 10,
+    }
+
+    /// <summary>How a homing projectile chooses its target (ForgeStage.Seek; special effect "Seek" for the locks).</summary>
+    public enum ForgeSeekEnum
+    {
+        /// <summary>The nearest target not hit yet in front of it (it never turns back).</summary>
+        Front = 0,
+        /// <summary>Locked on the nearest target at its launch, any direction, the next nearest when it dies.</summary>
+        LockNearest = 1,
+        /// <summary>Locked on the target lowest on HP.</summary>
+        LockWeakest = 2,
+        /// <summary>Locked on a target with the caster's marks (else the nearest).</summary>
+        LockMarked = 3,
     }
 
     /// <summary>Marks of the hits of a stage (ForgeStage.Mark): put, or burst for more damage.</summary>

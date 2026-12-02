@@ -100,6 +100,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 })
                 .Wait("battle loaded", c => { StartBattle(); ProtectPlayer(); return npc == null || InBattle; }, 90000, 1000)
                 .Wait("battle started", c => { ProtectPlayer(); return npc == null || StartBattle(); }, 60000, 1000)
+                // the heart art of the battle start fires once the opening of the battle lets the arts be used
+                .Wait("battle start heart art", c =>
+                {
+                    ProtectPlayer();
+                    return passiveId == null || (ForgePassives.Fires.TryGetValue(ForgeTriggerEnum.BattleStart, out var n) ? n : 0) > startFires;
+                }, 12000, 200)
                 .Step("battle", c =>
                 {
                     if (npc == null || !InBattle) return;
@@ -116,7 +122,13 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     enemyHp = enemy?.data?.hp ?? 0;
                     var p = ModBattleEvent.PlayerUnit;
                     ForgePassives.Fires.TryGetValue(ForgeTriggerEnum.BattleStart, out var started);
-                    c.Info($"heart arts in the battle: {ForgePassives.Count}; battle start fires {started - startFires} (last {ForgePassives.LastFired})");
+                    c.Info($"heart arts in the battle: {ForgePassives.Count}; battle start fires {started - startFires} (last {ForgePassives.LastFired}; fired late, after the opening {ForgePassives.StartRetried})");
+                    if (p != null && passiveId != null)
+                    {
+                        var pb = SkillForgeEvent.GetBook(passiveId);
+                        c.Info($"player: NotUserAllSkill {p.IsState(UnitStateType.NotUserAllSkill)}, LoseControl {p.IsState(UnitStateType.LoseControl)}; heart arts blocked {ForgeStatuses.Blocks(p, ForgeFormula.ABILITY)}; the battle start art: {(pb == null ? "no book" : ForgeBattle.Check(p, pb, out var cdl)?.Key ?? "castable")}, mp {p.data.mp}/{p.data.maxMP.value}");
+                        c.Info($"passives: {ForgePassives.Describe()}; last told '{ForgeBattle.LastTold}'; battle start: frames blocked {ForgePassives.StartBlocked}, tries {ForgePassives.StartTries}, fired late {ForgePassives.StartRetried}, moved to the player's unit {ForgePassives.Rebound}, last block: {ForgePassives.LastStartBlock} (now {UnityEngine.Time.time:0.0}); casts refused: cooling {ForgeBattle.Refused}, sealed {ForgeBattle.SealRefused}, unpaid {ForgeBattle.Unpaid}");
+                    }
                     if (passiveId != null)
                         c.Assert(started > startFires, "the heart art of the battle start fired");
                     c.Info($"opponent hp {enemyHp}; attack in battle {p?.data?.attack?.value}, on the map {SkillForgeEvent.PlayerAttack()}");
@@ -144,6 +156,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 {
                     if (skillId == null || !InBattle) return true;
                     ProtectPlayer();
+                    ClearWildMonsters();
                     Close(BattleUnitOf(npc));
                     // the attack of the game flies to the mouse (not moved by a test): given up after ~15 s
                     if (Dealt() > dealt || ++_nativeTries > 22) return true;
@@ -157,6 +170,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     nativeDmg = Dealt() - dealt;
                     if (nativeDmg == 0) c.Skip("the attack of the game missed (it flies to the mouse): no damage comparison");
                     c.Info($"attack of the game ({Player.GetMartialAttack()?.martialInfo?.name}): {nativeDmg} damage (2.5 s after the first hit)");
+                    // the battle panel: the cooldown left of an art of the game, from its last shot (lastShotTime + cdTime)
+                    var pl = ModBattleEvent.PlayerUnit;
+                    var cd = BattlePanel.GameCooldown(pl, Player.data.unitData.skillLeft, out var last, out var total);
+                    c.Info($"[panel] the game attack: last shot at {last:0.00} (now {UnityEngine.Time.time:0.00}), cooldown {total:0.00} s, left {cd:0.00} s");
+                    if (last > 0f) c.Assert(last <= UnityEngine.Time.time && UnityEngine.Time.time - last < 10f && cd <= total, "the last shot of the game attack read on the clock of the battle (its cooldown left right)");
                     ProtectUnit(BattleUnitOf(npc));
                     dealt = Dealt();
                     hits = ForgeBattle.HitCount;
@@ -166,6 +184,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 .Wait("use attack", c =>
                 {
                     if (skillId == null || !InBattle) return true;
+                    ClearWildMonsters();
                     if (ForgeBattle.CastCount > casts && ForgeBattle.LastPlayerSoleId == skillId) return true;
                     // why a cast is not made (TB-03 once failed here): what the game did with the tries
                     if (_attackTries++ == 0) _shotsAt = SkillForgePatches.SkillAttackCreatePatch.Calls;
@@ -198,6 +217,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 .Step("attack result", c =>
                 {
                     if (skillId == null) return;
+                    c.Info($"[arts probe] {ArtsProbe(ModBattleEvent.PlayerUnit)}; monsters of the place cleared {WildCleared}");
                     var enemy = BattleUnitOf(npc);
                     // HP lost by the opponent (the damage statistics of ModLib may miss hits)
                     var forged = Math.Max(Dealt() - dealt, enemyHp - (long)(enemy?.data?.hp ?? enemyHp));
@@ -362,7 +382,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Info($"called at {spot.x:0.0}, {spot.y:0.0} ({(spot - castFrom).magnitude:0.00} from the caster), now at {at.x:0.0}, {at.y:0.0}, move speed {s.data?.moveSpeed?.value}");
                     c.Assert(ForgeBattle.LastSummonStay && (s.data?.moveSpeed?.value ?? 1) == 0, "a monster that stays cannot move (speed 0)");
                     c.Assert((spot - castFrom).magnitude <= stayBook.Stages[0].Radius + 0.05f, "called at a spot within the radius around the caster");
-                    c.Assert((at - spot).magnitude < 0.5f, "the monster stands at its spot");
+                    // a spot in an obstacle: the game puts the monster on the nearest ground it can stand on (it stays there: next step)
+                    if ((at - spot).magnitude >= 0.5f) c.Info($"the monster was put {(at - spot).magnitude:0.00} from its spot by the game (an obstacle there)");
+                    c.Assert((at - spot).magnitude < 4f, "the monster stands at its spot (or the nearest ground the game found)");
                     summonX = at.x; summonY = at.y;
                 }, 1500)
                 .Step("summon stayed", c =>

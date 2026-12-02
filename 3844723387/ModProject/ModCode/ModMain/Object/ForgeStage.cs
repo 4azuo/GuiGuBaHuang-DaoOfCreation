@@ -31,6 +31,8 @@ namespace MOD_rLvJjS.Object
         /// through beyond the first.</summary>
         public float HomingDeg { get; set; }
         public int Pierce { get; set; }
+        /// <summary>Projectiles that home: the target they choose (a lock is a special effect).</summary>
+        public ForgeSeekEnum Seek { get; set; }
         /// <summary>Projectiles: how they fly, when they leave.</summary>
         public ForgePathEnum Path { get; set; }
         public ForgeRhythmEnum Rhythm { get; set; }
@@ -58,6 +60,9 @@ namespace MOD_rLvJjS.Object
         public int HealPercent { get; set; }
         public int AttackPercent { get; set; }
         public int DefensePercent { get; set; }
+        /// <summary>Stance: chance (%) to shrug off each harmful effect of a forged art (statuses, pulls, binding zones) for
+        /// LifeMs; a zone that acts all the time (time slowed, gravity, gale) is that much weaker.</summary>
+        public int ResistPercent { get; set; }
 
         /// <summary>Status put on the targets hit (page 3): which, chance of a hit (%), how long (s).</summary>
         public ForgeStatusEnum Status { get; set; }
@@ -68,6 +73,11 @@ namespace MOD_rLvJjS.Object
         public int StatusTickMs { get; set; } = 500;
         public int StatusFlat { get; set; }
         public float StatusAtkPercent { get; set; }
+        /// <summary>The status stacks on a target hit again (lowered values, damage ticks: up to StatusStackMax, each a share
+        /// StatusStackValue of the status); false: a hit again only renews it. Dearer (StatusStackPoints, StatusStackEssence).</summary>
+        public bool StatusStack { get; set; }
+        /// <summary>The status Seal: what it seals (every art, one slot, the heart arts, the treasures).</summary>
+        public ForgeSealEnum SealKind { get; set; }
         /// <summary>A stage after the first: when it plays (Arts Fusion), its value (TargetLowHp: HP %).</summary>
         public ForgeConditionEnum Condition { get; set; }
         public int ConditionValue { get; set; } = 50;
@@ -75,7 +85,7 @@ namespace MOD_rLvJjS.Object
         [Newtonsoft.Json.JsonIgnore]
         public int ExpectedHits => Pattern == ForgePatternEnum.Projectile && Path == ForgePathEnum.Boomerang ? 2 * System.Math.Max(1, Count)
             : Pattern == ForgePatternEnum.Projectile || Pattern == ForgePatternEnum.Rain ? System.Math.Max(1, Count)
-            : Pattern == ForgePatternEnum.Summon || Pattern == ForgePatternEnum.Stance || Pattern == ForgePatternEnum.Trap ? 1
+            : Pattern == ForgePatternEnum.Summon || Pattern == ForgePatternEnum.Stance || Pattern == ForgePatternEnum.Trap || Pattern == ForgePatternEnum.Clone ? 1
             : Pattern == ForgePatternEnum.Field ? FieldTicks : System.Math.Max(1, Hits);
         /// <summary>Hits of a field: its duration / its interval.</summary>
         [Newtonsoft.Json.JsonIgnore]
@@ -90,11 +100,15 @@ namespace MOD_rLvJjS.Object
 
         /// <summary>A stage that hits (not a summon / stance).</summary>
         [Newtonsoft.Json.JsonIgnore]
-        public bool DoesHit => Pattern != ForgePatternEnum.Summon && Pattern != ForgePatternEnum.Stance && !IsSupport;
+        public bool DoesHit => Pattern != ForgePatternEnum.Summon && Pattern != ForgePatternEnum.Stance && Pattern != ForgePatternEnum.Clone && !IsSupport;
 
         /// <summary>A field that helps instead of hitting.</summary>
         [Newtonsoft.Json.JsonIgnore]
-        public bool IsSupport => Pattern == ForgePatternEnum.Field && Field >= ForgeFieldEnum.Heal;
+        public bool IsSupport => Pattern == ForgePatternEnum.Field && (Field == ForgeFieldEnum.Heal || Field == ForgeFieldEnum.Might || Field == ForgeFieldEnum.Guard);
+
+        /// <summary>A special zone (slowed time, binding, gravity, gale): acts on the enemies in it while it lasts.</summary>
+        [Newtonsoft.Json.JsonIgnore]
+        public bool IsZone => Pattern == ForgePatternEnum.Field && Field >= ForgeFieldEnum.TimeSlow;
 
         /// <summary>A copy (fusion, page 2 edits).</summary>
         public ForgeStage Clone() => (ForgeStage)MemberwiseClone();

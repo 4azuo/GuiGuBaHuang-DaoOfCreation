@@ -66,6 +66,13 @@ namespace MOD_rLvJjS.Mod
         private static UIItemInput _searchInput, _nameInput, _descInput;
         private static UIItemText _pageText, _infoText, _settingsText, _showText, _essenceText, _patternLabel, _boostTitle, _desperateLabel;
         private static UIItemToggle _desperateToggle;
+        /// <summary>Page 3: the status stacks (lowered values, damage ticks).</summary>
+        private static UIItemText _stackLabel, _stackPoints;
+        /// <summary>Page 3: what the status Seal seals.</summary>
+        private static UIItemText _sealLabel;
+        private static UIItemSelect _sealSelect;
+        public static readonly ForgeSealEnum[] SEALS = (ForgeSealEnum[])System.Enum.GetValues(typeof(ForgeSealEnum));
+        private static UIItemToggle _stackToggle;
         /// <summary>Page 3: the icons of the bases of the kind (the icon of the book), their page, the base chosen (0: random).</summary>
         public static int DraftBaseId { get; private set; }
         public static List<int> IconBases { get; private set; } = new List<int>();
@@ -139,7 +146,16 @@ namespace MOD_rLvJjS.Mod
             Changed();
         }
 
-        private static bool ShapeShown(ShapeSelect s) => Draft != null && ForgeFormula.CastsStages(DraftType) && (s.Key == "Mark" ? Draft.DoesHit : s.Patterns.Contains(Draft.Pattern));
+        private static bool ShapeShown(ShapeSelect s) => Draft != null && ForgeFormula.CastsStages(DraftType) && (s.Key == "Mark" ? Draft.DoesHit
+            // the target of a homing projectile: only when it homes
+            : s.Key == "Seek" ? s.Patterns.Contains(Draft.Pattern) && ForgeFormula.HomingOf(Draft) > 0f : s.Patterns.Contains(Draft.Pattern));
+
+        /// <summary>" (does not suit the effect)" after a special shape that does not suit the look of the selected effect.</summary>
+        private static string MisfitMark(string key, int value)
+        {
+            var form = ForgeForms.OfShape(key, value);
+            return form != null && ForgeForms.IsSpecial(form) && !ForgeFormula.SpecialFits(Selected, form) ? $" {GameTool.LS("doc_special_misfit_mark")}" : "";
+        }
 
         /// <summary>Shapes shown now (tests).</summary>
         public static List<string> ShapesShown => _shapes.Where(x => x.Select.IsActive()).Select(x => x.Key).ToList();
@@ -150,7 +166,8 @@ namespace MOD_rLvJjS.Mod
             {
                 case "Path": return ForgeFormula.PathPoints(Draft) - ForgeFormula.RhythmPoints(Draft);
                 case "Rhythm": return ForgeFormula.RhythmPoints(Draft);
-                case "Field": return ForgeFormula.FieldPoints(Draft);
+                case "Field": return ForgeFormula.FieldPoints(Draft) + (Draft.IsZone ? ForgeFormula.SpecialPoints(Draft) : 0f);
+                case "Seek": return ForgeFormula.SeekOf(Draft) != ForgeSeekEnum.Front ? ForgeFormula.SpecialPoints(Draft) : 0f;
                 case "Mark": return ForgeFormula.MarkPoints(Draft);
                 default: return 0f;
             }
@@ -223,6 +240,7 @@ namespace MOD_rLvJjS.Mod
             new object[] { "HealPercent", "doc_skillforge_p_heal", 0f, 30f, new[] { ForgePatternEnum.Stance } },
             new object[] { "AttackPercent", "doc_skillforge_p_attack", 0f, 50f, new[] { ForgePatternEnum.Stance } },
             new object[] { "DefensePercent", "doc_skillforge_p_defense", 0f, 50f, new[] { ForgePatternEnum.Stance } },
+            new object[] { "ResistPercent", "doc_skillforge_p_resist", 0f, 60f, new[] { ForgePatternEnum.Stance } },
         };
 
         /// <summary>Most monsters a summon stage calls.</summary>
@@ -613,7 +631,7 @@ namespace MOD_rLvJjS.Mod
             lines.Add(Line(ElementIcon(e), GameTool.LS("doc_skillforge_effect_label"), e?.Name ?? d.Stage?.EffectPath));
             if (d.Stage != null) lines.Add(Line("diejiacengshu", GameTool.LS("doc_skillforge_stages"), StageText(d.Stage)));
             if (d.Flaws != null && d.Flaws.Count > 0) lines.Add(Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", d.Flaws.Select(ForgeUIHelper.FlawText))));
-            var points = ForgeFormula.Points(d.MartialType, new[] { d.Stage }, d.Boosts, d.Flaws, d.TriggerChance, d.TriggerCooldown);
+            var points = ForgeFormula.Points(d.MartialType, new[] { d.Stage }, d.Boosts, d.Flaws, d.TriggerChance, d.TriggerCooldown, d.Trigger, d.TriggerValue);
             var limit = ForgeFormula.PointsLimit(Talent(g.world.playerUnit));
             lines.Add(Line("wuxing", GameTool.LS("doc_skillforge_points"), $"{Paint(points <= limit ? GOOD : BAD, points.ToString("0.#"))} / {limit:0.#}"));
             if (e != null && !(Instance?.IsUnlocked(e.Path) ?? false)) lines.Add(Paint(BAD, GameTool.LS("doc_skillforge_err_locked")));
@@ -786,7 +804,7 @@ namespace MOD_rLvJjS.Mod
             _valueRow = TriggerRow(ui, "diejiacengshu", "doc_skillforge_t_value", 1f, 100f, v => DraftTriggerValue = (int)Math.Round(v));
             // summon: the monster
             _summonLabel = FormLabel(ui, $"{Icon("zhaohuanwu")} {GameTool.LS("doc_skillforge_summon_monster")}");
-            _summonSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, SummonCatalogHelper.All.Select(x => SummonCatalogHelper.NameOf(x.Id) + (x.StandsStill ? GameTool.LS("doc_skillforge_summon_still") : "")).DefaultIfEmpty("-").ToArray(), 0).Size(200f, 30f));
+            _summonSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, SummonCatalogHelper.All.Select(x => SummonCatalogHelper.NameOf(x.Id) + (x.StandsStill ? GameTool.LS("doc_skillforge_summon_still") : "") + $" ×{ForgeFormula.SummonTier(x.Id):0.##}").DefaultIfEmpty("-").ToArray(), 0).Size(200f, 30f));
             _summonSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetSummon((int)v)) });
             // summon: the monsters move to fight, or stay (a random spot within the radius)
             _summonMoveLabel = FormLabel(ui, $"{Icon("shenfa")} {GameTool.LS("doc_skillforge_summon_move")}");
@@ -796,6 +814,7 @@ namespace MOD_rLvJjS.Mod
             AddShape(ui, TAB_SETTINGS, "Rhythm", "gongsu", typeof(ForgeRhythmEnum), ForgePatternEnum.Projectile);
             AddShape(ui, TAB_SETTINGS, "Layout", "fengshui", typeof(ForgeLayoutEnum), ForgePatternEnum.Trap);
             AddShape(ui, TAB_SETTINGS, "Field", "fanwei", typeof(ForgeFieldEnum), ForgePatternEnum.Field);
+            AddShape(ui, TAB_SETTINGS, "Seek", "qianyin", typeof(ForgeSeekEnum), ForgePatternEnum.Projectile);
             foreach (var p in PARAMS)
             {
                 var key = (string)p[0];
@@ -835,6 +854,18 @@ namespace MOD_rLvJjS.Mod
                 Changed();
             }) });
             return row;
+        }
+
+        /// <summary>Page 2: the special effect of the draft - its name, how long it lasts, its upkeep a second (MP or SP).</summary>
+        private static string SpecialLine()
+        {
+            var sp = ForgeFormula.SpecialOf(Draft);
+            if (sp == null || !ForgeFormula.CastsStages(DraftType)) return "";
+            var sec = ForgeFormula.SpecialSec(Draft);
+            var upkeep = ForgeFormula.UpkeepPercent(Draft);
+            var res = GameTool.LS(ForgeFormula.UpkeepUsesSp(Selected) ? "doc_special_sp" : "doc_special_mp");
+            var value = sec <= 0f ? FormName(sp) : LocalTextHelper.LSF("doc_special_value", FormName(sp), sec.ToString("0.#"), upkeep.ToString("0.#"), res);
+            return Line("chixushijian", GameTool.LS("doc_special_line"), value);
         }
 
         private static void RefreshTriggerTexts()
@@ -992,12 +1023,14 @@ namespace MOD_rLvJjS.Mod
                 _desperateToggle.Set(DraftBoosts.Desperate);
                 DraftStatuses = ForgeFormula.StatusesFor(Selected);
                 if (Draft.Status != ForgeStatusEnum.None && !DraftStatuses.Contains(Draft.Status)) DraftStatuses.Add(Draft.Status);
-                _statusSelect.SetSelections(new[] { GameTool.LS("doc_skillforge_status_none") }.Concat(DraftStatuses.Select(ForgeUIHelper.StatusText)).ToArray());
+                _statusSelect.SetSelections(new[] { GameTool.LS("doc_skillforge_status_none") }.Concat(DraftStatuses.Select(x => ForgeUIHelper.StatusText(x) + LockedMark(ForgeForms.OfStatus(x)))).ToArray());
                 _statusSelect.SelectIndex(Draft.Status == ForgeStatusEnum.None ? 0 : DraftStatuses.IndexOf(Draft.Status) + 1, true);
                 var scfg = ForgeFormula.StatusCfg(Draft.Status);
-                if (scfg != null) _statusSecRow.Slider.SetMax(scfg.MaxSec);
+                if (scfg != null) _statusSecRow.Slider.SetMax(ForgeFormula.StatusMaxSec(Draft));
+                _sealSelect.SelectIndex(Math.Max(0, Array.IndexOf(SEALS, Draft.SealKind)), true);
                 _statusChanceRow.Slider.Set((float)Draft.StatusChance);
                 _statusSecRow.Slider.Set(Draft.StatusSec);
+                _stackToggle.Set(Draft.StatusStack);
                 _dotTickRow.Slider.Set((float)ForgeFormula.DotTickMs(Draft));
                 _dotFlatRow.Slider.Set((float)ForgeFormula.DotFlat(Draft));
                 _dotAtkRow.Slider.Set(ForgeFormula.DotAtkPercent(Draft));
@@ -1011,7 +1044,7 @@ namespace MOD_rLvJjS.Mod
                 RefreshTriggerTexts();
                 var si = SummonCatalogHelper.All.FindIndex(x => x.Id == Draft.SummonId);
                 if (si >= 0) _summonSelect.SelectIndex(si, true);
-                foreach (var s in _shapes) s.Select.SetSelections(System.Enum.GetValues(s.Type).Cast<int>().Select(v => ShapeText(s.Key, v, s.Type) + LockedMark(ForgeForms.OfShape(s.Key, v))).ToArray());
+                foreach (var s in _shapes) s.Select.SetSelections(System.Enum.GetValues(s.Type).Cast<int>().Select(v => ShapeText(s.Key, v, s.Type) + LockedMark(ForgeForms.OfShape(s.Key, v)) + MisfitMark(s.Key, v)).ToArray());
                 foreach (var s in _shapes) s.Select.SelectIndex(Convert.ToInt32(typeof(ForgeStage).GetProperty(s.Key).GetValue(Draft)), true);
                 RefreshSummonMove();
                 _nameInput?.Set(DraftName ?? "");
@@ -1048,7 +1081,7 @@ namespace MOD_rLvJjS.Mod
             var casts = ForgeFormula.CastsStages(DraftType);
             var heart = DraftType == ForgeFormula.ABILITY;
             // the rows fit above the buttons: closer when there are many
-            var rowsShown = 2 + (heart ? 4 : 0) + (Draft.Pattern == ForgePatternEnum.Summon ? 2 : 0) + _shapes.Count(x => x.Page == TAB_SETTINGS && ShapeShown(x)) + PARAMS.Count(p => ShowsParam((string)p[0]));
+            var rowsShown = 2 + (heart ? 4 : 0) + (Draft.Pattern == ForgePatternEnum.Summon ? 2 : Draft.Pattern == ForgePatternEnum.Clone ? 1 : 0) + _shapes.Count(x => x.Page == TAB_SETTINGS && ShapeShown(x)) + PARAMS.Count(p => ShowsParam((string)p[0]));
             var ROW = Math.Min(SkillForgeEvent.ROW, (_top - 40f - (_bottom + 85f)) / Math.Max(1, rowsShown));
             _patternLabel.Active(casts);
             _patternSelect.Active(casts);
@@ -1084,16 +1117,21 @@ namespace MOD_rLvJjS.Mod
             }
             // summon: the monster
             var summon = casts && Draft.Pattern == ForgePatternEnum.Summon;
+            // a clone: only whether it moves or stays bound where it appears
+            var clone = casts && Draft.Pattern == ForgePatternEnum.Clone;
             _summonLabel.Active(summon);
             _summonSelect.Active(summon);
-            _summonMoveLabel.Active(summon);
-            _summonMoveSelect.Active(summon);
+            _summonMoveLabel.Active(summon || clone);
+            _summonMoveSelect.Active(summon || clone);
             PlaceHelp("summon", summon, y);
             if (summon)
             {
                 _summonLabel.Pos(FormLabelX - 95f, y);
                 _summonSelect.Pos(FormCtrlX + 100f, y);
                 y -= ROW;
+            }
+            if (summon || clone)
+            {
                 _summonMoveLabel.Pos(FormLabelX - 95f, y);
                 _summonMoveSelect.Pos(FormCtrlX + 100f, y);
                 y -= ROW;
@@ -1146,6 +1184,15 @@ namespace MOD_rLvJjS.Mod
             _statusPoints.Item.Size(140f, 30f);
             _statusChanceRow = TradeRow(ui, "gailv", "doc_skillforge_status_chance", 10f, 100f, v => SetStatusNumbers((int)Math.Round(v / 5f) * 5, Draft.StatusSec));
             _statusSecRow = TradeRow(ui, "chixushijian", "doc_skillforge_status_sec", 0.5f, 10f, v => SetStatusNumbers(Draft.StatusChance, (float)Math.Round(v * 2f) / 2f));
+            _stackLabel = FormLabel(ui, $"{Icon("diejiacengshu")} {GameTool.LS("doc_skillforge_status_stack")}", TAB_TRADE);
+            _stackToggle = P3(ui.AddToggle(FormCtrlX + 30f, _top, false));
+            _stackPoints = P3(ui.AddText(ValueX, _top, ""));
+            _stackPoints.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
+            _stackPoints.Item.Size(140f, 30f);
+            _stackToggle.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetStatusStack((bool)v)) });
+            _sealLabel = FormLabel(ui, $"{Icon("zhandouxiaoguo")} {GameTool.LS("doc_skillforge_seal")}", TAB_TRADE);
+            _sealSelect = P3(ui.AddSelect(FormCtrlX + 100f, _top, SEALS.Select(k => $"{ForgeUIHelper.SealText(k)} (x{ForgeFormula.SealPrice(k):0.##})").ToArray(), 0).Size(200f, 30f));
+            _sealSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetSealKind((int)v)) });
             // a damage status: time between two ticks, damage added to each tick (flat, % of attack)
             var cfg = ForgeFormula.Cfg;
             _dotTickRow = TradeRow(ui, "jinenglengque", "doc_skillforge_dot_tick", cfg.DotTickMinMs, cfg.DotTickMaxMs, v => SetDotNumbers((int)Math.Round(v / 50f) * 50, Draft.StatusFlat, Draft.StatusAtkPercent));
@@ -1237,6 +1284,26 @@ namespace MOD_rLvJjS.Mod
             var status = hits && Draft.Status != ForgeStatusEnum.None;
             Row(_statusChanceRow, status);
             Row(_statusSecRow, status);
+            var stackable = status && ForgeFormula.CanStack(Draft.Status) && ForgeFormula.Cfg.StatusStackMax > 1;
+            _stackLabel.Active(stackable);
+            _stackToggle.Active(stackable);
+            _stackPoints.Active(stackable);
+            if (stackable)
+            {
+                _stackLabel.Pos(FormLabelX - 95f, y);
+                _stackToggle.Pos(FormCtrlX + 15f, y);
+                _stackPoints.Pos(ValueX, y);
+                y -= ROW;
+            }
+            var seal = status && Draft.Status == ForgeStatusEnum.Seal;
+            _sealLabel.Active(seal);
+            _sealSelect.Active(seal);
+            if (seal)
+            {
+                _sealLabel.Pos(FormLabelX - 95f, y);
+                _sealSelect.Pos(FormCtrlX + 100f, y);
+                y -= ROW;
+            }
             var dot = status && ForgeFormula.IsDot(Draft.Status);
             PlaceHelp("dot", dot, y);
             Row(_dotTickRow, dot);
@@ -1304,7 +1371,17 @@ namespace MOD_rLvJjS.Mod
             if (_loading || Draft == null || index < 0 || index > DraftStatuses.Count) return;
             Draft.Status = index == 0 ? ForgeStatusEnum.None : DraftStatuses[index - 1];
             var cfg = ForgeFormula.StatusCfg(Draft.Status);
-            if (cfg != null) Draft.StatusSec = cfg.DefaultSec;
+            if (cfg != null) Draft.StatusSec = ForgeFormula.StatusDefaultSec(Draft);
+            LoadDraft();
+            Changed();
+        }
+
+        /// <summary>What the status Seal seals (page 3, tests): index in SEALS; its duration moved to the default of the kind.</summary>
+        public static void SetSealKind(int index)
+        {
+            if (_loading || Draft == null || index < 0 || index >= SEALS.Length) return;
+            Draft.SealKind = SEALS[index];
+            Draft.StatusSec = ForgeFormula.StatusDefaultSec(Draft);
             LoadDraft();
             Changed();
         }
@@ -1315,7 +1392,7 @@ namespace MOD_rLvJjS.Mod
             if (Draft == null) return;
             Draft.StatusChance = Math.Max(10, Math.Min(100, chance));
             var cfg = ForgeFormula.StatusCfg(Draft.Status);
-            Draft.StatusSec = cfg == null ? sec : Math.Max(0.5f, Math.Min(cfg.MaxSec, sec));
+            Draft.StatusSec = cfg == null ? sec : Math.Max(0.5f, Math.Min(ForgeFormula.StatusMaxSec(Draft), sec));
             _loading = true;
             try
             {
@@ -1325,6 +1402,24 @@ namespace MOD_rLvJjS.Mod
             }
             finally { _loading = false; }
             Changed();
+        }
+
+        /// <summary>The status of the stage stacks (page 3, tests).</summary>
+        public static void SetStatusStack(bool on)
+        {
+            if (_loading || Draft == null) return;
+            Draft.StatusStack = on;
+            LoadDraft();
+            Changed();
+        }
+
+        /// <summary>Insight points the stacking of the status needs (page 3).</summary>
+        private static float StackPoints()
+        {
+            if (Draft == null || !ForgeFormula.Stacks(Draft)) return 0f;
+            var without = Draft.Clone();
+            without.StatusStack = false;
+            return ForgeFormula.StatusPoints(Draft) + ForgeFormula.DotPoints(Draft) - ForgeFormula.StatusPoints(without) - ForgeFormula.DotPoints(without);
         }
 
         private static void RefreshStatusTexts()
@@ -1451,6 +1546,7 @@ namespace MOD_rLvJjS.Mod
             Draft.StatusTickMs = old.StatusTickMs;
             Draft.StatusFlat = old.StatusFlat;
             Draft.StatusAtkPercent = old.StatusAtkPercent;
+            Draft.StatusStack = old.StatusStack;
             Draft.Mark = old.Mark;
             DraftName = DefaultName(Selected, Draft.Pattern, DraftType);
             LoadDraft();
@@ -1483,6 +1579,8 @@ namespace MOD_rLvJjS.Mod
                 var most = ForgeFormula.MaxCount(Draft, Draft.Pattern == ForgePatternEnum.Trap ? MAX_TRAPS : ForgeFormula.MAX_COUNT);
                 if (Draft.Count > most) SetParam("Count", most);
             }
+            // the row of the target of a homing projectile comes / goes with the homing
+            if (key == "HomingDeg") LayoutForm();
             Changed();
         }
 
@@ -1540,7 +1638,7 @@ namespace MOD_rLvJjS.Mod
         {
             var w = g.world.playerUnit;
             if (Draft == null) return QualityScore(w);
-            return QualityScore(w) + ForgeFormula.FlawQuality(DraftFlaws) + ForgeFormula.LeftoverQuality(DraftPoints(), ForgeFormula.PointsLimit(Talent(w)));
+            return QualityScore(w) + DraftFlawQuality() + ForgeFormula.LeftoverQuality(DraftPoints(), ForgeFormula.PointsLimit(Talent(w)));
         }
 
         /// <summary>Most likely quality of the draft.</summary>
@@ -1624,7 +1722,7 @@ namespace MOD_rLvJjS.Mod
             if (Draft == null || Window == null) return;
             var w = g.world.playerUnit;
             var stages = new List<ForgeStage> { Draft };
-            var cost = ForgeFormula.Cost(DraftType, stages, DraftFlaws);
+            var cost = ForgeFormula.Cost(DraftType, stages, DraftFlaws, DraftTrigger, DraftTriggerValue);
             var essence = Instance?.GetEssence(w) ?? 0;
             var points = DraftPoints();
             var limit = ForgeFormula.PointsLimit(Talent(w));
@@ -1642,8 +1740,12 @@ namespace MOD_rLvJjS.Mod
             var damageLine = Draft.Pattern == ForgePatternEnum.Summon && ForgeFormula.CastsStages(DraftType)
                 ? Line("zhaohuanwu", GameTool.LS("doc_skillforge_summon_line"), LocalTextHelper.LSF("doc_skillforge_summon_value", SummonCatalogHelper.NameOf(Draft.SummonId), Math.Max(1, Draft.Count), Draft.LifeMs / 1000f)
                     + " · " + (ForgeFormula.SummonStays(Draft) ? LocalTextHelper.LSF("doc_skillforge_summon_stay_line", Draft.Radius) : GameTool.LS("doc_skillforge_summon_moves")))
+                : Draft.Pattern == ForgePatternEnum.Clone && ForgeFormula.CastsStages(DraftType)
+                ? Line("zhaohuanwu", GameTool.LS("doc_special_clone_line"), LocalTextHelper.LSF("doc_special_clone_value", ForgeFormula.SpecialCfg("Clone")?.Value ?? 0f, ForgeFormula.SpecialSec(Draft))
+                    + " · " + GameTool.LS(Draft.SummonStay ? "doc_special_clone_stays" : "doc_special_clone_moves"))
                 : Draft.Pattern == ForgePatternEnum.Stance && ForgeFormula.CastsStages(DraftType)
-                ? Line("hudun", GameTool.LS("doc_skillforge_stance_line"), LocalTextHelper.LSF("doc_skillforge_stance_value", Draft.HealPercent, Draft.AttackPercent, Draft.DefensePercent, Draft.LifeMs / 1000f))
+                ? Line("hudun", GameTool.LS("doc_skillforge_stance_line"), LocalTextHelper.LSF("doc_skillforge_stance_value", Draft.HealPercent, Draft.AttackPercent, Draft.DefensePercent, Draft.LifeMs / 1000f)
+                    + (Draft.ResistPercent > 0 ? LocalTextHelper.LSF("doc_skillforge_stance_resist", Draft.ResistPercent) : ""))
                 : hits
                 ? Line("shanghaiweili", GameTool.LS("doc_skillforge_hit_power"), LocalTextHelper.LSF("doc_skillforge_hit_power_value", perHit, Draft.ExpectedHits, budget))
                 : Line("huxin", GameTool.LS("doc_skillforge_effect_kind"), GameTool.LS("doc_skillforge_step_note"));
@@ -1653,14 +1755,15 @@ namespace MOD_rLvJjS.Mod
             var boostLine = attack && hits ? Line("shanghaiweili", GameTool.LS("doc_skillforge_boost_power"), $"x{ForgeFormula.BoostMul(DraftBoosts):0.00}") : "";
             var priceLine = hits ? PriceLine() : "";
             var statusLine = hits && Draft.Status != ForgeStatusEnum.None
-                ? Line(ForgeUIHelper.StatusIcon(Draft.Status), GameTool.LS("doc_skillforge_status"), LocalTextHelper.LSF("doc_skillforge_status_value", ForgeUIHelper.StatusText(Draft.Status), Draft.StatusChance, ForgeFormula.StatusSec(Draft), $"{(1f - ForgeFormula.StageMul(Draft)) * 100f:0}")
-                    + (ForgeFormula.IsDot(Draft.Status) ? "; " + LocalTextHelper.LSF("doc_skillforge_dot_line", ForgeFormula.DotTickDamage(Draft, ForgeFormula.PerHit(budget, new List<ForgeStage> { Draft }, Draft), realm0), ForgeFormula.DotTickMs(Draft) / 1000f) : ""))
+                ? Line(ForgeUIHelper.StatusIcon(Draft.Status), GameTool.LS("doc_skillforge_status"), LocalTextHelper.LSF("doc_skillforge_status_value", ForgeUIHelper.StatusText(Draft), Draft.StatusChance, ForgeFormula.StatusSec(Draft), $"{(1f - ForgeFormula.StageMul(Draft)) * 100f:0}")
+                    + (ForgeFormula.IsDot(Draft.Status) ? "; " + LocalTextHelper.LSF("doc_skillforge_dot_line", (long)Math.Max(1, Math.Round(ForgeFormula.DotTickDamage(Draft, ForgeFormula.PerHit(budget, new List<ForgeStage> { Draft }, Draft), realm0) * ForgeFormula.StackShare(Draft))), ForgeFormula.DotTickMs(Draft) / 1000f) : "")
+                    + (ForgeFormula.Stacks(Draft) ? "; " + LocalTextHelper.LSF("doc_skillforge_status_stack_value", ForgeFormula.StackMax(Draft), $"{ForgeFormula.StackShare(Draft) * 100f:0}") : ""))
                 : "";
             var left = Math.Max(0f, limit - points);
-            var leftLine = Line("huafu", GameTool.LS("doc_skillforge_leftover"), LocalTextHelper.LSF("doc_skillforge_leftover_value", left.ToString("0.#"), ForgeFormula.LeftoverQuality(points, limit).ToString("0.#"), ForgeFormula.FlawQuality(DraftFlaws).ToString("0.#")));
+            var leftLine = Line("huafu", GameTool.LS("doc_skillforge_leftover"), LocalTextHelper.LSF("doc_skillforge_leftover_value", left.ToString("0.#"), ForgeFormula.LeftoverQuality(points, limit).ToString("0.#"), DraftFlawQuality().ToString("0.#")));
             var flawLine = DraftFlaws.Count > 0 ? Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", DraftFlaws.Select(ForgeUIHelper.FlawText))) : "";
             // the insight used is at the top of the window
-            _settingsText?.Set(string.Join("\n", new[] { costLine, damageLine, triggerLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
+            _settingsText?.Set(string.Join("\n", new[] { costLine, damageLine, SpecialLine(), triggerLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
             _tradeText?.Set(string.Join("\n", new[] { costLine, statusLine, boostLine, priceLine, flawLine, leftLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
             RefreshPointTags();
             _essenceText?.Set(EssenceLine());
@@ -1753,7 +1856,7 @@ namespace MOD_rLvJjS.Mod
         private static int MpNow()
         {
             var maxMp = g.world.playerUnit?.GetDynProperty(UnitDynPropertyEnum.MpMax)?.value ?? 0;
-            var pct = DraftBoosts.MpPercent + ForgeFormula.StageMpPercent(new[] { Draft }) + (DraftFlaws.Contains(ForgeFlawEnum.ManaBurn) ? (int)ForgeFormula.FlawValue(ForgeFlawEnum.ManaBurn) : 0);
+            var pct = ForgeFormula.TotalMpPercent(DraftBoosts, new[] { Draft }, 0, DraftFlaws);
             return (int)(maxMp * pct / 100L);
         }
 
@@ -1772,7 +1875,7 @@ namespace MOD_rLvJjS.Mod
             switch (key)
             {
                 case "Count":
-                    if (Draft.Pattern == ForgePatternEnum.Summon) return c.PointsPerSummon * Math.Max(1, Draft.Count);
+                    if (Draft.Pattern == ForgePatternEnum.Summon) return c.PointsPerSummon * ForgeFormula.SummonWeight(new[] { Draft });
                     return ForgeFormula.CanScatter(Draft.Pattern) ? ForgeFormula.ExtraPoints(Draft) : 0f;
                 case "IntervalMs":
                 case "LifeMs":
@@ -1787,6 +1890,7 @@ namespace MOD_rLvJjS.Mod
                 case "HealPercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.HealPercent / 10f : 0f;
                 case "AttackPercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.AttackPercent / 10f : 0f;
                 case "DefensePercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.DefensePercent / 10f : 0f;
+                case "ResistPercent": return Draft.Pattern == ForgePatternEnum.Stance ? c.PointsPerStance10 * Draft.ResistPercent * c.StanceResistWeight / 10f : 0f;
                 default: return 0f;
             }
         }
@@ -1817,11 +1921,13 @@ namespace MOD_rLvJjS.Mod
             }
             foreach (var s in _shapes) s.Points.Set(PointsTag(ShapePoints(s.Key)));
             _desperatePoints?.Set(PointsTag(BoostPoints("Desperate")));
-            _statusPoints?.Set(PointsTag(ForgeFormula.StatusPoints(Draft)));
+            _statusPoints?.Set(PointsTag(ForgeFormula.StatusPoints(Draft) / ForgeFormula.StackPointsMul(Draft)));
+            _stackPoints?.Set(PointsTag(StackPoints()));
             foreach (var f in _flawLabels)
             {
-                var cfg = ForgeFormula.FlawCfg(f.Key);
-                f.Value.Set($"{ForgeUIHelper.FlawText(f.Key)} {PointsTag(-(cfg?.Points ?? 0f))}");
+                // what it gives back to this draft (nothing when it does not hurt it)
+                var idle = Draft != null && ForgeFormula.FlawRelevance(f.Key, DraftType, new[] { Draft }, DraftTrigger, DraftTriggerValue) < 0.05f;
+                f.Value.Set($"{ForgeUIHelper.FlawText(f.Key)} {PointsTag(-FlawGivesBack(f.Key))}{(idle ? " " + GameTool.LS("doc_skillforge_flaw_idle") : "")}");
             }
             if (DraftType == ForgeFormula.ABILITY)
             {
@@ -1835,18 +1941,31 @@ namespace MOD_rLvJjS.Mod
         public static string FlawLabel(ForgeFlawEnum f) => _flawLabels.TryGetValue(f, out var t) ? t.Get()?.ToString() : null;
 
         /// <summary>Creation points of the draft (tests).</summary>
-        public static float DraftPoints() => Draft == null ? 0f : ForgeFormula.Points(DraftType, new[] { Draft }, ForgeFormula.IsAttack(DraftType) ? DraftBoosts : null, DraftFlaws, DraftTriggerChance, DraftTriggerCooldown);
+        public static float DraftPoints() => Draft == null ? 0f : ForgeFormula.Points(DraftType, new[] { Draft }, ForgeFormula.IsAttack(DraftType) ? DraftBoosts : null, DraftFlaws, DraftTriggerChance, DraftTriggerCooldown, DraftTrigger, DraftTriggerValue);
+
+        /// <summary>Quality score the flaws of the draft add (each by how much it hurts the draft).</summary>
+        private static float DraftFlawQuality() => Draft == null ? 0f : ForgeFormula.FlawQuality(DraftFlaws, DraftType, new[] { Draft }, DraftTrigger, DraftTriggerValue);
+
+        /// <summary>Insight a flaw gives back to the draft now (with it taken or not: what it changes).</summary>
+        public static float FlawGivesBack(ForgeFlawEnum f)
+        {
+            if (Draft == null) return 0f;
+            var with = DraftFlaws.Where(x => x != f).Concat(new[] { f }).ToList();
+            var without = DraftFlaws.Where(x => x != f).ToList();
+            var stages = new[] { Draft };
+            return ForgeFormula.FlawPoints(with, DraftType, stages, DraftTrigger, DraftTriggerValue) - ForgeFormula.FlawPoints(without, DraftType, stages, DraftTrigger, DraftTriggerValue);
+        }
 
         /// <summary>Why the draft cannot be created now (null: it can).</summary>
         public static string DraftError() => Draft == null || Instance == null ? null
-            : Instance.CannotForge(g.world.playerUnit, DraftType, new List<ForgeStage> { Draft }, true, ForgeFormula.IsAttack(DraftType) ? DraftBoosts : null, DraftFlaws, DraftTriggerChance, DraftTriggerCooldown);
+            : Instance.CannotForge(g.world.playerUnit, DraftType, new List<ForgeStage> { Draft }, true, ForgeFormula.IsAttack(DraftType) ? DraftBoosts : null, DraftFlaws, DraftTriggerChance, DraftTriggerCooldown, DraftTrigger, DraftTriggerValue);
 
         /// <summary>Price of a cast of the draft (power options, statuses): MP, HP, desperation; empty: none.</summary>
         private static string PriceLine()
         {
             var b = DraftBoosts;
             var parts = new List<string>();
-            var mp = b.MpPercent + (ForgeFormula.CastsStages(DraftType) ? ForgeFormula.StageMpPercent(new[] { Draft }) : 0);
+            var mp = ForgeFormula.CastsStages(DraftType) ? ForgeFormula.TotalMpPercent(b, new[] { Draft }, 0, DraftFlaws) : b.MpPercent;
             // an attack: the game still takes the MP of its base martial art; the options add a share of the max MP
             if (ForgeFormula.IsAttack(DraftType)) parts.Add($"{Icon("lingli")}{GameTool.LS("doc_skillforge_price_base_mp")}");
             if (mp > 0) parts.Add($"+{mp}% {GameTool.LS("doc_skillforge_price_max_mp")}");

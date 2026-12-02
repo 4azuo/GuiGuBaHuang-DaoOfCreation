@@ -4278,5 +4278,797 @@
     "ch": "让特效偏离其原本方向旋转。有些特效原本是横着画的（例如平躺的飞剑）：旋转到与飞行方向一致即可。只影响外观，不改变伤害与命中。",
     "tc": "讓特效偏離其原本方向旋轉。有些特效原本是橫著畫的（例如平躺的飛劍）：旋轉到與飛行方向一致即可。只影響外觀，不改變傷害與命中。",
     "kr": "이펙트를 원래 방향에서 회전합니다. 일부 이펙트는 옆으로 그려져 있습니다(누워 있는 비검 등): 날아가는 방향을 가리키도록 돌리세요. 외형만 바뀌며 피해와 명중은 그대로입니다."
+  },
+  {
+    "id": -1200001567,
+    "key": "doc_skillforge_status_stack",
+    "en": "Stacking",
+    "ch": "叠加",
+    "tc": "疊加",
+    "kr": "중첩"
+  },
+  {
+    "id": -1200001568,
+    "key": "doc_skillforge_status_stack_value",
+    "en": "stacks up to {0} times, {1}% of the status each",
+    "ch": "最多叠加 {0} 层，每层为状态的 {1}%",
+    "tc": "最多疊加 {0} 層，每層為狀態的 {1}%",
+    "kr": "최대 {0}중첩, 중첩당 상태의 {1}%"
+  },
+  {
+    "id": -1200001569,
+    "key": "doc_skillforge_err_mp",
+    "en": "A cast would need {0}% of the max MP: more than all of it",
+    "ch": "每次施展需要最大真元的 {0}%：超过了全部",
+    "tc": "每次施展需要最大真元的 {0}%：超過了全部",
+    "kr": "한 번 시전에 최대 영력의 {0}%가 필요합니다: 전부보다 많습니다"
+  },
+  {
+    "id": -1200001570,
+    "key": "doc_skillforge_err_slowstart_start",
+    "en": "'Slow start' and the battle start trigger cannot be taken together: it would never fire",
+    "ch": "「迟发」与「战斗开始」触发不能同时选择：永远不会触发",
+    "tc": "「遲發」與「戰鬥開始」觸發不能同時選擇：永遠不會觸發",
+    "kr": "'느린 시작'과 '전투 시작' 발동은 함께 선택할 수 없습니다: 절대 발동하지 않습니다"
+  },
+  {
+    "id": -1200001571,
+    "key": "doc_skillforge_err_bound_lowhp",
+    "en": "'Bound' (above half HP) and a low HP trigger at half HP or below cannot be taken together: it would never fire",
+    "ch": "「束缚」（气血过半）与气血过半以下的低气血触发不能同时选择：永远不会触发",
+    "tc": "「束縛」（氣血過半）與氣血過半以下的低氣血觸發不能同時選擇：永遠不會觸發",
+    "kr": "'속박'(체력 절반 이상)과 체력 절반 이하의 저체력 발동은 함께 선택할 수 없습니다: 절대 발동하지 않습니다"
+  },
+  {
+    "id": -1200001600,
+    "key": "doc_form_fieldtime",
+    "en": "Slowed Time Array",
+    "ch": "迟时阵",
+    "tc": "遲時陣",
+    "kr": "지시진"
+  },
+  {
+    "id": -1200001601,
+    "key": "doc_formd_fieldtime",
+    "en": "An array where time runs slow: enemies in it move, recover their arts and cast their projectiles slower.",
+    "ch": "时间迟缓的阵法：阵中敌人移动、恢复功法和施放的飞弹都会变慢。",
+    "tc": "時間遲緩的陣法：陣中敵人移動、恢復功法和施放的飛彈都會變慢。",
+    "kr": "시간이 느리게 흐르는 진법: 진 안의 적은 이동, 공법 회복, 투사체가 느려집니다."
+  },
+  {
+    "id": -1200001602,
+    "key": "doc_form_fieldbind",
+    "en": "Binding Array",
+    "ch": "定身阵",
+    "tc": "定身陣",
+    "kr": "정신진"
+  },
+  {
+    "id": -1200001603,
+    "key": "doc_formd_fieldbind",
+    "en": "An array that binds the enemies who walk into it: they cannot move for a moment, but still fight.",
+    "ch": "束缚踏入之敌的阵法：敌人片刻无法移动，但仍可出招。",
+    "tc": "束縛踏入之敵的陣法：敵人片刻無法移動，但仍可出招。",
+    "kr": "들어온 적을 묶는 진법: 잠시 움직이지 못하지만 공격은 합니다."
+  },
+  {
+    "id": -1200001604,
+    "key": "doc_form_fieldgravity",
+    "en": "Gravity Array",
+    "ch": "引力阵",
+    "tc": "引力陣",
+    "kr": "인력진"
+  },
+  {
+    "id": -1200001605,
+    "key": "doc_formd_fieldgravity",
+    "en": "An array that keeps pulling enemies to its centre.",
+    "ch": "不断将敌人吸向中心的阵法。",
+    "tc": "不斷將敵人吸向中心的陣法。",
+    "kr": "적을 계속 중심으로 끌어당기는 진법."
+  },
+  {
+    "id": -1200001606,
+    "key": "doc_form_fieldgale",
+    "en": "Gale Wall",
+    "ch": "罡风壁",
+    "tc": "罡風壁",
+    "kr": "강풍벽"
+  },
+  {
+    "id": -1200001607,
+    "key": "doc_formd_fieldgale",
+    "en": "An array of wind that pushes enemies out and keeps them from walking in.",
+    "ch": "以风为阵，将敌人推出且使其无法进入。",
+    "tc": "以風為陣，將敵人推出且使其無法進入。",
+    "kr": "바람의 진법: 적을 밀어내고 들어오지 못하게 합니다."
+  },
+  {
+    "id": -1200001608,
+    "key": "doc_form_seek",
+    "en": "Soul Chase",
+    "ch": "追魂",
+    "tc": "追魂",
+    "kr": "추혼"
+  },
+  {
+    "id": -1200001609,
+    "key": "doc_formd_seek",
+    "en": "Homing projectiles lock on a target and chase it anywhere: the nearest, the weakest or the marked one.",
+    "ch": "追踪飞弹锁定目标并紧追不舍：最近的、最虚弱的或带印记的。",
+    "tc": "追蹤飛彈鎖定目標並緊追不捨：最近的、最虛弱的或帶印記的。",
+    "kr": "유도 투사체가 목표를 고정하고 끝까지 쫓습니다: 가장 가까운, 가장 약한, 또는 각인된 적."
+  },
+  {
+    "id": -1200001610,
+    "key": "doc_form_root",
+    "en": "Rooting",
+    "ch": "定身",
+    "tc": "定身",
+    "kr": "정신"
+  },
+  {
+    "id": -1200001611,
+    "key": "doc_formd_root",
+    "en": "A status of earth and wood: the target cannot move nor step, but still uses its arts.",
+    "ch": "土木之术：目标无法移动和使用身法，但仍可施展功法。",
+    "tc": "土木之術：目標無法移動和使用身法，但仍可施展功法。",
+    "kr": "토목의 상태: 대상은 이동과 신법을 쓰지 못하지만 공법은 씁니다."
+  },
+  {
+    "id": -1200001612,
+    "key": "doc_form_clone",
+    "en": "Avatar Clone",
+    "ch": "化身",
+    "tc": "化身",
+    "kr": "화신"
+  },
+  {
+    "id": -1200001613,
+    "key": "doc_formd_clone",
+    "en": "Call a double of yourself that fights at your side for a while, moving or standing where it appears.",
+    "ch": "召出自身的分身并肩作战片刻，可行动或原地不动。",
+    "tc": "召出自身的分身並肩作戰片刻，可行動或原地不動。",
+    "kr": "잠시 함께 싸우는 분신을 부릅니다. 움직이거나 나타난 자리에 머뭅니다."
+  },
+  {
+    "id": -1200001614,
+    "key": "item_name384472324",
+    "en": "Manual: Slowed Time Array",
+    "ch": "秘籍：迟时阵",
+    "tc": "秘籍：遲時陣",
+    "kr": "비급: 지시진"
+  },
+  {
+    "id": -1200001615,
+    "key": "item_desc384472324",
+    "en": "A rare secret art left by strong bosses. Study it to make arrays that slow time in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中创造迟时之阵。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中創造遲時之陣。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 시간을 늦추는 진법을 만들 수 있습니다."
+  },
+  {
+    "id": -1200001616,
+    "key": "item_name384472325",
+    "en": "Manual: Binding Array",
+    "ch": "秘籍：定身阵",
+    "tc": "秘籍：定身陣",
+    "kr": "비급: 정신진"
+  },
+  {
+    "id": -1200001617,
+    "key": "item_desc384472325",
+    "en": "A rare secret art left by strong bosses. Study it to make binding arrays in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中创造定身之阵。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中創造定身之陣。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 묶는 진법을 만들 수 있습니다."
+  },
+  {
+    "id": -1200001618,
+    "key": "item_name384472326",
+    "en": "Manual: Gravity Array",
+    "ch": "秘籍：引力阵",
+    "tc": "秘籍：引力陣",
+    "kr": "비급: 인력진"
+  },
+  {
+    "id": -1200001619,
+    "key": "item_desc384472326",
+    "en": "A rare secret art left by strong bosses. Study it to make arrays that pull enemies in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中创造引力之阵。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中創造引力之陣。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 적을 끌어당기는 진법을 만들 수 있습니다."
+  },
+  {
+    "id": -1200001620,
+    "key": "item_name384472327",
+    "en": "Manual: Gale Wall",
+    "ch": "秘籍：罡风壁",
+    "tc": "秘籍：罡風壁",
+    "kr": "비급: 강풍벽"
+  },
+  {
+    "id": -1200001621,
+    "key": "item_desc384472327",
+    "en": "A rare secret art left by strong bosses. Study it to make walls of wind in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中创造罡风之壁。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中創造罡風之壁。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 바람의 벽을 만들 수 있습니다."
+  },
+  {
+    "id": -1200001622,
+    "key": "item_name384472328",
+    "en": "Manual: Soul Chase",
+    "ch": "秘籍：追魂",
+    "tc": "秘籍：追魂",
+    "kr": "비급: 추혼"
+  },
+  {
+    "id": -1200001623,
+    "key": "item_desc384472328",
+    "en": "A rare secret art left by strong bosses. Study it to make projectiles that lock on their target in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中创造锁定目标的飞弹。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中創造鎖定目標的飛彈。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 목표를 고정하는 투사체를 만들 수 있습니다."
+  },
+  {
+    "id": -1200001624,
+    "key": "item_name384472329",
+    "en": "Manual: Rooting",
+    "ch": "秘籍：定身",
+    "tc": "秘籍：定身",
+    "kr": "비급: 정신"
+  },
+  {
+    "id": -1200001625,
+    "key": "item_desc384472329",
+    "en": "A rare secret art left by strong bosses. Study it to root your targets in place in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中使目标定身。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中使目標定身。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 대상을 그 자리에 묶을 수 있습니다."
+  },
+  {
+    "id": -1200001626,
+    "key": "item_name384472330",
+    "en": "Manual: Avatar Clone",
+    "ch": "秘籍：化身",
+    "tc": "秘籍：化身",
+    "kr": "비급: 화신"
+  },
+  {
+    "id": -1200001627,
+    "key": "item_desc384472330",
+    "en": "A rare secret art left by strong bosses. Study it to call a double of yourself in Dao Insight.",
+    "ch": "强大首领留下的稀有秘术。研读后可在悟法中召出自身分身。",
+    "tc": "強大首領留下的稀有秘術。研讀後可在悟法中召出自身分身。",
+    "kr": "강한 보스가 남긴 희귀한 비술. 연구하면 오법에서 자신의 분신을 부를 수 있습니다."
+  },
+  {
+    "id": -1200001628,
+    "key": "doc_skillforge_field_timeslow",
+    "en": "Slowed time",
+    "ch": "迟时",
+    "tc": "遲時",
+    "kr": "지시"
+  },
+  {
+    "id": -1200001629,
+    "key": "doc_skillforge_field_bind",
+    "en": "Binding",
+    "ch": "定身",
+    "tc": "定身",
+    "kr": "정신"
+  },
+  {
+    "id": -1200001630,
+    "key": "doc_skillforge_field_gravity",
+    "en": "Gravity",
+    "ch": "引力",
+    "tc": "引力",
+    "kr": "인력"
+  },
+  {
+    "id": -1200001631,
+    "key": "doc_skillforge_field_gale",
+    "en": "Gale wall",
+    "ch": "罡风",
+    "tc": "罡風",
+    "kr": "강풍"
+  },
+  {
+    "id": -1200001632,
+    "key": "doc_skillforge_seek",
+    "en": "Target",
+    "ch": "锁定",
+    "tc": "鎖定",
+    "kr": "목표"
+  },
+  {
+    "id": -1200001633,
+    "key": "doc_skillforge_seek_front",
+    "en": "Nearest ahead",
+    "ch": "前方最近",
+    "tc": "前方最近",
+    "kr": "전방 최근접"
+  },
+  {
+    "id": -1200001634,
+    "key": "doc_skillforge_seek_locknearest",
+    "en": "Lock: nearest",
+    "ch": "锁定：最近",
+    "tc": "鎖定：最近",
+    "kr": "고정: 최근접"
+  },
+  {
+    "id": -1200001635,
+    "key": "doc_skillforge_seek_lockweakest",
+    "en": "Lock: weakest",
+    "ch": "锁定：最虚弱",
+    "tc": "鎖定：最虛弱",
+    "kr": "고정: 최약체"
+  },
+  {
+    "id": -1200001636,
+    "key": "doc_skillforge_seek_lockmarked",
+    "en": "Lock: marked",
+    "ch": "锁定：有印记",
+    "tc": "鎖定：有印記",
+    "kr": "고정: 각인 대상"
+  },
+  {
+    "id": -1200001637,
+    "key": "doc_help_seek_t",
+    "en": "Target of a homing projectile",
+    "ch": "追踪目标",
+    "tc": "追蹤目標",
+    "kr": "유도 목표"
+  },
+  {
+    "id": -1200001638,
+    "key": "doc_help_seek",
+    "en": "A homing projectile turns to the nearest enemy in front of it and never turns back. With Soul Chase (a rare manual) it locks on a target when it leaves - the nearest, the one lowest on HP, or one that bears your marks - and chases it in any direction until it dies, then the next one. It still turns only as fast as its homing allows.",
+    "ch": "追踪飞弹会转向前方最近的敌人，且不会回头。习得追魂（稀有秘籍）后，飞弹出手时锁定一个目标——最近的、生命最低的或带有你印记的——向任何方向追击直至其死亡，再换下一个。转向速度仍受追踪度数限制。",
+    "tc": "追蹤飛彈會轉向前方最近的敵人，且不會回頭。習得追魂（稀有秘籍）後，飛彈出手時鎖定一個目標——最近的、生命最低的或帶有你印記的——向任何方向追擊直至其死亡，再換下一個。轉向速度仍受追蹤度數限制。",
+    "kr": "유도 투사체는 앞쪽의 가장 가까운 적으로 돌며 뒤로 돌지 않습니다. 추혼(희귀 비급)을 익히면 발사할 때 목표를 고정합니다(가장 가까운, 체력이 가장 낮은, 또는 각인된 적). 그 목표가 죽을 때까지 어느 방향으로든 쫓고, 그다음 목표로 넘어갑니다. 회전 속도는 여전히 유도 각도에 따릅니다."
+  },
+  {
+    "id": -1200001639,
+    "key": "doc_skillforge_pattern_clone",
+    "en": "Clone",
+    "ch": "化身",
+    "tc": "化身",
+    "kr": "화신"
+  },
+  {
+    "id": -1200001640,
+    "key": "doc_skillforge_pat_clone",
+    "en": "Avatar",
+    "ch": "身",
+    "tc": "身",
+    "kr": "신"
+  },
+  {
+    "id": -1200001641,
+    "key": "doc_skillforge_status_root",
+    "en": "Rooted",
+    "ch": "定身",
+    "tc": "定身",
+    "kr": "정신"
+  },
+  {
+    "id": -1200001642,
+    "key": "doc_special_err_misfit",
+    "en": "This effect does not look like what it does: {0}. Choose an effect that suits it.",
+    "ch": "此特效与其作用不相符：{0}。请选择相符的特效。",
+    "tc": "此特效與其作用不相符：{0}。請選擇相符的特效。",
+    "kr": "이 이펙트는 하는 일과 어울리지 않습니다: {0}. 어울리는 이펙트를 고르세요."
+  },
+  {
+    "id": -1200001643,
+    "key": "doc_special_misfit_mark",
+    "en": "(does not suit the effect)",
+    "ch": "（与特效不符）",
+    "tc": "（與特效不符）",
+    "kr": "(이펙트와 맞지 않음)"
+  },
+  {
+    "id": -1200001644,
+    "key": "doc_special_line",
+    "en": "Special effect",
+    "ch": "特殊效果",
+    "tc": "特殊效果",
+    "kr": "특수 효과"
+  },
+  {
+    "id": -1200001645,
+    "key": "doc_special_value",
+    "en": "{0}, {1} s, upkeep {2}% {3} a second",
+    "ch": "{0}，{1} 秒，每秒维持消耗 {2}% {3}",
+    "tc": "{0}，{1} 秒，每秒維持消耗 {2}% {3}",
+    "kr": "{0}, {1}초, 초당 유지 {2}% {3}"
+  },
+  {
+    "id": -1200001646,
+    "key": "doc_special_mp",
+    "en": "MP",
+    "ch": "灵力",
+    "tc": "靈力",
+    "kr": "영력"
+  },
+  {
+    "id": -1200001647,
+    "key": "doc_special_sp",
+    "en": "SP",
+    "ch": "念力",
+    "tc": "念力",
+    "kr": "염력"
+  },
+  {
+    "id": -1200001648,
+    "key": "doc_special_clone_line",
+    "en": "Clone",
+    "ch": "化身",
+    "tc": "化身",
+    "kr": "화신"
+  },
+  {
+    "id": -1200001649,
+    "key": "doc_special_clone_value",
+    "en": "{0}% of your HP, attack and defense, {1} s",
+    "ch": "你的生命、攻击、防御的 {0}%，{1} 秒",
+    "tc": "你的生命、攻擊、防禦的 {0}%，{1} 秒",
+    "kr": "체력·공격·방어의 {0}%, {1}초"
+  },
+  {
+    "id": -1200001650,
+    "key": "doc_special_clone_moves",
+    "en": "moves and fights",
+    "ch": "行动作战",
+    "tc": "行動作戰",
+    "kr": "움직이며 싸움"
+  },
+  {
+    "id": -1200001651,
+    "key": "doc_special_clone_stays",
+    "en": "stands where it appears",
+    "ch": "原地不动",
+    "tc": "原地不動",
+    "kr": "나타난 자리에 머묾"
+  },
+  {
+    "id": -1200001652,
+    "key": "doc_skillforge_p_resist",
+    "en": "Resistance",
+    "ch": "抗性",
+    "tc": "抗性",
+    "kr": "저항"
+  },
+  {
+    "id": -1200001653,
+    "key": "doc_skillforge_stance_resist",
+    "en": ", shrugs off {0}% of harmful effects (statuses, push / pull, zones)",
+    "ch": "，{0}%几率抵抗负面效果（状态、推拉、领域）",
+    "tc": "，{0}%機率抵抗負面效果（狀態、推拉、領域）",
+    "kr": ", 해로운 효과 {0}% 저항 (상태, 밀기 / 당기기, 영역)"
+  },
+  {
+    "id": -1200001654,
+    "key": "doc_skillforge_status_blind",
+    "en": "Blind",
+    "ch": "致盲",
+    "tc": "致盲",
+    "kr": "실명"
+  },
+  {
+    "id": -1200001655,
+    "key": "doc_skillforge_seal",
+    "en": "Seals",
+    "ch": "封印",
+    "tc": "封印",
+    "kr": "봉인"
+  },
+  {
+    "id": -1200001656,
+    "key": "doc_skillforge_seal_all",
+    "en": "Every art",
+    "ch": "全部功法",
+    "tc": "全部功法",
+    "kr": "모든 기술"
+  },
+  {
+    "id": -1200001657,
+    "key": "doc_skillforge_seal_skillleft",
+    "en": "Martial art slot",
+    "ch": "武技栏",
+    "tc": "武技欄",
+    "kr": "무기 칸"
+  },
+  {
+    "id": -1200001658,
+    "key": "doc_skillforge_seal_skillright",
+    "en": "Spirit art slot",
+    "ch": "灵技栏",
+    "tc": "靈技欄",
+    "kr": "영기 칸"
+  },
+  {
+    "id": -1200001659,
+    "key": "doc_skillforge_seal_step",
+    "en": "Movement slot",
+    "ch": "身法栏",
+    "tc": "身法欄",
+    "kr": "신법 칸"
+  },
+  {
+    "id": -1200001660,
+    "key": "doc_skillforge_seal_ultimate",
+    "en": "Ultimate slot",
+    "ch": "绝技栏",
+    "tc": "絕技欄",
+    "kr": "절기 칸"
+  },
+  {
+    "id": -1200001661,
+    "key": "doc_skillforge_seal_random",
+    "en": "One slot at random",
+    "ch": "随机一栏",
+    "tc": "隨機一欄",
+    "kr": "무작위 한 칸"
+  },
+  {
+    "id": -1200001662,
+    "key": "doc_skillforge_seal_heart",
+    "en": "Heart arts",
+    "ch": "心法",
+    "tc": "心法",
+    "kr": "심법"
+  },
+  {
+    "id": -1200001663,
+    "key": "doc_skillforge_seal_treasure",
+    "en": "Treasures and pills",
+    "ch": "法宝与丹药",
+    "tc": "法寶與丹藥",
+    "kr": "법보와 단약"
+  },
+  {
+    "id": -1200001664,
+    "key": "doc_skillforge_nocast_mp",
+    "en": "{0}: not enough MP ({1} needed, {2} left)",
+    "ch": "{0}：灵力不足（需要{1}，剩余{2}）",
+    "tc": "{0}：靈力不足（需要{1}，剩餘{2}）",
+    "kr": "{0}: 영력 부족 (필요 {1}, 남음 {2})"
+  },
+  {
+    "id": -1200001665,
+    "key": "doc_skillforge_nocast_overmp",
+    "en": "{0} needs {1}% of your MP a cast, more than all of it: forge it again",
+    "ch": "{0}每次施展需要{1}%灵力，超过全部灵力：请重新锻造",
+    "tc": "{0}每次施展需要{1}%靈力，超過全部靈力：請重新鍛造",
+    "kr": "{0} 시전마다 영력 {1}% 필요, 최대치를 넘음: 다시 단조하세요"
+  },
+  {
+    "id": -1200001666,
+    "key": "doc_skillforge_nocast_hp",
+    "en": "{0}: not enough HP to pay its price ({1} needed, {2} left)",
+    "ch": "{0}：生命不足以支付代价（需要{1}，剩余{2}）",
+    "tc": "{0}：生命不足以支付代價（需要{1}，剩餘{2}）",
+    "kr": "{0}: 대가를 치를 체력 부족 (필요 {1}, 남음 {2})"
+  },
+  {
+    "id": -1200001667,
+    "key": "doc_skillforge_nocast_bound",
+    "en": "{0} works only above half HP",
+    "ch": "{0}仅在生命高于一半时可用",
+    "tc": "{0}僅在生命高於一半時可用",
+    "kr": "{0}은(는) 체력 절반 이상일 때만 사용 가능"
+  },
+  {
+    "id": -1200001668,
+    "key": "doc_skillforge_nocast_desperate",
+    "en": "{0} works only below half HP",
+    "ch": "{0}仅在生命低于一半时可用",
+    "tc": "{0}僅在生命低於一半時可用",
+    "kr": "{0}은(는) 체력 절반 이하일 때만 사용 가능"
+  },
+  {
+    "id": -1200001669,
+    "key": "doc_skillforge_nocast_slowstart",
+    "en": "{0} can be used in {1} s",
+    "ch": "{0}将在{1}秒后可用",
+    "tc": "{0}將在{1}秒後可用",
+    "kr": "{0}은(는) {1}초 후 사용 가능"
+  },
+  {
+    "id": -1200001670,
+    "key": "doc_skillforge_nocast_sealed",
+    "en": "{0} is sealed",
+    "ch": "{0}被封印",
+    "tc": "{0}被封印",
+    "kr": "{0}이(가) 봉인됨"
+  },
+  {
+    "id": -1200001671,
+    "key": "doc_skillforge_cond_prevhit_no",
+    "en": "The stage before never hits (stance, summon, clone, support field): \"previous stage hit\" cannot be chosen",
+    "ch": "前一阶段不会命中（架势、召唤、分身、辅助领域）：不能选择“前一阶段命中”",
+    "tc": "前一階段不會命中（架勢、召喚、分身、輔助領域）：不能選擇「前一階段命中」",
+    "kr": "이전 단계는 적중하지 않음 (자세, 소환, 분신, 보조 영역): \"이전 단계 적중\"을 선택할 수 없음"
+  },
+  {
+    "id": -1200001672,
+    "key": "doc_skillforge_flaw_idle",
+    "en": "(no effect on this art)",
+    "ch": "（对此功法无影响）",
+    "tc": "（對此功法無影響）",
+    "kr": "(이 기술에 영향 없음)"
+  },
+  {
+    "id": -1200001673,
+    "key": "doc_bp_title",
+    "en": "Arts",
+    "ch": "功法",
+    "tc": "功法",
+    "kr": "기술"
+  },
+  {
+    "id": -1200001674,
+    "key": "doc_bp_ready",
+    "en": "Ready",
+    "ch": "就绪",
+    "tc": "就緒",
+    "kr": "준비됨"
+  },
+  {
+    "id": -1200001675,
+    "key": "doc_bp_cd",
+    "en": "Cooldown {0} s",
+    "ch": "冷却 {0}秒",
+    "tc": "冷卻 {0}秒",
+    "kr": "재사용 {0}초"
+  },
+  {
+    "id": -1200001676,
+    "key": "doc_bp_waiting",
+    "en": "Waits: {0}",
+    "ch": "等待：{0}",
+    "tc": "等待：{0}",
+    "kr": "대기: {0}"
+  },
+  {
+    "id": -1200001677,
+    "key": "doc_bp_sealed",
+    "en": "Sealed",
+    "ch": "被封印",
+    "tc": "被封印",
+    "kr": "봉인됨"
+  },
+  {
+    "id": -1200001678,
+    "key": "doc_bp_noctrl",
+    "en": "Out of control",
+    "ch": "失控",
+    "tc": "失控",
+    "kr": "제어 불가"
+  },
+  {
+    "id": -1200001679,
+    "key": "doc_skillforge_nocast_noctrl",
+    "en": "{0}: you are out of control (stunned, paralyzed)",
+    "ch": "{0}：处于失控状态（眩晕、麻痹）",
+    "tc": "{0}：處於失控狀態（眩暈、麻痺）",
+    "kr": "{0}: 제어 불가 상태 (기절, 마비)"
+  },
+  {
+    "id": -1200001680,
+    "key": "doc_bp_mp",
+    "en": "MP {1}/{0}",
+    "ch": "灵力 {1}/{0}",
+    "tc": "靈力 {1}/{0}",
+    "kr": "영력 {1}/{0}"
+  },
+  {
+    "id": -1200001681,
+    "key": "doc_bp_overmp",
+    "en": "Needs {0}% MP",
+    "ch": "需要{0}%灵力",
+    "tc": "需要{0}%靈力",
+    "kr": "영력 {0}% 필요"
+  },
+  {
+    "id": -1200001682,
+    "key": "doc_bp_hp",
+    "en": "HP short",
+    "ch": "生命不足",
+    "tc": "生命不足",
+    "kr": "체력 부족"
+  },
+  {
+    "id": -1200001683,
+    "key": "doc_bp_bound",
+    "en": "Needs HP > 1/2",
+    "ch": "需生命>一半",
+    "tc": "需生命>一半",
+    "kr": "체력 > 1/2 필요"
+  },
+  {
+    "id": -1200001684,
+    "key": "doc_bp_desperate",
+    "en": "Needs HP < 1/2",
+    "ch": "需生命<一半",
+    "tc": "需生命<一半",
+    "kr": "체력 < 1/2 필요"
+  },
+  {
+    "id": -1200001685,
+    "key": "doc_bp_slowstart",
+    "en": "In {0} s",
+    "ch": "{0}秒后",
+    "tc": "{0}秒後",
+    "kr": "{0}초 후"
+  },
+  {
+    "id": -1200001686,
+    "key": "doc_bp_mp_cast",
+    "en": "MP a cast",
+    "ch": "每次灵力",
+    "tc": "每次靈力",
+    "kr": "시전당 영력"
+  },
+  {
+    "id": -1200001687,
+    "key": "doc_bp_cooldown",
+    "en": "Cooldown",
+    "ch": "冷却",
+    "tc": "冷卻",
+    "kr": "재사용"
+  },
+  {
+    "id": -1200001688,
+    "key": "doc_bp_trigger",
+    "en": "Trigger",
+    "ch": "触发",
+    "tc": "觸發",
+    "kr": "발동"
+  },
+  {
+    "id": -1200001689,
+    "key": "doc_bp_state",
+    "en": "State:",
+    "ch": "状态：",
+    "tc": "狀態：",
+    "kr": "상태:"
+  },
+  {
+    "id": -1200001690,
+    "key": "doc_opt_battle_panel",
+    "en": "Arts panel in battle",
+    "ch": "战斗功法面板",
+    "tc": "戰鬥功法面板",
+    "kr": "전투 기술 패널"
+  },
+  {
+    "id": -1200001691,
+    "key": "doc_opt_battle_panel_desc",
+    "en": "At the right edge of a battle: your arts from active to passive, their state and why one cannot be used now; the mouse over one shows it in detail; click its title to fold it.",
+    "ch": "战斗中屏幕右侧：从主动到被动列出你的功法、状态及无法使用的原因；鼠标悬停显示详情；点击标题可折叠。",
+    "tc": "戰鬥中螢幕右側：從主動到被動列出你的功法、狀態及無法使用的原因；滑鼠懸停顯示詳情；點擊標題可摺疊。",
+    "kr": "전투 중 화면 오른쪽: 능동부터 수동까지 기술, 상태, 사용할 수 없는 이유; 마우스를 올리면 상세 정보; 제목을 클릭해 접기."
+  },
+  {
+    "id": -1200001692,
+    "key": "doc_opt_g_battle",
+    "en": "Battle",
+    "ch": "战斗",
+    "tc": "戰鬥",
+    "kr": "전투"
+  },
+  {
+    "id": -1200001693,
+    "key": "doc_bp_damage",
+    "en": "Damage of a cast (one target)",
+    "ch": "每次施展伤害（单目标）",
+    "tc": "每次施展傷害（單目標）",
+    "kr": "시전당 피해 (단일 대상)"
   }
 ]

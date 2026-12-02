@@ -3,7 +3,7 @@
 Dao of Creation (Workshop `3844723387`, mod id / CacheId `rLvJjS`, namespace `MOD_rLvJjS`) is a mod built on ModLib.
 It can be loaded together with Taoist: every cache id is prefixed `DOC_`, the title screen button is one row below Taoist's.
 
-Related docs: [01-Features](01-Features.md) · [02-Configs](02-Configs.md) · [03-Test-Scenarios](03-Test-Scenarios.md) · [04-Autotest](04-Autotest.md) · [05-Backlog](05-Backlog.md) · ModLib: [00-Architecture](../../GuiGuBaHuang-ModLib/docs/00-Architecture.md)
+Related docs: [01-Features](01-Features.md) · [02-Configs](02-Configs.md) · [03-Test-Scenarios](03-Test-Scenarios.md) · [04-Autotest](04-Autotest.md) · [05-Backlog](05-Backlog.md) · [06-Special-Effects-Survey](06-Special-Effects-Survey.md) · ModLib: [00-Architecture](../../GuiGuBaHuang-ModLib/docs/00-Architecture.md)
 
 ## Source layout (`3844723387/ModProject/ModCode/ModMain/`)
 

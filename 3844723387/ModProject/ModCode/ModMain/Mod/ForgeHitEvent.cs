@@ -21,7 +21,9 @@ namespace MOD_rLvJjS.Mod
         public override void OnBattleUnitHitDynIntHandler(UnitHitDynIntHandler e)
         {
             base.OnBattleUnitHitDynIntHandler(e);
+            var t = ProfileHelper.Now();
             try { ForgeBattle.CapNow(e); } catch (Exception ex) { DebugHelper.WriteLine(ex); }
+            ProfileHelper.Add("hook damage", t);
         }
     }
 }

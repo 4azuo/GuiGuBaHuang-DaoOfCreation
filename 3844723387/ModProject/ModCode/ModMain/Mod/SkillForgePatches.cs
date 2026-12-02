@@ -106,8 +106,13 @@ namespace MOD_rLvJjS.Mod
                 try
                 {
                     if (SkillForgeEvent.Instance == null || !GameHelper.IsInBattlle()) return;
-                    var path = __args?.OfType<string>().FirstOrDefault();
-                    if (!string.IsNullOrEmpty(path)) SkillForgeEvent.Instance.SeeEffect(path);
+                    var t = ProfileHelper.Now();
+                    try
+                    {
+                        var path = __args?.OfType<string>().FirstOrDefault();
+                        if (!string.IsNullOrEmpty(path)) SkillForgeEvent.Instance.SeeEffect(path);
+                    }
+                    finally { ProfileHelper.Add("hook effect", t); }
                 }
                 catch (Exception ex)
                 {
