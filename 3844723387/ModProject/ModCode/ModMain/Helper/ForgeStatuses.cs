@@ -417,7 +417,12 @@ namespace MOD_rLvJjS.Helper
                     Remove(a);
                     continue;
                 }
-                Vector2 pos = a.Target.transform.position;
+                // a target destroyed without dying (taken out of the battle): its status ends
+                if (!ForgeBattle.TryPos(a.Target, out var pos))
+                {
+                    Remove(a);
+                    continue;
+                }
                 if (a.Fx?.Go != null) a.Fx.Go.transform.position = new Vector3(pos.x, pos.y + (ForgeFormula.StatusCfg(a.Status)?.EffectY ?? 0f), a.Fx.Go.transform.position.z);
                 // a tick is never sent later (ticks are spread already: each status its own time), it counts in the frame's hits
                 if (a.TickDamage > 0 && now >= a.NextTick)

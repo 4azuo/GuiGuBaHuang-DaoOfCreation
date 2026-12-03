@@ -238,7 +238,9 @@ namespace MOD_rLvJjS.Helper
             public ForgedBook Book;
             /// <summary>The martial art of the game whose shot the cast replaces (null: a heart art): its hits count as its own.</summary>
             public SkillAttack Skill;
-            public Vector2 CasterPos => Caster?.transform != null ? (Vector2)Caster.transform.position : Vector2.zero;
+            /// <summary>Where the caster stands; a caster taken out of the battle (destroyed): where it was last seen.</summary>
+            public Vector2 CasterPos => TryPos(Caster, out var at) ? _casterLastPos = at : _casterLastPos;
+            private Vector2 _casterLastPos;
             /// <summary>The position of a unit is its feet: its body above.</summary>
             public float BodyBase => 0f;
             /// <summary>HP already taken from each target by this cast (pointer of the unit): the cap is for the whole cast.</summary>
@@ -257,8 +259,8 @@ namespace MOD_rLvJjS.Helper
             {
                 if (Caster == null) yield break;
                 foreach (var u in Units())
-                    if (u != null && !u.isDie && u.transform != null && Caster.IsEnemy(u))
-                        yield return new KeyValuePair<object, Vector2>(u, u.transform.position);
+                    if (u != null && !u.isDie && Caster.IsEnemy(u) && TryPos(u, out var at))
+                        yield return new KeyValuePair<object, Vector2>(u, at);
             }
 
             /// <summary>
@@ -766,6 +768,16 @@ namespace MOD_rLvJjS.Helper
             var t = ProfileHelper.Now();
             try { return BattleHelper.UnitsThisFrame(); }
             finally { ProfileHelper.Add("units read", t); }
+        }
+
+        /// <summary>The position of a unit; false when the game destroyed it (a unit taken out of the battle without dying,
+        /// as the waves of a sect defense battle: its wrapper stays, reading it throws).</summary>
+        public static bool TryPos(UnitCtrlBase u, out Vector2 pos)
+        {
+            pos = default;
+            if (u == null) return false;
+            try { pos = u.transform.position; return true; }
+            catch { return false; }
         }
 
         /// <summary>The battle scene has its unit list (the units can be read).</summary>

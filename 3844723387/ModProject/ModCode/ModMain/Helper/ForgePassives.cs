@@ -243,6 +243,9 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Missed chances of a low HP / MP trigger (tests).</summary>
         public static int Missed { get; private set; }
 
+        /// <summary>Heart arts taken out of the battle because their unit was destroyed without dying (tests).</summary>
+        public static int Dropped { get; private set; }
+
         /// <summary>The same unit (Il2Cpp wrappers compared by pointer).</summary>
         private static bool Same(UnitCtrlBase a, UnitCtrlBase b) => a != null && b != null && a.Pointer == b.Pointer;
 
@@ -262,10 +265,27 @@ namespace MOD_rLvJjS.Helper
                 return false;
             }
             var u = p.Unit;
-            var from = (Vector2)u.transform.position;
-            var foe = ForgeBattle.Units().Where(x => x != null && !x.isDie && u.IsEnemy(x))
-                .OrderBy(x => ((Vector2)x.transform.position - from).sqrMagnitude).FirstOrDefault();
-            var dir = foe != null ? (Vector2)foe.transform.position - from : Vector2.right;
+            // a unit taken out of the battle without dying (the waves of a sect defense battle) is destroyed by the game
+            // while its wrapper stays: its heart arts leave the battle (the player's wait to follow the player's new unit)
+            if (!ForgeBattle.TryPos(u, out var from))
+            {
+                if (!p.OfPlayer)
+                {
+                    _all.Remove(p);
+                    Dropped++;
+                }
+                return false;
+            }
+            Vector2 foePos = default;
+            var best = float.MaxValue;
+            UnitCtrlBase foe = null;
+            foreach (var x in ForgeBattle.Units())
+            {
+                if (x == null || x.isDie || !u.IsEnemy(x) || !ForgeBattle.TryPos(x, out var at)) continue;
+                var d = (at - from).sqrMagnitude;
+                if (d < best) { best = d; foe = x; foePos = at; }
+            }
+            var dir = foe != null ? foePos - from : Vector2.right;
             var fizzled = ForgeBattle.Fizzled;
             if (ForgeBattle.Cast(u, p.Book, from, dir) == null)
             {
