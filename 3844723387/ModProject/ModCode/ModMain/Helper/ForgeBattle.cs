@@ -1,3 +1,4 @@
+using EBattleTypeData;
 using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Mod;
 using MOD_rLvJjS.Object;
@@ -478,7 +479,7 @@ namespace MOD_rLvJjS.Helper
         }
 
         /// <summary>The last handler of the damage of a hit (ForgeHitEvent): the hit of a forged art is cut to its cap.</summary>
-        public static void CapNow(EBattleTypeData.UnitHitDynIntHandler e)
+        public static void CapNow(UnitHitDynIntHandler e)
         {
             if (_hitMax <= 0 || e?.dynV == null || e.hitUnit == null || e.hitUnit.Pointer != _hitTarget) return;
             long v = e.dynV.baseValue;

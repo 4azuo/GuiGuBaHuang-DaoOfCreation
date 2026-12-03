@@ -1,4 +1,5 @@
-﻿using ModLib.AutoTest;
+﻿using EGameTypeData;
+using ModLib.AutoTest;
 using ModLib.Helper;
 using ModLib.Mod;
 using ModLib.Object;
@@ -77,7 +78,7 @@ namespace MOD_rLvJjS.AutoTest
         public static void RaiseOpenUIEnd(ModEvent ev, string cacheId, UIBase ui, UIType.UITypeBase t)
         {
             if (ev != null && ui != null && !IsLoaded(cacheId))
-                ev.OnOpenUIEnd(new EGameTypeData.OpenUIEnd(ui, t));
+                ev.OnOpenUIEnd(new OpenUIEnd(ui, t));
         }
 
         /// <summary>Custom UIs (UICover/UICustom) currently registered for a game UI type.</summary>
