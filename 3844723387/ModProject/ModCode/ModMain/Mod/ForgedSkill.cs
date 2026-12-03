@@ -20,6 +20,8 @@ namespace MOD_rLvJjS.Mod
         /// <summary>soleID and effect of the last forged step used (tests).</summary>
         public static string LastSoleId { get; private set; }
         public static string LastEffectPath { get; private set; }
+        /// <summary>Scale of the last step effect / its first scale (tests: the stage's Scale, not growing cast after cast).</summary>
+        public static float LastEffectScale { get; private set; }
         /// <summary>What the last cast of the player was (tests: kind, game type, step in use, id).</summary>
         public static string LastPlayerCast { get; private set; }
 
@@ -61,9 +63,11 @@ namespace MOD_rLvJjS.Mod
                     return;
                 _lastPlayed[key] = DateTime.Now;
                 var st = book.Stages[0];
-                BattleEffectHelper.CreateEffect(book.EffectPath, cunit.transform.position, book.EffectSec, go =>
+                var path = book.EffectPath;
+                BattleEffectHelper.CreateEffect(path, cunit.transform.position, book.EffectSec, go =>
                 {
-                    if (go != null && Math.Abs(st.Scale - 1f) > 0.01f) go.transform.localScale = go.transform.localScale * st.Scale;
+                    ForgeBattle.Shape(go, path, st.Scale);
+                    LastEffectScale = ForgeBattle.ScaleRatio(go, path);
                 }, disarm: true);
                 if (cunit.IsPlayer()) SkillForgeEvent.Instance.AddInsight();
                 PlayedCount++;

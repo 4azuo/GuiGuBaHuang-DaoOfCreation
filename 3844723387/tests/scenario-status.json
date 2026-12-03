@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T13:47:01",
+  "updatedAt": "2026-12-03T07:40:11",
   "counts": {
     "OK": 21,
     "NG": 0,
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-02T13:47:01",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261202-133701",
+      "lastRun": "2026-12-03T07:40:11",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261203-073411-s2",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -272,8 +272,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-12-02T13:47:01",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261202-133701",
+      "lastRun": "2026-12-03T07:40:11",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261203-073411-s2",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -342,7 +342,11 @@
         "TB-03-63": "OK",
         "TB-03-64": "OK",
         "TB-03-65": "OK",
-        "TB-03-66": "OK"
+        "TB-03-66": "OK",
+        "TB-03-67": "OK",
+        "TB-03-68": "OK",
+        "TB-03-69": "OK",
+        "TB-03-70": "OK"
       }
     },
     {

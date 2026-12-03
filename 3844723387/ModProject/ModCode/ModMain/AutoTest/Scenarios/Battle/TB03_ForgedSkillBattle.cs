@@ -1,5 +1,6 @@
 using ModLib.AutoTest;
 using System;
+using System.Collections.Generic;
 using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Helper;
 using MOD_rLvJjS.Mod;
@@ -429,6 +430,30 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Assert(ForgeBattle.UnitEffectsReported > reported || EffectCatalogHelper.UnitEffects.Contains(path), "reported (once a session)");
                 }, 12000)
                 .Step("effect commands harmless", c => c.Assert(InBattle, "12 s later the steps still run in the battle"), 100)
+                .Step("effect scale kept", c =>
+                {
+                    // the game gives back an effect already used: a scaled effect spawned again is not scaled twice (an art
+                    // grew at every cast, the whole screen covered after 5 casts)
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (p == null || !InBattle) return;
+                    // an effect of a forged art of this battle (made already: its first shape is known)
+                    var path = ForgeBattle.SpawnedComponents.Keys.FirstOrDefault(k => k != @"Effect\Battle\Skill\heluoyuciji");
+                    c.Assert(path != null, "an effect of a forged art was spawned");
+                    if (path == null) return;
+                    var go = ForgeBattle.SpawnEffect(path, (UnityEngine.Vector2)p.transform.position + new UnityEngine.Vector2(3f, 0f), 1f);
+                    c.Assert(go != null, $"{path} made");
+                    if (go == null) return;
+                    var ratios = new List<float> { ForgeBattle.ScaleRatio(go, path) };
+                    // the same object shaped again, as a pooled effect cast again
+                    for (var i = 0; i < 3; i++)
+                    {
+                        ForgeBattle.Shape(go, path, 1.5f, 30f);
+                        ratios.Add(ForgeBattle.ScaleRatio(go, path));
+                    }
+                    c.Info($"{path}: scale ratios (spawned, then x1.5 three times) {string.Join(", ", ratios.Select(r => r.ToString("0.00")))}");
+                    c.Assert(Math.Abs(ratios[0] - 1f) < 0.01f, "spawned at its first scale");
+                    c.Assert(ratios.Skip(1).All(r => Math.Abs(r - 1.5f) < 0.01f), "x1.5 each time, never x2.25");
+                }, 1000)
                 .Step("step result", c =>
                 {
                     if (stepId == null) return;

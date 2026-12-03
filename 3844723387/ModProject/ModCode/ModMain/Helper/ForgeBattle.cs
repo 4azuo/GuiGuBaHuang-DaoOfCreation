@@ -141,8 +141,30 @@ namespace MOD_rLvJjS.Helper
             finally { ProfileHelper.Add("effect made", t, true); }
             UnitPartsRemoved += parts;
             if (first) ReportUnitEffect(path);
+            Shape(go, path);
             return go;
         }
+
+        /// <summary>Scale and rotation of each effect as first made (path): the game gives back an effect already used.</summary>
+        private static readonly Dictionary<string, KeyValuePair<Vector3, Quaternion>> _baseShape = new Dictionary<string, KeyValuePair<Vector3, Quaternion>>();
+
+        /// <summary>
+        /// The size (x <paramref name="scale"/>) and angle of an effect set from its first shape, never from its shape now: an
+        /// effect used again by the game keeps the scale of its previous cast (an art grew at every cast).
+        /// </summary>
+        public static void Shape(GameObject go, string path, float scale = 1f, float angleDeg = 0f)
+        {
+            if (go == null || string.IsNullOrEmpty(path)) return;
+            var tr = go.transform;
+            if (!_baseShape.TryGetValue(path, out var b))
+                _baseShape[path] = b = new KeyValuePair<Vector3, Quaternion>(tr.localScale, tr.rotation);
+            tr.localScale = b.Key * scale;
+            tr.rotation = Math.Abs(angleDeg) > 0.01f ? Quaternion.Euler(0f, 0f, angleDeg) : b.Value;
+        }
+
+        /// <summary>The scale of an effect now / as first made (tests: it must not grow cast after cast).</summary>
+        public static float ScaleRatio(GameObject go, string path)
+            => go != null && _baseShape.TryGetValue(path, out var b) && Math.Abs(b.Key.x) > 1e-6f ? go.transform.localScale.x / b.Key.x : 0f;
 
         /// <summary>
         /// A unit a forged art may push / pull (knockback, a pulling field): not a boss, not protected from control by the game
@@ -226,8 +248,7 @@ namespace MOD_rLvJjS.Helper
             {
                 var go = SpawnEffect(path, pos, lifeSec);
                 if (go == null) return null;
-                if (Math.Abs(scale - 1f) > 0.01f) go.transform.localScale = go.transform.localScale * scale;
-                if (Math.Abs(angleDeg) > 0.01f) go.transform.rotation = Quaternion.Euler(0f, 0f, angleDeg);
+                Shape(go, path, scale, angleDeg);
                 return new BattleFx { Go = go };
             }
 
