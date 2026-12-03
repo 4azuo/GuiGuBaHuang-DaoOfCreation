@@ -81,21 +81,21 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     if (!c.Assert(npc != null, "an NPC to fight")) return;
                     spellBook = Forge(c, ForgeFormula.SKILL_RIGHT, TestEffect("projectile"), ForgePatternEnum.Projectile, s => { s.Count = 1; s.Range = 12; s.Speed = 14; });
                     var ls = spellBook == null ? null : Learn(c, spellBook);
-                    if (ls != null) { spellId = ls.data.soleID; oldRight = Player.data.unitData.skillRight; Player.data.unitData.skillRight = spellId; }
+                    if (ls != null) { spellId = ls.data.soleID; oldRight = Player.data.unitData.skillRight; Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", spellId); }
                     lowBook = Forge(c, ForgeFormula.ABILITY, TestEffect("explosion"), ForgePatternEnum.Strike, null, null, ForgeTriggerEnum.LowHp, 10, 2f, 30);
                     var ll = lowBook == null ? null : Learn(c, lowBook);
                     var slots = Player.data.unitData.abilitys;
-                    if (ll != null && slots != null && slots.Length > 0) { lowId = ll.data.soleID; oldAbility = slots[0]; slots[0] = lowId; }
+                    if (ll != null && slots != null && slots.Length > 0) { lowId = ll.data.soleID; oldAbility = slots[0]; Il2CppWriteHelper.SetItem(slots, 0, lowId); }
                     // a heart art every 3 hits of the player, a field of many hits (before: its own hits fired it again)
                     everyBook = Forge(c, ForgeFormula.ABILITY, TestEffect("explosion"), ForgePatternEnum.Field, s => { s.Radius = 5f; s.LifeMs = 2000; s.IntervalMs = 400; }, null, ForgeTriggerEnum.EveryHits, 100, 1f, 3);
                     var le = everyBook == null ? null : Learn(c, everyBook);
-                    if (le != null && slots != null && slots.Length > 1) { everyId = le.data.soleID; oldAbility2 = slots[1]; slots[1] = everyId; }
+                    if (le != null && slots != null && slots.Length > 1) { everyId = le.data.soleID; oldAbility2 = slots[1]; Il2CppWriteHelper.SetItem(slots, 1, everyId); }
                     summonBook = Forge(c, ForgeFormula.ULTIMATE, TestEffect("summon"), ForgePatternEnum.Summon, s => { s.Count = 3; s.LifeMs = 30000; s.SummonId = 1304; s.DelayMs = 0; });
                     npcBook = Forge(c, ForgeFormula.SKILL_LEFT, TestEffect("explosion"), ForgePatternEnum.Strike, s => { s.Hits = 1; s.Radius = 3f; },
                         null, ForgeTriggerEnum.BattleStart, 100, 5f, 0, null, npc);
                     var prop = npcBook == null ? null : npc.GetUnitProps().FirstOrDefault(x => x.soleID == npcBook.SoleId);
                     var learnt = prop == null ? null : npc.data.unitData.StudyActionMartialProp(prop);
-                    if (learnt != null) { npcArtId = learnt.data.soleID; oldNpcLeft = npc.data.unitData.skillLeft; npc.data.unitData.skillLeft = npcArtId; }
+                    if (learnt != null) { npcArtId = learnt.data.soleID; oldNpcLeft = npc.data.unitData.skillLeft; Il2CppWriteHelper.SetField(npc.data.unitData, "skillLeft", npcArtId); }
                     c.Info($"opponent {npc.GetName()}; player spell {spellId}, heart art (low HP 30 %, 10 %, cd 2 s) {lowId}, summons {summonBook?.SoleId}, NPC forged attack {npcArtId} (left slot; right: {npc.data.unitData.skillRight})");
                 }, 500)
                 .Step("start duel", c => { if (npc != null) StartRealDuel(npc); })
@@ -433,11 +433,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 {
                     AutoTestEvent.EveryFrame = null;
                     ForgePassives.UseLog = null;
-                    if (spellId != null) Player.data.unitData.skillRight = oldRight ?? "";
+                    if (spellId != null) Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", oldRight ?? "");
                     var slots = Player.data.unitData.abilitys;
-                    if (lowId != null && slots != null && slots.Length > 0) slots[0] = oldAbility ?? "";
-                    if (everyId != null && slots != null && slots.Length > 1) slots[1] = oldAbility2 ?? "";
-                    if (npc != null && oldNpcLeft != null) npc.data.unitData.skillLeft = oldNpcLeft;
+                    if (lowId != null && slots != null && slots.Length > 0) Il2CppWriteHelper.SetItem(slots, 0, oldAbility ?? "");
+                    if (everyId != null && slots != null && slots.Length > 1) Il2CppWriteHelper.SetItem(slots, 1, oldAbility2 ?? "");
+                    if (npc != null && oldNpcLeft != null) Il2CppWriteHelper.SetField(npc.data.unitData, "skillLeft", oldNpcLeft);
                     c.Assert(OnMap, "player back on the world map");
                 }, 1000);
         }

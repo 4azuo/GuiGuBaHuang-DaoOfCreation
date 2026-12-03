@@ -142,7 +142,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Assert(plainBook != null && everyBook != null && onHitBook != null && monstBook != null && stanceBook != null, "the books made");
                     // the plain book learnt in the martial art slot (the battle panel shows it)
                     var learnt = plainBook != null ? Learn(c, plainBook) : null;
-                    if (learnt != null) { leftId = learnt.data.soleID; oldLeft = Player.data.unitData.skillLeft; Player.data.unitData.skillLeft = leftId; }
+                    if (learnt != null) { leftId = learnt.data.soleID; oldLeft = Player.data.unitData.skillLeft; Il2CppWriteHelper.SetField(Player.data.unitData, "skillLeft", leftId); }
                 }, 500)
                 .Step("start duel", c => { if (npc != null) StartRealDuel(npc); })
                 .Wait("battle loaded", c => { StartBattle(); ProtectPlayer(); return npc == null || InBattle; }, 90000, 1000)
@@ -495,7 +495,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 {
                     ForgePassives.HeartHitsFire = false;
                     ForgeStatuses.HeartsIgnoreGameStates = false;
-                    if (oldLeft != null) Player.data.unitData.skillLeft = oldLeft;
+                    if (oldLeft != null) Il2CppWriteHelper.SetField(Player.data.unitData, "skillLeft", oldLeft);
                     c.Assert(OnMap, "player back on the world map");
                 }, 1000);
         }

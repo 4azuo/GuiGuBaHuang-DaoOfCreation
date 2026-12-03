@@ -257,14 +257,15 @@ namespace MOD_rLvJjS.Mod
         private void RemoveMartial(WorldUnitBase w, string soleId)
         {
             var d = w.data.unitData;
-            if (d.skillLeft == soleId) d.skillLeft = "";
-            if (d.skillRight == soleId) d.skillRight = "";
-            if (d.step == soleId) d.step = "";
-            if (d.ultimate == soleId) d.ultimate = "";
+            // written with the GC write barrier (ModLib Il2CppWriteHelper: a plain set can leave a collected string in the saved data)
+            if (d.skillLeft == soleId) Il2CppWriteHelper.SetField(d, "skillLeft", "");
+            if (d.skillRight == soleId) Il2CppWriteHelper.SetField(d, "skillRight", "");
+            if (d.step == soleId) Il2CppWriteHelper.SetField(d, "step", "");
+            if (d.ultimate == soleId) Il2CppWriteHelper.SetField(d, "ultimate", "");
             var slots = d.abilitys;
             if (slots != null)
                 for (var i = 0; i < slots.Length; i++)
-                    if (slots[i] == soleId) slots[i] = "";
+                    if (slots[i] == soleId) Il2CppWriteHelper.SetItem(slots, i, "");
             if (d.GetActionMartial(soleId) != null) d.DelActionMartial(soleId);
             if (w.GetUnitProps().Any(x => x.soleID == soleId)) w.RemoveUnitProp(soleId);
             Books.Remove(soleId);

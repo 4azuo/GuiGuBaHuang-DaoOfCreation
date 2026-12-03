@@ -656,10 +656,12 @@ namespace MOD_rLvJjS.Mod
             var learnt = prop == null ? null : w.data.unitData.StudyActionMartialProp(prop);
             if (learnt?.data != null)
             {
+                // strings written into the unit with the GC write barrier (ModLib Il2CppWriteHelper: a plain set can leave a collected
+                // string in the saved data: "Fail to save the game")
                 if (type == ForgeFormula.SKILL_LEFT && (string.IsNullOrEmpty(w.data.unitData.skillLeft) || _random.NextDouble() < 0.5))
-                    w.data.unitData.skillLeft = learnt.data.soleID;
+                    Il2CppWriteHelper.SetField(w.data.unitData, "skillLeft", learnt.data.soleID);
                 if (type == ForgeFormula.SKILL_RIGHT && (string.IsNullOrEmpty(w.data.unitData.skillRight) || _random.NextDouble() < 0.5))
-                    w.data.unitData.skillRight = learnt.data.soleID;
+                    Il2CppWriteHelper.SetField(w.data.unitData, "skillRight", learnt.data.soleID);
                 if (heart)
                 {
                     // a free slot of heart art, else now and then the last one
@@ -669,7 +671,11 @@ namespace MOD_rLvJjS.Mod
                         var i = 0;
                         while (i < slots.Length && !string.IsNullOrEmpty(slots[i])) i++;
                         if (i == slots.Length && _random.NextDouble() < 0.3) i = slots.Length - 1;
-                        if (i < slots.Length) slots[i] = learnt.data.soleID;
+                        if (i < slots.Length)
+                        {
+                            Il2CppWriteHelper.SetItem(slots, i, learnt.data.soleID);
+                            DebugHelper.WriteLine($"SkillForgeEvent: heart art {learnt.data.soleID} of {w.GetUnitId()} in slot {i}/{slots.Length}");
+                        }
                     }
                 }
             }

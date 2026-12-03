@@ -60,8 +60,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                         hitId = ph.data.soleID;
                         oldPassive = slots[0];
                         oldPassive2 = slots[1];
-                        slots[0] = passiveId;
-                        slots[1] = hitId;
+                        Il2CppWriteHelper.SetItem(slots, 0, passiveId);
+                        Il2CppWriteHelper.SetItem(slots, 1, hitId);
                         c.Info($"heart arts in slots 1-2 of {slots.Length}: {passiveId} (battle start, {passiveBook.EffectPath}), {hitId} (when hit, {hitBook.EffectPath})");
                     }
                     ForgePassives.Fires.TryGetValue(ForgeTriggerEnum.BattleStart, out startFires);
@@ -80,8 +80,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     stepId = s2.data.soleID;
                     oldLeft = Player.data.unitData.skillRight;
                     oldStep = Player.data.unitData.step;
-                    Player.data.unitData.skillRight = skillId;
-                    Player.data.unitData.step = stepId;
+                    Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", skillId);
+                    Il2CppWriteHelper.SetField(Player.data.unitData, "step", stepId);
                     c.Info($"equipped: attack {skillId} ({skillBook.EffectPath}), step {stepId} ({stepBook.EffectPath}); before: {oldLeft}, {oldStep}");
                     c.AssertEqual(skillId, Player.GetMartialSpecial()?.data?.soleID, "forged spell equipped");
                     c.Info($"left slot (game attack): {Player.GetMartialAttack()?.martialInfo?.name}");
@@ -469,10 +469,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 {
                     ForgeFormula.Cfg.UnlockChance = chance;
                     ForgeBattle.AimOverride = null;
-                    if (oldLeft != null) Player.data.unitData.skillRight = oldLeft;
-                    if (oldStep != null) Player.data.unitData.step = oldStep;
-                    if (passiveId != null) Player.data.unitData.abilitys[0] = oldPassive ?? "";
-                    if (hitId != null) Player.data.unitData.abilitys[1] = oldPassive2 ?? "";
+                    if (oldLeft != null) Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", oldLeft);
+                    if (oldStep != null) Il2CppWriteHelper.SetField(Player.data.unitData, "step", oldStep);
+                    if (passiveId != null) Il2CppWriteHelper.SetItem(Player.data.unitData.abilitys, 0, oldPassive ?? "");
+                    if (hitId != null) Il2CppWriteHelper.SetItem(Player.data.unitData.abilitys, 1, oldPassive2 ?? "");
                     var now = SkillForgeEvent.Instance.Unlocked.Count;
                     c.Info($"effects comprehended in the battle: {now - unlocked} (last {SkillForgeEvent.LastComprehended})");
                     c.Assert(now > unlocked, "effects shown by martial arts in the battle were comprehended (chance raised for the test)");

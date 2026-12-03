@@ -69,7 +69,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                         burnId = learnt.data.soleID;
                         burnBook = SkillForgeEvent.GetBook(burnId);
                         oldRight = Player.data.unitData.skillRight;
-                        Player.data.unitData.skillRight = burnId;
+                        Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", burnId);
                     }
                     npc = Npcs.Where(x => !x.isDie).OrderBy(x => x.GetGradeLvl()).FirstOrDefault();
                     if (!c.Assert(npc != null, "an NPC to fight")) return;
@@ -289,7 +289,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     SkillForgeEvent.TechniqueChanceOverride = null;
                     ForgeBattle.FizzleOverride = null;
                     ForgeBattle.AimOverride = null;
-                    if (burnId != null) Player.data.unitData.skillRight = oldRight ?? "";
+                    if (burnId != null) Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", oldRight ?? "");
                     SkillForgeEvent.Instance.Drafts.RemoveAll(x => x.FromNpc);
                     c.Assert(ForgeStatuses.Count == 0, "no status left after the battle");
                     c.Assert(OnMap, "player back on the world map");

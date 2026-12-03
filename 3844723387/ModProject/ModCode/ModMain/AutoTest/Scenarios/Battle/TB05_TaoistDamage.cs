@@ -55,7 +55,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     oneId = learnt.data.soleID;
                     oneBook = SkillForgeEvent.GetBook(oneId);
                     oldRight = Player.data.unitData.skillRight;
-                    Player.data.unitData.skillRight = oneId;
+                    Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", oneId);
                     npc = Npcs.Where(x => !x.isDie).OrderBy(x => x.GetGradeLvl()).FirstOrDefault();
                     c.Assert(npc != null, "an NPC to fight");
                     c.Info($"fire spell {oneBook?.EffectPath}; points 1 projectile {(oneBook == null ? 0 : ForgeFormula.Points(oneBook.MartialType, oneBook.Stages))}, 5 projectiles {(fiveBook == null ? 0 : ForgeFormula.Points(fiveBook.MartialType, fiveBook.Stages))} (Taoist x{ForgeFormula.ExtraHitMul:0.#} an extra hit)");
@@ -194,7 +194,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 .Step("restore", c =>
                 {
                     ForgeBattle.AimOverride = null;
-                    if (oneId != null) Player.data.unitData.skillRight = oldRight ?? "";
+                    if (oneId != null) Il2CppWriteHelper.SetField(Player.data.unitData, "skillRight", oldRight ?? "");
                 }, 500);
         }
 
