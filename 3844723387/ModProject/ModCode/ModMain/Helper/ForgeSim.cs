@@ -251,6 +251,8 @@ namespace MOD_rLvJjS.Helper
         private readonly IForgeWorld _world;
         private readonly List<KeyValuePair<double, Action>> _timeline = new List<KeyValuePair<double, Action>>();
         private readonly List<Shot> _shots = new List<Shot>();
+        /// <summary>Stopped (battle over) while it was moving on: what is left of the frame is not done.</summary>
+        private bool _stopped;
         private readonly List<KeyValuePair<double, IForgeFx>> _follow = new List<KeyValuePair<double, IForgeFx>>();
         private readonly System.Random _rnd;
         private double _time;
@@ -658,10 +660,14 @@ namespace MOD_rLvJjS.Helper
             var due = _timeline.Where(x => x.Key <= _time).ToList();
             _timeline.RemoveAll(x => x.Key <= _time);
             foreach (var a in due.OrderBy(x => x.Key))
-                a.Value();
-            // projectiles
-            foreach (var s in _shots)
             {
+                if (_stopped) return false;
+                a.Value();
+            }
+            // projectiles (a hit may stop the cast: the last enemy killed ends the battle, ForgeBattle.Clear)
+            foreach (var s in _shots.ToArray())
+            {
+                if (_stopped) return false;
                 var was = s.Pos;
                 if (!Fly(s, dt)) { s.Done = true; s.Fx?.Destroy(); continue; }
                 if (s.Wait > 0f) continue;
@@ -687,6 +693,7 @@ namespace MOD_rLvJjS.Helper
             // traps: burst when an enemy comes within their radius, gone after their time
             foreach (var tr in _traps.ToList())
             {
+                if (_stopped) return false;
                 if (tr.BurstAt <= 0f)
                 {
                     if (_time >= tr.Until) { tr.Fx?.Destroy(); _traps.Remove(tr); continue; }
@@ -711,6 +718,7 @@ namespace MOD_rLvJjS.Helper
                 HitAround(tr.Pos, tr.Radius, tr.Damage, tr.Stage, tr.Index);
             }
             // area effects follow the caster
+            if (_stopped) return false;
             _follow.RemoveAll(x => x.Key < _time);
             foreach (var f in _follow) f.Value?.SetPos(_world.CasterPos);
             return !IsDone;
@@ -719,6 +727,7 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Everything of the cast removed (battle over, window closed).</summary>
         public void Stop()
         {
+            _stopped = true;
             foreach (var s in _shots) s.Fx?.Destroy();
             _shots.Clear();
             foreach (var t in _traps) t.Fx?.Destroy();

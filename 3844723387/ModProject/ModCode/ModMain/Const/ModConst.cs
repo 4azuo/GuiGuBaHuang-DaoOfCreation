@@ -6,9 +6,9 @@ namespace MOD_rLvJjS.Const
     public static class ModConst
     {
         /// <summary>Version of the mod (release tag DaoOfCreation-&lt;version&gt;, title screen button, autotest reports).</summary>
-        public const string DAO_OF_CREATION_VERSION = "1.1.1";
+        public const string DAO_OF_CREATION_VERSION = "1.1.2";
         /// <summary>Lowest ModLib version this mod is built for (warning on the title screen when older).</summary>
-        public const string MODLIB_REQUIRED_VERSION = "2.3.12";
+        public const string MODLIB_REQUIRED_VERSION = "2.3.13";
 
         //Events
         public const string UI_TITLE_SCREEN_EVENT = "DOC_UITitleScreenEvent";
