@@ -156,6 +156,7 @@
 		"SummonTierCost": 0.25,
 		"StanceResistWeight": 1.5,
 		"BossControlFactor": 0.5,
+		"StatusResistCap": 0.9,
 		"ForgetBooksYears": 5,
 		"NpcHeartShare": 0.15,
 		"CostPerSummon": 6.0,

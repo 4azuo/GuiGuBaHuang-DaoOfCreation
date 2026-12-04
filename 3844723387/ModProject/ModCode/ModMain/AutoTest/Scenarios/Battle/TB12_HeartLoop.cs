@@ -264,6 +264,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     var p = ModBattleEvent.PlayerUnit;
                     if (!InBattle || p == null || monst == null) return;
                     var id = p.GetWorldUnit().GetUnitId();
+                    // the cap of the lasting resistances (StatusResistCap) lifted for these checks: 100 % is then certain
+                    var cap0 = ForgeFormula.Cfg.StatusResistCap;
+                    ForgeFormula.Cfg.StatusResistCap = 1f;
                     c.Assert(DocApi.SetStatusResist(id, "Chill", 100) && DocApi.SetStatusResist(id, "All", 50), "DocApi sets a resistance to a status and to every status");
                     c.Assert(!DocApi.SetStatusResist(id, "NoSuchStatus", 10), "an unknown status is refused");
                     c.AssertEqual(100, DocApi.GetStatusResist(id, "chill"), "resistance to the chill (any case)");
@@ -279,6 +282,28 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     DocApi.SetStatusResist(id, "Chill", 0);
                     DocApi.SetStatusResist(id, "All", 0);
                     c.AssertEqual(0, DocApi.GetStatusResist(id, "Chill"), "0 takes the resistance off");
+                    ForgeFormula.Cfg.StatusResistCap = cap0;
+
+                    // DocApi 3: sources do not replace each other (1 - Π(1 - r)), a provider, the cap
+                    DocApi.SetStatusResist("test.a", id, "Poison", 50);
+                    DocApi.SetStatusResist("test.b", id, "Poison", 50);
+                    c.AssertEqual(50, DocApi.GetStatusResist("test.a", id, "Poison"), "the resistance of one source");
+                    c.AssertEqual(75, DocApi.GetStatusResist(id, "Poison"), "two sources of 50 %: 1 - 0.5 x 0.5 = 75 %");
+                    DocApi.RegisterStatusResistProvider("test.c", new System.Func<string, string, int>((u, s) => u == id && s == "Poison" ? 100 : 0));
+                    c.AssertEqual((int)System.Math.Round(ForgeFormula.Cfg.StatusResistCap * 100f), DocApi.GetStatusResist(id, "Poison"), "a provider of 100 %: the total held at StatusResistCap");
+                    c.AssertEqual(0, DocApi.GetStatusResist(id, "Burn"), "the provider and the sources only for the poison");
+                    DocApi.RegisterStatusResistProvider("test.c", null);
+                    DocApi.SetStatusResist("test.a", id, "Poison", 0);
+                    DocApi.SetStatusResist("test.b", id, "Poison", 0);
+                    c.AssertEqual(0, DocApi.GetStatusResist(id, "Poison"), "sources and provider taken off");
+
+                    // DocApi 3: a status put outside a forged art (a monster on the player)
+                    var weaken0 = Applied(ForgeStatusEnum.Weaken);
+                    ForgeStatuses.Unward(p);
+                    var put = DocApi.Inflict(monst, p, "Weaken", 2f, 100);
+                    c.Info($"[inflict] weaken on the player: {put}, applied {Applied(ForgeStatusEnum.Weaken) - weaken0}");
+                    c.Assert(put && Applied(ForgeStatusEnum.Weaken) == weaken0 + 1, "Inflict puts a status of the forged arts outside a forged art");
+                    c.Assert(!DocApi.Inflict(monst, p, "NoSuchStatus", 2f, 100) && !DocApi.Inflict(null, p, "Weaken", 2f, 100), "unknown status or no caster: nothing");
                 }, 500)
 
                 // (4) push: a larger body is pushed less (PushFactor), none above PushMaxBodySize

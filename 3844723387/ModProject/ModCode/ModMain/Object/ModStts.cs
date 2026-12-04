@@ -291,6 +291,9 @@ namespace MOD_rLvJjS.Object
             /// <summary>A status that takes the control of the target lasts this share on a boss; a boss the game protects (Stoic)
             /// is slowed for that time instead.</summary>
             public float BossControlFactor { get; set; } = 0.5f;
+            /// <summary>Highest lasting resistance of a unit to a status, all the sources of other mods together (DocApi
+            /// SetStatusResist / RegisterStatusResistProvider: 1 - product of (1 - r)), 0..1; a stance is drawn after it.</summary>
+            public float StatusResistCap { get; set; } = 0.9f;
             /// <summary>Books of a dead creator are forgotten after this many years without an owner.</summary>
             public int ForgetBooksYears { get; set; } = 5;
             /// <summary>Share of the NPC creations that are heart arts (their trigger drawn).</summary>

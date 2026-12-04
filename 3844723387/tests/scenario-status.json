@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:15:51",
+  "updatedAt": "2026-12-04T14:24:13",
   "counts": {
     "OK": 21,
     "NG": 0,
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-04T13:15:51",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131058",
+      "lastRun": "2026-12-04T14:24:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-141913",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -681,8 +681,8 @@
       "feature": "ForgePassives",
       "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
       "result": "OK",
-      "lastRun": "2026-12-04T13:15:51",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131058",
+      "lastRun": "2026-12-04T14:24:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-141913",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -746,7 +746,14 @@
         "TB-12-58": "OK",
         "TB-12-59": "OK",
         "TB-12-60": "OK",
-        "TB-12-61": "OK"
+        "TB-12-61": "OK",
+        "TB-12-62": "OK",
+        "TB-12-63": "OK",
+        "TB-12-64": "OK",
+        "TB-12-65": "OK",
+        "TB-12-66": "OK",
+        "TB-12-67": "OK",
+        "TB-12-68": "OK"
       }
     },
     {
@@ -948,8 +955,8 @@
       "feature": "DocApi",
       "title": "Dao of Creation as Taoist sees it (its DocHelper)",
       "result": "OK",
-      "lastRun": "2026-12-04T13:15:51",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131058",
+      "lastRun": "2026-12-04T14:04:44",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-135932-s2",
       "tester": "autotest",
       "note": null,
       "checks": {

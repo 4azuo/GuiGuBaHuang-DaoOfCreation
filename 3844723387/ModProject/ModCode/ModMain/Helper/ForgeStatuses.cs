@@ -475,30 +475,78 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Tests: the resistance of a unit taken off.</summary>
         public static void Unward(UnitCtrlBase u) { if (u != null) _wards.Remove(u.Pointer); }
 
-        /// <summary>Lasting resistances of world units (unit id -> status -> %; None: every status), set by other mods
-        /// (DocApi.SetStatusResist: the races of Myriad Races). Not saved: the mod that sets them sets them again at each load.</summary>
-        private static readonly Dictionary<string, Dictionary<ForgeStatusEnum, int>> _unitResists = new Dictionary<string, Dictionary<ForgeStatusEnum, int>>();
+        /// <summary>Source of the resistances set by the former call without a source (DocApi 2).</summary>
+        public const string DEFAULT_SOURCE = "default";
 
-        /// <summary>A lasting resistance of a world unit to a status (None: to every status), 0..100 %; 0 takes it off.</summary>
-        public static void SetUnitResist(string unitId, ForgeStatusEnum status, int percent)
+        /// <summary>Lasting resistances of world units set by other mods, per source (source -> unit id -> status -> %;
+        /// None: every status): the races of Myriad Races, the constitutions of Taoist... Not saved: a mod sets them again
+        /// at each load.</summary>
+        private static readonly Dictionary<string, Dictionary<string, Dictionary<ForgeStatusEnum, int>>> _unitResists =
+            new Dictionary<string, Dictionary<string, Dictionary<ForgeStatusEnum, int>>>();
+
+        /// <summary>Providers of lasting resistances (source -> (unit id, status name) -> %), asked when a status is drawn.</summary>
+        private static readonly Dictionary<string, Func<string, string, int>> _resistProviders = new Dictionary<string, Func<string, string, int>>();
+
+        /// <summary>A lasting resistance of a world unit to a status (None: to every status), 0..100 %, from one source; 0
+        /// takes it off. Another source does not replace it: the sources are drawn one after the other (UnitResistOf).</summary>
+        public static void SetUnitResist(string source, string unitId, ForgeStatusEnum status, int percent)
         {
             if (string.IsNullOrEmpty(unitId)) return;
+            source = string.IsNullOrEmpty(source) ? DEFAULT_SOURCE : source;
             percent = Math.Max(0, Math.Min(100, percent));
-            if (!_unitResists.TryGetValue(unitId, out var d))
+            if (!_unitResists.TryGetValue(source, out var units))
             {
                 if (percent == 0) return;
-                _unitResists[unitId] = d = new Dictionary<ForgeStatusEnum, int>();
+                _unitResists[source] = units = new Dictionary<string, Dictionary<ForgeStatusEnum, int>>();
+            }
+            if (!units.TryGetValue(unitId, out var d))
+            {
+                if (percent == 0) return;
+                units[unitId] = d = new Dictionary<ForgeStatusEnum, int>();
             }
             if (percent == 0) d.Remove(status); else d[status] = percent;
-            if (d.Count == 0) _unitResists.Remove(unitId);
+            if (d.Count == 0) units.Remove(unitId);
+            if (units.Count == 0) _unitResists.Remove(source);
         }
 
-        /// <summary>The lasting resistance (%) of a world unit to a status: the best of its own and of "every status".</summary>
+        /// <summary>A provider of lasting resistances for a source ((unit id, status name) -> 0..100 %; one a source,
+        /// registered again: replaced; null: removed). Asked for world units only, when a status is drawn: keep it cheap.</summary>
+        public static void SetResistProvider(string source, Func<string, string, int> provider)
+        {
+            source = string.IsNullOrEmpty(source) ? DEFAULT_SOURCE : source;
+            if (provider == null) _resistProviders.Remove(source); else _resistProviders[source] = provider;
+        }
+
+        /// <summary>The lasting resistance (%) of a world unit to a status from one source (its own and "every status": the
+        /// best of both; with its provider: the best of the values set and of the provider).</summary>
+        public static int SourceResistOf(string source, string unitId, ForgeStatusEnum status)
+        {
+            if (string.IsNullOrEmpty(unitId)) return 0;
+            source = string.IsNullOrEmpty(source) ? DEFAULT_SOURCE : source;
+            var rs = 0;
+            if (_unitResists.TryGetValue(source, out var units) && units.TryGetValue(unitId, out var d))
+            {
+                rs = d.TryGetValue(ForgeStatusEnum.None, out var a) ? a : 0;
+                if (status != ForgeStatusEnum.None && d.TryGetValue(status, out var p)) rs = Math.Max(rs, p);
+            }
+            if (status != ForgeStatusEnum.None && _resistProviders.TryGetValue(source, out var f))
+            {
+                try { rs = Math.Max(rs, f(unitId, status.ToString())); }
+                catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: resistance provider {source}: {ex.Message}"); }
+            }
+            return Math.Max(0, Math.Min(100, rs));
+        }
+
+        /// <summary>The lasting resistance (%) of a world unit to a status from every source: 1 - Π(1 - r), at most
+        /// StatusResistCap.</summary>
         public static int UnitResistOf(string unitId, ForgeStatusEnum status)
         {
-            if (string.IsNullOrEmpty(unitId) || !_unitResists.TryGetValue(unitId, out var d)) return 0;
-            var all = d.TryGetValue(ForgeStatusEnum.None, out var a) ? a : 0;
-            return status != ForgeStatusEnum.None && d.TryGetValue(status, out var p) ? Math.Max(p, all) : all;
+            if (string.IsNullOrEmpty(unitId) || _unitResists.Count == 0 && _resistProviders.Count == 0) return 0;
+            var through = 1d;
+            foreach (var source in _unitResists.Keys.Union(_resistProviders.Keys).ToList())
+                through *= 1d - SourceResistOf(source, unitId, status) / 100d;
+            var cap = Math.Max(0f, Math.Min(1f, ForgeFormula.Cfg.StatusResistCap));
+            return (int)Math.Round(Math.Min(cap, 1d - through) * 100d);
         }
 
         /// <summary>The resistance of a unit now (0..1) to a status (None: a forged effect of no status): its stance (Ward)
@@ -507,13 +555,12 @@ namespace MOD_rLvJjS.Helper
         {
             if (u == null) return 0f;
             var ward = _wards.TryGetValue(u.Pointer, out var w) && w.Value > Time.time ? w.Key / 100f : 0f;
-            if (_unitResists.Count == 0) return ward;
+            if (_unitResists.Count == 0 && _resistProviders.Count == 0) return ward;
             string id = null;
             try { id = u.GetWorldUnit()?.GetUnitId(); } catch { }
             var own = UnitResistOf(id, status) / 100f;
             return 1f - (1f - ward) * (1f - own);
         }
-
         /// <summary>A harmful forged effect drawn against the resistance of the unit: true when shrugged off.</summary>
         public static bool Resists(UnitCtrlBase u, ForgeStatusEnum status = ForgeStatusEnum.None)
         {

@@ -16,8 +16,9 @@ namespace MOD_rLvJjS.Helper
     public static class DocApi
     {
         /// <summary>Version of this API (1: IsReady, NpcForge, GiveCopy, BookName, IsForged, ArtsOf, GetEssence, AddEssence;
-        /// 2: StatusNames, SetStatusResist, GetStatusResist).</summary>
-        public const int VERSION = 2;
+        /// 2: StatusNames, SetStatusResist, GetStatusResist; 3: the resistances by source - SetStatusResist(source, ...),
+        /// RegisterStatusResistProvider, GetStatusResist(source, ...) -, Inflict).</summary>
+        public const int VERSION = 3;
 
         /// <summary>Dao of Creation is loaded in this game (its save data and effect catalog).</summary>
         public static bool IsReady => SkillForgeEvent.Instance != null && EffectCatalogHelper.All.Count > 0;
@@ -130,19 +131,63 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>
         /// A lasting resistance of a unit to a status of the forged arts (<paramref name="status"/>: a name of StatusNames,
-        /// "All": every status), 0..100 % (0 takes it off): the status is shrugged off at this chance (with a stance's
-        /// resistance, drawn one after the other). Kept for the game session, not saved: set it again at each load. False:
-        /// unknown status or no unit id.
+        /// "All": every status), 0..100 % (0 takes it off), from the source "default" (DocApi 2: the same as
+        /// SetStatusResist("default", ...)). False: unknown status or no unit id.
         /// </summary>
-        public static bool SetStatusResist(string unitId, string status, int percent)
+        public static bool SetStatusResist(string unitId, string status, int percent) =>
+            SetStatusResist(ForgeStatuses.DEFAULT_SOURCE, unitId, status, percent);
+
+        /// <summary>
+        /// A lasting resistance of a unit to a status of the forged arts from a <paramref name="source"/> (a mod or one of
+        /// its features: "MyriadRaces.race", "Taoist.constitution"...), 0..100 % (0 takes it off). The sources do not replace
+        /// each other: a status gets through each of them (1 - Π(1 - r), at most StatusResistCap, 90 %), then through a
+        /// stance. Kept for the game session, not saved: set it again at each load. False: unknown status or no unit id.
+        /// </summary>
+        public static bool SetStatusResist(string source, string unitId, string status, int percent)
         {
             if (string.IsNullOrEmpty(unitId) || !StatusOf(status, out var s)) return false;
-            ForgeStatuses.SetUnitResist(unitId, s, percent);
+            ForgeStatuses.SetUnitResist(source, unitId, s, percent);
             return true;
         }
 
-        /// <summary>The lasting resistance (%) of a unit to a status (the best of its own and of "All"; 0: none or unknown).</summary>
+        /// <summary>
+        /// A provider of lasting resistances for a <paramref name="source"/>: (unit id, status name of StatusNames) -> 0..100 %,
+        /// asked for world units when a status is drawn (keep it cheap; an exception counts as 0). One a source: registered
+        /// again, it is replaced; null removes it. Combined with the values set for that source by the best of both, and
+        /// with the other sources as SetStatusResist. False: no source.
+        /// </summary>
+        public static bool RegisterStatusResistProvider(string source, Func<string, string, int> provider)
+        {
+            if (string.IsNullOrEmpty(source)) return false;
+            ForgeStatuses.SetResistProvider(source, provider);
+            return true;
+        }
+
+        /// <summary>The lasting resistance (%) of a unit to a status, every source together (0: none or unknown).</summary>
         public static int GetStatusResist(string unitId, string status) =>
             StatusOf(status, out var s) ? ForgeStatuses.UnitResistOf(unitId, s) : 0;
-    }
+
+        /// <summary>The lasting resistance (%) of a unit to a status from one source (0: none or unknown).</summary>
+        public static int GetStatusResist(string source, string unitId, string status) =>
+            StatusOf(status, out var s) ? ForgeStatuses.SourceResistOf(source, unitId, s) : 0;
+
+        /// <summary>
+        /// A status of the forged arts put on <paramref name="target"/> by <paramref name="caster"/> outside a forged art (a
+        /// constitution, a special monster...): both are battle units of the game (UnitCtrlBase, a monster too), the status
+        /// a name of StatusNames, for <paramref name="seconds"/> (within the bounds of the status), its values (damage over
+        /// time, lowered stats) from <paramref name="hitDamage"/>, the damage of the hit it follows, as for a forged art.
+        /// Resistances, bosses and stacks as for a forged art. True: put (or renewed); false: resisted, unknown or no unit.
+        /// </summary>
+        public static bool Inflict(object caster, object target, string status, float seconds, long hitDamage)
+        {
+            try
+            {
+                if (!(caster is UnitCtrlBase c) || !(target is UnitCtrlBase t) || t.isDie || !StatusOf(status, out var s) || s == ForgeStatusEnum.None)
+                    return false;
+                var before = ForgeStatuses.Applied.TryGetValue(s, out var n0) ? n0 : 0;
+                ForgeStatuses.Apply(c, t, new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = s, StatusChance = 100, StatusSec = Math.Max(0.1f, seconds) }, Math.Max(1L, hitDamage));
+                return (ForgeStatuses.Applied.TryGetValue(s, out var n1) ? n1 : 0) > before;
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"DocApi.Inflict: {ex.Message}"); return false; }
+        }    }
 }
