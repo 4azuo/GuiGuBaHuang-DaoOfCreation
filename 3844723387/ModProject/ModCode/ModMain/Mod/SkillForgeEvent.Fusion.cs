@@ -49,7 +49,8 @@ namespace MOD_rLvJjS.Mod
         public static void CheckFusionStory()
         {
             if (Instance == null || Instance.FusionUnlocked || _storyAsked || !Instance.FusionReady()) return;
-            if (GameHelper.IsInBattlle() || !g.ui.HasUI(UIType.MapMain) || DramaHelper.GetOpenDrama() != null) return;
+            // the map quiet (ModLib 2.3.17: not under the loading window of a battle's end either, where a drama is lost)
+            if (!GameHelper.IsMapIdle()) return;
             OpenFusionStory();
         }
 

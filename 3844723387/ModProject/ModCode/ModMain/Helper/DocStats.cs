@@ -1,7 +1,5 @@
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
-using System;
-using System.Runtime.CompilerServices;
 
 namespace MOD_rLvJjS.Helper
 {
@@ -14,11 +12,12 @@ namespace MOD_rLvJjS.Helper
     /// - capped/&lt;kind&gt;: hits cut by the cap of a cast (ForgeHitEvent), value = % of the hit kept
     /// - battle/length: seconds of a battle with forged casts of the player; battle/casts: forged casts of the player in it
     /// - create/&lt;kind&gt;/&lt;player|npc&gt;: quality (1-6) of a created book; create-points/&lt;kind&gt;: share of the insight used (%)
-    /// Every call is safe with an older ModLib (no BalanceStatsHelper: nothing kept).
+    /// The calls never throw (ModLib BalanceStatsClient, 2.3.17).
     /// </summary>
     public static class DocStats
     {
-        private static bool _missing;
+        /// <summary>The balance numbers of the mod (ModLib 2.3.17: the wrapper Taoist and Dao of Creation each wrote).</summary>
+        public static readonly BalanceStatsClient Client = new BalanceStatsClient(() => ModMain.ModObj?.ModId ?? "rLvJjS", "DaoOfCreation");
 
         public static string KindName(int type)
         {
@@ -37,33 +36,9 @@ namespace MOD_rLvJjS.Helper
             $"{KindName(type)}/{(onPlayer ? "npc-on-player" : target)}/d{(realmDiff > 0 ? "+" : "")}{realmDiff}";
 
         /// <summary>At the load of the mod and of a world (the option may have changed).</summary>
-        public static void Init(string modId, string version, bool enabled) => Safe(() => InitNow(modId, version, enabled));
+        public static void Init(string modId, string version, bool enabled) => Client.Init(version, enabled);
 
-        public static void Add(string group, string key, double value) => Safe(() => AddNow(group, key, value));
-
-        private static void Safe(Action a)
-        {
-            if (_missing) return;
-            try { a(); }
-            catch (Exception ex) when (ex is MissingMethodException || ex is TypeLoadException || ex is MissingFieldException)
-            {
-                _missing = true;
-                DebugHelper.WriteLine($"DaoOfCreation-Stats: off (ModLib without BalanceStatsHelper: {ex.Message})");
-            }
-            catch (Exception ex) { DebugHelper.WriteLine($"DaoOfCreation-Stats: {ex.Message}"); }
-        }
-
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void InitNow(string modId, string version, bool enabled)
-        {
-            BalanceStatsHelper.SetModVersion(modId, version);
-            BalanceStatsHelper.SetEnabled(modId, enabled);
-        }
-
-        [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void AddNow(string group, string key, double value) =>
-            BalanceStatsHelper.Add(ModMain.ModObj?.ModId ?? "rLvJjS", group, key, value);
-
+        public static void Add(string group, string key, double value) => Client.Add(group, key, value);
         /// <summary>A forged hit landed: the share of the target's max HP it took.</summary>
         public static void Hit(ForgedBook book, bool casterIsPlayer, bool targetIsPlayer, string target, int realmDiff, long lost, long maxHp)
         {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:24:13",
+  "updatedAt": "2026-12-04T18:22:13",
   "counts": {
     "OK": 21,
     "NG": 0,
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
       "result": "OK",
-      "lastRun": "2026-11-29T20:16:17",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261129-201028",
+      "lastRun": "2026-12-04T18:22:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-04T14:24:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-141913",
+      "lastRun": "2026-12-04T18:22:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -681,8 +681,8 @@
       "feature": "ForgePassives",
       "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
       "result": "OK",
-      "lastRun": "2026-12-04T14:24:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-141913",
+      "lastRun": "2026-12-04T18:22:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -932,8 +932,8 @@
       "feature": "ModOptions",
       "title": "Options of the mod: written by a settings window, applied, only the changes kept",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-12-04T18:22:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -955,22 +955,13 @@
       "feature": "DocApi",
       "title": "Dao of Creation as Taoist sees it (its DocHelper)",
       "result": "OK",
-      "lastRun": "2026-12-04T14:04:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-135932-s2",
+      "lastRun": "2026-12-04T18:22:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
       "tester": "autotest",
       "note": null,
       "checks": {
         "TG-07-01": "OK",
-        "TG-07-02": "OK",
-        "TG-07-03": "OK",
-        "TG-07-04": "OK",
-        "TG-07-05": "OK",
-        "TG-07-06": "OK",
-        "TG-07-07": "OK",
-        "TG-07-08": "OK",
-        "TG-07-09": "OK",
-        "TG-07-10": "OK",
-        "TG-07-11": "OK"
+        "TG-07-02": "OK"
       }
     },
     {
