@@ -258,6 +258,28 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Info($"[resistance] player after a stance of 60 %: {r * 100f:0} %");
                     c.Assert(System.Math.Abs(r - 0.6f) < 0.01f, "the stance gives its resistance to its caster");
                 }, 500)
+                // lasting resistances of a unit (DocApi 2: the races of Myriad Races), drawn after the stance
+                .Step("resistance: lasting (DocApi)", c =>
+                {
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (!InBattle || p == null || monst == null) return;
+                    var id = p.GetWorldUnit().GetUnitId();
+                    c.Assert(DocApi.SetStatusResist(id, "Chill", 100) && DocApi.SetStatusResist(id, "All", 50), "DocApi sets a resistance to a status and to every status");
+                    c.Assert(!DocApi.SetStatusResist(id, "NoSuchStatus", 10), "an unknown status is refused");
+                    c.AssertEqual(100, DocApi.GetStatusResist(id, "chill"), "resistance to the chill (any case)");
+                    c.AssertEqual(50, DocApi.GetStatusResist(id, "Burn"), "resistance to the burn: the one to every status");
+                    var chillR = ForgeStatuses.ResistOf(p, ForgeStatusEnum.Chill);
+                    var burnR = ForgeStatuses.ResistOf(p, ForgeStatusEnum.Burn);
+                    c.Info($"[lasting resistance] with the stance of 60 %: chill {chillR * 100f:0} %, burn {burnR * 100f:0} %");
+                    c.Assert(System.Math.Abs(chillR - 1f) < 0.01f && System.Math.Abs(burnR - 0.8f) < 0.01f, "the stance and the lasting resistance drawn one after the other: 100 %, 1 - 0.4 x 0.5 = 80 %");
+                    int Applied(ForgeStatusEnum s) => ForgeStatuses.Applied.TryGetValue(s, out var n) ? n : 0;
+                    var chill0 = Applied(ForgeStatusEnum.Chill);
+                    ForgeStatuses.Apply(monst, p, new ForgeStage { EffectPath = TestEffect("explosion")?.Path, Pattern = ForgePatternEnum.Strike, Status = ForgeStatusEnum.Chill, StatusChance = 100, StatusSec = 3f }, 100);
+                    c.AssertEqual(chill0, Applied(ForgeStatusEnum.Chill), "a chill on a unit with 100 % resistance to it is shrugged off");
+                    DocApi.SetStatusResist(id, "Chill", 0);
+                    DocApi.SetStatusResist(id, "All", 0);
+                    c.AssertEqual(0, DocApi.GetStatusResist(id, "Chill"), "0 takes the resistance off");
+                }, 500)
 
                 // (4) push: a larger body is pushed less (PushFactor), none above PushMaxBodySize
                 .Step("push: by body", c =>

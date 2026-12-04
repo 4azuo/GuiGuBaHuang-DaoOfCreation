@@ -182,9 +182,9 @@ namespace MOD_rLvJjS.Helper
         {
             var cfg = ForgeFormula.StatusCfg(stage?.Status ?? ForgeStatusEnum.None);
             if (cfg == null || target == null || target.isDie || target.data == null) return;
-            // shrugged off (a stance with a resistance): nothing put, no reaction
-            if (Resists(target)) return;
             var s = stage.Status;
+            // shrugged off (a stance with a resistance, a lasting resistance to this status): nothing put, no reaction
+            if (Resists(target, s)) return;
             var sec = ForgeFormula.StatusSec(stage);
             // a boss: its control is taken for a shorter time, and when the game protects it (Stoic: the states of the game are
             // refused) it is slowed instead
@@ -475,14 +475,49 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Tests: the resistance of a unit taken off.</summary>
         public static void Unward(UnitCtrlBase u) { if (u != null) _wards.Remove(u.Pointer); }
 
-        /// <summary>The resistance of a unit now (0..1).</summary>
-        public static float ResistOf(UnitCtrlBase u) =>
-            u != null && _wards.TryGetValue(u.Pointer, out var w) && w.Value > Time.time ? w.Key / 100f : 0f;
+        /// <summary>Lasting resistances of world units (unit id -> status -> %; None: every status), set by other mods
+        /// (DocApi.SetStatusResist: the races of Myriad Races). Not saved: the mod that sets them sets them again at each load.</summary>
+        private static readonly Dictionary<string, Dictionary<ForgeStatusEnum, int>> _unitResists = new Dictionary<string, Dictionary<ForgeStatusEnum, int>>();
+
+        /// <summary>A lasting resistance of a world unit to a status (None: to every status), 0..100 %; 0 takes it off.</summary>
+        public static void SetUnitResist(string unitId, ForgeStatusEnum status, int percent)
+        {
+            if (string.IsNullOrEmpty(unitId)) return;
+            percent = Math.Max(0, Math.Min(100, percent));
+            if (!_unitResists.TryGetValue(unitId, out var d))
+            {
+                if (percent == 0) return;
+                _unitResists[unitId] = d = new Dictionary<ForgeStatusEnum, int>();
+            }
+            if (percent == 0) d.Remove(status); else d[status] = percent;
+            if (d.Count == 0) _unitResists.Remove(unitId);
+        }
+
+        /// <summary>The lasting resistance (%) of a world unit to a status: the best of its own and of "every status".</summary>
+        public static int UnitResistOf(string unitId, ForgeStatusEnum status)
+        {
+            if (string.IsNullOrEmpty(unitId) || !_unitResists.TryGetValue(unitId, out var d)) return 0;
+            var all = d.TryGetValue(ForgeStatusEnum.None, out var a) ? a : 0;
+            return status != ForgeStatusEnum.None && d.TryGetValue(status, out var p) ? Math.Max(p, all) : all;
+        }
+
+        /// <summary>The resistance of a unit now (0..1) to a status (None: a forged effect of no status): its stance (Ward)
+        /// and its lasting resistance, drawn one after the other.</summary>
+        public static float ResistOf(UnitCtrlBase u, ForgeStatusEnum status = ForgeStatusEnum.None)
+        {
+            if (u == null) return 0f;
+            var ward = _wards.TryGetValue(u.Pointer, out var w) && w.Value > Time.time ? w.Key / 100f : 0f;
+            if (_unitResists.Count == 0) return ward;
+            string id = null;
+            try { id = u.GetWorldUnit()?.GetUnitId(); } catch { }
+            var own = UnitResistOf(id, status) / 100f;
+            return 1f - (1f - ward) * (1f - own);
+        }
 
         /// <summary>A harmful forged effect drawn against the resistance of the unit: true when shrugged off.</summary>
-        public static bool Resists(UnitCtrlBase u)
+        public static bool Resists(UnitCtrlBase u, ForgeStatusEnum status = ForgeStatusEnum.None)
         {
-            var r = ResistOf(u);
+            var r = ResistOf(u, status);
             if (r <= 0f || _rndWard.NextDouble() >= r) return false;
             Resisted++;
             return true;

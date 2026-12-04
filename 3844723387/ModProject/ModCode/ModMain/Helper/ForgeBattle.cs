@@ -409,7 +409,7 @@ namespace MOD_rLvJjS.Helper
 
             public void Pull(object target, Vector2 to, float distance)
             {
-                if (!(target is UnitCtrlBase u) || !CanBeMoved(u) || ForgeStatuses.Resists(u)) return;
+                if (!(target is UnitCtrlBase u) || !CanBeMoved(u) || ForgeStatuses.Resists(u, ForgeStatusEnum.Knockback)) return;
                 var at = (Vector2)u.transform.position;
                 var d = to - at;
                 if (d.magnitude < 0.3f) return;

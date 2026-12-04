@@ -1,3 +1,4 @@
+using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Mod;
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
@@ -14,8 +15,9 @@ namespace MOD_rLvJjS.Helper
     /// </summary>
     public static class DocApi
     {
-        /// <summary>Version of this API (1: IsReady, NpcForge, GiveCopy, BookName, IsForged, ArtsOf, GetEssence, AddEssence).</summary>
-        public const int VERSION = 1;
+        /// <summary>Version of this API (1: IsReady, NpcForge, GiveCopy, BookName, IsForged, ArtsOf, GetEssence, AddEssence;
+        /// 2: StatusNames, SetStatusResist, GetStatusResist).</summary>
+        public const int VERSION = 2;
 
         /// <summary>Dao of Creation is loaded in this game (its save data and effect catalog).</summary>
         public static bool IsReady => SkillForgeEvent.Instance != null && EffectCatalogHelper.All.Count > 0;
@@ -114,5 +116,33 @@ namespace MOD_rLvJjS.Helper
             if (!IsReady || w == null) return;
             SkillForgeEvent.Instance.SetEssence(w, SkillForgeEvent.Instance.GetEssence(w) + amount);
         }
+
+        /// <summary>The statuses of the forged arts (names for SetStatusResist / GetStatusResist), and "All".</summary>
+        public static string[] StatusNames =>
+            new[] { "All" }.Concat(System.Enum.GetNames(typeof(ForgeStatusEnum)).Where(x => x != nameof(ForgeStatusEnum.None))).ToArray();
+
+        private static bool StatusOf(string status, out ForgeStatusEnum s)
+        {
+            s = ForgeStatusEnum.None;
+            if (string.Equals(status, "All", StringComparison.OrdinalIgnoreCase)) return true;
+            return System.Enum.TryParse(status, true, out s) && s != ForgeStatusEnum.None;
+        }
+
+        /// <summary>
+        /// A lasting resistance of a unit to a status of the forged arts (<paramref name="status"/>: a name of StatusNames,
+        /// "All": every status), 0..100 % (0 takes it off): the status is shrugged off at this chance (with a stance's
+        /// resistance, drawn one after the other). Kept for the game session, not saved: set it again at each load. False:
+        /// unknown status or no unit id.
+        /// </summary>
+        public static bool SetStatusResist(string unitId, string status, int percent)
+        {
+            if (string.IsNullOrEmpty(unitId) || !StatusOf(status, out var s)) return false;
+            ForgeStatuses.SetUnitResist(unitId, s, percent);
+            return true;
+        }
+
+        /// <summary>The lasting resistance (%) of a unit to a status (the best of its own and of "All"; 0: none or unknown).</summary>
+        public static int GetStatusResist(string unitId, string status) =>
+            StatusOf(status, out var s) ? ForgeStatuses.UnitResistOf(unitId, s) : 0;
     }
 }

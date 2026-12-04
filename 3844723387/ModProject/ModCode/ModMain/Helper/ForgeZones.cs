@@ -393,7 +393,7 @@ namespace MOD_rLvJjS.Helper
             // weaker on a boss and on the player (an NPC's forged art)
             var k = (boss ? Math.Max(0.05f, ForgeFormula.Cfg.BossControlFactor) : 1f) * (u.IsPlayer() ? Math.Max(0.05f, ForgeFormula.Cfg.ZonePlayerFactor) : 1f);
             // a resistance (stance) weakens what a zone does all the time (slowed, pulled, pushed)
-            var kr = k * (1f - ForgeStatuses.ResistOf(u));
+            var kr = k * (1f - ForgeStatuses.ResistOf(u, z.Kind == ForgeFieldEnum.TimeSlow ? ForgeStatusEnum.Chill : ForgeStatusEnum.Knockback));
             var v = z.Cfg.Value;
             switch (z.Kind)
             {
@@ -411,7 +411,7 @@ namespace MOD_rLvJjS.Helper
                     if (z.Again.TryGetValue(u.Pointer, out var again) && now < again) break;
                     var sec = Math.Max(0.3f, v * k);
                     // shrugged off: not tried again before the zone would let it go
-                    if (ForgeStatuses.Resists(u)) { z.Again[u.Pointer] = now + sec + Math.Max(0f, z.Cfg.Sec); break; }
+                    if (ForgeStatuses.Resists(u, ForgeStatusEnum.Root)) { z.Again[u.Pointer] = now + sec + Math.Max(0f, z.Cfg.Sec); break; }
                     // a unit the game protects (Stoic) is slowed instead
                     if (immune) SlowUnit(u, (int)Math.Round(50f * k), now + sec);
                     else u.AddState(UnitStateType.NotMove, sec);
@@ -426,7 +426,7 @@ namespace MOD_rLvJjS.Helper
                 case ForgeFieldEnum.Gale:
                     // moved every frame by Move (what moves it noted now: it does not change between two looks)
                     z.In.Add(new Inside { U = u, Movable = ForgeBattle.CanBeMoved(u, false), K = z.Kind == ForgeFieldEnum.Gravity ? kr : k,
-                        Resist = 1f - ForgeStatuses.ResistOf(u), Push = ForgeBattle.PushFactor(u) });
+                        Resist = 1f - ForgeStatuses.ResistOf(u, ForgeStatusEnum.Knockback), Push = ForgeBattle.PushFactor(u) });
                     break;
             }
         }
