@@ -17,8 +17,16 @@ namespace MOD_rLvJjS.Helper
     {
         /// <summary>Version of this API (1: IsReady, NpcForge, GiveCopy, BookName, IsForged, ArtsOf, GetEssence, AddEssence;
         /// 2: StatusNames, SetStatusResist, GetStatusResist; 3: the resistances by source - SetStatusResist(source, ...),
-        /// RegisterStatusResistProvider, GetStatusResist(source, ...) -, Inflict).</summary>
-        public const int VERSION = 3;
+        /// RegisterStatusResistProvider, GetStatusResist(source, ...) -, Inflict; 4: IsSummoning).</summary>
+        public const int VERSION = 4;
+
+        /// <summary>
+        /// True only while a forged art is making its summon (the game's CreateUnitMonst called by Dao of Creation): a mod
+        /// that changes the monsters made in a battle (growth, traits, shields) leaves this one alone - Dao of Creation sets
+        /// its HP / attack / defense to a share of its caster's right after (SummonHpShare / SummonAttackShare /
+        /// SummonDefenseShare). Read it in the unit-made event of the game: it is false again once CreateUnitMonst returns.
+        /// </summary>
+        public static bool IsSummoning => ForgeBattle.Summoning;
 
         /// <summary>Dao of Creation is loaded in this game (its save data and effect catalog).</summary>
         public static bool IsReady => SkillForgeEvent.Instance != null && EffectCatalogHelper.All.Count > 0;

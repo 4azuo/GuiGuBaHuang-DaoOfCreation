@@ -98,7 +98,7 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
   shrug off each status, knockback, pull, binding of a forged art; slowed time, gravity and gale that much weaker:
   `ForgeStatuses.Ward` / `Resists`).
 - **Summon**: monsters of the game fighting for the caster (`BattleUnitMgr.CreateUnitMonst` on the caster's side, level =
-  realm x `SummonLevelPerGrade`, HP / attack / defense raised to a share of the caster's, ended by `ForgeBattle` after their
+  realm x `SummonLevelPerGrade`, HP / attack / defense brought to exactly a share of the caster's (raised or lowered: `ForgeBattle.AddForTo`), ended by `ForgeBattle` after their
   time; insight, Dao Essence and MP per monster by its tier - x (1 + `SummonTierCost` x log2 of its HP rank in the list),
   shown in the list -, MP `SummonMpPercent`, at most `SummonMaxAlive` alive per caster; not `MartialTool.CreateGhostUnit`:
   the effect ending a ghost throws in the game's TimerMgr and stops every timer).
@@ -190,7 +190,9 @@ stages, learnt at once.
   - 3: the resistances **by source** (`SetStatusResist(source, ...)`, `RegisterStatusResistProvider(source, (unit, status) ->
     %)`, `GetStatusResist(source, ...)`: the sources do not overwrite each other, `1 - Π(1 - r)` at most `StatusResistCap`;
     the 2-argument form is the source "default") and `Inflict(caster, target, status, seconds, hitDamage)` (a status put
-    outside a forged art: constitutions, special monsters).
+    outside a forged art: constitutions, special monsters);
+  - 4: `IsSummoning` (true only while a forged art makes its summon, the game's `CreateUnitMonst`: Taoist then applies no
+    growth / trait / shield to that monster, its numbers being the shares of its caster's).
 - **With Taoist** (`ForgeFormula.TaoistLoaded`): extra hits, projectiles and faster ticks cost x `TaoistExtraHitMul` (noted on
   page 2).
 

@@ -201,6 +201,9 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Casts aimed wide by a blinded caster (tests).</summary>
         public static int BlindCasts { get; private set; }
 
+        /// <summary>True only while a forged art's summon is made (CreateUnitMonst in Summon): DocApi.IsSummoning.</summary>
+        public static bool Summoning { get; private set; }
+
         /// <summary>Pushes / pulls refused (boss, protected, too large: tests).</summary>
         public static int NotMoved { get; private set; }
 
@@ -211,7 +214,22 @@ namespace MOD_rLvJjS.Helper
         {
             if (v == null || percent == 0) return 0;
             var scale = Math.Max(1, v.scaleGetValue);
-            var add = (int)Math.Round(v.value / (double)scale * percent / 100.0);
+            return AddPart(v, (int)Math.Round(v.value / (double)scale * percent / 100.0), end);
+        }
+
+        /// <summary>A battle value brought to <paramref name="target"/> (raised or lowered, at least 1) until end, as AddFor.
+        /// Returns the value added (negative: taken off).</summary>
+        public static int AddForTo(DynInt v, long target, float end)
+        {
+            if (v == null) return 0;
+            var scale = Math.Max(1, v.scaleGetValue);
+            return AddPart(v, (int)Math.Round((Math.Max(1L, target) - (double)v.value) / scale), end);
+        }
+
+        /// <summary>A part of a value (in its unscaled units) until end, on the one handler of the value.</summary>
+        private static int AddPart(DynInt v, int add, float end)
+        {
+            var scale = Math.Max(1, v.scaleGetValue);
             if (add == 0) return 0;
             if (!_timed.TryGetValue(v.Pointer, out var slot))
             {
@@ -313,7 +331,11 @@ namespace MOD_rLvJjS.Helper
                 {
                     var side = Caster.IsPlayer() ? UnitType.PlayerNPC : Caster.data.unitType;
                     var level = Math.Max(1, (Caster.data?.grade?.value ?? 1) * ForgeFormula.Cfg.SummonLevelPerGrade);
-                    var unit = ModBattleEvent.SceneBattle?.unit?.CreateUnitMonst(monsterId, pos, side, level);
+                    // DocApi.IsSummoning: other mods (Taoist) leave this monster to the shares below (no growth, no trait)
+                    UnitCtrlBase unit;
+                    Summoning = true;
+                    try { unit = ModBattleEvent.SceneBattle?.unit?.CreateUnitMonst(monsterId, pos, side, level); }
+                    finally { Summoning = false; }
                     if (unit == null) { DebugHelper.WriteLine($"Dao Insight: summon {monsterId}: no unit"); return; }
                     UnitsChanged();
                     // at most SummonMaxAlive monsters of one caster: the oldest leaves the battle
@@ -324,17 +346,16 @@ namespace MOD_rLvJjS.Helper
                         foreach (var old in mine.Take(Math.Max(0, mine.Count - maxAlive + 1))) { old.End = 0f; SummonsDismissed++; }
                     }
                     _toEnd.Add(new Called { Born = Time.time, End = Time.time + lifeSec, Unit = unit, Caster = Caster, Stay = stay });
-                    // a monster of the game is weak for the realm of the caster: HP / attack raised to a share of the caster's
+                    // a summon = its caster x a share (one rule, as Taoist 6.6.0 for every source): HP / attack / defense
+                    // brought to exactly SummonHpShare / SummonAttackShare / SummonDefenseShare of the caster's, raised or lowered
                     var d = unit.data;
                     var end = Time.time + lifeSec + 5f;
                     if (d != null && Caster.data != null)
                     {
-                        var hpPct = (int)Math.Max(0, (Caster.data.maxHP.value * ForgeFormula.Cfg.SummonHpShare - d.maxHP.value) * 100.0 / Math.Max(1, d.maxHP.value));
-                        var atkPct = (int)Math.Max(0, (Caster.data.attack.value * ForgeFormula.Cfg.SummonAttackShare - d.attack.value) * 100.0 / Math.Max(1, d.attack.value));
-                        if (hpPct > 0) { AddFor(d.maxHP, hpPct, end); d.hp = d.maxHP.value; }
-                        if (atkPct > 0) AddFor(d.attack, atkPct, end);
-                        var defPct = (int)Math.Max(0, (Caster.data.defense.value * ForgeFormula.Cfg.SummonDefenseShare - d.defense.value) * 100.0 / Math.Max(1, d.defense.value));
-                        if (defPct > 0) AddFor(d.defense, defPct, end);
+                        AddForTo(d.maxHP, (long)(Caster.data.maxHP.value * (double)ForgeFormula.Cfg.SummonHpShare), end);
+                        d.hp = d.maxHP.value;
+                        AddForTo(d.attack, (long)(Caster.data.attack.value * (double)ForgeFormula.Cfg.SummonAttackShare), end);
+                        AddForTo(d.defense, (long)(Caster.data.defense.value * (double)ForgeFormula.Cfg.SummonDefenseShare), end);
                     }
                     // staying: it cannot move (speed 0)
                     if (stay && d?.moveSpeed != null) d.moveSpeed.baseValue = 0;
