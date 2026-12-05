@@ -525,5 +525,8 @@
 "SP": "SP",
 "{0}% of your HP, attack and defense, {1} s": "{0}% deiner LP, deines Angriffs und deiner Verteidigung, {1} s",
 "moves and fights": "bewegt sich und kämpft",
-"stands where it appears": "bleibt, wo er erscheint"
+"stands where it appears": "bleibt, wo er erscheint",
+"Status icons in battle": "Statussymbole im Kampf",
+"The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.": "Die Zustände der geschmiedeten Künste als Symbole mit den verbleibenden Sekunden und ihren Stapeln: deine über deiner Energieleiste, die eines Bosses unter seiner Leiste oben, die der anderen Einheiten unter der Leiste über ihrem Kopf; mit der Maus darüber wird der Name angezeigt.",
+"Resistance {0}%": "Widerstand {0}%"
 }

@@ -205,7 +205,44 @@ namespace MOD_rLvJjS.Helper
         public static int NotMoved { get; private set; }
 
         /// <summary>+percent (or -) of a battle value until end (ModLib CUnitHelper.AddPercentUntil). Returns the value added (shown).</summary>
-        public static int AddFor(DynInt v, int percent, float end) => CUnitHelper.AddPercentUntil(v, percent, end, "DOC_Forge");
+        /// One handler a value (its slot): each call adds a part with its own end, the ended parts are dropped (a handler a
+        /// call would stay on the value for the whole battle, read by the game at every use of the value).
+        public static int AddFor(DynInt v, int percent, float end)
+        {
+            if (v == null || percent == 0) return 0;
+            var scale = Math.Max(1, v.scaleGetValue);
+            var add = (int)Math.Round(v.value / (double)scale * percent / 100.0);
+            if (add == 0) return 0;
+            if (!_timed.TryGetValue(v.Pointer, out var slot))
+            {
+                _timed[v.Pointer] = slot = new TimedSlot();
+                var s = slot;
+                v.AddValue((DynInt.DynObjectAddHandler)(() => s.Sum(Time.time)), "DOC_Forge");
+            }
+            slot.Parts.Add(new KeyValuePair<int, float>(add, end));
+            TimedParts++;
+            return add * scale;
+        }
+
+        /// <summary>The timed parts of one value (AddFor): their sum while each lasts.</summary>
+        private class TimedSlot
+        {
+            public readonly List<KeyValuePair<int, float>> Parts = new List<KeyValuePair<int, float>>();
+            public int Sum(float now)
+            {
+                if (Parts.Count == 0) return 0;
+                Parts.RemoveAll(p => now >= p.Value);
+                var sum = 0;
+                foreach (var p in Parts) sum += p.Key;
+                return sum;
+            }
+        }
+
+        private static readonly Dictionary<IntPtr, TimedSlot> _timed = new Dictionary<IntPtr, TimedSlot>();
+
+        /// <summary>Timed parts added since the game started / values with a slot now (tests: one handler a value).</summary>
+        public static int TimedParts { get; private set; }
+        public static int TimedSlots => _timed.Count;
 
         /// <summary>
         /// +percent (or -) of a battle value (of its value now) x <paramref name="times"/>() - 0 when over: one handler that
@@ -950,6 +987,9 @@ namespace MOD_rLvJjS.Helper
             foreach (var s in Active) s.Stop();
             Active.Clear();
             _readyAt.Clear();
+            // a handler left on a value kept after the battle gives 0 from then on
+            foreach (var t in _timed.Values) t.Parts.Clear();
+            _timed.Clear();
         }
     }
 }

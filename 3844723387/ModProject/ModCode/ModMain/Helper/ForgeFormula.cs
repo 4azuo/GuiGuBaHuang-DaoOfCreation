@@ -925,5 +925,21 @@ namespace MOD_rLvJjS.Helper
             var t = type == SKILL_RIGHT ? "right" : type == STEP ? "step" : type == ULTIMATE ? "ultimate" : type == ABILITY ? "ability" : "left";
             return new[] { $"doc_skillforge_el_{el}", $"doc_skillforge_pat_{pattern.ToString().ToLowerInvariant()}", $"doc_skillforge_kind_{t}" };
         }
+
+        /// <summary>The forged arts a unit has learnt, in the shared battle power (BattlePowerHelper contributor): each one
+        /// 2^realm x 3000 x (1 + 0.25 x (quality - 1)) - a forged art of a realm counts about as much as a third of an
+        /// artifact of that realm.</summary>
+        public static double BattlePowerOf(WorldUnitBase w)
+        {
+            if (w == null || Mod.SkillForgeEvent.Instance == null) return 0d;
+            var rs = 0d;
+            foreach (var kv in Mod.SkillForgeEvent.Instance.Books)
+                if (w.data.unitData.GetActionMartial(kv.Key) != null)
+                    rs += ArtPower(kv.Value.Grade, kv.Value.Level);
+            return rs;
+        }
+
+        /// <summary>The power of one forged art of a realm and a quality (1..6).</summary>
+        public static double ArtPower(int grade, int quality) => Math.Pow(2, Math.Max(0, grade)) * 3000d * (1d + 0.25d * Math.Max(0, quality - 1));
     }
 }

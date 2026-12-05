@@ -12,7 +12,7 @@ namespace MOD_rLvJjS.Helper
     /// <summary>
     /// The preview of Dao Insight / Arts Fusion (ModLib EffectStage: effects of the battle in a window, on an arena background,
     /// ModImg/skillforge_arena.jpg). Two modes: Show (one effect, played again when it ends) and Simulate (a whole cast,
-    /// ForgeSim, from the player's figure to a target figure - portraits of the game - with the hit numbers rising over the
+    /// ForgeSim, from the player to a target NPC - their battle models, as in a battle - with the hit numbers rising over the
     /// target).
     /// </summary>
     public class EffectPreview : EffectStage
@@ -26,7 +26,7 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Pause between two runs of a simulation (s).</summary>
         public const float SIM_GAP = 0.8f;
 
-        private RawImage _casterFigure, _targetFigure;
+        private GameObject _casterFigure, _targetFigure;
 
         /// <summary>The effect shown (Show mode; null: none).</summary>
         public EffectCatalogItem Current { get; private set; }
@@ -51,19 +51,95 @@ namespace MOD_rLvJjS.Helper
         /// <summary>A preview of <paramref name="size"/> pixels at <paramref name="pos"/> (anchored position) in <paramref name="parent"/>.</summary>
         public EffectPreview(Transform parent, Vector2 pos, float size) : base(parent, pos, size, SpriteHelper.GetImage(ModMain.ModObj.ModId, ARENA_IMAGE)) { }
 
-        /// <summary>Moves / resizes the picture (pages of the window); the figures follow.</summary>
+        /// <summary>Moves / resizes the picture (pages of the window); the figures and the note follow.</summary>
         public override void Place(Vector2 pos, float size)
         {
             base.Place(pos, size);
+            _pos = pos;
+            PlaceNote();
             if (Sim != null || SimStages != null) { RemoveFigures(); MakeFigures(); }
         }
 
-        /// <summary>Plays the effect (again from the start); false when its prefab cannot be loaded.</summary>
+        /// <summary>Plays the effect (again from the start), with the note of what it does only in a battle; false when its
+        /// prefab cannot be loaded.</summary>
         public bool Show(EffectCatalogItem item)
         {
             StopSim();
             Current = item;
+            SetNote(item == null ? null : BattleOnlyNote(item.Path));
             return item != null && Show(item.Path, Math.Max(item.Width, item.Height), item.DurationMs, item.Loop);
+        }
+
+        // ------------------------------------------------------------------ note: parts played only in a battle
+
+        /// <summary>Scripts of the game's effects the preview cannot replay (EffectStage removes them) and the text that
+        /// tells what their parts do in a battle.</summary>
+        private static readonly KeyValuePair<string, string>[] BATTLE_ONLY =
+        {
+            new KeyValuePair<string, string>("EffectTraceTargetCtrl", "doc_preview_trace"),
+            new KeyValuePair<string, string>("EffectActivedCallCtrl", "doc_preview_call"),
+        };
+        /// <summary>Note of an effect by its path (its prefab read once).</summary>
+        private static readonly Dictionary<string, string> _notes = new Dictionary<string, string>();
+        private Text _note;
+        private Vector2 _pos;
+
+        /// <summary>The note shown under the picture (tests; null: none).</summary>
+        public string Note => _note != null && _note.gameObject.activeSelf ? _note.text : null;
+
+        /// <summary>What an effect does only in a battle (its scripts the preview removes), one line each; null: nothing.</summary>
+        public static string BattleOnlyNote(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return null;
+            if (_notes.TryGetValue(path, out var note)) return note;
+            var names = new HashSet<string>();
+            try
+            {
+                var prefab = Load(path);
+                if (prefab != null)
+                    foreach (var comp in prefab.GetComponentsInChildren<MonoBehaviour>(true))
+                        if (comp != null) try { names.Add(comp.GetIl2CppType()?.Name ?? ""); } catch { }
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: preview note {path}: {ex.Message}"); }
+            var lines = BATTLE_ONLY.Where(x => names.Contains(x.Key)).Select(x => GameTool.LS(x.Value)).ToList();
+            return _notes[path] = lines.Count > 0 ? string.Join("\n", lines) : null;
+        }
+
+        private void SetNote(string text)
+        {
+            if (Image == null) return;
+            if (_note == null)
+            {
+                if (string.IsNullOrEmpty(text)) return;
+                var go = new GameObject("DOC_PreviewNote");
+                go.transform.SetParent(Image.transform.parent, false);
+                _note = go.AddComponent<Text>();
+                _note.font = UISampleHelper.TextSample?.font;
+                _note.fontSize = 13;
+                _note.fontStyle = FontStyle.Italic;
+                _note.alignment = TextAnchor.UpperCenter;
+                _note.color = new Color(0.45f, 0.25f, 0.1f, 1f);
+                _note.horizontalOverflow = HorizontalWrapMode.Wrap;
+                _note.verticalOverflow = VerticalWrapMode.Overflow;
+                _note.raycastTarget = false;
+                PlaceNote();
+            }
+            _note.text = text ?? "";
+            _note.gameObject.SetActive(!string.IsNullOrEmpty(text));
+        }
+
+        /// <summary>The note right under the frame of the picture, as wide as it.</summary>
+        private void PlaceNote()
+        {
+            if (_note == null || Image == null) return;
+            var rt = _note.rectTransform;
+            var img = Image.rectTransform;
+            rt.anchorMin = img.anchorMin;
+            rt.anchorMax = img.anchorMax;
+            rt.pivot = new Vector2(0.5f, 1f);
+            rt.sizeDelta = new Vector2(_size, 40f);
+            // the picture is placed by its centre (EffectStage.Place)
+            rt.anchoredPosition = _pos + new Vector2(0f, -(_size / 2f + FRAME + 6f));
         }
 
         /// <summary>Plays the current effect / cast again.</summary>
@@ -146,6 +222,7 @@ namespace MOD_rLvJjS.Helper
         {
             Clear();
             Current = null;
+            SetNote(null);
             SimStages = stages;
             SimBudget = budget;
             SimExtraDelayMs = extraDelayMs;
@@ -184,27 +261,32 @@ namespace MOD_rLvJjS.Helper
             _fxs.Clear();
         }
 
-        /// <summary>The player's figure (caster) and a figure of the game (target), standing at their places.</summary>
+        /// <summary>Height of a figure on the stage (world units, its shadow included): a little taller than in a battle
+        /// (ForgeSim.BODY_HEIGHT), to be seen in the small picture.</summary>
+        public const float FIGURE_HEIGHT = ForgeSim.BODY_HEIGHT * 2.1f;
+
+        /// <summary>The target of the preview: an NPC of the world (the other sex, the nearest grade), chosen once a preview.</summary>
+        private WorldUnitData _targetLooks;
+
+        /// <summary>The battle models of the game (as in a battle): the player (caster) and an NPC (target), standing at
+        /// their places, facing each other.</summary>
         private void MakeFigures()
         {
             if (Image == null || _size <= 0) return;
             try
             {
-                var h = _size * 0.42f;
-                var w = h * PortraitHelper.DEFAULT_RATIO;
                 var player = g.world.playerUnit;
-                var c = ToPicture(SIM_CASTER);
-                _casterFigure = PortraitHelper.Draw(Image.transform, player, new Vector2(w, h), new Vector2(c.x - w / 2f, c.y - h * 0.45f));
-                var t = ToPicture(SIM_TARGET);
-                var looks = PortraitHelper.RandomModelData(player?.data?.unitData?.propertyData?.sex == UnitSexType.Man ? UnitSexType.Woman : UnitSexType.Man, Math.Max(1, player?.GetGradeLvl() ?? 1));
-                _targetFigure = PortraitHelper.Draw(Image.transform, looks, new Vector2(w, h), new Vector2(t.x - w / 2f, t.y - h * 0.45f), PortraitHelper.DEFAULT_MODEL_SCALE, null, "DOC_PreviewTarget");
-                if (_targetFigure != null)
+                _casterFigure = Figure(player?.data, SIM_CASTER, false, "DOC_PreviewCaster");
+                if (_targetLooks == null)
                 {
-                    // facing the caster
-                    var rt = _targetFigure.rectTransform;
-                    rt.localScale = new Vector3(-1f, 1f, 1f);
-                    rt.anchoredPosition += new Vector2(w, 0f);
+                    var sex = player?.data?.unitData?.propertyData?.sex;
+                    var grade = player?.GetGradeLvl() ?? 1;
+                    var npcs = (ModMain.Store?.WUnits ?? new WorldUnitBase[0]).Where(x => x != null && !x.isDie && !x.IsPlayer() && x.data?.unitData != null).ToList();
+                    var pick = npcs.Where(x => x.data.unitData.propertyData?.sex != sex).OrderBy(x => Math.Abs(x.GetGradeLvl() - grade)).Take(8).ToList();
+                    if (pick.Count == 0) pick = npcs.Take(8).ToList();
+                    _targetLooks = pick.Count > 0 ? pick[UnityEngine.Random.Range(0, pick.Count)].data : player?.data;
                 }
+                _targetFigure = Figure(_targetLooks, SIM_TARGET, true, "DOC_PreviewTarget");
             }
             catch (Exception ex)
             {
@@ -212,10 +294,43 @@ namespace MOD_rLvJjS.Helper
             }
         }
 
+        /// <summary>The battle model of a unit (BattleModelTool) on the stage, centred on its point, of a battle's size.</summary>
+        private static GameObject Figure(WorldUnitData data, Vector2 at, bool faceLeft, string name)
+        {
+            if (data == null) return null;
+            var go = BattleModelTool.CreateHuman(data);
+            if (go == null) return null;
+            go.name = name;
+            foreach (var t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = LAYER;
+            go.transform.position = ORIGIN;
+            go.SetActive(true);
+            var b = BoundsOf(go);
+            var scale = b.size.y > 0.01f ? FIGURE_HEIGHT / b.size.y : 1f;
+            var ls = go.transform.localScale * scale;
+            go.transform.localScale = new Vector3(faceLeft ? -Math.Abs(ls.x) : Math.Abs(ls.x), Math.Abs(ls.y), 1f);
+            b = BoundsOf(go);
+            // its middle on the point of the scene (the body of ForgeSim stands around it)
+            var target = ORIGIN + new Vector3(at.x, at.y, 0f);
+            go.transform.position += new Vector3(target.x - b.center.x, target.y - b.center.y, 0f);
+            return go;
+        }
+
+        private static Bounds BoundsOf(GameObject go)
+        {
+            var rs = go.GetComponentsInChildren<Renderer>(false);
+            if (rs.Length == 0) return new Bounds(go.transform.position, Vector3.zero);
+            var b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
+        }
+
+        /// <summary>Tests: how the figures are drawn (renderers, size).</summary>
+        public string FiguresInfo => HasFigures ? $"caster {BoundsOf(_casterFigure).size.y:0.00} high, {_casterFigure.GetComponentsInChildren<Renderer>(false).Length} renderers; target {BoundsOf(_targetFigure).size.y:0.00}" : "none";
+
         private void RemoveFigures()
         {
-            if (_casterFigure != null) UnityEngine.Object.Destroy(_casterFigure.gameObject);
-            if (_targetFigure != null) UnityEngine.Object.Destroy(_targetFigure.gameObject);
+            if (_casterFigure != null) UnityEngine.Object.Destroy(_casterFigure);
+            if (_targetFigure != null) UnityEngine.Object.Destroy(_targetFigure);
             _casterFigure = null;
             _targetFigure = null;
             ClearNumbers();
@@ -273,6 +388,8 @@ namespace MOD_rLvJjS.Helper
         {
             if (IsDisposed) return;
             StopSim();
+            if (_note != null) UnityEngine.Object.Destroy(_note.gameObject);
+            _note = null;
             base.Dispose();
         }
 

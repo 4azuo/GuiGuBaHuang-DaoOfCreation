@@ -559,5 +559,14 @@ namespace UnitTests.DaoOfCreation
             Check.Eq(cfg.NpcArtPricePerGrade * 2, ForgeFormula.NpcArtPrice(2, 1), "realm 2, quality 1");
             Check.True(ForgeFormula.NpcArtPrice(2, 3) > ForgeFormula.NpcArtPrice(2, 1), "a better quality costs more");
         }
+
+        [TestMethod, Description("Battle power of the forged arts (BattlePowerHelper contributor): doubles with the realm, grows with the quality")]
+        public void ArtPower_RealmAndQuality()
+        {
+            Check.Eq(6000d, ForgeFormula.ArtPower(1, 1), 1e-9, "realm 1, quality 1: 2 x 3000");
+            Check.Eq(2d * ForgeFormula.ArtPower(4, 3), ForgeFormula.ArtPower(5, 3), 1e-9, "a realm more: twice");
+            Check.True(ForgeFormula.ArtPower(5, 6) > ForgeFormula.ArtPower(5, 1), "a better quality: more");
+            Check.True(ForgeFormula.ArtPower(10, 6) < ModLib.Helper.BattlePowerHelper.Artifact(10, 1), "below an artifact of the same realm");
+        }
     }
 }

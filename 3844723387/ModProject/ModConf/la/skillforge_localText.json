@@ -3168,5 +3168,30 @@
 		"id": "-1200001693",
 		"key": "doc_bp_damage",
 		"en|ch|tc|kr": "Damnum singulis usibus (uni)"
+	},
+	{
+		"id": "-1200001694",
+		"key": "doc_opt_status_icons",
+		"en|ch|tc|kr": "Signa statuum in proelio"
+	},
+	{
+		"id": "-1200001695",
+		"key": "doc_opt_status_icons_desc",
+		"en|ch|tc|kr": "Status artium fabricatarum ut signa cum secundis reliquis et cumulis suis: tui supra virgam Energiae tuae, ducis sub virga eius in summo, aliorum sub virga supra caput eorum; mus super unum nomen eius ostendit."
+	},
+	{
+		"id": "-1200001696",
+		"key": "doc_si_resist",
+		"en|ch|tc|kr": "Resistentia {0}%"
+	},
+	{
+		"id": "-1200001697",
+		"key": "doc_preview_trace",
+		"en|ch|tc|kr": "In proelio pars huius effectus scopum suum sequitur: hic ubi incipit manet."
+	},
+	{
+		"id": "-1200001698",
+		"key": "doc_preview_call",
+		"en|ch|tc|kr": "In proelio pars huius effectus a proelio agitur (ictu, causa): hic tantum ut incipit ostenditur."
 	}
 ]

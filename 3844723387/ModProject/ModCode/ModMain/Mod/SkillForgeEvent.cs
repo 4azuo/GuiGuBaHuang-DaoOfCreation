@@ -324,6 +324,7 @@ namespace MOD_rLvJjS.Mod
             ForgeStatuses.Clear();
             ForgeZones.Clear();
             BattlePanel.Clear();
+            StatusIcons.Clear();
         }
 
         /// <summary>Heart arts that fire when a unit is hit / hits.</summary>
@@ -396,6 +397,9 @@ namespace MOD_rLvJjS.Mod
             t = ProfileHelper.Now();
             try { BattlePanel.Update(); } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: battle panel: {ex.Message}"); BattlePanel.Clear(); }
             ProfileHelper.Add("panel", t);
+            t = ProfileHelper.Now();
+            try { StatusIcons.Update(); } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: status icons: {ex.Message}"); StatusIcons.Clear(); }
+            ProfileHelper.Add("status icons", t);
             t = ProfileHelper.Now();
             if (ForgeZones.Count > 0) ForgeZones.Update();
             ProfileHelper.Add("zones", t);

@@ -17,7 +17,7 @@ using static MOD_rLvJjS.AutoTest.TownTestHelper;
 namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
 {
     /// <summary>
-    /// TB-11 (tool: a probe of the combos of Dao Insight, docs/DaoOfCreation/05-Backlog.md "Combos"). In a duel with the
+    /// TB-11 (tool: a probe of the combos of Dao Insight, docs/DaoOfCreation/05-Backlog.md "Measured and decided"). In a duel with the
     /// weakest NPC: (1) a heart art on low HP with a 10 % chance: drawn once a cooldown, not every frame; (2) a use of a
     /// forged attack told twice to the heart arts? - the game's event (with the martial art it names) and ForgeBattle.Cast,
     /// how far apart (ForgePassives.UseLog); (3) a control state of the game put again while it lasts (AddState twice;

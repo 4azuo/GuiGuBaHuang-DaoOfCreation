@@ -5,7 +5,7 @@
 [![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/XKaP3EYfw)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 
-> v1.1.6: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them); in battle, an arts panel, blind and seals of a slot, stacking statuses, resistances.
+> v1.2.0: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances.
 > The features are listed in [docs/DaoOfCreation/01-Features.md](docs/DaoOfCreation/01-Features.md).
 
 Dao of Creation is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.

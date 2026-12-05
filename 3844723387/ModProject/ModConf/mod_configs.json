@@ -73,6 +73,7 @@
 		"PierceDamageMul": 0.7,
 		"BalanceStats": true,
 		"BattlePanel": true,
+		"StatusIcons": true,
 		"MaxHitsPerFrame": 8,
 		"HitCatchUpFrames": 4,
 		"UnlockAllForms": false,

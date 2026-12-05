@@ -3168,5 +3168,30 @@
 		"id": "-1200001693",
 		"key": "doc_bp_damage",
 		"en|ch|tc|kr": "Sát thương mỗi lần (một mục tiêu)"
+	},
+	{
+		"id": "-1200001694",
+		"key": "doc_opt_status_icons",
+		"en|ch|tc|kr": "Biểu tượng trạng thái trong trận"
+	},
+	{
+		"id": "-1200001695",
+		"key": "doc_opt_status_icons_desc",
+		"en|ch|tc|kr": "Trạng thái của các công pháp rèn hiện thành biểu tượng kèm số giây còn lại và số tầng: của bạn ở trên thanh Linh lực, của boss ở dưới thanh máu phía trên màn hình, của các đơn vị khác ở dưới thanh trên đầu; rê chuột lên để xem tên."
+	},
+	{
+		"id": "-1200001696",
+		"key": "doc_si_resist",
+		"en|ch|tc|kr": "Kháng {0}%"
+	},
+	{
+		"id": "-1200001697",
+		"key": "doc_preview_trace",
+		"en|ch|tc|kr": "Trong trận, một phần hiệu ứng này bám theo mục tiêu: ở đây nó đứng yên tại chỗ."
+	},
+	{
+		"id": "-1200001698",
+		"key": "doc_preview_call",
+		"en|ch|tc|kr": "Trong trận, một phần hiệu ứng này do trận đánh kích hoạt (khi trúng đòn, khi phát động): ở đây chỉ hiện trạng thái ban đầu."
 	}
 ]

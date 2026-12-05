@@ -12,9 +12,13 @@ Related docs: [01-Features](01-Features.md) · [02-Configs](02-Configs.md) · [0
 | `ModMain.cs` | `ModMain : ModChild` (`[Cache("rLvJjS")]`, `[ModOrder("_EventOrderIndex.json")]`). `OnLoadClass` loads `mod_configs.json` into `ModSettings`, logs the version, sets the crash report version. Free mod: no key (the supporter keys were removed in 1.0.03) |
 | `Mod/UITitleScreenEvent.cs` | Title screen: version button (opens the cache folder of the mod), warning when ModLib is older than `MODLIB_REQUIRED_VERSION`; once per game start, the description of its Steam Workshop page (`WORKSHOP_URL`, downloaded by ModLib `HttpHelper.GetWorkshopDescription`, as Taoist) in the game's UITextInfoLong |
 | `Mod/AutoTestEvent*.cs` | In-game test runner (loaded only while `<game data>\mod\rLvJjS\autotest\request.json` exists) - see [04-Autotest](04-Autotest.md) |
-| `Mod/SkillForgeEvent*.cs` (core, `.Window` 3 pages, `.Fusion`), `Mod/SkillForgePatches.cs`, `Mod/ForgedSkill.cs` | Dao Insight / Arts Fusion: effects, settings, show, create, fuse; Harmony patches (shot replaced, effects comprehended, name, copies); forged steps |
+| `Mod/SkillForgeEvent*.cs` (core, `.Window` 4 pages, `.Fusion`, `.Manuals`), `Mod/SkillForgePatches.cs`, `Mod/ForgedSkill.cs` | Dao Insight / Arts Fusion / manuals: effects, settings, show, create, fuse, forms; Harmony patches (shot replaced, effects comprehended, name, copies); forged steps |
+| `Mod/ForgeHitEvent.cs` | Cap of a cast on a cultivator, after every mod (order 8000) |
 | `Helper/EffectCatalogHelper.cs`, `Helper/EffectPreview.cs` | Effect catalog and skill icon tags of the mod (ModLib `EffectCatalog`, `SkillIconTags`; the rules of what is forgeable), preview of an effect / a whole cast outside battle |
 | `Helper/ForgeFormula.cs`, `Helper/ForgeSim.cs`, `Helper/ForgeBattle.cs` | Numbers (cost, damage, quality, chances), one cast played by stages (battle and preview), casts in battle |
+| `Helper/ForgeStatuses.cs`, `Helper/ForgeZones.cs`, `Helper/ForgePassives.cs`, `Helper/ForgeForms.cs` | Statuses, marks, reactions, resistances in battle; zones of the special effects; heart arts firing on their triggers; forms and manuals |
+| `Helper/BattlePanel.cs`, `Helper/StatusIcons.cs`, `Helper/BlindOverlay.cs`, `Helper/ForgeUIHelper.cs` | Battle UI: the arts panel, the status icons, the dark screen of blind; look of the windows (text icons, colours, "?" buttons) |
+| `Helper/DocApi.cs`, `Helper/DocStats.cs`, `Helper/SummonCatalogHelper.cs` | What other mods ask by reflection; balance numbers of the play; monsters a Summon may call |
 | `Object/ForgedBook.cs`, `Object/ForgeStage.cs`, `Enum/ForgePatternEnum.cs` | A forged martial art and its stages |
 | `Object/ModStts.cs` | `mod_configs.json` |
 | `Const/ModConst.cs` | Version (`DAO_OF_CREATION_VERSION`), required ModLib version, CacheIds of all events |

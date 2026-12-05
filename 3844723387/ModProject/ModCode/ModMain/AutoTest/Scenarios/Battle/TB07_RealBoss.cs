@@ -42,7 +42,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
             ForgedBook book = null;
             UnitCtrlBase boss = null;
             int bossId = 0, hpBefore = 0, capped = 0;
-            return new Scenario { Id = "TB-07", Feature = "ForgeStatuses", Title = "A real boss of the game: forged hits, control, manual drop", Overlay = false }
+            return new Scenario { Id = "TB-07", Feature = "ForgeStatuses", Title = "A real boss of the game: forged hits, control, status icons, manual drop", Overlay = false }
                 .Step("prepare", c =>
                 {
                     book = Forge(c, ForgeFormula.SKILL_RIGHT, TestEffect("explosion"), ForgePatternEnum.Strike, s => { s.Hits = 1; s.Radius = 3f; });
@@ -77,7 +77,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                 .Step("forged hit on the boss", c =>
                 {
                     // measured only: a hit made by a test (a HitData without a martial art of the game) is taken off by the
-                    // defense of a boss called at level 10 (and mostly of the duel opponent too): see docs 05-Backlog
+                    // defense of a boss called at level 10 (and mostly of the duel opponent too): see docs 05-Backlog "To check in play"
                     var p = ModBattleEvent.PlayerUnit;
                     if (boss == null || boss.isDie || p == null || book == null) return;
                     hpBefore = boss.data.hp;
@@ -103,6 +103,46 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     if (immune) c.Assert(ForgeStatuses.BossSlowed > slowed, "a protected boss is slowed instead");
                     else c.Assert(ForgeStatuses.BossControlled > controlled && boss.IsState(UnitStateType.LoseControl), $"the boss is stunned, for a shorter time (x{ForgeFormula.Cfg.BossControlFactor})");
                 }, 800)
+                .Step("status icons: put", c =>
+                {
+                    // the player (above its MP bar), the boss (under its bar at the top), the duel opponent (over its head)
+                    var p = ModBattleEvent.PlayerUnit;
+                    if (boss == null || boss.isDie || p == null) return;
+                    ForgeStage S(ForgeStatusEnum s, bool stack = false) => new ForgeStage { Pattern = ForgePatternEnum.Strike, Status = s, StatusChance = 100, StatusSec = 8f, StatusStack = stack };
+                    ForgeStatuses.Apply(boss, p, S(ForgeStatusEnum.Chill), 1);
+                    for (var i = 0; i < 3; i++) ForgeStatuses.Apply(boss, p, S(ForgeStatusEnum.Burn, true), 1);
+                    ForgeStatuses.Ward(p, 40, UnityEngine.Time.time + 8f);
+                    ForgeStatuses.Apply(p, boss, S(ForgeStatusEnum.Weaken), 1);
+                    for (var i = 0; i < 2; i++) ForgeStatuses.Apply(p, boss, S(ForgeStatusEnum.Poison, true), 1);
+                    var foe = BattleUnitOf(npc);
+                    if (foe != null && !foe.isDie) ForgeStatuses.Apply(p, foe, S(ForgeStatusEnum.ArmorBreak), 1);
+                    // a status of the game too (BattleEffect 313111, icon pojia: 3115111 has a skill icon the status row cannot draw): its icons beside the mod's
+                    foreach (var u in new[] { p, boss, foe })
+                        if (u != null && !u.isDie) try { u.AddEffect(313111, u, new SkillCreateData()); } catch (Exception ex) { c.Info($"game effect: {ex.Message}"); }
+                }, 800)
+                .Step("status icons: shown", c =>
+                {
+                    if (boss == null || boss.isDie) return;
+                    var info = g.ui.GetUI<UIBattleInfo>(UIType.BattleInfo)?.uiInfo;
+                    var foe = BattleUnitOf(npc);
+                    // world corners (0 bottom left, 2 top right) of the rows and of the bars
+                    UnityEngine.Vector3[] W(UnityEngine.RectTransform rt) => rt != null ? UIHelper.GetWorldCorners(rt) : new UnityEngine.Vector3[4];
+                    var mp = W(info?.sliMP?.GetComponent<UnityEngine.RectTransform>());
+                    var row = W(StatusIcons.PlayerRow);
+                    var bar = W(info?.goBossRoot?.GetComponentsInChildren<UnityEngine.UI.Slider>(false).FirstOrDefault()?.GetComponent<UnityEngine.RectTransform>());
+                    var brow = W(StatusIcons.BossRow);
+                    var game = info?.goEffectRoot?.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+                    c.Info($"player cells {StatusIcons.PlayerCells} of {StatusIcons.PlayerCellSize:0} px (game's {game?.cellSize.x:0}), row from ({row[0].x:0.##}, {row[0].y:0.##}), MP bar ({mp[0].x:0.##}..{mp[2].x:0.##}, top {mp[2].y:0.##}); boss cells {StatusIcons.BossCells}, row right {brow[2].x:0.##} top {brow[2].y:0.##}, bar right {bar[2].x:0.##} bottom {bar[0].y:0.##}; overhead rows {StatusIcons.OverheadRows} ({StatusIcons.OverheadNote}); opponent alive {foe != null && !foe.isDie}, its status {ForgeStatuses.Has(foe)}");
+                    if (info?.goEffectRoot != null) c.Info($"game's effect row of the player:\n{BattleSceneHelper.DumpHierarchy(info.goEffectRoot.transform, 3)}");
+                    c.Assert(StatusIcons.PlayerCells >= 3, "the player's statuses and resistance shown (chill, burn, resistance)");
+                    var tol = (mp[2].x - mp[0].x) * 0.05f;
+                    c.Assert(StatusIcons.PlayerRow != null && row[0].y >= mp[2].y && Math.Abs(row[0].x - mp[0].x) <= tol, "the player's row above the MP bar, from its left end (screenshot: at the height of the game's row)");
+                    c.Assert(game == null || Math.Abs(StatusIcons.PlayerCellSize - game.cellSize.x) < 0.5f, "the cells of the game's size");
+                    c.Assert(StatusIcons.BossCells >= 2, "the boss's statuses shown (weaken, poison)");
+                    c.Assert(StatusIcons.BossRow != null && Math.Abs(brow[2].x - bar[2].x) <= tol && brow[2].y <= bar[0].y + tol, "the boss's row under its bar, from its right end");
+                    if (foe != null && !foe.isDie && ForgeStatuses.Has(foe))
+                        c.Assert(StatusIcons.OverheadRows >= 1, "the duel opponent's status over its head");
+                }, 300)
                 .Step("boss killed: manual", c =>
                 {
                     if (boss == null) return;

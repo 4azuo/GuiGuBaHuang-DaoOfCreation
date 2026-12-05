@@ -525,5 +525,8 @@
 "SP": "SP",
 "{0}% of your HP, attack and defense, {1} s": "あなたのHP・攻撃・防御の {0}%、{1}秒",
 "moves and fights": "動いて戦う",
-"stands where it appears": "現れた場所に留まる"
+"stands where it appears": "現れた場所に留まる",
+"Status icons in battle": "戦闘中の状態アイコン",
+"The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.": "鍛造した功法の状態を残り秒数と重ね数付きのアイコンで表示：自分のものは霊力バーの上、ボスのものは上部の体力バーの下、他のユニットのものは頭上のバーの下。マウスを重ねると名前を表示。",
+"Resistance {0}%": "耐性 {0}%"
 }

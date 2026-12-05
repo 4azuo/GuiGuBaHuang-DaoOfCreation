@@ -525,5 +525,8 @@
 "SP": "SP",
 "{0}% of your HP, attack and defense, {1} s": "{0}% ของ HP พลังโจมตีและป้องกันของคุณ, {1} วินาที",
 "moves and fights": "เคลื่อนที่และต่อสู้",
-"stands where it appears": "ยืนอยู่ตรงที่ปรากฏ"
+"stands where it appears": "ยืนอยู่ตรงที่ปรากฏ",
+"Status icons in battle": "ไอคอนสถานะในการต่อสู้",
+"The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.": "สถานะของวิชาที่หลอมขึ้นแสดงเป็นไอคอนพร้อมวินาทีที่เหลือและจำนวนซ้อน: ของคุณอยู่เหนือแถบพลังปราณ ของบอสอยู่ใต้แถบด้านบน ของหน่วยอื่นอยู่ใต้แถบเหนือศีรษะ; ชี้เมาส์เพื่อดูชื่อ",
+"Resistance {0}%": "ต้านทาน {0}%"
 }

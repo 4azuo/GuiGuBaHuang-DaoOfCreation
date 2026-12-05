@@ -115,7 +115,21 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(_watchMax >= MIN_LIT_PIXELS, $"the effect is drawn outside the battle ({_watchMax} lit pixels)");
                     // what the preview does not replay (scripts of the battle removed from the effects shown so far)
                     c.Info($"scripts removed by the preview: {string.Join(", ", ModLib.Object.EffectStage.RemovedScripts.OrderByDescending(x => x.Value).Select(x => $"{x.Key} x{x.Value}"))}");
+                    c.AssertEqual(EffectPreview.BattleOnlyNote(SkillForgeEvent.Selected?.Path), SkillForgeEvent.Preview.Note, "the note under the preview is the one of the effect shown");
                 }, 0)
+                .Step("battle-only note", c =>
+                {
+                    // an effect with parts only a battle plays: a note under the preview tells what they do there
+                    var item = EffectCatalogHelper.All.Where(EffectCatalogHelper.IsForgeable).Take(300).FirstOrDefault(x => EffectPreview.BattleOnlyNote(x.Path) != null);
+                    if (!c.Assert(item != null, "an effect of the catalog with a part only a battle plays")) return;
+                    SkillForgeEvent.Preview.Show(item);
+                    c.Info($"{item.Name}: {SkillForgeEvent.Preview.Note}");
+                    c.Assert(!string.IsNullOrEmpty(SkillForgeEvent.Preview.Note), "its note is shown under the preview");
+                }, 1500)
+                .Step("battle-only note: back", c =>
+                {
+                    if (SkillForgeEvent.Selected != null) SkillForgeEvent.Preview.Show(SkillForgeEvent.Selected);
+                }, 200)
                 .Step("kind filter", c =>
                 {
                     for (var i = 1; i <= ForgeFormula.TYPES.Length; i++)
@@ -151,7 +165,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 .Step("page 2", c =>
                 {
                     SkillForgeEvent.ShowTab(2);
-                    c.Assert(SkillForgeEvent.Preview.HasFigures, "the player's figure and a target figure on the arena");
+                    c.Info($"figures: {SkillForgeEvent.Preview.FiguresInfo}");
+                    c.Assert(SkillForgeEvent.Preview.HasFigures, "the player's battle model and a target NPC's on the arena");
                 }, 800);
             var patterns = new[] { ForgePatternEnum.Projectile, ForgePatternEnum.Strike, ForgePatternEnum.Rain, ForgePatternEnum.Area };
             for (var i = 0; i < patterns.Length; i++)

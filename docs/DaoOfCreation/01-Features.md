@@ -1,16 +1,250 @@
 # Dao of Creation - Features
 
-One row per event (`3844723387/ModProject/ModCode/ModMain/Mod/`). Add a row with every new feature.
+One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its details in the sections below. Add a row
+(and a section when it does not fit in one line) with every new feature.
 
-| Event (CacheId) | Scope | What | Saved data | Settings | Tests |
+| Event / feature (CacheId) | Scope | What | Saved data | Settings | Tests |
 |---|---|---|---|---|---|
 | `UITitleScreenEvent` (`DOC_UITitleScreenEvent`) | Global, title screen | Version button "Dao of Creation &lt;version&gt;" (opens the cache folder of the mod); warning popup when ModLib &lt; `MODLIB_REQUIRED_VERSION` | - | - | TT-01 |
-| `SkillForgeEvent` (`DOC_SkillForgeEvent`) + `ForgeBattle` + `ForgedSkill` (ModSkill `DOC_ForgedSkill`) | Save, player window + battle + yearly | **Dao Insight** (Ngộ Pháp, button of the martial art tab of the player window, right of Unlearn): 4 pages - 1. comprehended effects filtered by the kind of martial art they suit (`ForgeFormula.SuitableTypes`: attack, spell, step, ultimate, heart art = passive), list down to the bottom, preview on an arena background (`Helper/EffectPreview`: own camera -> RenderTexture, framed, `ModImg/skillforge_arena.jpg`), description with text icons (`Helper/ForgeUIHelper`); 2. kind + pattern (Projectile / Strike / Rain / Aura; Stance, Summon, Trap - laid around the target, bursts when an enemy comes near - and Field - stays at the target point, hits at every interval - for a spell, ultimate or heart art) and one row per number of the pattern (label, slider, value; size and duration for a step; the size of an effect that hits: larger = a wider area, softer hits (the power spread over it), more MP; smaller = a narrow area, harder hits; creation points either way; the angle of the effect, -180..180 degrees, only its look: an effect drawn sideways - a flying sword lying flat - turned to point where it flies, `ForgeStage.AngleDeg`), the monster of a Summon (`ModConf/skillforge_summons.json`, `Helper/SummonCatalogHelper`, at most 3) and how it fights: it moves, or stays, each at a random spot within its radius around the caster (move speed 0); a monster that stands still in the game (`MoveSpeed` 0 in `skillforge_summons.json`: a turret, a plant - its AI never moves it) always stays, marked in the list, the trigger of a heart art (`ForgeTriggerEnum`: battle start, periodic, when hit, on a kill, low HP, low MP, after a martial art, after a step, every N hits; chance %, trigger cooldown, value); 3. trade-offs: a status of the element of the effect (`ForgeStatusEnum`, `ForgeFormula.StatusesFor`: burn, poison, bleed, chill, freeze, paralyze, stun, armor break, weaken, knockback, seal, root, blind; chance, duration; a damage status: time between two ticks, flat damage and % of attack added to each tick; it costs creation points, Dao Essence, damage and, for the controls, MP; hit again it is renewed, or - option **Stacking** of chill, armor break, weaken and the damage statuses, dearer: `StatusStack*` - a stack more, each weaker; a plain status and stacks of the same kind on a target are two parts with their own end, the stronger counts whatever came first: `ForgeFormula.MixedStrength`), power options of an attack that hits (`ForgeBoosts`: MP spent, blood sacrifice, longer casting, longer cooldown, desperation; paid at every cast), flaws (`ForgeFlawEnum`: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish, slow start, mana burn: insight given back, cheaper, better quality, each by how much it hurts the art - `ForgeFormula.FlawRelevance`: a wild aim on an area around the caster, a short reach on a stance / summon, backlash healed back by its own stance... give nothing, marked on their row -, the 2 dearest in full, the others `FlawExtraShare`; every row shows the insight it needs / gives back); 4. three columns - the preview with name / description under it, an overview (realm, quality odds, insight used / left, Dao Essence), in battle (damage of a cast and how it is made, the estimate on a target of the player's realm - the hit value x the share a target loses, measured in the player's battles: `SkillForgeEvent.Landed`, else `DefaultLandedRatio` - hits, reach, cooldown, MP in % and in MP, status, each flaw and what it does) - and a band with the icons and a notice (why it cannot be made); icon (none for a heart art: the game shows its book; only the skill icons whose tags - `ModConf/skillforge_icontags.json`, from `GuiGuBaHuang-ModLib/docs/GameAssets/SkillIcons/tags.json` - share an element of the effect) (= the base martial art: its skill icon of the atlas CommonSkillIcon; random when none is chosen), name, description, the cast (`Helper/ForgeSim`, played again and again) from the player's figure to a target figure (`PortraitHelper`) with hit numbers, hit power, quality odds, Dao Essence; the basis of the element of the effect is needed (by its size); Create = book of the player's realm, quality drawn from insight + luck + realm, prefixes of that quality (`RewardTool.RandomPrefixLevel` -> `PropsData.NewMartial`), named (`MartialInfoData.name` patched). **Creation points**: every option has its points (`ForgeFormula.Points`), the insight left unused raises the quality (`QualityPerLeftoverPoint`), a martial art may need at most the creator's insight (talent; also for Arts Fusion and NPCs); shown at the top of pages 2-4. **Drafts** (most `MaxDrafts`): "Save draft" on page 4, listed / loaded / deleted on page 1, shared between players as a code ("Copy code" / "Paste code" of page 1: `ForgeDraft.ToCode` - `DOC1:` + base64 of its gzipped JSON -, `SkillForgeEvent.ImportDraft`: unknown kind / effect refused, renamed when the player has a draft of that name; its effect, forms and insight are checked when it is written); a structure of an NPC's forged art that hits the player may be noted as a draft (`SeeTechnique`). **In battle** (`SkillForgePatches`): a forged attack replaces the shot of the game (`SkillAttack.Create` prefix -> `ForgeBattle`, damage `MartialTool.HitDanagePow` (`ForgeBattle.HitDataOf` -> ModLib `HitHelper.NewHit`: weapon type / element of the effect, the martial art of the game it replaces as `skillBase`: Taoist adds its basis and mastery), own cooldown per unit: the game's is skipped with its shot); a projectile hits a body it touches: the body of a unit from its feet up to its head (`ForgeSim.BODY_HEIGHT`, `BODY_HALF_WIDTH` each side), the projectile as large as it shows (a quarter of the smaller side of its effect in the catalog x its size), along its whole way of a frame (a fast one does not jump over a body; the preview uses the same body around the point of its figure); a forged step keeps its move and plays its effect (`ForgedSkill`); a Stance (semi-active: cast from an active slot) heals and raises attack / defense for a while (DynInt add handlers, `ForgeBattle.AddFor` -> ModLib `CUnitHelper.AddPercentUntil`) and may give a **resistance** (`ResistPercent`: chance to shrug off each status, knockback, pull, binding of a forged art; slowed time, gravity and gale that much weaker: `ForgeStatuses.Ward` / `Resists`); a Summon calls monsters of the game fighting for the caster (`BattleUnitMgr.CreateUnitMonst` on the caster's side, level = realm x `SummonLevelPerGrade`, HP / attack / defense raised to a share of the caster's, ended by `ForgeBattle` after their time; insight, Dao Essence and MP per monster by its tier - x (1 + `SummonTierCost` x log2 of its HP rank in the list), shown in the list -, MP `SummonMpPercent`, at most `SummonMaxAlive` alive per caster; not `MartialTool.CreateGhostUnit`: the effect ending a ghost throws in the game's TimerMgr and stops every timer); statuses on the targets hit (`Helper/ForgeStatuses`: damage ticks, DynInt handlers, states of the game `UnitCtrlBase.AddState`); knockback, pull, gravity and gale never move a boss, a unit protected from control (Stoic too: standing firm while it casts) or a body above `PushMaxBodySize`, and move a body larger than `PushRefBodySize` less (x `PushRefBodySize` / its body: `ForgeBattle.PushFactor`); **blind** darkens the player's screen but a circle around them (`Helper/BlindOverlay`), turns the aim of a blinded unit's forged casts - the player's too - and with it the point a strike / rain / field lands on (as the flaw Wild; the game's own arts are not turned); at most `MaxHitsPerFrame` game hits a frame (casts, status ticks: the others wait for the next frames, in their order), the unit list read once a frame, a zone looks for the enemies in it every 0.1 s and pulls / pushes them every frame; **battle panel** (`Helper/BattlePanel`, option `BattlePanel`): at the right edge below the arrows of the game, the player's arts from active to passive, the game icon at the edge, name and state on its left (ready, cooldown, sealed, out of control, MP short...: `ForgeBattle.Check`, nothing paid), the mouse over one shows a dark tip with the icons of the game - kind, realm, quality, training, damage of a cast, its stages with their numbers and statuses, flaws, MP, cooldown, trigger - and why, its title folds it; **seal** seals what its stage chooses (`ForgeStage.SealKind`, `ForgeSealEnum`: every art - `NotUserAllSkill` -, one slot - martial art, spirit art, movement, ultimate: its `NotUser*` state of the game -, one of the four at random at each hit, the heart arts only, the treasures - magic weapon, pills, items); a narrower seal is cheaper and may last longer (`SealKinds`); a forged art of a sealed slot is refused (`ForgeStatuses.Blocks`), a heart art also while its unit is frozen, stunned or paralyzed by a forged art or sealed by the game (`NotUserAllSkill`; the game's `LoseControl` is not read: the game puts it on the player for its own needs); a battle start heart art kept from firing by the opening of the battle fires as soon as the arts may be used, a heart art of the player follows the player's unit of the battle; a cast of the player that is refused (sealed, MP / HP short, Bound, Desperation, SlowStart, a book dearer than all the MP - an old book whose price went up: nothing paid) is told by a tip, once in 3 s for an art and a reason (`ForgeBattle.Tell`); the time the mod takes in a battle is measured by `Helper/ForgeProfile` (on only in tests: TB-13); a hit of a heart art (and the ticks / reactions of its statuses) never fires a heart art (`ForgeBattle.CurrentSource` / `CurrentBook`); flaws played by `ForgeBattle`; a forged heart art in a Mind slot (stats of its base and prefixes) casts its stages by itself when its trigger happens (`Helper/ForgePassives`, aimed at the nearest enemy); uses give comprehension points; the effects have only the 12 attributes of the game (blade, spear, sword, fist, palm, finger, fire, frost, thunder, wind, earth, wood: ModLib `scripts/classify-effect-elements.py`); effects that are a unit of a skill are never offered (`BannedEffects`; one found when shown: taken out, its unit part removed - ModLib `BattleEffectHelper.RemoveUnitParts` -, reported); effects shown by a martial art may be comprehended (`BattleEffectMgr.Create` postfix; chance by the realm/quality of that martial art vs the player's realm; screen-wide effects never: `EffectCatalogHelper.IsForgeable`). **Arts Fusion** (Hợp Pháp): opened by comprehension points + realm, then a story (drama); two learnt forged martial arts of a kind (a book disappears when it is learnt), trained to their highest level (quality + realm + 1), become one with both stages, learnt at once; window in 3 steps (first art, second art of the kind, fuse, laid out as page 4: the stages with the icon of their source, their damage x hits and reach, a condition for each later stage - previous stage hit (not after a stage that never hits), target below half HP, target with a status, read on the enemies within reach of where the stage acts (`ConditionReach`); a status its own art makes sure of gives half the bonus (`ConditionSelf*`): it hits harder, skipped when the condition fails - the icon (base art) chosen among those that suit the effects of the stages, name / description). A fusion: realm and quality the mean of the two (a chance of +1), power options the higher of each, flaws of both, MP of both + `FusionMpPercent`, cooldown the longest x `FusionCooldownMul`, Dao Essence by the fused art x `FusionEssenceFactor` (at least `FusionCost`), at most `MaxStages` stages, the insight of the player at most with, game icons (`UIIconTool.CreateMartialSkillIcon`, scale 0.45), the fused cast first. **Dao Essence** (most 100) paid per book (kind + complexity) / fusion, back every year by insight. **NPCs** (know every effect) sometimes create, learn and equip a martial art (yearly). Copies made by the game (learn, teach) keep their book | `Books` (soleID -> name, stages, kind, grade, level, creator, fused, source), `Essence` (unit -> Dao Essence), `Unlocked` (effects), `Insight`, `FusionUnlocked`, `StarterGiven`, `NpcCreated` | `mod_configs.json` `SkillForge` | TG-02, TG-03, TG-04, TG-05, TB-03, TB-12, TB-13 |
-| `ModMain` options + `Helper/DocApi` | Global | **Options of the player** (`ModConf/doc_options.json`, ModLib `ModOptionsHelper`): damage, insight, Dao Essence, summons, damage over time; values in `options.json` of the global cache folder of the mod (only the values changed; a settings window - Taoist S&M Configs - shows them as a page), applied at the load of the mod and every world load (needs the ModLib that has ModOptionsHelper: left out with an older one). **DocApi**: what other mods ask by reflection (`MOD_rLvJjS.Helper.DocApi`, plain types, `VERSION`): `IsReady`, `NpcForge` (an NPC creates and learns an art), `GiveCopy` (a copy given / taught), `BookName`, `IsForged`, `ArtsOf`, `GetEssence`, `AddEssence` (Taoist storylines); 2: `StatusNames`, `SetStatusResist` / `GetStatusResist` (a lasting resistance of a unit to a status of the forged arts or to all of them, not saved: set again at each load; drawn after a stance's resistance: `ForgeStatuses.SetUnitResist`; the races of Myriad Races); 3: the resistances **by source** (`SetStatusResist(source, ...)`, `RegisterStatusResistProvider(source, (unit, status) -> %)`, `GetStatusResist(source, ...)`: the sources do not overwrite each other, `1 - Π(1 - r)` at most `StatusResistCap`; the 2-argument form is the source "default") and `Inflict(caster, target, status, seconds, hitDamage)` (a status put outside a forged art: constitutions, special monsters). **With Taoist** (`ForgeFormula.TaoistLoaded`): extra hits, projectiles and faster ticks cost x `TaoistExtraHitMul` (noted on page 2) | - | options.json | `doc_options.json`, `mod_configs.json` | TG-03, TB-05 |
+| `SkillForgeEvent` (`DOC_SkillForgeEvent`) + `ForgeBattle` + `ForgedSkill` (ModSkill `DOC_ForgedSkill`) | Save, player window + battle + yearly | [Dao Insight](#dao-insight) (create a martial art from a comprehended effect), [the forged arts in battle](#in-battle), [Arts Fusion](#arts-fusion), [Dao Essence, NPCs](#dao-essence-npcs) | `Books` (soleID -> name, stages, kind, grade, level, creator, fused, source), `Essence` (unit -> Dao Essence), `Unlocked` (effects), `Insight`, `FusionUnlocked`, `StarterGiven`, `NpcCreated` | `mod_configs.json` `SkillForge` | TG-02, TG-03, TG-04, TG-05, TB-03, TB-07, TB-12, TB-13 |
+| `ModMain` options + `Helper/DocApi` | Global | [Options of the player, DocApi, with Taoist](#options-docapi) | options.json | `doc_options.json`, `mod_configs.json` | TG-03, TB-05 |
 | `ForgeHitEvent` (`DOC_ForgeHitEvent`, order 8000: after Taoist's BattleModifyEvent) | Save, battle | **Cap of a cast**: the forged hits (and the ticks of their statuses) on a cultivator are cut, after every mod, to the share of its max HP the cast may take (`ForgeBattle.HitCapped`, `ForgeFormula.HitCap`) | - | `HitCap*` | TB-06 |
-| Shapes (`Enum/ForgeShapeEnums`, `ForgeSim`, `ForgeStatuses`) | Dao Insight pages 2-3, battle | Projectiles: **path** (straight, wave, pincer, boomerang - two hits -, bounce), **release** (all at once, one by one, gather then loose), homing, piercing; **scatter** (damage given up: the extra projectiles / strikes / traps cheaper, up to 15); traps: **layout** (ring, line, along the way, around the caster); **fuse** of traps and fields (later, harder); **arrays** (fields: steady, growing, closing in, pulling; healing, attack up, defense up for the caster and its allies); **marks** (put by a stage, burst by another); **reactions** of two statuses (frost + paralysis, burn + poison, burn + knockback) | in the stages of the books | `Scatter*`, `PointsPath*`, `PointsRhythm`, `PointsField*`, `Fuse*`, `Mark*`, `Reaction*` | TG-02, TG-04, TB-04 |
-| Manuals (`Helper/ForgeForms`, `SkillForgeEvent.Manuals`) | Save, player | The forms (kinds, patterns, paths, releases, arrays, homing...) are learnt from **manuals** (items 384472301.., `manual_itemProps.json`): basic ones sold in the cities (button in the book shop, and the market of a city; `ManualStock` a year), any of them left by bosses the player kills (mostly advanced, known ones too); studied (insight and realm needed) from the item window (Study) or the Manuals button of Dao Insight. The same shop sells a copy of martial arts created by NPCs (`NpcArtStock` a year, `ForgeFormula.NpcArtStock`: of NPCs alive, not copies nor fusions, at most a realm above the player, none the player has; price `NpcArtPricePerGrade` x realm x quality: `NpcArtPrice`; once a year each: `NpcArtsBought`; the copy keeps the art: `DocApi.GiveCopy`). Known to everybody: attack, spell, step, projectile, strike. NPCs know all; a save of before keeps the forms of its arts | `Forms`, `FormsReady`, `NpcArtsBought` | `UnlockAllForms`, `ManualBossChance`, `ManualInsight*`, `ManualRealm*`, `ManualPrice`, `ManualStock` (options of the player), `NpcArtStock`, `NpcArtPricePerGrade`, `NpcArtPriceQuality` | TG-08, TB-04 |
-| Special effects (`Helper/ForgeZones`, `ForgeSim`, `ForgeStatuses`; docs [06-Special-Effects-Survey](06-Special-Effects-Survey.md)) | Dao Insight pages 2-3, battle | Effects of their own rare manuals (`ForgeForms.SPECIAL`: never sold, ManualSpecialChance of the manuals of a boss of ManualSpecialMinGrade or above, hardest to study: realm 5, slowed time - time and space - realm 8; a boss leaves only manuals of its realm band: not above its realm, not more than 2 realms below it - realm 7: special ones only, 8-10: slowed time only), each much dearer than a status (points and Dao Essence + a price a second of its duration), lasting at most its MaxSec and paying an **upkeep** every second (% of the max MP, SP for the weapon arts; when it cannot be paid it ends / is not made), offered only with an effect whose look suits it (`ForgeFormula.SpecialFits`: usages, elements, tags of the catalog; a misfit is marked on page 2 and refused: `doc_special_err_misfit`). **Zones** (Field values): slowed time (enemies in it: moves, cooldown rates - skill, step, ultimate - and the projectiles they cast slower, `AddWhile` handlers once a unit a battle), binding (an enemy coming in cannot move for Value s, then not again for Sec s; protected by the game: slowed), gravity (pulled to the centre every frame), gale (pushed out to the edge every frame); weaker on a boss (BossControlFactor) and on the player (ZonePlayerFactor); a zone hits as a steady field. **Soul Chase** (ForgeStage.Seek, a projectile that homes): locked on the nearest / the weakest / a marked target at its launch, any direction, the next one by the same rule when it dies. **Rooting** (status of earth / wood): NotMove + NotUserStep, the arts still usable. **Clone** (pattern of a spell, ultimate or heart art): a double of the caster made from its own data (`BattleUnitMgr.CreateUnitHuman<UnitCtrlHumanNPC>`: its look and arts, the game AI), Value % of its HP / attack / defense, moving or bound where it appears, one a caster, gone after its time or when its upkeep cannot be paid; it **never dies**: made from its caster's world data, its death would be its caster's (the player's clone dying = a lost battle, found by TB-10), so it holds NotDie and is taken out of the battle (RemoveUnit + Destroy) at its end or when its HP is spent (breaks); the battle's records of the player (playerUnit / playerUnitData) are kept | - | - | `Specials`, `ManualSpecial*`, `ManualInsightSpecial`, `ManualRealmSpecial`, `ZonePlayerFactor`, `Statuses.Root` | TB-08, TB-09 (probes), TB-10 |
+| Shapes (`Enum/ForgeShapeEnums`, `ForgeSim`, `ForgeStatuses`) | Dao Insight pages 2-3, battle | [Paths, releases, scatter, layouts, fuses, arrays, marks, reactions](#shapes) | in the stages of the books | `Scatter*`, `PointsPath*`, `PointsRhythm`, `PointsField*`, `Fuse*`, `Mark*`, `Reaction*` | TG-02, TG-04, TB-04 |
+| Manuals (`Helper/ForgeForms`, `SkillForgeEvent.Manuals`) | Save, player | [The forms are learnt from manuals; copies of the NPCs' arts sold](#manuals) | `Forms`, `FormsReady`, `NpcArtsBought` | `UnlockAllForms`, `ManualBossChance`, `ManualInsight*`, `ManualRealm*`, `ManualPrice`, `ManualStock` (options of the player), `NpcArtStock`, `NpcArtPricePerGrade`, `NpcArtPriceQuality` | TG-08, TB-04 |
+| Special effects (`Helper/ForgeZones`, `ForgeSim`, `ForgeStatuses`; [06-Special-Effects-Survey](06-Special-Effects-Survey.md)) | Dao Insight pages 2-3, battle | [Zones, Soul Chase, rooting, clone](#special-effects) | - | `Specials`, `ManualSpecial*`, `ManualInsightSpecial`, `ManualRealmSpecial`, `ZonePlayerFactor`, `Statuses.Root` | TB-08, TB-09 (probes), TB-10 |
+| Battle panel (`Helper/BattlePanel`) | Battle | [The player's arts at the right edge, their state and why](#battle-panel) | - | `BattlePanel` (option of the player) | TB-03, TB-12 |
+| Status icons (`Helper/StatusIcons`) | Battle | [The statuses of the mod as icons: player, bosses, other units](#status-icons) | - | `StatusIcons` (option of the player) | TB-07, TB-14 |
 | "?" buttons (`ForgeUIHelper.AddHelp`, ModLib `UIHelper.AddHelpButton`) | Dao Insight, Arts Fusion windows | Explanations of the pages and of the numbers that are hard to read (texts `doc_help_<subject>`, title `doc_help_<subject>_t`) | - | - | TG-02, TG-05 |
-| Balance numbers (`Helper/DocStats`, ModLib `BalanceStatsHelper`) | Global, battle + creation | Numbers of the play for the balance, kept only on the player's computer (`balance-stats.json` of the global cache folder: the title screen button opens the folder; a new version of the mod starts a new file): `hit/<kind>/<cultivator|monster|boss|npc-on-player>/d<realm difference>` = % of the max HP a forged hit took (the player's casts, an NPC's forged art on the player), `capped/<kind>` = % of a hit kept by the cap, `battle/length` (s) and `battle/casts` (battles with forged casts of the player), `create/<kind>/<player|npc>` = quality, `create-points/<kind>` = % of the insight used; nothing with an older ModLib (before 2.3.03) | balance-stats.json | `BalanceStats` (option of the player) | - |
+| Balance numbers (`Helper/DocStats`, ModLib `BalanceStatsHelper`) | Global, battle + creation | [Numbers of the play for the balance, on the player's computer](#balance-numbers) | balance-stats.json | `BalanceStats` (option of the player) | - |
 | `AutoTestEvent` (`DOC_AutoTestEvent`) | Global + save, only during an autotest run | In-game test runner of `GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1` | - | request.json of the run | all auto scenarios |
+
+## Dao Insight
+
+**Dao Insight** (Ngộ Pháp): button of the martial art tab of the player window, right of Unlearn. 4 pages:
+
+1. **Effect**: the comprehended effects filtered by the kind of martial art they suit (`ForgeFormula.SuitableTypes`: attack,
+   spell, step, ultimate, heart art = passive), list down to the bottom, preview on an arena background (`Helper/EffectPreview`:
+   own camera -> RenderTexture, framed, `ModImg/skillforge_arena.jpg`: plain stone ground; a note under it when parts of the effect are played only by a battle - following the target, called by the battle - and stay still here: `EffectPreview.BattleOnlyNote`), description with text icons (`Helper/ForgeUIHelper`).
+2. **Kind + pattern**: Projectile / Strike / Rain / Aura; Stance, Summon, Trap (laid around the target, bursts when an enemy
+   comes near) and Field (stays at the target point, hits at every interval) for a spell, ultimate or heart art. One row per
+   number of the pattern (label, slider, value; size and duration for a step):
+   - the size of an effect that hits: larger = a wider area, softer hits (the power spread over it), more MP; smaller = a
+     narrow area, harder hits; creation points either way;
+   - the angle of the effect, -180..180 degrees, only its look: an effect drawn sideways (a flying sword lying flat) turned
+     to point where it flies (`ForgeStage.AngleDeg`);
+   - the monster of a Summon (`ModConf/skillforge_summons.json`, `Helper/SummonCatalogHelper`, at most 3) and how it
+     fights: it moves, or stays, each at a random spot within its radius around the caster (move speed 0); a monster that
+     stands still in the game (`MoveSpeed` 0 in `skillforge_summons.json`: a turret, a plant - its AI never moves it) always
+     stays, marked in the list;
+   - the trigger of a heart art (`ForgeTriggerEnum`: battle start, periodic, when hit, on a kill, low HP, low MP, after a
+     martial art, after a step, every N hits; chance %, trigger cooldown, value).
+3. **Trade-offs**:
+   - a status of the element of the effect (`ForgeStatusEnum`, `ForgeFormula.StatusesFor`: burn, poison, bleed, chill,
+     freeze, paralyze, stun, armor break, weaken, knockback, seal, root, blind; chance, duration; a damage status: time
+     between two ticks, flat damage and % of attack added to each tick); it costs creation points, Dao Essence, damage and,
+     for the controls, MP; hit again it is renewed, or - option **Stacking** of chill, armor break, weaken and the damage
+     statuses, dearer: `StatusStack*` - a stack more, each weaker; a plain status and stacks of the same kind on a target are
+     two parts with their own end, the stronger counts whatever came first (`ForgeFormula.MixedStrength`);
+   - power options of an attack that hits (`ForgeBoosts`: MP spent, blood sacrifice, longer casting, longer cooldown,
+     desperation; paid at every cast);
+   - flaws (`ForgeFlawEnum`: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish,
+     slow start, mana burn): insight given back, cheaper, better quality, each by how much it hurts the art
+     (`ForgeFormula.FlawRelevance`: a wild aim on an area around the caster, a short reach on a stance / summon, backlash
+     healed back by its own stance... give nothing, marked on their row), the 2 dearest in full, the others `FlawExtraShare`;
+     every row shows the insight it needs / gives back.
+4. **Create**: three columns - the preview with name / description under it, an overview (realm, quality odds, insight
+   used / left, Dao Essence), in battle (damage of a cast and how it is made, the estimate on a target of the player's realm
+   - the hit value x the share a target loses, measured in the player's battles: `SkillForgeEvent.Landed`, else
+   `DefaultLandedRatio` - hits, reach, cooldown, MP in % and in MP, status, each flaw and what it does) - and a band with the
+   icons and a notice (why it cannot be made). The icon (none for a heart art: the game shows its book) is the base martial
+   art: its skill icon of the atlas CommonSkillIcon, only those whose tags (`ModConf/skillforge_icontags.json`, from
+   `GuiGuBaHuang-ModLib/docs/GameAssets/SkillIcons/tags.json`) share an element of the effect; random when none is chosen.
+   The cast (`Helper/ForgeSim`, played again and again) goes from the player to a target NPC (their battle models, `BattleModelTool`)
+   with hit numbers, hit power, quality odds, Dao Essence. The basis of the element of the effect is needed (by its size).
+   Create = a book of the player's realm, quality drawn from insight + luck + realm, prefixes of that quality
+   (`RewardTool.RandomPrefixLevel` -> `PropsData.NewMartial`), named (`MartialInfoData.name` patched).
+
+- **Creation points**: every option has its points (`ForgeFormula.Points`), the insight left unused raises the quality
+  (`QualityPerLeftoverPoint`), a martial art may need at most the creator's insight (talent; also for Arts Fusion and NPCs);
+  shown at the top of pages 2-4.
+- **Drafts** (most `MaxDrafts`): "Save draft" on page 4, listed / loaded / deleted on page 1, shared between players as a code
+  ("Copy code" / "Paste code" of page 1: `ForgeDraft.ToCode` - `DOC1:` + base64 of its gzipped JSON -,
+  `SkillForgeEvent.ImportDraft`: unknown kind / effect refused, renamed when the player has a draft of that name; its effect,
+  forms and insight are checked when it is written); a structure of an NPC's forged art that hits the player may be noted as
+  a draft (`SeeTechnique`).
+- **Effects**: only the 12 attributes of the game (blade, spear, sword, fist, palm, finger, fire, frost, thunder, wind,
+  earth, wood: ModLib `scripts/classify-effect-elements.py`); effects that are a unit of a skill are never offered
+  (`BannedEffects`; one found when shown: taken out, its unit part removed - ModLib `BattleEffectHelper.RemoveUnitParts` -,
+  reported); effects shown by a martial art may be comprehended (`BattleEffectMgr.Create` postfix; chance by the
+  realm/quality of that martial art vs the player's realm; screen-wide effects never: `EffectCatalogHelper.IsForgeable`).
+  The preview plays the timed parts (`DelayActiveSubobject`) and random directions (`EffectRandomDireCtrl`) of an effect
+  (ModLib `EffectStage`); the parts moved by the battle's code (`EffectTraceTargetCtrl`, `EffectActivedCallCtrl`) stay where
+  the prefab puts them.
+
+## In battle
+
+`SkillForgePatches`, `ForgeBattle`:
+
+- **Casts**: a forged attack replaces the shot of the game (`SkillAttack.Create` prefix -> `ForgeBattle`, damage
+  `MartialTool.HitDanagePow` (`ForgeBattle.HitDataOf` -> ModLib `HitHelper.NewHit`: weapon type / element of the effect, the
+  martial art of the game it replaces as `skillBase`: Taoist adds its basis and mastery), own cooldown per unit: the game's is
+  skipped with its shot). A projectile hits a body it touches: the body of a unit from its feet up to its head
+  (`ForgeSim.BODY_HEIGHT`, `BODY_HALF_WIDTH` each side), the projectile as large as it shows (a quarter of the smaller side of
+  its effect in the catalog x its size), along its whole way of a frame (a fast one does not jump over a body; the preview
+  uses the same body around the point of its figure). A forged step keeps its move and plays its effect (`ForgedSkill`).
+  Flaws played by `ForgeBattle`; uses give comprehension points.
+- **Stance** (semi-active: cast from an active slot): heals and raises attack / defense for a while (`ForgeBattle.AddFor`:
+  one DynInt add handler a value, each cast a timed part of it) and may give a **resistance** (`ResistPercent`: chance to
+  shrug off each status, knockback, pull, binding of a forged art; slowed time, gravity and gale that much weaker:
+  `ForgeStatuses.Ward` / `Resists`).
+- **Summon**: monsters of the game fighting for the caster (`BattleUnitMgr.CreateUnitMonst` on the caster's side, level =
+  realm x `SummonLevelPerGrade`, HP / attack / defense raised to a share of the caster's, ended by `ForgeBattle` after their
+  time; insight, Dao Essence and MP per monster by its tier - x (1 + `SummonTierCost` x log2 of its HP rank in the list),
+  shown in the list -, MP `SummonMpPercent`, at most `SummonMaxAlive` alive per caster; not `MartialTool.CreateGhostUnit`:
+  the effect ending a ghost throws in the game's TimerMgr and stops every timer).
+- **Statuses** on the targets hit (`Helper/ForgeStatuses`: damage ticks, DynInt handlers, states of the game
+  `UnitCtrlBase.AddState`; kept by target: the searches of a unit read only its own statuses).
+  - knockback, pull, gravity and gale never move a boss, a unit protected from control (Stoic too: standing firm while it
+    casts) or a body above `PushMaxBodySize`, and move a body larger than `PushRefBodySize` less (x `PushRefBodySize` / its
+    body: `ForgeBattle.PushFactor`);
+  - **blind** darkens the player's screen but a circle around them (`Helper/BlindOverlay`), turns the aim of a blinded unit's
+    forged casts - the player's too - and with it the point a strike / rain / field lands on (as the flaw Wild; the game's
+    own arts are not turned);
+  - **seal** seals what its stage chooses (`ForgeStage.SealKind`, `ForgeSealEnum`: every art - `NotUserAllSkill` -, one slot
+    - martial art, spirit art, movement, ultimate: its `NotUser*` state of the game -, one of the four at random at each hit,
+    the heart arts only, the treasures - magic weapon, pills, items); a narrower seal is cheaper and may last longer
+    (`SealKinds`); a forged art of a sealed slot is refused (`ForgeStatuses.Blocks`), a heart art also while its unit is
+    frozen, stunned or paralyzed by a forged art or sealed by the game (`NotUserAllSkill`; the game's `LoseControl` is not
+    read: the game puts it on the player for its own needs).
+- **Heart arts**: a forged heart art in a Mind slot (stats of its base and prefixes) casts its stages by itself when its
+  trigger happens (`Helper/ForgePassives`, aimed at the nearest enemy); a battle start heart art kept from firing by the
+  opening of the battle fires as soon as the arts may be used, a heart art of the player follows the player's unit of the
+  battle; a hit of a heart art (and the ticks / reactions of its statuses) never fires a heart art
+  (`ForgeBattle.CurrentSource` / `CurrentBook`).
+- **Refused casts**: a cast of the player that is refused (sealed, MP / HP short, Bound, Desperation, SlowStart, a book
+  dearer than all the MP - an old book whose price went up: nothing paid) is told by a tip, once in 3 s for an art and a
+  reason (`ForgeBattle.Tell`).
+- **Load**: at most `MaxHitsPerFrame` game hits a frame (casts, status ticks: the others wait for the next frames, in their
+  order), the unit list read once a frame, a zone looks for the enemies in it every 0.1 s and pulls / pushes them every
+  frame; the time the mod takes in a battle is measured by `Helper/ForgeProfile` (on only in tests: TB-13).
+
+### Battle panel
+
+`Helper/BattlePanel`, option `BattlePanel`: at the right edge below the arrows of the game, the player's arts from active to
+passive, the game icon at the edge, name and state on its left (ready, cooldown, sealed, out of control, MP short...:
+`ForgeBattle.Check`, nothing paid); the mouse over one shows a dark tip with the icons of the game - kind, realm, quality,
+training, damage of a cast, its stages with their numbers and statuses, flaws, MP, cooldown, trigger - and why; its title
+folds it.
+
+### Status icons
+
+`Helper/StatusIcons`, option `StatusIcons`: each status of a forged art on a unit (`ForgeStatuses.ShownOn`) and the
+resistance of a stance (`ForgeStatuses.WardOn`) is a cell drawn like the game's status icons (`UIIconEffectItem`): a round
+dark icon, its text icon (`ForgeUIHelper.StatusIcon`) on a disc of its colour (`StatusIcons.ColorOf`: two statuses sharing
+an icon are told apart), a green ring emptying with the time left, its stacks under it.
+
+- **The player**: at the height of the game's row (`uiInfo.goEffectRoot`, above the HP bar), above the MP bar from its left
+  end; its grid (cell size, spacing) copied from the game's row.
+- **A boss**: under each boss bar (`uiInfo.goBossRoot`: an item a boss), at the height of the game's row there
+  (`BossEffectRoot`, on the left), from the right end of the bar; each bar matched to its boss by the HP it writes
+  (`TextBOSSHP`), its icons as large as the game's there (the game draws them smaller: `StatusIcons.Measure`; TB-14).
+- **The other units**: a small row under the bar over their head (`UnitCtrlBase.posiTop`), at most 12 (the nearest to the
+  player first).
+- The mouse over a cell of the player or the boss names it, with its seconds left (seal: its kind; resistance: its %). Read
+  every 0.15 s; the tip and the rows over the heads: a canvas of its own (under the battle panel).
+
+## Arts Fusion
+
+**Arts Fusion** (Hợp Pháp): opened by comprehension points + realm, then a story (drama). Two learnt forged martial arts of
+a kind (a book disappears when it is learnt), trained to their highest level (quality + realm + 1), become one with both
+stages, learnt at once.
+
+- Window in 3 steps: first art, second art of the kind, fuse - laid out as page 4: the stages with the icon of their source,
+  their damage x hits and reach, a condition for each later stage (previous stage hit - not after a stage that never hits -,
+  target below half HP, target with a status, read on the enemies within reach of where the stage acts: `ConditionReach`; a
+  status its own art makes sure of gives half the bonus: `ConditionSelf*`): it hits harder, skipped when the condition fails;
+  the icon (base art) chosen among those that suit the effects of the stages, name / description.
+- A fusion: realm and quality the mean of the two (a chance of +1), power options the higher of each, flaws of both, MP of
+  both + `FusionMpPercent`, cooldown the longest x `FusionCooldownMul`, Dao Essence by the fused art x `FusionEssenceFactor`
+  (at least `FusionCost`), at most `MaxStages` stages, the insight of the player at most; game icons
+  (`UIIconTool.CreateMartialSkillIcon`, scale 0.45), the fused cast first.
+
+## Dao Essence, NPCs
+
+- **Dao Essence** (most 100) paid per book (kind + complexity) / fusion, back every year by insight.
+- **NPCs** (know every effect) sometimes create, learn and equip a martial art (yearly). Copies made by the game (learn,
+  teach) keep their book.
+
+## Options, DocApi
+
+- **Options of the player** (`ModConf/doc_options.json`, ModLib `ModOptionsHelper`): damage, insight, Dao Essence, summons,
+  damage over time, the battle panel and the status icons; values in `options.json` of the global cache folder of the mod
+  (only the values changed; a settings window - Taoist S&M Configs - shows them as a page), applied at the load of the mod
+  and every world load (needs the ModLib that has ModOptionsHelper: left out with an older one).
+- **DocApi**: what other mods ask by reflection (`MOD_rLvJjS.Helper.DocApi`, plain types, `VERSION`):
+  - 1: `IsReady`, `NpcForge` (an NPC creates and learns an art), `GiveCopy` (a copy given / taught), `BookName`, `IsForged`,
+    `ArtsOf`, `GetEssence`, `AddEssence` (Taoist storylines);
+  - 2: `StatusNames`, `SetStatusResist` / `GetStatusResist` (a lasting resistance of a unit to a status of the forged arts or
+    to all of them, not saved: set again at each load; drawn after a stance's resistance: `ForgeStatuses.SetUnitResist`; the
+    races of Myriad Races);
+  - 3: the resistances **by source** (`SetStatusResist(source, ...)`, `RegisterStatusResistProvider(source, (unit, status) ->
+    %)`, `GetStatusResist(source, ...)`: the sources do not overwrite each other, `1 - Π(1 - r)` at most `StatusResistCap`;
+    the 2-argument form is the source "default") and `Inflict(caster, target, status, seconds, hitDamage)` (a status put
+    outside a forged art: constitutions, special monsters).
+- **With Taoist** (`ForgeFormula.TaoistLoaded`): extra hits, projectiles and faster ticks cost x `TaoistExtraHitMul` (noted on
+  page 2).
+
+## Shapes
+
+- Projectiles: **path** (straight, wave, pincer, boomerang - two hits -, bounce), **release** (all at once, one by one,
+  gather then loose), homing, piercing; **scatter** (damage given up: the extra projectiles / strikes / traps cheaper, up to 15).
+- Traps: **layout** (ring, line, along the way, around the caster); **fuse** of traps and fields (later, harder).
+- **Arrays** (fields: steady, growing, closing in, pulling; healing, attack up, defense up for the caster and its allies).
+- **Marks** (put by a stage, burst by another); **reactions** of two statuses (frost + paralysis, burn + poison, burn +
+  knockback).
+
+## Manuals
+
+The forms (kinds, patterns, paths, releases, arrays, homing...) are learnt from **manuals** (items 384472301..,
+`manual_itemProps.json`):
+
+- basic ones sold in the cities (button in the book shop, and the market of a city; `ManualStock` a year), any of them left
+  by bosses the player kills (mostly advanced, known ones too); studied (insight and realm needed) from the item window
+  (Study) or the Manuals button of Dao Insight;
+- the same shop sells a copy of martial arts created by NPCs (`NpcArtStock` a year, `ForgeFormula.NpcArtStock`: of NPCs
+  alive, not copies nor fusions, at most a realm above the player, none the player has; price `NpcArtPricePerGrade` x realm x
+  quality: `NpcArtPrice`; once a year each: `NpcArtsBought`; the copy keeps the art: `DocApi.GiveCopy`);
+- known to everybody: attack, spell, step, projectile, strike. NPCs know all; a save of before keeps the forms of its arts.
+
+## Special effects
+
+Effects of their own rare manuals (`ForgeForms.SPECIAL`: never sold, ManualSpecialChance of the manuals of a boss of
+ManualSpecialMinGrade or above, hardest to study: realm 5, slowed time - time and space - realm 8; a boss leaves only manuals
+of its realm band: not above its realm, not more than 2 realms below it - realm 7: special ones only, 8-10: slowed time
+only), each much dearer than a status (points and Dao Essence + a price a second of its duration), lasting at most its
+MaxSec and paying an **upkeep** every second (% of the max MP, SP for the weapon arts; when it cannot be paid it ends / is
+not made), offered only with an effect whose look suits it (`ForgeFormula.SpecialFits`: usages, elements, tags of the
+catalog; a misfit is marked on page 2 and refused: `doc_special_err_misfit`).
+
+- **Zones** (Field values): slowed time (enemies in it: moves, cooldown rates - skill, step, ultimate - and the projectiles
+  they cast slower, `AddWhile` handlers once a unit a battle), binding (an enemy coming in cannot move for Value s, then not
+  again for Sec s; protected by the game: slowed), gravity (pulled to the centre every frame), gale (pushed out to the edge
+  every frame); weaker on a boss (BossControlFactor) and on the player (ZonePlayerFactor); a zone hits as a steady field.
+- **Soul Chase** (ForgeStage.Seek, a projectile that homes): locked on the nearest / the weakest / a marked target at its
+  launch, any direction, the next one by the same rule when it dies.
+- **Rooting** (status of earth / wood): NotMove + NotUserStep, the arts still usable.
+- **Clone** (pattern of a spell, ultimate or heart art): a double of the caster made from its own data
+  (`BattleUnitMgr.CreateUnitHuman<UnitCtrlHumanNPC>`: its look and arts, the game AI), Value % of its HP / attack / defense,
+  moving or bound where it appears, one a caster, gone after its time or when its upkeep cannot be paid; it **never dies**:
+  made from its caster's world data, its death would be its caster's (the player's clone dying = a lost battle, found by
+  TB-10), so it holds NotDie and is taken out of the battle (RemoveUnit + Destroy) at its end or when its HP is spent
+  (breaks); the battle's records of the player (playerUnit / playerUnitData) are kept.
+
+## Balance numbers
+
+Numbers of the play for the balance, kept only on the player's computer (`balance-stats.json` of the global cache folder:
+the title screen button opens the folder; a new version of the mod starts a new file):
+`hit/<kind>/<cultivator|monster|boss|npc-on-player>/d<realm difference>` = % of the max HP a forged hit took (the player's
+casts, an NPC's forged art on the player), `capped/<kind>` = % of a hit kept by the cap, `battle/length` (s) and
+`battle/casts` (battles with forged casts of the player), `create/<kind>/<player|npc>` = quality, `create-points/<kind>` = % of
+the insight used; nothing with an older ModLib (before 2.3.03).

@@ -72,7 +72,7 @@
       "steps": [
         "Open the player window, martial art tab",
         "Click 'Dao Insight' (right of Unlearn)",
-        "Page 1: comprehended effects, arena preview; each kind filter; basis needed",
+        "Page 1: comprehended effects, arena preview; an effect with parts only a battle plays; each kind filter; basis needed",
         "Page 2: each pattern of an attack; a passive; power options (MP 10%, cooldown x2)",
         "5 projectiles as a spell, page 3: icon, name, description",
         "Create",
@@ -81,7 +81,7 @@
       ],
       "expected": [
         "'Dao Insight' and 'Arts Fusion (0/100)' right of 'Unlearn'",
-        "List of 14+ rows; the comprehended effects, the chosen one framed by a glow; arena background; description with icons; effect drawn outside the battle",
+        "List of 14+ rows; the comprehended effects, the chosen one framed by a glow; arena background; description with icons; effect drawn outside the battle; under the preview, a note of what its parts do only in a battle (following the target, played by the battle), none for the others",
         "Each kind filter lists only effects that suit it; screen-wide / not comprehended effects / not enough basis refused",
         "Page 2 shows the numbers of the pattern only; a passive only size and duration; power options raise the power; a summon: its monster and whether it moves or stays (then its radius)",
         "Page 3: the 5 projectiles hit the target figure, hit numbers rise; skill icons of the game in a frame level with the name and description boxes, the chosen one framed by a glow, the notice under them; a heart art: no icon to choose, the notice moved up",
@@ -204,18 +204,21 @@
       "id": "TB-07",
       "kind": "auto",
       "feature": "ForgeStatuses",
-      "title": "A real boss of the game: forged hits, control, manual drop",
+      "title": "A real boss of the game: forged hits, control, status icons, manual drop",
       "description": "In a duel, a boss of the game config (BattleUnitBase type 3: Snow Woman, else the next of the list that the game makes a BOSS) is called on the enemy side - a real boss, not a monster taken as one (TB-04). A forged spell hits it, a stun is applied, the player kills it.",
       "preconditions": "Test save loaded (world map); an NPC to duel",
       "steps": [
         "Make a strike spell (explosion effect)",
         "Duel the weakest NPC; call a boss of the game",
-        "Hit it with the forged spell, stun it, kill it"
+        "Hit it with the forged spell, stun it",
+        "Put statuses on the player (chill, burn x3, a resistance), the boss (weaken, poison x2) and the duel opponent (armor break), and a status of the game on each",
+        "Kill the boss"
       ],
       "expected": [
         "The game makes the called monster a BOSS",
         "A forged hit on it is not under the cap of the cultivators (its HP lost is reported, not checked: a hit made by a test is taken off by its defense)",
         "The stun lasts less (BossControlFactor), or a boss protected by the game is slowed instead",
+        "Status icons drawn like the game's (round, a ring of the time left, cells of the game's size): the player's row above its MP bar (from its left end, at the height of the game's row), the boss's under its bar (from its right end; the game's on the left), a row over the duel opponent's head",
         "Killed by the player, it leaves a manual (chance 100 % for the test)"
       ]
     },
@@ -354,6 +357,26 @@
         "20 monsters placed",
         "Dao of Creation takes less than 4 ms a frame on average and less than 30 ms in 95 % of the frames (its own time: the other mods and the game apart); at most MaxHitsPerFrame game hits a frame unless hits wait (none waits 3 s after the casts); the status ticks made; the unit list read once a frame at most",
         "The player back on the map"
+      ]
+    },
+    {
+      "id": "TB-14",
+      "kind": "auto",
+      "feature": "StatusIcons",
+      "title": "Status icons with several bosses: each bar shows its own boss's statuses",
+      "description": "In a duel, two bosses of the game are called (the first two of the TB-07 list the game makes a BOSS), each with its own statuses of the mod and a status of the game. The game shows a boss bar for each: the row of the mod under each bar is the one of the boss whose HP the bar writes.",
+      "preconditions": "Test save loaded (world map); an NPC to duel",
+      "steps": [
+        "Duel the weakest NPC; call two bosses of the game",
+        "Put a weaken on the first boss, poison x2 and a burn on the second, a status of the game on each",
+        "Kill the first boss",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "The game shows a bar for each boss; a row of the mod under each bar, from its right end",
+        "Each row shows the statuses of the boss whose HP its bar writes (1 cell / 2 cells), its icons as large as the game's under the bar",
+        "The dead boss's row is removed, the other boss keeps its own",
+        "No row and no status left after the battle"
       ]
     },
     {

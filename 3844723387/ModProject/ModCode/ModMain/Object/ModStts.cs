@@ -171,6 +171,9 @@ namespace MOD_rLvJjS.Object
             public bool BalanceStats { get; set; } = true;
             /// <summary>The panel of the player's arts in a battle (right edge: icons, states, reasons; an option of the player).</summary>
             public bool BattlePanel { get; set; } = true;
+            /// <summary>The statuses of the mod as icons in a battle: above the player's MP bar, under a boss's bar, under the
+            /// bar over the other units (Helper/StatusIcons; an option of the player).</summary>
+            public bool StatusIcons { get; set; } = true;
             /// <summary>Most hits of the game the forged arts make in one frame (casts, status ticks); the others wait for the next
             /// frames (0: no limit).</summary>
             public int MaxHitsPerFrame { get; set; } = 8;

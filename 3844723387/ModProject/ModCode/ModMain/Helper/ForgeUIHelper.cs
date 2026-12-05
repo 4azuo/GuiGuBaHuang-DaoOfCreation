@@ -108,8 +108,11 @@ namespace MOD_rLvJjS.Helper
                 case Enum.ForgeStatusEnum.Freeze: return "shuilinggen";
                 case Enum.ForgeStatusEnum.Paralyze: return "leilinggen";
                 case Enum.ForgeStatusEnum.Knockback: return "fenglinggen";
-                case Enum.ForgeStatusEnum.Stun:
-                case Enum.ForgeStatusEnum.ArmorBreak: return "tulinggen";
+                case Enum.ForgeStatusEnum.Stun: return "tulinggen";
+                case Enum.ForgeStatusEnum.ArmorBreak: return "fangyu";
+                case Enum.ForgeStatusEnum.Weaken: return "gongji";
+                case Enum.ForgeStatusEnum.Seal: return "jineng";
+                case Enum.ForgeStatusEnum.Root: return "qianyin";
                 default: return "zhandouxiaoguo";
             }
         }

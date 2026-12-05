@@ -49,5 +49,8 @@
 "SP": "SP",
 "{0}% of your HP, attack and defense, {1} s": "{0}% HP, công và thủ của bạn, {1} giây",
 "moves and fights": "di chuyển và chiến đấu",
-"stands where it appears": "đứng yên tại chỗ xuất hiện"
+"stands where it appears": "đứng yên tại chỗ xuất hiện",
+"Status icons in battle": "Biểu tượng trạng thái trong trận",
+"The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.": "Trạng thái của các công pháp rèn hiện thành biểu tượng kèm số giây còn lại và số tầng: của bạn ở trên thanh Linh lực, của boss ở dưới thanh máu phía trên màn hình, của các đơn vị khác ở dưới thanh trên đầu; rê chuột lên để xem tên.",
+"Resistance {0}%": "Kháng {0}%"
 }

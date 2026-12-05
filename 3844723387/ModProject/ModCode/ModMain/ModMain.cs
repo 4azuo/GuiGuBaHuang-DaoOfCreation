@@ -69,6 +69,8 @@ namespace MOD_rLvJjS
             LoadSettings(modId);
             //version of the error reports of the mod
             CrashReportHelper.SetModVersion(modId, ModConst.DAO_OF_CREATION_VERSION);
+            //the forged arts of a unit in the shared battle power (ModLib 2.4.0 BattlePowerHelper: duels decided by power...)
+            BattlePowerHelper.RegisterContributor("DaoOfCreation", Helper.ForgeFormula.BattlePowerOf);
             //patches of the mod (ModLib patches only its own assembly)
             if (Harmony == null)
             {

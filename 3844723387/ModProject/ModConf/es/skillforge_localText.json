@@ -3168,5 +3168,30 @@
 		"id": "-1200001693",
 		"key": "doc_bp_damage",
 		"en|ch|tc|kr": "Daño por uso (un objetivo)"
+	},
+	{
+		"id": "-1200001694",
+		"key": "doc_opt_status_icons",
+		"en|ch|tc|kr": "Iconos de estado en combate"
+	},
+	{
+		"id": "-1200001695",
+		"key": "doc_opt_status_icons_desc",
+		"en|ch|tc|kr": "Los estados de las artes forjadas como iconos con los segundos restantes y sus acumulaciones: los tuyos sobre tu barra de Energía, los de un jefe bajo su barra arriba, los de las demás unidades bajo la barra sobre su cabeza; pasa el ratón por encima para ver su nombre."
+	},
+	{
+		"id": "-1200001696",
+		"key": "doc_si_resist",
+		"en|ch|tc|kr": "Resistencia {0}%"
+	},
+	{
+		"id": "-1200001697",
+		"key": "doc_preview_trace",
+		"en|ch|tc|kr": "En combate, una parte de este efecto sigue a su objetivo: aquí se queda donde empieza."
+	},
+	{
+		"id": "-1200001698",
+		"key": "doc_preview_call",
+		"en|ch|tc|kr": "En combate, una parte de este efecto la reproduce el combate (al impactar, al activarse): aquí solo se muestra como empieza."
 	}
 ]

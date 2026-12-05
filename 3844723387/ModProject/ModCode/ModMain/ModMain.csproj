@@ -58,6 +58,7 @@
     <Compile Include="Helper\ForgeZones.cs" />
     <Compile Include="Helper\ForgePassives.cs" />
     <Compile Include="Helper\BattlePanel.cs" />
+    <Compile Include="Helper\StatusIcons.cs" />
     <Compile Include="Helper\BlindOverlay.cs" />
     <Compile Include="Helper\ForgeStatuses.cs" />
     <Compile Include="Enum\ForgeShapeEnums.cs" />
@@ -95,6 +96,7 @@
     <Compile Include="AutoTest\Scenarios\Battle\TB11_CombosProbe.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB12_HeartLoop.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB13_Load.cs" />
+    <Compile Include="AutoTest\Scenarios\Battle\TB14_StatusIconsBosses.cs" />
     <Compile Include="Helper\DocApi.cs" />
     <Compile Include="Helper\DocStats.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

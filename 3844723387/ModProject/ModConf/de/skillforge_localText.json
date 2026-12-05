@@ -3168,5 +3168,30 @@
 		"id": "-1200001693",
 		"key": "doc_bp_damage",
 		"en|ch|tc|kr": "Schaden pro Einsatz (ein Ziel)"
+	},
+	{
+		"id": "-1200001694",
+		"key": "doc_opt_status_icons",
+		"en|ch|tc|kr": "Statussymbole im Kampf"
+	},
+	{
+		"id": "-1200001695",
+		"key": "doc_opt_status_icons_desc",
+		"en|ch|tc|kr": "Die Zustände der geschmiedeten Künste als Symbole mit den verbleibenden Sekunden und ihren Stapeln: deine über deiner Energieleiste, die eines Bosses unter seiner Leiste oben, die der anderen Einheiten unter der Leiste über ihrem Kopf; mit der Maus darüber wird der Name angezeigt."
+	},
+	{
+		"id": "-1200001696",
+		"key": "doc_si_resist",
+		"en|ch|tc|kr": "Widerstand {0}%"
+	},
+	{
+		"id": "-1200001697",
+		"key": "doc_preview_trace",
+		"en|ch|tc|kr": "Im Kampf folgt ein Teil dieses Effekts seinem Ziel: hier bleibt er, wo er beginnt."
+	},
+	{
+		"id": "-1200001698",
+		"key": "doc_preview_call",
+		"en|ch|tc|kr": "Im Kampf wird ein Teil dieses Effekts vom Kampf abgespielt (bei einem Treffer, einem Auslöser): hier wird er nur so gezeigt, wie er beginnt."
 	}
 ]

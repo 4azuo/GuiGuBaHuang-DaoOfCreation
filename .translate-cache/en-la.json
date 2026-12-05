@@ -525,5 +525,8 @@
 "SP": "SP",
 "{0}% of your HP, attack and defense, {1} s": "{0}% vitae, impetus et defensionis tuae, {1} s",
 "moves and fights": "movetur et pugnat",
-"stands where it appears": "manet ubi apparet"
+"stands where it appears": "manet ubi apparet",
+"Status icons in battle": "Signa statuum in proelio",
+"The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.": "Status artium fabricatarum ut signa cum secundis reliquis et cumulis suis: tui supra virgam Energiae tuae, ducis sub virga eius in summo, aliorum sub virga supra caput eorum; mus super unum nomen eius ostendit.",
+"Resistance {0}%": "Resistentia {0}%"
 }

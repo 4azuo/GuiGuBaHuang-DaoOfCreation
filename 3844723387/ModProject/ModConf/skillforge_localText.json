@@ -5070,5 +5070,45 @@
     "ch": "每次施展伤害（单目标）",
     "tc": "每次施展傷害（單目標）",
     "kr": "시전당 피해 (단일 대상)"
+  },
+  {
+    "id": -1200001694,
+    "key": "doc_opt_status_icons",
+    "en": "Status icons in battle",
+    "ch": "战斗状态图标",
+    "tc": "戰鬥狀態圖示",
+    "kr": "전투 상태 아이콘"
+  },
+  {
+    "id": -1200001695,
+    "key": "doc_opt_status_icons_desc",
+    "en": "The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.",
+    "ch": "锻造功法的状态以图标显示，附剩余秒数与层数：你的在灵力条上方，首领的在顶部血条下方，其他单位的在头顶血条下方；鼠标悬停显示名称。",
+    "tc": "鍛造功法的狀態以圖示顯示，附剩餘秒數與層數：你的在靈力條上方，首領的在頂部血條下方，其他單位的在頭頂血條下方；滑鼠懸停顯示名稱。",
+    "kr": "단조 기술의 상태를 남은 초와 중첩 수와 함께 아이콘으로 표시: 자신의 것은 MP 바 위, 보스의 것은 상단 체력 바 아래, 다른 유닛의 것은 머리 위 바 아래; 마우스를 올리면 이름 표시."
+  },
+  {
+    "id": -1200001696,
+    "key": "doc_si_resist",
+    "en": "Resistance {0}%",
+    "ch": "抗性 {0}%",
+    "tc": "抗性 {0}%",
+    "kr": "저항 {0}%"
+  },
+  {
+    "id": -1200001697,
+    "key": "doc_preview_trace",
+    "en": "In battle, a part of this effect follows its target: here it stays where it starts.",
+    "ch": "战斗中，此特效的一部分会追随目标：此处停在起始位置。",
+    "tc": "戰鬥中，此特效的一部分會追隨目標：此處停在起始位置。",
+    "kr": "전투에서는 이 효과의 일부가 대상을 따라갑니다. 여기서는 시작 위치에 머뭅니다."
+  },
+  {
+    "id": -1200001698,
+    "key": "doc_preview_call",
+    "en": "In battle, a part of this effect is played by the battle (on a hit, a trigger): here it is only shown as it starts.",
+    "ch": "战斗中，此特效的一部分由战斗触发（命中、触发时）：此处仅显示其初始状态。",
+    "tc": "戰鬥中，此特效的一部分由戰鬥觸發（命中、觸發時）：此處僅顯示其初始狀態。",
+    "kr": "전투에서는 이 효과의 일부가 전투에 의해 재생됩니다(명중, 발동 시). 여기서는 시작 상태만 보입니다."
   }
 ]

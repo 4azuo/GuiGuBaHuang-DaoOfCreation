@@ -525,5 +525,8 @@
 "SP": "SP",
 "{0}% of your HP, attack and defense, {1} s": "{0}% ваших ОЗ, атаки и защиты, {1} с",
 "moves and fights": "двигается и сражается",
-"stands where it appears": "остаётся там, где появился"
+"stands where it appears": "остаётся там, где появился",
+"Status icons in battle": "Значки состояний в бою",
+"The statuses of the forged arts as icons with the seconds left and their stacks: yours above your Energy bar, a boss's under its bar at the top, the other units' under the bar over their head; the mouse over one names it.": "Состояния выкованных искусств в виде значков с оставшимися секундами и стаками: ваши над полосой Энергии, у босса под его полосой сверху, у остальных под полосой над головой; наведите мышь, чтобы увидеть название.",
+"Resistance {0}%": "Сопротивление {0}%"
 }

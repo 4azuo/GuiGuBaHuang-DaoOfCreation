@@ -21,6 +21,8 @@ namespace MOD_rLvJjS.Helper
         private class Active
         {
             public UnitCtrlBase Caster, Target;
+            /// <summary>The pointer of the target when put (its key in _byTarget).</summary>
+            public IntPtr TargetPtr;
             /// <summary>The book of the stage that put it (its ticks are hits of that book: ForgeBattle.CurrentBook).</summary>
             public ForgedBook Book;
             /// <summary>The stage that put it: its ticks are hits of the kind of its effect.</summary>
@@ -66,6 +68,51 @@ namespace MOD_rLvJjS.Helper
 
         public const float TICK = 0.5f;
         private static readonly List<Active> _all = new List<Active>();
+        /// <summary>The statuses of each target (by its pointer): the searches of a unit read only its own.</summary>
+        private static readonly Dictionary<IntPtr, List<Active>> _byTarget = new Dictionary<IntPtr, List<Active>>();
+        private static readonly List<Active> NONE = new List<Active>();
+
+        /// <summary>The statuses on a unit (live or not yet removed).</summary>
+        private static List<Active> Of(UnitCtrlBase u) => u != null && _byTarget.TryGetValue(u.Pointer, out var l) ? l : NONE;
+
+        private static void AddActive(Active a)
+        {
+            _all.Add(a);
+            a.TargetPtr = a.Target.Pointer;
+            if (!_byTarget.TryGetValue(a.TargetPtr, out var l)) _byTarget[a.TargetPtr] = l = new List<Active>();
+            l.Add(a);
+        }
+
+        /// <summary>A status shown on a unit (icons in battle): its kind, its seal, the seconds left, its stacks (0: plain).</summary>
+        public struct Shown
+        {
+            public ForgeStatusEnum Status;
+            public ForgeSealEnum Seal;
+            public float Left;
+            public int Stacks;
+        }
+
+        /// <summary>The statuses on a unit now, for the icons (a resistance of a stance as Status None).</summary>
+        public static void ShownOn(UnitCtrlBase u, List<Shown> into)
+        {
+            into.Clear();
+            if (u == null) return;
+            var now = Time.time;
+            foreach (var a in Of(u))
+            {
+                if (a.Removed || now >= a.End) continue;
+                into.Add(new Shown { Status = a.Status, Seal = a.Seal, Left = a.End - now, Stacks = a.Stack && a.StackEnd > now ? a.Stacks : 0 });
+            }
+        }
+
+        /// <summary>The resistance of a stance on a unit now (%) and its seconds left (0: none).</summary>
+        public static int WardOn(UnitCtrlBase u, out float left)
+        {
+            left = 0f;
+            if (u == null || !_wards.TryGetValue(u.Pointer, out var w) || w.Value <= Time.time) return 0;
+            left = w.Value - Time.time;
+            return w.Key;
+        }
 
         /// <summary>Statuses put by kind since the game started, damage of the ticks, the last one (tests).</summary>
         public static Dictionary<ForgeStatusEnum, int> Applied { get; } = new Dictionary<ForgeStatusEnum, int>();
@@ -76,12 +123,22 @@ namespace MOD_rLvJjS.Helper
         public static int Count => _all.Count;
 
         /// <summary>The unit has a status of the mod now.</summary>
-        public static bool Has(UnitCtrlBase u) => u != null && _all.Any(x => x.Target != null && x.Target.Pointer == u.Pointer && Time.time < x.End);
-        public static bool Has(UnitCtrlBase u, ForgeStatusEnum s) => u != null && _all.Any(x => x.Status == s && x.Target != null && x.Target.Pointer == u.Pointer && Time.time < x.End);
+        public static bool Has(UnitCtrlBase u)
+        {
+            var now = Time.time;
+            foreach (var x in Of(u)) if (now < x.End) return true;
+            return false;
+        }
+        public static bool Has(UnitCtrlBase u, ForgeStatusEnum s)
+        {
+            var now = Time.time;
+            foreach (var x in Of(u)) if (x.Status == s && now < x.End) return true;
+            return false;
+        }
 
         /// <summary>The strength of a status on a unit now (1 = plain; tests).</summary>
         public static float StrengthOf(UnitCtrlBase u, ForgeStatusEnum s) =>
-            u == null ? 0f : _all.Where(x => x.Status == s && x.Target != null && x.Target.Pointer == u.Pointer && Time.time < x.End).Select(x => ForgeFormula.CanStack(s) ? x.Strength() : 1f).DefaultIfEmpty(0f).Max();
+            Of(u).Where(x => x.Status == s && Time.time < x.End).Select(x => ForgeFormula.CanStack(s) ? x.Strength() : 1f).DefaultIfEmpty(0f).Max();
 
         /// <summary>Bosses whose control was taken / slowed instead (tests).</summary>
         public static int BossControlled { get; private set; }
@@ -204,7 +261,7 @@ namespace MOD_rLvJjS.Helper
                 // one status of a kind on a target: a stacking one and a plain one (another book, a reaction spread) share it;
                 // a slowed boss is renewed only by a control that slows it again
                 var seal = s == ForgeStatusEnum.Seal ? SealOf(stage) : ForgeSealEnum.All;
-                var cur = _all.FirstOrDefault(x => x.Status == s && x.Seal == seal && !x.Removed && Time.time < x.End && x.Target != null && x.Target.Pointer == target.Pointer
+                var cur = Of(target).FirstOrDefault(x => x.Status == s && x.Seal == seal && !x.Removed && Time.time < x.End
                     && (ForgeFormula.CanStack(s) || x.Slowed && slowed));
                 if (cur != null)
                 {
@@ -213,7 +270,7 @@ namespace MOD_rLvJjS.Helper
                     return;
                 }
                 // a seal of another kind is another status (both seal)
-                foreach (var old in _all.Where(x => x.Status == s && x.Seal == seal && x.Target != null && x.Target.Pointer == target.Pointer).ToList())
+                foreach (var old in Of(target).Where(x => x.Status == s && x.Seal == seal).ToList())
                 {
                     old.End = Time.time;
                     Remove(old);
@@ -276,7 +333,7 @@ namespace MOD_rLvJjS.Helper
                     var go = ForgeBattle.SpawnEffect(cfg.Effect, (Vector2)target.transform.position + new Vector2(0f, cfg.EffectY), sec + 0.5f);
                     if (go != null) a.Fx = new BattleEffectHelperFx { Go = go };
                 }
-                _all.Add(a);
+                AddActive(a);
                 Applied[s] = (Applied.TryGetValue(s, out var n) ? n : 0) + 1;
                 LastStatus = s;
                 LastTarget = target;
@@ -294,15 +351,21 @@ namespace MOD_rLvJjS.Helper
         private static readonly ForgeSealEnum[] SLOTS = { ForgeSealEnum.SkillLeft, ForgeSealEnum.SkillRight, ForgeSealEnum.Step, ForgeSealEnum.Ultimate };
 
         /// <summary>Stunned, paralyzed or frozen by a forged art now.</summary>
-        public static bool OutOfControl(UnitCtrlBase u) => u != null && _all.Any(x => (x.Status == ForgeStatusEnum.Stun || x.Status == ForgeStatusEnum.Paralyze || x.Status == ForgeStatusEnum.Freeze)
-            && !x.Removed && !x.Slowed && Time.time < x.End && x.Target != null && x.Target.Pointer == u.Pointer);
+        public static bool OutOfControl(UnitCtrlBase u)
+        {
+            var now = Time.time;
+            foreach (var x in Of(u))
+                if ((x.Status == ForgeStatusEnum.Stun || x.Status == ForgeStatusEnum.Paralyze || x.Status == ForgeStatusEnum.Freeze) && !x.Removed && !x.Slowed && now < x.End)
+                    return true;
+            return false;
+        }
 
         /// <summary>Tests (TB-12): the heart arts not stopped by the states of the game (a monster kept silent by them answers).</summary>
         public static bool HeartsIgnoreGameStates { get; set; }
 
         /// <summary>The effect of a status on a unit now (tests: the effect was made).</summary>
         public static bool HasFx(UnitCtrlBase u, ForgeStatusEnum s) =>
-            u != null && _all.Any(x => x.Status == s && x.Target != null && x.Target.Pointer == u.Pointer && Time.time < x.End && x.Fx?.Go != null);
+            Of(u).Any(x => x.Status == s && Time.time < x.End && x.Fx?.Go != null);
 
         /// <summary>The kind a seal of a stage puts (Random: one of the four slots drawn now).</summary>
         private static ForgeSealEnum SealOf(ForgeStage stage) =>
@@ -333,8 +396,9 @@ namespace MOD_rLvJjS.Helper
             if (u == null) return false;
             var slot = martialType == ForgeFormula.SKILL_LEFT ? ForgeSealEnum.SkillLeft : martialType == ForgeFormula.SKILL_RIGHT ? ForgeSealEnum.SkillRight
                 : martialType == ForgeFormula.STEP ? ForgeSealEnum.Step : martialType == ForgeFormula.ULTIMATE ? ForgeSealEnum.Ultimate : ForgeSealEnum.Heart;
-            if (_all.Any(x => x.Status == ForgeStatusEnum.Seal && !x.Removed && Time.time < x.End && x.Target != null && x.Target.Pointer == u.Pointer
-                && (x.Seal == ForgeSealEnum.All || x.Seal == slot))) return true;
+            var now = Time.time;
+            foreach (var x in Of(u))
+                if (x.Status == ForgeStatusEnum.Seal && !x.Removed && now < x.End && (x.Seal == ForgeSealEnum.All || x.Seal == slot)) return true;
             if (slot != ForgeSealEnum.Heart || HeartsIgnoreGameStates) return false;
             // the game's LoseControl is not read: the game puts it on the player for its own needs (it comes and goes within a
             // frame); out of control = stunned, paralyzed, frozen by a forged art
@@ -454,6 +518,8 @@ namespace MOD_rLvJjS.Helper
             a.Removed = true;
             if (a.Fx?.Go != null) BattleEffectHelper.DestroyEffect(a.Fx.Go);
             _all.Remove(a);
+            var key = a.TargetPtr;
+            if (_byTarget.TryGetValue(key, out var l) && l.Remove(a) && l.Count == 0) _byTarget.Remove(key);
         }
 
         private static readonly Dictionary<IntPtr, KeyValuePair<int, float>> _wards = new Dictionary<IntPtr, KeyValuePair<int, float>>();
@@ -575,6 +641,7 @@ namespace MOD_rLvJjS.Helper
         {
             foreach (var a in _all.ToArray()) Remove(a);
             _all.Clear();
+            _byTarget.Clear();
             _marks.Clear();
             _reactAt.Clear();
             _wards.Clear();

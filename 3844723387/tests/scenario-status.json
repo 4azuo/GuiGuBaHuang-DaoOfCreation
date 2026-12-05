@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-04T18:22:13",
+  "updatedAt": "2026-12-05T02:09:18",
   "counts": {
-    "OK": 21,
-    "NG": 0,
+    "OK": 19,
+    "NG": 2,
     "SKIP": 0,
     "NOT RUN": 0,
     "-": 1
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-04T18:22:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
+      "lastRun": "2026-12-05T02:09:18",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261205-020503",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -80,9 +80,9 @@
       "kind": "auto",
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
-      "result": "OK",
-      "lastRun": "2026-12-02T09:07:06",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261202-085946-s2",
+      "result": "NG",
+      "lastRun": "2026-12-05T02:09:18",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261205-020503",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -212,13 +212,16 @@
         "TG-02-124": "OK",
         "TG-02-125": "OK",
         "TG-02-126": "OK",
-        "TG-02-127": "OK",
-        "TG-02-128": "OK",
-        "TG-02-129": "OK",
-        "TG-02-130": "OK",
-        "TG-02-131": "OK",
+        "TG-02-127": "NG",
+        "TG-02-128": "NG",
+        "TG-02-129": "NG",
+        "TG-02-130": "NG",
+        "TG-02-131": "NG",
         "TG-02-132": "OK",
-        "TG-02-133": "OK"
+        "TG-02-133": "OK",
+        "TG-02-134": "OK",
+        "TG-02-135": "OK",
+        "TG-02-136": "OK"
       }
     },
     {
@@ -516,10 +519,10 @@
       "id": "TB-07",
       "kind": "auto",
       "feature": "ForgeStatuses",
-      "title": "A real boss of the game: forged hits, control, manual drop",
+      "title": "A real boss of the game: forged hits, control, status icons, manual drop",
       "result": "OK",
-      "lastRun": "2026-12-01T22:31:18",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261201-222709-s2",
+      "lastRun": "2026-12-05T00:57:34",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261205-005250",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -533,7 +536,13 @@
         "TB-07-08": "OK",
         "TB-07-09": "OK",
         "TB-07-10": "OK",
-        "TB-07-11": "OK"
+        "TB-07-11": "OK",
+        "TB-07-12": "OK",
+        "TB-07-13": "OK",
+        "TB-07-14": "OK",
+        "TB-07-15": "OK",
+        "TB-07-16": "OK",
+        "TB-07-17": "OK"
       }
     },
     {
@@ -680,9 +689,9 @@
       "kind": "auto",
       "feature": "ForgePassives",
       "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
-      "result": "OK",
-      "lastRun": "2026-12-04T18:22:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
+      "result": "NG",
+      "lastRun": "2026-12-04T21:38:03",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-213310",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -698,10 +707,10 @@
         "TB-12-10": "OK",
         "TB-12-11": "OK",
         "TB-12-12": "OK",
-        "TB-12-13": "OK",
+        "TB-12-13": "NG",
         "TB-12-14": "OK",
         "TB-12-15": "OK",
-        "TB-12-16": "OK",
+        "TB-12-16": "NG",
         "TB-12-17": "OK",
         "TB-12-18": "OK",
         "TB-12-19": "OK",
@@ -743,17 +752,7 @@
         "TB-12-55": "OK",
         "TB-12-56": "OK",
         "TB-12-57": "OK",
-        "TB-12-58": "OK",
-        "TB-12-59": "OK",
-        "TB-12-60": "OK",
-        "TB-12-61": "OK",
-        "TB-12-62": "OK",
-        "TB-12-63": "OK",
-        "TB-12-64": "OK",
-        "TB-12-65": "OK",
-        "TB-12-66": "OK",
-        "TB-12-67": "OK",
-        "TB-12-68": "OK"
+        "TB-12-58": "OK"
       }
     },
     {
