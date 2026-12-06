@@ -222,9 +222,14 @@ namespace MOD_rLvJjS.Helper
         public static int AddForTo(DynInt v, long target, float end)
         {
             if (v == null) return 0;
+            target = Math.Max(1L, target);
             var scale = Math.Max(1, v.scaleGetValue);
-            return AddPart(v, (int)Math.Round((Math.Max(1L, target) - (double)v.value) / scale), end);
+            return AddPart(v, (int)Math.Round((target - (double)v.value) / scale), end);
         }
+
+        /// <summary>What may hold a battle value (tests / log): its base, scale, floor, ceiling, lock.</summary>
+        public static string Describe(DynInt v) => v == null ? "-" :
+            $"{v.value} (base {v.baseValue}, scale {v.scaleGetValue}, min {v.mMinValue}{(v.onClampMinGetCall != null ? "+call" : "")}, max {v.mMaxValue}{(v.onClampMaxGetCall != null ? "+call" : "")}, lock {v.lockValue}, rate {v.changeRate})";
 
         /// <summary>A part of a value (in its unscaled units) until end, on the one handler of the value.</summary>
         private static int AddPart(DynInt v, int add, float end)
@@ -233,7 +238,9 @@ namespace MOD_rLvJjS.Helper
             if (add == 0) return 0;
             if (!_timed.TryGetValue(v.Pointer, out var slot))
             {
-                _timed[v.Pointer] = slot = new TimedSlot();
+                // the slot holds the value (its Il2Cpp object stays alive): the address of a value freed in the battle (a unit
+                // gone) is never given to a new value that would find this slot and get no handler
+                _timed[v.Pointer] = slot = new TimedSlot { Owner = v };
                 var s = slot;
                 v.AddValue((DynInt.DynObjectAddHandler)(() => s.Sum(Time.time)), "DOC_Forge");
             }
@@ -245,6 +252,8 @@ namespace MOD_rLvJjS.Helper
         /// <summary>The timed parts of one value (AddFor): their sum while each lasts.</summary>
         private class TimedSlot
         {
+            /// <summary>The value of the slot, kept alive while the slot is (Clear at the end of the battle).</summary>
+            public DynInt Owner;
             public readonly List<KeyValuePair<int, float>> Parts = new List<KeyValuePair<int, float>>();
             public int Sum(float now)
             {
@@ -352,6 +361,7 @@ namespace MOD_rLvJjS.Helper
                     var end = Time.time + lifeSec + 5f;
                     if (d != null && Caster.data != null)
                     {
+                        DebugHelper.WriteLine($"Dao Insight: summon {monsterId} made: attack {Describe(d.attack)}, defense {Describe(d.defense)}");
                         AddForTo(d.maxHP, (long)(Caster.data.maxHP.value * (double)ForgeFormula.Cfg.SummonHpShare), end);
                         d.hp = d.maxHP.value;
                         AddForTo(d.attack, (long)(Caster.data.attack.value * (double)ForgeFormula.Cfg.SummonAttackShare), end);
@@ -363,7 +373,7 @@ namespace MOD_rLvJjS.Helper
                     LastSummon = unit;
                     LastSummonPos = pos;
                     LastSummonStay = stay;
-                    DebugHelper.WriteLine($"Dao Insight: summon {monsterId} for {lifeSec:0.#} s: hp {unit.data?.hp}/{unit.data?.maxHP?.value}, dead {unit.isDie}, type {unit.data?.unitType}");
+                    DebugHelper.WriteLine($"Dao Insight: summon {monsterId} for {lifeSec:0.#} s: hp {unit.data?.hp}/{unit.data?.maxHP?.value}, attack {Describe(unit.data?.attack)}, defense {Describe(unit.data?.defense)}, dead {unit.isDie}, type {unit.data?.unitType}");
                 }
                 catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: summon {monsterId}: {ex.Message}"); }
             }

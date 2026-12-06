@@ -84,8 +84,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.AssertEqual(2, rows.Count, "a row for each boss bar");
                     var a = rows.FirstOrDefault(r => r.Key != null && r.Key.Pointer == bosses[0].Pointer);
                     var b = rows.FirstOrDefault(r => r.Key != null && r.Key.Pointer == bosses[1].Pointer);
-                    c.AssertEqual(1, a.Value.Key, "the first boss's row: its weaken");
-                    c.AssertEqual(2, b.Value.Key, "the second boss's row: its poison and burn");
+                    // the statuses of each boss (the player's own forged attack may add one): its row shows them all
+                    int Count(UnitCtrlBase u) { var l = new List<ForgeStatuses.Shown>(); ForgeStatuses.ShownOn(u, l); return l.Count + (ForgeStatuses.WardOn(u, out _) > 0 ? 1 : 0); }
+                    c.Info($"statuses: first boss {Count(bosses[0])}, second {Count(bosses[1])}");
+                    c.Assert(Count(bosses[0]) >= 1 && Count(bosses[1]) >= 2, "the statuses put (weaken; poison and burn)");
+                    c.AssertEqual(Count(bosses[0]), a.Value.Key, "the first boss's row: its own statuses");
+                    c.AssertEqual(Count(bosses[1]), b.Value.Key, "the second boss's row: its own statuses");
                     c.Assert(a.Value.Value != null && b.Value.Value != null && a.Value.Value != b.Value.Value, "on two bars");
                     // the bar a row hangs on writes the HP of its boss
                     foreach (var r in rows)
@@ -108,7 +112,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     var rows = StatusIcons.BossRows;
                     c.Info($"rows {string.Join(", ", rows.Select(r => $"{r.Key?.data?.hp}: {r.Value.Key} cells"))}");
                     c.Assert(rows.All(r => r.Key == null || r.Key.Pointer != bosses[0].Pointer), "no row for the dead boss");
-                    c.Assert(rows.Any(r => r.Key != null && r.Key.Pointer == bosses[1].Pointer && r.Value.Key == 2), "the other boss keeps its row");
+                    c.Assert(rows.Any(r => r.Key != null && r.Key.Pointer == bosses[1].Pointer && r.Value.Key >= 2), "the other boss keeps its row");
                 }, 300)
                 .Step("win", c => { if (InBattle) EndBattle(true); }, 1500)
                 .Wait("back to the map", c => LeaveBattle(), 90000, 2000)

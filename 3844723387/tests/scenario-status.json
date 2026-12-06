@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-05T02:09:18",
+  "updatedAt": "2026-12-06T07:55:58",
   "counts": {
-    "OK": 19,
-    "NG": 2,
+    "OK": 22,
+    "NG": 0,
     "SKIP": 0,
     "NOT RUN": 0,
     "-": 1
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-05T02:09:18",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261205-020503",
+      "lastRun": "2026-12-06T07:55:58",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -80,9 +80,9 @@
       "kind": "auto",
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
-      "result": "NG",
-      "lastRun": "2026-12-05T02:09:18",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261205-020503",
+      "result": "OK",
+      "lastRun": "2026-12-06T06:41:49",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-063241",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -212,11 +212,11 @@
         "TG-02-124": "OK",
         "TG-02-125": "OK",
         "TG-02-126": "OK",
-        "TG-02-127": "NG",
-        "TG-02-128": "NG",
-        "TG-02-129": "NG",
-        "TG-02-130": "NG",
-        "TG-02-131": "NG",
+        "TG-02-127": "OK",
+        "TG-02-128": "OK",
+        "TG-02-129": "OK",
+        "TG-02-130": "OK",
+        "TG-02-131": "OK",
         "TG-02-132": "OK",
         "TG-02-133": "OK",
         "TG-02-134": "OK",
@@ -275,8 +275,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-12-03T07:40:11",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261203-073411-s2",
+      "lastRun": "2026-12-06T07:55:58",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -349,7 +349,9 @@
         "TB-03-67": "OK",
         "TB-03-68": "OK",
         "TB-03-69": "OK",
-        "TB-03-70": "OK"
+        "TB-03-70": "OK",
+        "TB-03-71": "OK",
+        "TB-03-72": "OK"
       }
     },
     {
@@ -521,8 +523,8 @@
       "feature": "ForgeStatuses",
       "title": "A real boss of the game: forged hits, control, status icons, manual drop",
       "result": "OK",
-      "lastRun": "2026-12-05T00:57:34",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261205-005250",
+      "lastRun": "2026-12-06T07:55:58",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -689,9 +691,9 @@
       "kind": "auto",
       "feature": "ForgePassives",
       "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
-      "result": "NG",
-      "lastRun": "2026-12-04T21:38:03",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-213310",
+      "result": "OK",
+      "lastRun": "2026-12-06T06:41:49",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-063241",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -707,10 +709,10 @@
         "TB-12-10": "OK",
         "TB-12-11": "OK",
         "TB-12-12": "OK",
-        "TB-12-13": "NG",
+        "TB-12-13": "OK",
         "TB-12-14": "OK",
         "TB-12-15": "OK",
-        "TB-12-16": "NG",
+        "TB-12-16": "OK",
         "TB-12-17": "OK",
         "TB-12-18": "OK",
         "TB-12-19": "OK",
@@ -752,7 +754,17 @@
         "TB-12-55": "OK",
         "TB-12-56": "OK",
         "TB-12-57": "OK",
-        "TB-12-58": "OK"
+        "TB-12-58": "OK",
+        "TB-12-59": "OK",
+        "TB-12-60": "OK",
+        "TB-12-61": "OK",
+        "TB-12-62": "OK",
+        "TB-12-63": "OK",
+        "TB-12-64": "OK",
+        "TB-12-65": "OK",
+        "TB-12-66": "OK",
+        "TB-12-67": "OK",
+        "TB-12-68": "OK"
       }
     },
     {
@@ -761,8 +773,8 @@
       "feature": "Performance",
       "title": "Load: the time of the mod in a crowded battle of forged arts",
       "result": "OK",
-      "lastRun": "2026-12-02T13:47:01",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261202-133701",
+      "lastRun": "2026-12-06T07:41:38",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-073509",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -776,6 +788,36 @@
         "TB-13-08": "OK",
         "TB-13-09": "OK",
         "TB-13-10": "OK"
+      }
+    },
+    {
+      "id": "TB-14",
+      "kind": "auto",
+      "feature": "StatusIcons",
+      "title": "Status icons with several bosses: each bar shows its own boss's statuses",
+      "result": "OK",
+      "lastRun": "2026-12-06T07:55:58",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TB-14-01": "OK",
+        "TB-14-02": "OK",
+        "TB-14-03": "OK",
+        "TB-14-04": "OK",
+        "TB-14-05": "OK",
+        "TB-14-06": "OK",
+        "TB-14-07": "OK",
+        "TB-14-08": "OK",
+        "TB-14-09": "OK",
+        "TB-14-10": "OK",
+        "TB-14-11": "OK",
+        "TB-14-12": "OK",
+        "TB-14-13": "OK",
+        "TB-14-14": "OK",
+        "TB-14-15": "OK",
+        "TB-14-16": "OK",
+        "TB-14-17": "OK"
       }
     },
     {

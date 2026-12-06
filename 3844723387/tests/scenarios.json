@@ -133,7 +133,7 @@
         "NPC forged attacks held by their cooldown (no cast every frame)",
         "Its damage is in the range of the game's attack (x the spell multiplier)",
         "The step plays its effect; comprehension points",
-        "Summon: monsters called to move move to fight (also one that stands still in the game); monsters that stay are called within the radius around the caster and do not move",
+        "Summon: the HP / attack / defense of a monster called are the shares of the caster's (SummonHpShare / SummonAttackShare / SummonDefenseShare, raised or lowered); monsters called to move move to fight (also one that stands still in the game); monsters that stay are called within the radius around the caster and do not move",
         "Effects of the battle comprehended; no cast left after the battle",
         "A moving monster that strays with no enemy near comes back beside its caster"
       ]

@@ -321,6 +321,12 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     c.Info($"summon: alive {!s.isDie}, enemy of the player {p.IsEnemy(s)}, hp {s.data?.hp}");
                     c.Assert(!s.isDie, "the monster is in the battle");
                     c.Assert(!p.IsEnemy(s), "the monster fights for the player");
+                    // its numbers: exactly a share of the caster's (raised or lowered; other mods leave it alone: DocApi.IsSummoning)
+                    bool Near(long v, double want) => Math.Abs(v - want) <= Math.Max(2.0, want * 0.03);
+                    var cfg = ForgeFormula.Cfg;
+                    c.Info($"summon max HP {s.data.maxHP.value} (caster {p.data.maxHP.value} x {cfg.SummonHpShare}), attack {s.data.attack.value} (x {cfg.SummonAttackShare} of {p.data.attack.value}), defense {s.data.defense.value} (x {cfg.SummonDefenseShare} of {p.data.defense.value})");
+                    c.Assert(Near(s.data.maxHP.value, p.data.maxHP.value * (double)cfg.SummonHpShare) && Near(s.data.attack.value, p.data.attack.value * (double)cfg.SummonAttackShare) && Near(s.data.defense.value, p.data.defense.value * (double)cfg.SummonDefenseShare), "the monster's HP / attack / defense: the shares of the caster's");
+                    c.Assert(!ForgeBattle.Summoning, "IsSummoning only while the monster is made");
                     // a monster called to move: it can move, also one that stands still in the game (speed 0)
                     var game = SummonCatalogHelper.All.FirstOrDefault(x => x.Id == summonBook.Stages[0].SummonId)?.MoveSpeed ?? -1;
                     c.Info($"move speed in the game {game}, now {s.data?.moveSpeed?.value}; called at {ForgeBattle.LastSummonPos.x:0.0}, {ForgeBattle.LastSummonPos.y:0.0}, now {s.transform.position.x:0.0}, {s.transform.position.y:0.0}");
