@@ -67,6 +67,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     ForgeStatuses.Apply(p, bosses[0], S(ForgeStatusEnum.Weaken), 1);
                     for (var i = 0; i < 2; i++) ForgeStatuses.Apply(p, bosses[1], S(ForgeStatusEnum.Poison, true), 1);
                     ForgeStatuses.Apply(p, bosses[1], S(ForgeStatusEnum.Burn), 1);
+                    // a status hit again keeps its effect (a crowded battle: never an effect made a hit)
+                    var made = ForgeStatuses.FxMade;
+                    for (var i = 0; i < 20; i++) ForgeStatuses.Apply(p, bosses[0], S(ForgeStatusEnum.Weaken), 1);
+                    c.AssertEqual(made, ForgeStatuses.FxMade, "a status renewed 20 times: no effect made again");
                     // a status of the game on each (its icon under the bar, on the left: the size the mod's follow)
                     foreach (var b in bosses)
                         try { b.AddEffect(313111, b, new SkillCreateData()); } catch (Exception ex) { c.Info($"game effect: {ex.Message}"); }

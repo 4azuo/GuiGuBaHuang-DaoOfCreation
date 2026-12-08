@@ -34,6 +34,10 @@ namespace MOD_rLvJjS.Helper
             public float TickSec = TICK;
             public Vector2 LastPos;
             public BattleEffectHelperFx Fx;
+            /// <summary>The effect of its kind (StatusCfg Effect; null: none), its height over the unit, when the game removes the
+            /// one made (its life), when a failed one is tried again.</summary>
+            public string FxPath;
+            public float FxY, FxEndAt, FxRetry;
             /// <summary>A stacking status (ForgeStage.StatusStack) and its stacks now; a status that does not stack has 1.</summary>
             public bool Stack;
             /// <summary>Share of the status one stack gives (1: a status that does not stack): its ticks are of this share.</summary>
@@ -330,8 +334,9 @@ namespace MOD_rLvJjS.Helper
                 }
                 if (!string.IsNullOrEmpty(cfg.Effect))
                 {
-                    var go = ForgeBattle.SpawnEffect(cfg.Effect, (Vector2)target.transform.position + new Vector2(0f, cfg.EffectY), sec + 0.5f);
-                    if (go != null) a.Fx = new BattleEffectHelperFx { Go = go };
+                    a.FxPath = cfg.Effect;
+                    a.FxY = cfg.EffectY;
+                    ShowFx(a, Time.time);
                 }
                 AddActive(a);
                 Applied[s] = (Applied.TryGetValue(s, out var n) ? n : 0) + 1;
@@ -423,7 +428,8 @@ namespace MOD_rLvJjS.Helper
         /// A status hit again on its target. A status that may stack has two parts, each with its own end: a plain hit renews
         /// the plain part, a stacking hit adds a stack (at most StatusStackMax; the stacks start again from 1 once they ended)
         /// - the stronger part counts (Active.Strength), whatever came first; the ticks the stronger of the two. Another status
-        /// (a slowed boss) lasts to the later end. Its effect shown again for its new time. No other value handler.
+        /// (a slowed boss) lasts to the later end. Its effect is kept (Update makes it again when the game removes it before
+        /// the new end: never an effect a hit). No other value handler.
         /// </summary>
         private static void Renew(Active a, UnitCtrlBase caster, ForgeStage stage, long hitDamage, ForgedBook book, float end, bool stack)
         {
@@ -457,24 +463,46 @@ namespace MOD_rLvJjS.Helper
             MostStacks = Math.Max(MostStacks, a.Stacks);
             if (a.TickDamage > 0)
                 a.TickDamage = Math.Max(a.TickDamage, TickOf(stage, hitDamage, book, caster));
-            var cfg = ForgeFormula.StatusCfg(a.Status);
-            if (!string.IsNullOrEmpty(cfg?.Effect) && a.Target?.transform != null)
-            {
-                if (a.Fx?.Go != null) BattleEffectHelper.DestroyEffect(a.Fx.Go);
-                var go = ForgeBattle.SpawnEffect(cfg.Effect, (Vector2)a.Target.transform.position + new Vector2(0f, cfg.EffectY), a.End - Time.time + 0.5f);
-                a.Fx = go != null ? new BattleEffectHelperFx { Go = go } : null;
-            }
             Applied[a.Status] = (Applied.TryGetValue(a.Status, out var n) ? n : 0) + 1;
             LastStatus = a.Status;
             LastTarget = a.Target;
         }
 
-        /// <summary>Every frame: damage ticks, effects follow their units, ended statuses removed.</summary>
+        /// <summary>Effects of statuses made in a frame at most (a crowded battle: the others the next frames, Update).</summary>
+        public const int FX_PER_FRAME = 6;
+        private static int _fxFrame = -1, _fxMade;
+        /// <summary>Effects of statuses made since the game started (tests: one a status, not one a hit).</summary>
+        public static int FxMade { get; private set; }
+
+        /// <summary>
+        /// The effect of a status made (the one before removed) for the time it has left, unless FX_PER_FRAME were made this
+        /// frame: then Update makes it later. Made by the game (CreateSync, then its parts looked through): never a hit.
+        /// </summary>
+        private static void ShowFx(Active a, float now)
+        {
+            if (Time.frameCount != _fxFrame) { _fxFrame = Time.frameCount; _fxMade = 0; }
+            if (_fxMade >= FX_PER_FRAME || a.Target?.transform == null) return;
+            _fxMade++;
+            if (a.Fx?.Go != null) BattleEffectHelper.DestroyEffect(a.Fx.Go);
+            var life = Math.Max(1f, a.End - now + 0.5f);
+            var go = ForgeBattle.SpawnEffect(a.FxPath, (Vector2)a.Target.transform.position + new Vector2(0f, a.FxY), life);
+            a.Fx = go != null ? new BattleEffectHelperFx { Go = go } : null;
+            a.FxEndAt = now + life;
+            if (go == null) a.FxRetry = now + 1f;
+            else FxMade++;
+        }
+
+        private static readonly List<Active> _iter = new List<Active>();
+
+        /// <summary>Every frame: damage ticks, effects follow their units (made again when the game removed them before the
+        /// status ends, or not made yet: FX_PER_FRAME), ended statuses removed.</summary>
         public static void Update()
         {
             if (_all.Count == 0) return;
             var now = Time.time;
-            foreach (var a in _all.ToArray())
+            _iter.Clear();
+            _iter.AddRange(_all);
+            foreach (var a in _iter)
             {
                 if (a.Target == null || a.Target.isDie || now >= a.End)
                 {
@@ -487,7 +515,8 @@ namespace MOD_rLvJjS.Helper
                     Remove(a);
                     continue;
                 }
-                if (a.Fx?.Go != null) a.Fx.Go.transform.position = new Vector3(pos.x, pos.y + (ForgeFormula.StatusCfg(a.Status)?.EffectY ?? 0f), a.Fx.Go.transform.position.z);
+                if (a.FxPath != null && now >= a.FxRetry && (a.Fx?.Go == null || now >= a.FxEndAt - 0.2f)) ShowFx(a, now);
+                if (a.Fx?.Go != null) a.Fx.Go.transform.position = new Vector3(pos.x, pos.y + a.FxY, a.Fx.Go.transform.position.z);
                 // a tick is never sent later (ticks are spread already: each status its own time), it counts in the frame's hits
                 if (a.TickDamage > 0 && now >= a.NextTick)
                 {

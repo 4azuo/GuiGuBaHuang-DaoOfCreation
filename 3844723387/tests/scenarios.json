@@ -368,11 +368,12 @@
       "preconditions": "Test save loaded (world map); an NPC to duel",
       "steps": [
         "Duel the weakest NPC; call two bosses of the game",
-        "Put a weaken on the first boss, poison x2 and a burn on the second, a status of the game on each",
+        "Put a weaken on the first boss, poison x2 and a burn on the second, a status of the game on each; the weaken put again 20 times",
         "Kill the first boss",
         "Win, back to the map"
       ],
       "expected": [
+        "A status put again keeps its effect (no effect made again a hit)",
         "The game shows a bar for each boss; a row of the mod under each bar, from its right end",
         "Each row shows the statuses of the boss whose HP its bar writes (1 cell / 2 cells), its icons as large as the game's under the bar",
         "The dead boss's row is removed, the other boss keeps its own",
