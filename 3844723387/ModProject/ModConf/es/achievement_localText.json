@@ -1,0 +1,122 @@
+[
+	{
+		"id": "-1200002003",
+		"key": "doc_ach_forge40",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200002000",
+		"key": "doc_ach_forge1",
+		"en|ch|tc|kr": "Primera creación"
+	},
+	{
+		"id": "-1200002001",
+		"key": "doc_ach_forge5",
+		"en|ch|tc|kr": "Cinco artes propias"
+	},
+	{
+		"id": "-1200002002",
+		"key": "doc_ach_forge15",
+		"en|ch|tc|kr": "Fundador de una escuela"
+	},
+	{
+		"id": "-1200002004",
+		"key": "doc_ach_effects10",
+		"en|ch|tc|kr": "Ojos abiertos"
+	},
+	{
+		"id": "-1200002005",
+		"key": "doc_ach_effects40",
+		"en|ch|tc|kr": "Comprensión de las diez mil formas"
+	},
+	{
+		"id": "-1200002006",
+		"key": "doc_ach_effects100",
+		"en|ch|tc|kr": "Todo bajo el cielo visto"
+	},
+	{
+		"id": "-1200002007",
+		"key": "doc_ach_fuse1",
+		"en|ch|tc|kr": "Dos se vuelven uno"
+	},
+	{
+		"id": "-1200002008",
+		"key": "doc_ach_fuse10",
+		"en|ch|tc|kr": "Maestro de la fusión"
+	},
+	{
+		"id": "-1200002009",
+		"key": "doc_ach_forms5",
+		"en|ch|tc|kr": "Estudiante de los manuales"
+	},
+	{
+		"id": "-1200002010",
+		"key": "doc_ach_formsAll",
+		"en|ch|tc|kr": "Todas las formas conocidas"
+	},
+	{
+		"id": "-1200002011",
+		"key": "doc_ach_quality5",
+		"en|ch|tc|kr": "Un arte atesorado"
+	},
+	{
+		"id": "-1200002012",
+		"key": "doc_ach_quality6",
+		"en|ch|tc|kr": "Arte de los cielos"
+	},
+	{
+		"id": "-1200002013",
+		"key": "doc_ach_realm6",
+		"en|ch|tc|kr": "Creación del gran reino"
+	},
+	{
+		"id": "-1200002014",
+		"key": "doc_ach_realm10",
+		"en|ch|tc|kr": "Creación en la cima"
+	},
+	{
+		"id": "-1200002015",
+		"key": "doc_ach_cond_forged",
+		"en|ch|tc|kr": "Crea {0} artes marciales con la Percepción del Dao (sin fusionar ni copiar)."
+	},
+	{
+		"id": "-1200002016",
+		"key": "doc_ach_cond_fused",
+		"en|ch|tc|kr": "Crea {0} artes marciales mediante la Fusión de artes."
+	},
+	{
+		"id": "-1200002017",
+		"key": "doc_ach_cond_effects",
+		"en|ch|tc|kr": "Comprende {0} efectos."
+	},
+	{
+		"id": "-1200002018",
+		"key": "doc_ach_cond_forms",
+		"en|ch|tc|kr": "Aprende {0} formas de los manuales."
+	},
+	{
+		"id": "-1200002019",
+		"key": "doc_ach_cond_quality",
+		"en|ch|tc|kr": "Crea un arte marcial de calidad {0}."
+	},
+	{
+		"id": "-1200002020",
+		"key": "doc_ach_cond_realm",
+		"en|ch|tc|kr": "Crea un arte marcial en el reino {0} o superior."
+	},
+	{
+		"id": "-1200002021",
+		"key": "doc_ach_stat_quality",
+		"en|ch|tc|kr": "Calidad de las artes creadas +{0}"
+	},
+	{
+		"id": "-1200002022",
+		"key": "doc_ach_stat_comprehend",
+		"en|ch|tc|kr": "Probabilidad de comprensión +{0} %"
+	},
+	{
+		"id": "-1200002023",
+		"key": "doc_ach_stat_essence",
+		"en|ch|tc|kr": "Esencia del Dao al año +{0} %"
+	}
+]

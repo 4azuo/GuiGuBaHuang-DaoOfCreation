@@ -37,6 +37,7 @@
     <Compile Include="Const\ModConst.cs" />
     <Compile Include="Object\ModStts.cs" />
     <Compile Include="Object\ForgedBook.cs" />
+    <Compile Include="Helper\DocAchievements.cs" />
     <Compile Include="Helper\EffectCatalogHelper.cs" />
     <Compile Include="Helper\EffectPreview.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />

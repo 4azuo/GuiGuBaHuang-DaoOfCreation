@@ -1,0 +1,122 @@
+[
+	{
+		"id": "-1200002003",
+		"key": "doc_ach_forge40",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200002000",
+		"key": "doc_ach_forge1",
+		"en|ch|tc|kr": "初の創出"
+	},
+	{
+		"id": "-1200002001",
+		"key": "doc_ach_forge5",
+		"en|ch|tc|kr": "自ら創りし五つの武技"
+	},
+	{
+		"id": "-1200002002",
+		"key": "doc_ach_forge15",
+		"en|ch|tc|kr": "一派の開祖"
+	},
+	{
+		"id": "-1200002004",
+		"key": "doc_ach_effects10",
+		"en|ch|tc|kr": "開眼"
+	},
+	{
+		"id": "-1200002005",
+		"key": "doc_ach_effects40",
+		"en|ch|tc|kr": "万象の悟り"
+	},
+	{
+		"id": "-1200002006",
+		"key": "doc_ach_effects100",
+		"en|ch|tc|kr": "天下を見尽くす"
+	},
+	{
+		"id": "-1200002007",
+		"key": "doc_ach_fuse1",
+		"en|ch|tc|kr": "二つが一つに"
+	},
+	{
+		"id": "-1200002008",
+		"key": "doc_ach_fuse10",
+		"en|ch|tc|kr": "融合の達人"
+	},
+	{
+		"id": "-1200002009",
+		"key": "doc_ach_forms5",
+		"en|ch|tc|kr": "秘伝書の学徒"
+	},
+	{
+		"id": "-1200002010",
+		"key": "doc_ach_formsAll",
+		"en|ch|tc|kr": "全ての型に通ず"
+	},
+	{
+		"id": "-1200002011",
+		"key": "doc_ach_quality5",
+		"en|ch|tc|kr": "伝世の武技"
+	},
+	{
+		"id": "-1200002012",
+		"key": "doc_ach_quality6",
+		"en|ch|tc|kr": "天成の武技"
+	},
+	{
+		"id": "-1200002013",
+		"key": "doc_ach_realm6",
+		"en|ch|tc|kr": "大境界の創出"
+	},
+	{
+		"id": "-1200002014",
+		"key": "doc_ach_realm10",
+		"en|ch|tc|kr": "頂点の創出"
+	},
+	{
+		"id": "-1200002015",
+		"key": "doc_ach_cond_forged",
+		"en|ch|tc|kr": "道の悟りで武技を{0}個創る（融合・写しを除く）。"
+	},
+	{
+		"id": "-1200002016",
+		"key": "doc_ach_cond_fused",
+		"en|ch|tc|kr": "融法で武技を{0}個作る。"
+	},
+	{
+		"id": "-1200002017",
+		"key": "doc_ach_cond_effects",
+		"en|ch|tc|kr": "効果を{0}個悟る。"
+	},
+	{
+		"id": "-1200002018",
+		"key": "doc_ach_cond_forms",
+		"en|ch|tc|kr": "秘伝書から型を{0}個学ぶ。"
+	},
+	{
+		"id": "-1200002019",
+		"key": "doc_ach_cond_quality",
+		"en|ch|tc|kr": "品質{0}の武技を創る。"
+	},
+	{
+		"id": "-1200002020",
+		"key": "doc_ach_cond_realm",
+		"en|ch|tc|kr": "第{0}境界以上で武技を創る。"
+	},
+	{
+		"id": "-1200002021",
+		"key": "doc_ach_stat_quality",
+		"en|ch|tc|kr": "創った武技の品質 +{0}"
+	},
+	{
+		"id": "-1200002022",
+		"key": "doc_ach_stat_comprehend",
+		"en|ch|tc|kr": "悟る確率 +{0} %"
+	},
+	{
+		"id": "-1200002023",
+		"key": "doc_ach_stat_essence",
+		"en|ch|tc|kr": "毎年の道髄 +{0} %"
+	}
+]

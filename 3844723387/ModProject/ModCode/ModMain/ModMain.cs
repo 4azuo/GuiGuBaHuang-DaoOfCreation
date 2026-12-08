@@ -61,6 +61,10 @@ namespace MOD_rLvJjS
             LoadSettings(ModId);
         }
 
+        /// <summary>The achievements of Dao of Creation (ModLib 2.4.0 AchievementHelper): Helper/DocAchievements.</summary>
+        public override System.Collections.Generic.IEnumerable<ModLib.Object.AchievementDef> DeclareAchievements() =>
+            Helper.DocAchievements.Declare();
+
         public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
         {
             base.OnLoadClass(isNew, modId, attr);

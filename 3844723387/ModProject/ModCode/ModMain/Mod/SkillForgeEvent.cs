@@ -133,7 +133,7 @@ namespace MOD_rLvJjS.Mod
         public static string BasisName(string key) => GameTool.LS($"doc_skillforge_{key.ToLowerInvariant()}");
 
         /// <summary>Quality score of a unit (insight, luck, realm).</summary>
-        public static float QualityScore(WorldUnitBase w) => ForgeFormula.QualityScore(Talent(w), Luck(w), w?.GetGradeLvl() ?? 1);
+        public static float QualityScore(WorldUnitBase w) => DocAchievements.Quality(w, ForgeFormula.QualityScore(Talent(w), Luck(w), w?.GetGradeLvl() ?? 1));
 
         // ------------------------------------------------------------------ effects comprehended
 
@@ -190,7 +190,7 @@ namespace MOD_rLvJjS.Mod
         {
             if ((DateTime.Now - _castTime).TotalSeconds > CAST_WINDOW_SEC) return 0f;
             var w = g.world.playerUnit;
-            return ForgeFormula.UnlockChance(Talent(w), w?.GetGradeLvl() ?? 1, _castGrade, _castLevel);
+            return DocAchievements.Comprehend(w, ForgeFormula.UnlockChance(Talent(w), w?.GetGradeLvl() ?? 1, _castGrade, _castLevel));
         }
 
         /// <summary>
@@ -544,7 +544,7 @@ namespace MOD_rLvJjS.Mod
             {
                 var w = g.world.unit.GetUnit(id);
                 if (w == null || w.isDie) { if (id != PlayerId) Essence.Remove(id); continue; }
-                SetEssence(w, Essence[id] + ForgeFormula.YearlyEssence(Talent(w)));
+                SetEssence(w, Essence[id] + DocAchievements.Essence(w, ForgeFormula.YearlyEssence(Talent(w))));
             }
             ForgetUnownedBooks();
             NpcsCreate();

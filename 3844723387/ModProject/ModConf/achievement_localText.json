@@ -1,0 +1,194 @@
+﻿[
+  {
+    "id": -1200002000,
+    "key": "doc_ach_forge1",
+    "en": "First Creation",
+    "ch": "初创",
+    "tc": "初創",
+    "kr": "첫 창안"
+  },
+  {
+    "id": -1200002001,
+    "key": "doc_ach_forge5",
+    "en": "Five Arts of One's Own",
+    "ch": "自创五法",
+    "tc": "自創五法",
+    "kr": "다섯 가지 자작 무공"
+  },
+  {
+    "id": -1200002002,
+    "key": "doc_ach_forge15",
+    "en": "Founder of a School",
+    "ch": "开宗立派",
+    "tc": "開宗立派",
+    "kr": "일파의 창시자"
+  },
+  {
+    "id": -1200002003,
+    "key": "doc_ach_forge40",
+    "en": "Dao of Creation",
+    "ch": "造化之道",
+    "tc": "造化之道",
+    "kr": "조화의 도"
+  },
+  {
+    "id": -1200002004,
+    "key": "doc_ach_effects10",
+    "en": "Eyes Open",
+    "ch": "目有所见",
+    "tc": "目有所見",
+    "kr": "눈을 뜨다"
+  },
+  {
+    "id": -1200002005,
+    "key": "doc_ach_effects40",
+    "en": "Insight of Ten Thousand Forms",
+    "ch": "万象皆悟",
+    "tc": "萬象皆悟",
+    "kr": "만상의 깨달음"
+  },
+  {
+    "id": -1200002006,
+    "key": "doc_ach_effects100",
+    "en": "All Under Heaven Seen",
+    "ch": "阅尽天下",
+    "tc": "閱盡天下",
+    "kr": "천하를 다 보다"
+  },
+  {
+    "id": -1200002007,
+    "key": "doc_ach_fuse1",
+    "en": "Two Become One",
+    "ch": "二法合一",
+    "tc": "二法合一",
+    "kr": "둘이 하나로"
+  },
+  {
+    "id": -1200002008,
+    "key": "doc_ach_fuse10",
+    "en": "Master of Fusion",
+    "ch": "融法大师",
+    "tc": "融法大師",
+    "kr": "융합의 대가"
+  },
+  {
+    "id": -1200002009,
+    "key": "doc_ach_forms5",
+    "en": "Student of the Manuals",
+    "ch": "秘籍学徒",
+    "tc": "秘籍學徒",
+    "kr": "비급의 학도"
+  },
+  {
+    "id": -1200002010,
+    "key": "doc_ach_formsAll",
+    "en": "Every Form Known",
+    "ch": "诸式皆通",
+    "tc": "諸式皆通",
+    "kr": "모든 형식을 통달"
+  },
+  {
+    "id": -1200002011,
+    "key": "doc_ach_quality5",
+    "en": "A Treasured Art",
+    "ch": "传世之法",
+    "tc": "傳世之法",
+    "kr": "전승될 무공"
+  },
+  {
+    "id": -1200002012,
+    "key": "doc_ach_quality6",
+    "en": "Art of the Heavens",
+    "ch": "天成之法",
+    "tc": "天成之法",
+    "kr": "하늘이 이룬 무공"
+  },
+  {
+    "id": -1200002013,
+    "key": "doc_ach_realm6",
+    "en": "Creation of the Great Realm",
+    "ch": "大境之创",
+    "tc": "大境之創",
+    "kr": "대경계의 창안"
+  },
+  {
+    "id": -1200002014,
+    "key": "doc_ach_realm10",
+    "en": "Creation at the Peak",
+    "ch": "登峰造极",
+    "tc": "登峰造極",
+    "kr": "정점의 창안"
+  },
+  {
+    "id": -1200002015,
+    "key": "doc_ach_cond_forged",
+    "en": "Create {0} martial arts with Dao Insight (not fused, not copied).",
+    "ch": "以悟法自创 {0} 门功法（不含融合与抄录）。",
+    "tc": "以悟法自創 {0} 門功法（不含融合與抄錄）。",
+    "kr": "도의 깨달음으로 무공 {0}개를 창안한다(융합·복사 제외)."
+  },
+  {
+    "id": -1200002016,
+    "key": "doc_ach_cond_fused",
+    "en": "Make {0} martial arts by Arts Fusion.",
+    "ch": "以融法合成 {0} 门功法。",
+    "tc": "以融法合成 {0} 門功法。",
+    "kr": "무공 융합으로 무공 {0}개를 만든다."
+  },
+  {
+    "id": -1200002017,
+    "key": "doc_ach_cond_effects",
+    "en": "Comprehend {0} effects.",
+    "ch": "领悟 {0} 种效果。",
+    "tc": "領悟 {0} 種效果。",
+    "kr": "효과 {0}개를 깨닫는다."
+  },
+  {
+    "id": -1200002018,
+    "key": "doc_ach_cond_forms",
+    "en": "Learn {0} forms from the manuals.",
+    "ch": "从秘籍中学会 {0} 种形式。",
+    "tc": "從秘籍中學會 {0} 種形式。",
+    "kr": "비급에서 형식 {0}개를 익힌다."
+  },
+  {
+    "id": -1200002019,
+    "key": "doc_ach_cond_quality",
+    "en": "Create a martial art of quality {0}.",
+    "ch": "自创一门品质为 {0} 的功法。",
+    "tc": "自創一門品質為 {0} 的功法。",
+    "kr": "품질 {0}의 무공을 창안한다."
+  },
+  {
+    "id": -1200002020,
+    "key": "doc_ach_cond_realm",
+    "en": "Create a martial art at realm {0} or above.",
+    "ch": "在第 {0} 境界或以上自创功法。",
+    "tc": "在第 {0} 境界或以上自創功法。",
+    "kr": "{0} 경지 이상에서 무공을 창안한다."
+  },
+  {
+    "id": -1200002021,
+    "key": "doc_ach_stat_quality",
+    "en": "Quality of the created arts +{0}",
+    "ch": "自创功法品质 +{0}",
+    "tc": "自創功法品質 +{0}",
+    "kr": "창안 무공 품질 +{0}"
+  },
+  {
+    "id": -1200002022,
+    "key": "doc_ach_stat_comprehend",
+    "en": "Comprehension chance +{0} %",
+    "ch": "领悟几率 +{0} %",
+    "tc": "領悟機率 +{0} %",
+    "kr": "깨달음 확률 +{0} %"
+  },
+  {
+    "id": -1200002023,
+    "key": "doc_ach_stat_essence",
+    "en": "Dao Essence a year +{0} %",
+    "ch": "每年道元 +{0} %",
+    "tc": "每年道元 +{0} %",
+    "kr": "연간 도원 +{0} %"
+  }
+]

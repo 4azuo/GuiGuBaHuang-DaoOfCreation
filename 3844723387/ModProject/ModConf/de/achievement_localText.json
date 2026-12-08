@@ -1,0 +1,122 @@
+[
+	{
+		"id": "-1200002003",
+		"key": "doc_ach_forge40",
+		"en|ch|tc|kr": "Dao of Creation"
+	},
+	{
+		"id": "-1200002000",
+		"key": "doc_ach_forge1",
+		"en|ch|tc|kr": "Erste Schöpfung"
+	},
+	{
+		"id": "-1200002001",
+		"key": "doc_ach_forge5",
+		"en|ch|tc|kr": "Fünf eigene Künste"
+	},
+	{
+		"id": "-1200002002",
+		"key": "doc_ach_forge15",
+		"en|ch|tc|kr": "Gründer einer Schule"
+	},
+	{
+		"id": "-1200002004",
+		"key": "doc_ach_effects10",
+		"en|ch|tc|kr": "Geöffnete Augen"
+	},
+	{
+		"id": "-1200002005",
+		"key": "doc_ach_effects40",
+		"en|ch|tc|kr": "Einsicht in zehntausend Formen"
+	},
+	{
+		"id": "-1200002006",
+		"key": "doc_ach_effects100",
+		"en|ch|tc|kr": "Alles unter dem Himmel gesehen"
+	},
+	{
+		"id": "-1200002007",
+		"key": "doc_ach_fuse1",
+		"en|ch|tc|kr": "Zwei werden eins"
+	},
+	{
+		"id": "-1200002008",
+		"key": "doc_ach_fuse10",
+		"en|ch|tc|kr": "Meister der Verschmelzung"
+	},
+	{
+		"id": "-1200002009",
+		"key": "doc_ach_forms5",
+		"en|ch|tc|kr": "Schüler der Handbücher"
+	},
+	{
+		"id": "-1200002010",
+		"key": "doc_ach_formsAll",
+		"en|ch|tc|kr": "Alle Formen bekannt"
+	},
+	{
+		"id": "-1200002011",
+		"key": "doc_ach_quality5",
+		"en|ch|tc|kr": "Eine kostbare Kunst"
+	},
+	{
+		"id": "-1200002012",
+		"key": "doc_ach_quality6",
+		"en|ch|tc|kr": "Kunst des Himmels"
+	},
+	{
+		"id": "-1200002013",
+		"key": "doc_ach_realm6",
+		"en|ch|tc|kr": "Schöpfung des großen Reiches"
+	},
+	{
+		"id": "-1200002014",
+		"key": "doc_ach_realm10",
+		"en|ch|tc|kr": "Schöpfung auf dem Gipfel"
+	},
+	{
+		"id": "-1200002015",
+		"key": "doc_ach_cond_forged",
+		"en|ch|tc|kr": "Erschaffe {0} Kampfkünste mit Dao-Einsicht (nicht verschmolzen, nicht kopiert)."
+	},
+	{
+		"id": "-1200002016",
+		"key": "doc_ach_cond_fused",
+		"en|ch|tc|kr": "Erschaffe {0} Kampfkünste durch Kunstverschmelzung."
+	},
+	{
+		"id": "-1200002017",
+		"key": "doc_ach_cond_effects",
+		"en|ch|tc|kr": "Begreife {0} Effekte."
+	},
+	{
+		"id": "-1200002018",
+		"key": "doc_ach_cond_forms",
+		"en|ch|tc|kr": "Lerne {0} Formen aus den Handbüchern."
+	},
+	{
+		"id": "-1200002019",
+		"key": "doc_ach_cond_quality",
+		"en|ch|tc|kr": "Erschaffe eine Kampfkunst der Qualität {0}."
+	},
+	{
+		"id": "-1200002020",
+		"key": "doc_ach_cond_realm",
+		"en|ch|tc|kr": "Erschaffe eine Kampfkunst im Reich {0} oder höher."
+	},
+	{
+		"id": "-1200002021",
+		"key": "doc_ach_stat_quality",
+		"en|ch|tc|kr": "Qualität der erschaffenen Künste +{0}"
+	},
+	{
+		"id": "-1200002022",
+		"key": "doc_ach_stat_comprehend",
+		"en|ch|tc|kr": "Chance zu begreifen +{0} %"
+	},
+	{
+		"id": "-1200002023",
+		"key": "doc_ach_stat_essence",
+		"en|ch|tc|kr": "Dao-Essenz pro Jahr +{0} %"
+	}
+]

@@ -90,6 +90,7 @@ Keys starting with `__` are comments.
 | `_EventOrderIndex.json` | order of every event (`DOC_...` cache id -> index); comments allowed |
 | `ui_localText.json` | texts of the title screen (ids `-1200000000`..) |
 | `skillforge_localText.json` | texts of Dao Insight / Arts Fusion (ids `-1200001000`..) |
+| `achievement_localText.json` | texts of the achievements of Dao of Creation (ids `-1200002000`..) |
 | `skillforge_effectcatalog.json` | visual effects of the game (name, path, note, element, usage, tags, skill ideas, duration, size, coverage): `3844723387/scripts/update-effect-catalog.py` from `GuiGuBaHuang-ModLib/docs/Effects` |
 | `manual_itemProps.json` | the items of the manuals (ids 384472301.., in the order of `ForgeForms.ALL`) |
 | `doc_options.json` | the options a player may change (ModLib `ModOptionsHelper`: Taoist S&M Configs shows them; only the changed values are kept in `globals\options.json` of the cache folder of the mod: a new default reaches every player; `FormerDefaults`: earlier defaults dropped from the files written before ModLib 2.3.01) |
