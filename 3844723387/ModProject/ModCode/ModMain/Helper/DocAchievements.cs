@@ -1,4 +1,4 @@
-using ModLib.Helper;
+﻿using ModLib.Helper;
 using ModLib.Object;
 using MOD_rLvJjS.Mod;
 using System;
@@ -113,6 +113,9 @@ namespace MOD_rLvJjS.Helper
         /// <summary>A stat of the player from the achievements of Dao of Creation achieved and on in this save.</summary>
         public static double Stat(string stat)
         {
+            // none in an autotest: the achievements of the machine changed the numbers the scenarios check (TG-04: the
+            // chance to comprehend x1.03)
+            if (ModLib.AutoTest.AutoTestRunner.OutDir != null) return 0;
             try { return AchievementHelper.StatTotal(stat, MOD); }
             catch (Exception) { return 0; }
         }

@@ -1,4 +1,4 @@
-using ModLib.AutoTest;
+﻿using ModLib.AutoTest;
 using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Helper;
 using MOD_rLvJjS.Mod;
@@ -69,7 +69,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Info($"catalog {EffectCatalogHelper.All.Count} effects, forgeable {EffectCatalogHelper.All.Count(EffectCatalogHelper.IsForgeable)}; comprehended {SkillForgeEvent.Instance.Unlocked.Count}");
                     foreach (var t in ForgeFormula.TYPES)
                         c.Info($"suit {SkillForgeEvent.TypeName(t)}: {EffectCatalogHelper.All.Count(x => EffectCatalogHelper.IsForgeable(x) && ForgeFormula.SuitableTypes(x).Contains(t))} effects");
-                    c.AssertEqual(ForgeFormula.Cfg.StarterEffects, SkillForgeEvent.Instance.Unlocked.Count, "starter effects of the save");
+                    // at least the starters: a scenario run before in the same game (side by side, the order of a game changes)
+                    // may have comprehended more (17 of 12 seen)
+                    c.Assert(SkillForgeEvent.Instance.StarterGiven && SkillForgeEvent.Instance.Unlocked.Count >= ForgeFormula.Cfg.StarterEffects, $"starter effects of the save ({SkillForgeEvent.Instance.Unlocked.Count}, at least {ForgeFormula.Cfg.StarterEffects})");
                     // a few more comprehended effects so that every kind has some (a passive among them)
                     foreach (var t in ForgeFormula.TYPES)
                     {

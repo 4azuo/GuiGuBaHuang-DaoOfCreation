@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-06T07:55:58",
+  "updatedAt": "2026-12-09T09:28:25",
   "counts": {
-    "OK": 22,
-    "NG": 0,
+    "OK": 21,
+    "NG": 1,
     "SKIP": 0,
     "NOT RUN": 0,
     "-": 1
@@ -13,9 +13,9 @@
       "kind": "auto",
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Dao of Creation button and ModLib is compatible",
-      "result": "OK",
-      "lastRun": "2026-12-04T18:22:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
+      "result": "NG",
+      "lastRun": "2026-12-09T09:16:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-085712",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -27,7 +27,7 @@
         "TT-01-06": "OK",
         "TT-01-07": "OK",
         "TT-01-08": "OK",
-        "TT-01-09": "OK",
+        "TT-01-09": "NG",
         "TT-01-10": "OK"
       }
     },
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-06T07:55:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
+      "lastRun": "2026-12-09T09:28:25",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-091929",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -64,8 +64,8 @@
       "feature": "ModMain",
       "title": "Dao of Creation settings and events are loaded in the save",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -81,8 +81,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-12-06T06:41:49",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-063241",
+      "lastRun": "2026-12-09T09:16:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-085712",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -230,8 +230,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: learnt and taught martial arts keep their book",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -275,8 +275,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-12-06T07:55:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
+      "lastRun": "2026-12-09T09:28:25",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-091929",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -360,8 +360,8 @@
       "feature": "ForgeStatuses",
       "title": "Statuses, flaws and noted techniques in a battle",
       "result": "OK",
-      "lastRun": "2026-12-02T13:47:01",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261202-133701",
+      "lastRun": "2026-12-09T09:16:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-085712",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -418,8 +418,8 @@
       "feature": "ForgeBattle",
       "title": "Forged hits through the damage pipeline of Taoist",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -447,8 +447,8 @@
       "feature": "ForgeBattle",
       "title": "Damage of a forged hit realm by realm",
       "result": "OK",
-      "lastRun": "2026-11-26T17:47:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261126-173423",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -523,8 +523,8 @@
       "feature": "ForgeStatuses",
       "title": "A real boss of the game: forged hits, control, status icons, manual drop",
       "result": "OK",
-      "lastRun": "2026-12-06T07:55:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -588,8 +588,8 @@
       "feature": "ForgeZones",
       "title": "Special effects in a battle: zones, lock-on, root, clones",
       "result": "OK",
-      "lastRun": "2026-12-02T13:47:01",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261202-133701",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -692,8 +692,8 @@
       "feature": "ForgePassives",
       "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
       "result": "OK",
-      "lastRun": "2026-12-06T06:41:49",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-063241",
+      "lastRun": "2026-12-09T09:16:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-085712",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -773,8 +773,8 @@
       "feature": "Performance",
       "title": "Load: the time of the mod in a crowded battle of forged arts",
       "result": "OK",
-      "lastRun": "2026-12-06T07:41:38",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-073509",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -796,8 +796,8 @@
       "feature": "StatusIcons",
       "title": "Status icons with several bosses: each bar shows its own boss's statuses",
       "result": "OK",
-      "lastRun": "2026-12-06T07:55:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261206-074959",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -817,7 +817,8 @@
         "TB-14-14": "OK",
         "TB-14-15": "OK",
         "TB-14-16": "OK",
-        "TB-14-17": "OK"
+        "TB-14-17": "OK",
+        "TB-14-18": "OK"
       }
     },
     {
@@ -826,8 +827,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight rules: Dao Essence, quality, comprehension chance, NPC martial arts",
       "result": "OK",
-      "lastRun": "2026-12-01T18:01:50",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261201-175345",
+      "lastRun": "2026-12-09T09:16:40",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-085712",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -904,8 +905,8 @@
       "feature": "SkillForgeEvent",
       "title": "Arts Fusion: locked, story, fuse two martial arts with their stages",
       "result": "OK",
-      "lastRun": "2026-12-01T20:48:10",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261201-203848",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -973,8 +974,8 @@
       "feature": "ModOptions",
       "title": "Options of the mod: written by a settings window, applied, only the changes kept",
       "result": "OK",
-      "lastRun": "2026-12-04T18:22:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -996,8 +997,8 @@
       "feature": "DocApi",
       "title": "Dao of Creation as Taoist sees it (its DocHelper)",
       "result": "OK",
-      "lastRun": "2026-12-04T18:22:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-181637",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -1011,8 +1012,8 @@
       "feature": "SkillForgeEvent",
       "title": "Manuals: forms learnt from items, city shop, boss drops",
       "result": "OK",
-      "lastRun": "2026-12-01T22:31:18",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261201-222709-s2",
+      "lastRun": "2026-12-09T06:54:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-063724",
       "tester": "autotest",
       "note": null,
       "checks": {
