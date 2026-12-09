@@ -13,7 +13,7 @@ Dao of Creation is **free for everyone** and open source (MIT). Support the work
 ## Install
 
 1. Subscribe to [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) on the Steam Workshop
-   (v2.3.12 or newer) and **move it to the TOP of your mod list**.
+   (v2.4.0 or newer) and **move it to the TOP of your mod list**.
 2. Subscribe to [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) on the Steam Workshop.
    Manual install: download the zip of the [latest release](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation/releases/latest)
    or [Nexus Mods](https://www.nexusmods.com/taleofimmortal/mods/93),

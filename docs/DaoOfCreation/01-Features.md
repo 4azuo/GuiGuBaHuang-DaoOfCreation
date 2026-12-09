@@ -5,18 +5,18 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
 
 | Event / feature (CacheId) | Scope | What | Saved data | Settings | Tests |
 |---|---|---|---|---|---|
-| `UITitleScreenEvent` (`DOC_UITitleScreenEvent`) | Global, title screen | Version button "Dao of Creation &lt;version&gt;" (opens the cache folder of the mod); warning popup when ModLib &lt; `MODLIB_REQUIRED_VERSION` | - | - | TT-01 |
+| `UITitleScreenEvent` (`DOC_UITitleScreenEvent`) | Global, title screen | Version button "Dao of Creation &lt;version&gt;" (opens the cache folder of the mod); warning popup when ModLib &lt; `MODLIB_REQUIRED_VERSION`; once per game start, the description of the Workshop page in a window | - | - | TT-01 |
 | `SkillForgeEvent` (`DOC_SkillForgeEvent`) + `ForgeBattle` + `ForgedSkill` (ModSkill `DOC_ForgedSkill`) | Save, player window + battle + yearly | [Dao Insight](#dao-insight) (create a martial art from a comprehended effect), [the forged arts in battle](#in-battle), [Arts Fusion](#arts-fusion), [Dao Essence, NPCs](#dao-essence-npcs) | `Books` (soleID -> name, stages, kind, grade, level, creator, fused, source), `Essence` (unit -> Dao Essence), `Unlocked` (effects), `Insight`, `FusionUnlocked`, `StarterGiven`, `NpcCreated` | `mod_configs.json` `SkillForge` | TG-02, TG-03, TG-04, TG-05, TB-03, TB-07, TB-12, TB-13 |
 | `ModMain` options + `Helper/DocApi` | Global | [Options of the player, DocApi, with Taoist](#options-docapi) | options.json | `doc_options.json`, `mod_configs.json` | TG-03, TB-05 |
 | `ForgeHitEvent` (`DOC_ForgeHitEvent`, order 8000: after Taoist's BattleModifyEvent) | Save, battle | **Cap of a cast**: the forged hits (and the ticks of their statuses) on a cultivator are cut, after every mod, to the share of its max HP the cast may take (`ForgeBattle.HitCapped`, `ForgeFormula.HitCap`) | - | `HitCap*` | TB-06 |
 | Shapes (`Enum/ForgeShapeEnums`, `ForgeSim`, `ForgeStatuses`) | Dao Insight pages 2-3, battle | [Paths, releases, scatter, layouts, fuses, arrays, marks, reactions](#shapes) | in the stages of the books | `Scatter*`, `PointsPath*`, `PointsRhythm`, `PointsField*`, `Fuse*`, `Mark*`, `Reaction*` | TG-02, TG-04, TB-04 |
-| Manuals (`Helper/ForgeForms`, `SkillForgeEvent.Manuals`) | Save, player | [The forms are learnt from manuals; copies of the NPCs' arts sold](#manuals) | `Forms`, `FormsReady`, `NpcArtsBought` | `UnlockAllForms`, `ManualBossChance`, `ManualInsight*`, `ManualRealm*`, `ManualPrice`, `ManualStock` (options of the player), `NpcArtStock`, `NpcArtPricePerGrade`, `NpcArtPriceQuality` | TG-08, TB-04 |
+| Manuals (`Helper/ForgeForms`, `SkillForgeEvent.Manuals`) | Save, player | [The forms are learnt from manuals; copies of the NPCs' arts sold](#manuals) | `Forms`, `FormsReady`, `NpcArtsBought` | `UnlockAllForms`, `ManualBossChance`, `ManualInsight*`, `ManualRealm*`, `ManualPrice` (options of the player), `ManualStock`, `NpcArtStock`, `NpcArtPricePerGrade`, `NpcArtPriceQuality` | TG-08, TB-04 |
 | Special effects (`Helper/ForgeZones`, `ForgeSim`, `ForgeStatuses`; [06-Special-Effects-Survey](06-Special-Effects-Survey.md)) | Dao Insight pages 2-3, battle | [Zones, Soul Chase, rooting, clone](#special-effects) | - | `Specials`, `ManualSpecial*`, `ManualInsightSpecial`, `ManualRealmSpecial`, `ZonePlayerFactor`, `Statuses.Root` | TB-08, TB-09 (probes), TB-10 |
 | Battle panel (`Helper/BattlePanel`) | Battle | [The player's arts at the right edge, their state and why](#battle-panel) | - | `BattlePanel` (option of the player) | TB-03, TB-12 |
 | Status icons (`Helper/StatusIcons`) | Battle | [The statuses of the mod as icons: player, bosses, other units](#status-icons) | - | `StatusIcons` (option of the player) | TB-07, TB-14 |
 | "?" buttons (`ForgeUIHelper.AddHelp`, ModLib `UIHelper.AddHelpButton`) | Dao Insight, Arts Fusion windows | Explanations of the pages and of the numbers that are hard to read (texts `doc_help_<subject>`, title `doc_help_<subject>_t`) | - | - | TG-02, TG-05 |
 | Balance numbers (`Helper/DocStats`, ModLib `BalanceStatsHelper`) | Global, battle + creation | [Numbers of the play for the balance, on the player's computer](#balance-numbers) | balance-stats.json | `BalanceStats` (option of the player) | - |
-| Achievements (`Helper/DocAchievements`, ModLib 2.4.0 `AchievementHelper`) | Global (kept for every game) + save | 15 milestones of Dao Insight, Arts Fusion and the manuals (arts created 1/5/15/40, effects comprehended 10/40/100, fusions 1/10, forms 5/all, an art of quality 5/6, an art created at realm 6/10), levels 1-6; each gives the player one stat of the mod while achieved and on in the save: `doc:Quality` (+1.5 quality score a level), `doc:Comprehend` (+3 % chance to comprehend a level), `doc:Essence` (+5 % Dao Essence a year a level). Shown on the page "Dao of Creation" of ModLib's achievements window; with Taoist they cost its S&M points like every achievement; none in an autotest (the achievements of the machine changed the numbers the scenarios check) | ModLib global cache | `achievement_localText.json` | unit tests `DocAchievementsTests` |
+| Achievements (`Helper/DocAchievements`, ModLib 2.4.0 `AchievementHelper`) | Global (kept for every game) + save | 15 milestones of Dao Insight, Arts Fusion and the manuals (arts created 1/5/15/40, effects comprehended 10/40/100, fusions 1/10, forms 5/all, an art of quality 5/6, an art created at realm 6/10), levels 1-6; each gives the player one stat of the mod while achieved and on in the save: `doc:Quality` (+1.5 quality score a level), `doc:Comprehend` (+3 % chance to comprehend a level), `doc:Essence` (+5 % Dao Essence a year a level). Shown on the page "Dao of Creation" of ModLib's achievements window (on the new save screen; "All on" / "All off" there with ModLib 2.4.3); with Taoist they cost its S&M points like every achievement; none in an autotest (the achievements of the machine changed the numbers the scenarios check) | ModLib global cache | `achievement_localText.json` | unit tests `DocAchievementsTests` |
 | `AutoTestEvent` (`DOC_AutoTestEvent`) | Global + save, only during an autotest run | In-game test runner of `GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1` | - | request.json of the run | all auto scenarios |
 
 ## Dao Insight
@@ -126,8 +126,8 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
   dearer than all the MP - an old book whose price went up: nothing paid) is told by a tip, once in 3 s for an art and a
   reason (`ForgeBattle.Tell`).
 - **Load**: at most `MaxHitsPerFrame` game hits a frame (casts, status ticks: the others wait for the next frames, in their
-  order), the unit list read once a frame, a zone looks for the enemies in it every 0.1 s and pulls / pushes them every
-  frame; the time the mod takes in a battle is measured by `Helper/ForgeProfile` (on only in tests: TB-13).
+  order, all made within about `HitCatchUpFrames` frames), the unit list read once a frame, a zone looks for the enemies in it every 0.1 s and pulls / pushes them every
+  frame; the time the mod takes in a battle is measured by ModLib `ProfileHelper` (on only in tests: TB-13).
 
 ### Battle panel
 
@@ -178,8 +178,8 @@ stages, learnt at once.
 
 ## Options, DocApi
 
-- **Options of the player** (`ModConf/doc_options.json`, ModLib `ModOptionsHelper`): damage, insight, Dao Essence, summons,
-  damage over time, the battle panel and the status icons; values in `options.json` of the global cache folder of the mod
+- **Options of the player** (`ModConf/doc_options.json`, ModLib `ModOptionsHelper`): damage, insight, Dao Essence (and the
+  drafts), manuals, summons, damage over time, the battle panel and the status icons, the balance numbers; values in `options.json` of the global cache folder of the mod
   (only the values changed; a settings window - Taoist S&M Configs - shows them as a page), applied at the load of the mod
   and every world load (needs the ModLib that has ModOptionsHelper: left out with an older one).
 - **DocApi**: what other mods ask by reflection (`MOD_rLvJjS.Helper.DocApi`, plain types, `VERSION`):

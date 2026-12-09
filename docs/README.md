@@ -20,7 +20,7 @@ docs/
     ├── 03-Test-Scenarios.md      the test scenarios (generated from 3844723387/tests/scenarios.json)
     ├── 04-Autotest.md            autotest, unit tests, viewers, promotion pictures
     ├── 05-Backlog.md             open work
-    └── 06-Special-Effects-Survey.md  ideas: slowed time, binding areas, lock-on projectiles (not made yet)
+    └── 06-Special-Effects-Survey.md  special effects: phase 1 made (zones, Soul Chase, rooting, clones), the survey of the next ones
 
 GuiGuBaHuang-ModLib/docs/         ModLib internals: architecture, event reference, cache, built-in events, UI framework
 ├── guide/                        writing a mod with ModLib (00-Getting-Started .. 07-Build-Deploy)
