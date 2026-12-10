@@ -23,7 +23,7 @@ Related docs: [01-Features](01-Features.md) · [02-Configs](02-Configs.md) · [0
 | `Enum/` | `ForgePatternEnum`, `ForgeShapeEnums` (paths, releases, layouts, arrays...), `ForgeStatusEnum`, `ForgeSealEnum`, `ForgeFlawEnum`, `ForgeTriggerEnum`, `ForgeConditionEnum` |
 | `Object/ModStts.cs` | `mod_configs.json` |
 | `Const/ModConst.cs` | Version (`DAO_OF_CREATION_VERSION`), required ModLib version, CacheIds of all events |
-| `AutoTest/` | `Scenarios/<Group>/<Id>_<Feature>.cs` (found by ModLib `ScenarioRegistry`: `AutoTestScenarios.cs`), the shortcuts of the scenarios (`AutoTestHelper`, `TownTestHelper`, `SkillForgeTestHelper`); the runner is ModLib's (`ModLib.AutoTest`) |
+| `AutoTest/` | `Scenarios/<Group>/<Id>_<Feature>.cs` (found by ModLib `ScenarioRegistry`: `AutoTestScenarios.cs`), `SkillForgeTestHelper` (shortcuts of this mod); the runner and the shared shortcuts are ModLib's (`ModLib.AutoTest`: `AutoTestRunner`, `AutoTestHelper`, `TownTestHelper`, 2.4.2) |
 
 ModConf (`3844723387/ModProject/ModConf/`): `mod_configs.json`, `_EventOrderIndex.json` (event order), `skillforge_effectcatalog.json` (effect catalog, made by
 `3844723387/scripts/update-effect-catalog.py` from `GuiGuBaHuang-ModLib/docs/Effects`), `skillforge_icontags.json`, `skillforge_summons.json`,

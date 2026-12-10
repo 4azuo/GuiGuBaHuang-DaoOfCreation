@@ -2,7 +2,7 @@
 using MOD_rLvJjS.Const;
 using ModLib.Helper;
 using System.Linq;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Core
 {

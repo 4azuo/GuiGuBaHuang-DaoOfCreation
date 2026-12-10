@@ -20,7 +20,7 @@ in [Taoist 04-Autotest](https://github.com/4azuo/GuiGuBaHuang-Taoist/blob/main/d
 |---|---|
 | Scenario definitions (source of truth) | `3844723387/tests/scenarios.json` |
 | Latest OK/NG per id | `3844723387/tests/scenario-status.json` |
-| Scenario code | `3844723387/ModProject/ModCode/ModMain/AutoTest/Scenarios/<Group>/<Id>_<Feature>.cs` |
+| Scenario code | `3844723387/ModProject/ModCode/ModMain/AutoTest/Scenarios/<Group>/<Id>_<Feature>.cs`; shortcuts: `using static ModLib.AutoTest.AutoTestHelper;` / `TownTestHelper;` (ModLib 2.4.2: dramas, screen texts, Player, Npcs, towns, battles; `Store` = the ParameterStore of the mod), `AutoTest/SkillForgeTestHelper.cs` for this mod |
 | Runner (game side) | `GuiGuBaHuang-ModLib/ModLib/AutoTest/` (`AutoTestRunner`, `AutoTestContext`, `ScenarioRegistry`), `Mod/AutoTestEvent.cs` (subclass) |
 | Runner (script side) | `GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1`, `run-autotest-parallel.ps1`, `_autotest.ps1`, `_game.ps1`, `_slots.ps1` |
 | Evidence | `logs/autotest/<yyyyMMdd-HHmmss>/` (results.json, screens, game-run logs, report.json) |

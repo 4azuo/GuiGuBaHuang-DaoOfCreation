@@ -4,7 +4,7 @@ using MOD_rLvJjS.Mod;
 using ModLib.Helper;
 using System;
 using System.Linq;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
 {

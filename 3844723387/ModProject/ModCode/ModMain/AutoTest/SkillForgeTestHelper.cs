@@ -6,7 +6,7 @@ using MOD_rLvJjS.Object;
 using ModLib.Helper;
 using System.Collections.Generic;
 using System.Linq;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 using ModLib.Object;
 
 namespace MOD_rLvJjS.AutoTest

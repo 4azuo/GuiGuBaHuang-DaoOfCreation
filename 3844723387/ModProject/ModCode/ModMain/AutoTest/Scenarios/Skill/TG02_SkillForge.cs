@@ -7,8 +7,8 @@ using ModLib.Helper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
-using static MOD_rLvJjS.AutoTest.TownTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.TownTestHelper;
 using static MOD_rLvJjS.AutoTest.SkillForgeTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Skill

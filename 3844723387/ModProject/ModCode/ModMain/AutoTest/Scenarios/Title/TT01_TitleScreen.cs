@@ -4,8 +4,8 @@ using MOD_rLvJjS.Mod;
 using ModLib.Helper;
 using ModLib.Mod;
 using System.Linq;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
-using static MOD_rLvJjS.AutoTest.TownTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.TownTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Title
 {

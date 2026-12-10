@@ -71,9 +71,7 @@
     <Compile Include="Helper\SummonCatalogHelper.cs" />
     <Compile Include="Enum\ForgeTriggerEnum.cs" />
     <Compile Include="Mod\AutoTestEvent.cs" />
-    <Compile Include="AutoTest\AutoTestHelper.cs" />
     <Compile Include="AutoTest\AutoTestScenarios.cs" />
-    <Compile Include="AutoTest\TownTestHelper.cs" />
     <Compile Include="AutoTest\SkillForgeTestHelper.cs" />
     <Compile Include="AutoTest\Scenarios\Title\TP01_NewCharacter.cs" />
     <Compile Include="AutoTest\Scenarios\Title\TT01_TitleScreen.cs" />

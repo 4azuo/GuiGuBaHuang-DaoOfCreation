@@ -5,7 +5,7 @@ using MOD_rLvJjS.Mod;
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
 using System.Linq;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 using static MOD_rLvJjS.AutoTest.SkillForgeTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Skill

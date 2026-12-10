@@ -8,9 +8,9 @@ using ModLib.Mod;
 using System;
 using System.Linq;
 using Vector2 = UnityEngine.Vector2;
-using static MOD_rLvJjS.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 using static MOD_rLvJjS.AutoTest.SkillForgeTestHelper;
-using static MOD_rLvJjS.AutoTest.TownTestHelper;
+using static ModLib.AutoTest.TownTestHelper;
 
 namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
 {
