@@ -23,6 +23,7 @@ namespace MOD_rLvJjS.Helper
         private const float FADE = 0.25f;
 
         private static GameObject _root;
+        private static Canvas _canvas;
         private static RawImage _image;
         private static Texture2D _tex;
         private static float _alpha;
@@ -51,6 +52,9 @@ namespace MOD_rLvJjS.Helper
                 if (_alpha <= 0f) { if (_root != null) _root.SetActive(false); return; }
                 if (_root == null) Make();
                 if (!_root.activeSelf) _root.SetActive(true);
+                // not drawn under a window of the game (an overlay canvas is drawn over every window); its work goes on (tests)
+                var shown = !ForgeUIHelper.GameWindowOverBattle();
+                if (_canvas != null && _canvas.enabled != shown) _canvas.enabled = shown;
                 if (was <= 0f && blind) ShownCount++;
                 _image.color = new Color(1f, 1f, 1f, _alpha);
                 // the battle camera (its controller's: Camera.main is another one in a battle)
@@ -74,13 +78,14 @@ namespace MOD_rLvJjS.Helper
             _alpha = 0f;
             if (_root != null) UnityEngine.Object.Destroy(_root);
             _root = null;
+            _canvas = null;
             _image = null;
         }
 
         private static void Make()
         {
             _root = new GameObject("DOC_BlindOverlay");
-            var canvas = _root.AddComponent<Canvas>();
+            var canvas = _canvas = _root.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             // over the battle and its numbers, under the windows of the game (pause menu...)
             canvas.sortingOrder = 50;

@@ -143,6 +143,28 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Battle
                     if (foe != null && !foe.isDie && ForgeStatuses.Has(foe))
                         c.Assert(StatusIcons.OverheadRows >= 1, "the duel opponent's status over its head");
                 }, 300)
+                .Step("under a game window", c =>
+                {
+                    // a window of the game over the battle (two buttons: the runner leaves it open): the overlay canvases
+                    // of the mod (arts panel, status icons) are drawn over every window, so they are not drawn under it
+                    if (boss == null || boss.isDie) return;
+                    c.Assert(BattlePanel.Drawn && StatusIcons.Drawn, "the arts panel and the status icons drawn before the window");
+                    g.ui.OpenUI<UICheckPopup>(UIType.CheckPopup).InitData("Dao of Creation", "AutoTest TB-07: a window of the game over the battle", 2, new Action(() => { }));
+                }, 800)
+                .Step("under a game window: hidden", c =>
+                {
+                    if (boss == null || boss.isDie) return;
+                    c.Assert(g.ui.HasUI(UIType.CheckPopup), "the window of the game open");
+                    c.Assert(!BattlePanel.Drawn, "the arts panel not drawn over the window of the game");
+                    c.Assert(!StatusIcons.Drawn, "the status icons (own canvas) not drawn over the window of the game");
+                    CloseAll(UIType.CheckPopup);
+                }, 800)
+                .Step("window closed: shown again", c =>
+                {
+                    if (boss == null || boss.isDie) return;
+                    c.Assert(!g.ui.HasUI(UIType.CheckPopup), "the window of the game closed");
+                    c.Assert(BattlePanel.Drawn && StatusIcons.Drawn, "the arts panel and the status icons drawn again");
+                }, 300)
                 .Step("boss killed: manual", c =>
                 {
                     if (boss == null) return;

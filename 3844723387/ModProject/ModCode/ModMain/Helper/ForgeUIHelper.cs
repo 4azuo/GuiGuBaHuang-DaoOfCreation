@@ -1,7 +1,9 @@
 using MOD_rLvJjS.Enum;
 using MOD_rLvJjS.Object;
 using ModLib.Helper;
+using ModLib.Mod;
 using ModLib.Object;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace MOD_rLvJjS.Helper
@@ -116,6 +118,50 @@ namespace MOD_rLvJjS.Helper
                 default: return "zhandouxiaoguo";
             }
         }
+
+        private static int _battleId;
+        private static readonly HashSet<string> _openAtStart = new HashSet<string>();
+        private static float _nextWindowRead;
+        private static bool _windowOver;
+
+        /// <summary>
+        /// A window of the game is open over the battle (the Eye of Providence, a message box, a story, the end of the
+        /// battle: BattleEnd...). The arts panel, the status icons and the blind overlay are overlay canvases: drawn over every window
+        /// of the game, they hide while one is open. The screens of a battle (Battle* but BattleEnd, Mask*, Loading*) and the UIs already
+        /// open when the battle began do not count. Read every 0.2 s.
+        /// </summary>
+        public static bool GameWindowOverBattle()
+        {
+            // a battle told apart by the player's unit of it (made again for each battle)
+            UnitCtrlPlayer unit = null;
+            try { unit = ModBattleEvent.SceneBattle != null ? ModBattleEvent.PlayerUnit : null; } catch { unit = null; }
+            if (unit == null) { _battleId = 0; _windowOver = false; return false; }
+            var id = unit.gameObject.GetInstanceID();
+            var start = id != _battleId;
+            if (!start && UnityEngine.Time.unscaledTime < _nextWindowRead) return _windowOver;
+            _nextWindowRead = UnityEngine.Time.unscaledTime + 0.2f;
+            if (start) { _battleId = id; _openAtStart.Clear(); }
+            var over = false;
+            try
+            {
+                foreach (var kv in g.ui.allUI)
+                    foreach (var ui in kv.Value)
+                    {
+                        if (ui == null) continue;
+                        var name = ui.uiType?.uiName ?? ui.name ?? string.Empty;
+                        if (IsBattleScreen(name)) continue;
+                        if (start) _openAtStart.Add(name);
+                        else if (!_openAtStart.Contains(name)) over = true;
+                    }
+            }
+            catch { over = false; }
+            _windowOver = over;
+            return over;
+        }
+
+        /// <summary>The screens a battle shows by itself (never a window over it).</summary>
+        public static bool IsBattleScreen(string name) =>
+            string.IsNullOrEmpty(name) || (name.StartsWith("Battle") && name != "BattleEnd") || name.StartsWith("Mask") || name.StartsWith("Loading");
 
         public static string ElementIcon(EffectCatalogItem e) => TextIconHelper.AttributeIcon(e?.Element?.FirstOrDefault(x => x != "none"));
     }

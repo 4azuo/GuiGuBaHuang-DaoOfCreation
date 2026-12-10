@@ -58,6 +58,7 @@ namespace MOD_rLvJjS.Helper
         }
 
         private static GameObject _root;
+        private static Canvas _canvas;
         private static RectTransform _tip;
         private static Text _tipText;
         private static Row _player;
@@ -83,6 +84,8 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Tests: the scale of the boss rows (the game's icon in a boss bar measured / ours).</summary>
         public static float BossScale => _bossScale;
         public static int OverheadRows => _overhead.Values.Count(r => Alive(r) && r.Rect.gameObject.activeSelf);
+        /// <summary>Its own canvas drawn now (tests): off under a window of the game.</summary>
+        public static bool Drawn => _root != null && _root.activeSelf && _canvas != null && _canvas.enabled;
         public static RectTransform PlayerRow => Alive(_player) ? _player.Rect : null;
         public static RectTransform BossRow => FirstBoss?.Rect;
         /// <summary>Tests: the size of the cells of the player's row (the game's cell size).</summary>
@@ -96,6 +99,9 @@ namespace MOD_rLvJjS.Helper
         {
             if (!ForgeFormula.Cfg.StatusIcons || ModBattleEvent.SceneBattle == null) { if (_root != null) Clear(); return; }
             if (_root == null) Make();
+            // not drawn under a window of the game (an overlay canvas is drawn over every window); its work goes on (tests)
+            var shown = !ForgeUIHelper.GameWindowOverBattle();
+            if (_canvas != null && _canvas.enabled != shown) _canvas.enabled = shown;
             if (Time.unscaledTime >= _nextRead)
             {
                 _nextRead = Time.unscaledTime + READ_EVERY;
@@ -113,6 +119,7 @@ namespace MOD_rLvJjS.Helper
                 if (Alive(r)) UnityEngine.Object.Destroy(r.Rect.gameObject);
             if (_root != null) UnityEngine.Object.Destroy(_root);
             _root = null;
+            _canvas = null;
             _player = null;
             _bosses.Clear();
             _overhead.Clear();
@@ -123,7 +130,7 @@ namespace MOD_rLvJjS.Helper
             Clear();
             _root = new GameObject("DOC_StatusIcons");
             UnityEngine.Object.DontDestroyOnLoad(_root);
-            var canvas = _root.AddComponent<Canvas>();
+            var canvas = _canvas = _root.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             // under the arts panel (55) and over the blind overlay (50)
             canvas.sortingOrder = 54;

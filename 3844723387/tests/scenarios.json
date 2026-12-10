@@ -212,6 +212,7 @@
         "Duel the weakest NPC; call a boss of the game",
         "Hit it with the forged spell, stun it",
         "Put statuses on the player (chill, burn x3, a resistance), the boss (weaken, poison x2) and the duel opponent (armor break), and a status of the game on each",
+        "Open a window of the game (a message box with two buttons) over the battle, then close it",
         "Kill the boss"
       ],
       "expected": [
@@ -219,6 +220,7 @@
         "A forged hit on it is not under the cap of the cultivators (its HP lost is reported, not checked: a hit made by a test is taken off by its defense)",
         "The stun lasts less (BossControlFactor), or a boss protected by the game is slowed instead",
         "Status icons drawn like the game's (round, a ring of the time left, cells of the game's size): the player's row above its MP bar (from its left end, at the height of the game's row), the boss's under its bar (from its right end; the game's on the left), a row over the duel opponent's head",
+        "Under the window of the game the arts panel and the status icons of the mod (overlay canvases, drawn over every window) are not drawn; drawn again once it is closed",
         "Killed by the player, it leaves a manual (chance 100 % for the test)"
       ]
     },

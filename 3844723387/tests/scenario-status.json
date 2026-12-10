@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-10T14:23:54",
+  "updatedAt": "2026-12-10T16:30:12",
   "counts": {
-    "OK": 21,
+    "OK": 20,
     "NG": 1,
-    "SKIP": 0,
+    "SKIP": 1,
     "NOT RUN": 0,
     "-": 1
   },
@@ -36,27 +36,12 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "OK",
-      "lastRun": "2026-12-10T14:23:54",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-141842",
+      "result": "SKIP",
+      "lastRun": "2026-12-10T16:30:12",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-162724",
       "tester": "autotest",
       "note": null,
-      "checks": {
-        "TP-01-01": "OK",
-        "TP-01-02": "OK",
-        "TP-01-03": "OK",
-        "TP-01-04": "OK",
-        "TP-01-05": "OK",
-        "TP-01-06": "OK",
-        "TP-01-07": "OK",
-        "TP-01-08": "OK",
-        "TP-01-09": "OK",
-        "TP-01-10": "OK",
-        "TP-01-11": "OK",
-        "TP-01-12": "OK",
-        "TP-01-13": "OK",
-        "TP-01-14": "OK"
-      }
+      "checks": {}
     },
     {
       "id": "TG-01",
@@ -275,8 +260,8 @@
       "feature": "ForgeBattle",
       "title": "Forged martial arts in a battle: the shot replaced, damage, step and passive effects, comprehension",
       "result": "OK",
-      "lastRun": "2026-12-10T14:23:54",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-141842",
+      "lastRun": "2026-12-10T16:22:41",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-161422",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -523,8 +508,8 @@
       "feature": "ForgeStatuses",
       "title": "A real boss of the game: forged hits, control, status icons, manual drop",
       "result": "OK",
-      "lastRun": "2026-12-10T13:19:57",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-131154",
+      "lastRun": "2026-12-10T16:30:12",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-162724",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -544,7 +529,13 @@
         "TB-07-14": "OK",
         "TB-07-15": "OK",
         "TB-07-16": "OK",
-        "TB-07-17": "OK"
+        "TB-07-17": "OK",
+        "TB-07-18": "OK",
+        "TB-07-19": "OK",
+        "TB-07-20": "OK",
+        "TB-07-21": "OK",
+        "TB-07-22": "OK",
+        "TB-07-23": "OK"
       }
     },
     {
@@ -692,8 +683,8 @@
       "feature": "ForgePassives",
       "title": "Heart arts never fire themselves through their own hits; resistance; push by body; blind; seal kinds; refused casts told",
       "result": "OK",
-      "lastRun": "2026-12-09T18:56:43",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-184825",
+      "lastRun": "2026-12-10T16:22:41",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-161422",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -796,8 +787,8 @@
       "feature": "StatusIcons",
       "title": "Status icons with several bosses: each bar shows its own boss's statuses",
       "result": "OK",
-      "lastRun": "2026-12-10T14:17:46",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-141214",
+      "lastRun": "2026-12-10T16:22:41",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-161422",
       "tester": "autotest",
       "note": null,
       "checks": {

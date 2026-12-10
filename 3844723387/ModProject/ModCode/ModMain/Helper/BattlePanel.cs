@@ -39,6 +39,7 @@ namespace MOD_rLvJjS.Helper
         }
 
         private static GameObject _root;
+        private static Canvas _canvas;
         private static RectTransform _panel, _tip;
         private static Text _title, _tipText;
         private static string _tipShown;
@@ -53,6 +54,8 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Shown now; rows; the row under the mouse (tests).</summary>
         public static bool Shown => _root != null && _root.activeSelf;
         public static int RowCount => _rows.Count;
+        /// <summary>Drawn now (tests): shown and its canvas on (off under a window of the game).</summary>
+        public static bool Drawn => Shown && _canvas != null && _canvas.enabled;
         public static string Hovered { get; private set; }
         /// <summary>The state text of each row (soleID -> text, tests).</summary>
         public static Dictionary<string, string> States => _rows.ToDictionary(x => x.SoleId, x => x.State?.text ?? "");
@@ -70,6 +73,9 @@ namespace MOD_rLvJjS.Helper
             var key = string.Join("|", slots.Select(x => x.Key));
             if (_root == null || key != _slotsKey) Make(w, slots, key);
             if (!_root.activeSelf) _root.SetActive(true);
+            // not drawn under a window of the game (an overlay canvas is drawn over every window); its work goes on (tests)
+            var shown = !ForgeUIHelper.GameWindowOverBattle();
+            if (_canvas != null && _canvas.enabled != shown) _canvas.enabled = shown;
             // the title folds / unfolds
             var mouse = (Vector2)Input.mousePosition;
             if (Input.GetMouseButtonDown(0) && Over(_title.rectTransform, mouse)) SetFolded(!Folded);
@@ -102,6 +108,7 @@ namespace MOD_rLvJjS.Helper
         {
             if (_root != null) UnityEngine.Object.Destroy(_root);
             _root = null;
+            _canvas = null;
             _rows.Clear();
             _slotsKey = null;
             _tipShown = null;
@@ -142,7 +149,7 @@ namespace MOD_rLvJjS.Helper
             _slotsKey = key;
             _root = new GameObject("DOC_BattlePanel");
             UnityEngine.Object.DontDestroyOnLoad(_root);
-            var canvas = _root.AddComponent<Canvas>();
+            var canvas = _canvas = _root.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             // over the blind overlay (50): the player still reads its arts
             canvas.sortingOrder = 55;

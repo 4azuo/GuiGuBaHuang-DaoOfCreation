@@ -136,6 +136,10 @@ passive, the game icon at the edge, name and state on its left (ready, cooldown,
 `ForgeBattle.Check`, nothing paid); the mouse over one shows a dark tip with the icons of the game - kind, realm, quality,
 training, damage of a cast, its stages with their numbers and statuses, flaws, MP, cooldown, trigger - and why; its title
 folds it.
+The panel, the status icons drawn on their own canvas (over the heads, tip) and the blind overlay are overlay canvases,
+drawn over every window of the game: they are not drawn while a window of the game is open over the battle (Eye of
+Providence, a message box, a story, BattleEnd: `ForgeUIHelper.GameWindowOverBattle`; the UIs open when the battle began and
+its own screens do not count), their work going on.
 
 ### Status icons
 
