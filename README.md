@@ -5,7 +5,7 @@
 [![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/XKaP3EYfw)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 
-> v1.2.0: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances.
+> v1.2.1: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances.
 > The features are listed in [docs/DaoOfCreation/01-Features.md](docs/DaoOfCreation/01-Features.md).
 
 Dao of Creation is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.
@@ -13,7 +13,7 @@ Dao of Creation is **free for everyone** and open source (MIT). Support the work
 ## Install
 
 1. Subscribe to [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) on the Steam Workshop
-   (v2.4.2 or newer) and **move it to the TOP of your mod list**.
+   (v2.4.5 or newer) and **move it to the TOP of your mod list**.
 2. Subscribe to [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) on the Steam Workshop.
    Manual install: download the zip of the [latest release](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation/releases/latest)
    or [Nexus Mods](https://www.nexusmods.com/taleofimmortal/mods/93),
