@@ -46,7 +46,7 @@ It works with [Taoist](https://steamcommunity.com/sharedfiles/filedetails/?id=31
 
 ## Links
 
-* Discord (news, questions, bug reports): https://discord.gg/XKaP3EYfw (#doc-discussion, #doc-bug-reports)
+* Discord (news, questions, bug reports): https://discord.gg/42Qw4jH8Ru (#doc-discussion, #doc-bug-reports)
 * Source code: https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation
 
 Feedback is very welcome, especially combos that feel broken (in either direction). I'd also love to see the craziest arts you make, so share screenshots! 🗡️

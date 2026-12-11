@@ -35,5 +35,5 @@ If you enjoy the mods, a coffee here helps me keep going: more effects, more fix
 
 - Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387 (needs **Fouru's ModLib v2.3.12+** at the top of the mod list)
 - Nexus Mods: https://www.nexusmods.com/taleofimmortal/mods/93
-- Discord (news, questions, bug reports): https://discord.gg/XKaP3EYfw
+- Discord (news, questions, bug reports): https://discord.gg/42Qw4jH8Ru
 - Source code: https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation
