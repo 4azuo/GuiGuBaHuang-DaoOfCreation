@@ -4,11 +4,12 @@
 [![Nexus Mods](https://img.shields.io/badge/Nexus%20Mods-Dao%20of%20Creation-d98f40)](https://www.nexusmods.com/taleofimmortal/mods/93)
 [![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/XKaP3EYfw)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
+[![Patreon](https://img.shields.io/badge/Patreon-support-f96854?logo=patreon)](https://www.patreon.com/cw/Fouru)
 
-> v1.2.1: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances.
+> v1.2.2: **Dao Insight** (create martial arts from the effects you comprehend) and **Arts Fusion** (fuse two of them); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances.
 > The features are listed in [docs/DaoOfCreation/01-Features.md](docs/DaoOfCreation/01-Features.md).
 
-Dao of Creation is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.
+Dao of Creation is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) or support me on [Patreon](https://www.patreon.com/cw/Fouru) if you like it.
 
 ## Install
 
