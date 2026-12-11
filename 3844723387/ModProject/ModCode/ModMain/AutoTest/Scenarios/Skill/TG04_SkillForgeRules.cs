@@ -3,6 +3,7 @@ using MOD_rLvJjS.Helper;
 using MOD_rLvJjS.Mod;
 using ModLib.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using static ModLib.AutoTest.AutoTestHelper;
 
@@ -89,6 +90,26 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     ev.SetEssence(w, ForgeFormula.Cfg.MaxEssence);
                     ev.OnYearly();
                     c.AssertBetween(ev.GetEssence(w), ForgeFormula.Cfg.MaxEssence - 0.01, ForgeFormula.Cfg.MaxEssence + 0.01, "never above the most");
+                    // a unit that never spent any (not in Essence: StartEssence) gets it back too, the player and an NPC
+                    var npc = Npcs.FirstOrDefault(x => !x.isDie);
+                    var before = new Dictionary<string, float>(ev.Essence);
+                    ev.Essence.Remove(w.GetUnitId());
+                    if (npc != null) ev.Essence.Remove(npc.GetUnitId());
+                    ev.PlayerYearlyEssence();
+                    c.AssertBetween(ev.GetEssence(w), ForgeFormula.Cfg.StartEssence + gain - 0.01, ForgeFormula.Cfg.StartEssence + gain + 0.01, "the player who never spent any: back too");
+                    if (npc != null)
+                    {
+                        // NPCs by growth turns (GrowTurnHelper: a turn a month alone, every GrowUpSpeed months with Taoist):
+                        // none off their turn, a twelfth of the year a turn, 12 turns = a year
+                        var npcGain = ForgeFormula.YearlyEssence(SkillForgeEvent.Talent(npc));
+                        GrowTurnHelper.WithTurns(0, () => ev.NpcEssence(npc, GrowTurnHelper.Turns(npc)));
+                        c.AssertBetween(ev.GetEssence(npc), ForgeFormula.Cfg.StartEssence - 0.01, ForgeFormula.Cfg.StartEssence + 0.01, "an NPC off its growth turn: nothing");
+                        GrowTurnHelper.WithTurns(1, () => ev.NpcEssence(npc, GrowTurnHelper.Turns(npc)));
+                        c.AssertBetween(ev.GetEssence(npc), ForgeFormula.Cfg.StartEssence + npcGain / 12 - 0.01, ForgeFormula.Cfg.StartEssence + npcGain / 12 + 0.01, $"an NPC who never spent any ({npc.GetName()}), a growth turn: a twelfth of its year");
+                        GrowTurnHelper.WithTurns(11, () => ev.NpcEssence(npc, GrowTurnHelper.Turns(npc)));
+                        c.AssertBetween(ev.GetEssence(npc), ForgeFormula.Cfg.StartEssence + npcGain - 0.02, ForgeFormula.Cfg.StartEssence + npcGain + 0.02, $"12 growth turns: its year (+{npcGain:0.##}); a turn every {GrowTurnHelper.Period} month(s) in this save");
+                    }
+                    ev.Essence = before;
                     ev.SetEssence(w, ForgeFormula.Cfg.StartEssence);
                 })
                 .Step("quality odds", c =>
@@ -149,9 +170,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     }
                     c.Assert(seen > 0, $"{seen} heart arts of NPCs");
                     if (seen >= 8) c.Assert(triggers.Count >= 3, $"the triggers are drawn: {string.Join(", ", triggers)}");
-                    ev.NpcsCreate();
-                    c.Info($"a normal year: {SkillForgeEvent.NpcCreatedLastYear} NPC martial art(s) out of {ModMain.Store?.WUnits?.Length} units (chance {ForgeFormula.Cfg.NpcYearlyChance:P1} x insight)");
-                    c.Assert(SkillForgeEvent.NpcCreatedLastYear < Math.Max(10, (ModMain.Store?.WUnits?.Length ?? 0) / 20), "only a few NPCs create a martial art a year");
+                    // a year of growth turns for every NPC at once (12 turns)
+                    GrowTurnHelper.WithTurns(12, ev.NpcsGrow);
+                    c.Info($"a normal year: {SkillForgeEvent.NpcCreatedLastRun} NPC martial art(s) out of {ModMain.Store?.WUnits?.Length} units (chance {ForgeFormula.Cfg.NpcYearlyChance:P1} x insight)");
+                    c.Assert(SkillForgeEvent.NpcCreatedLastRun < Math.Max(10, (ModMain.Store?.WUnits?.Length ?? 0) / 20), "only a few NPCs create a martial art a year");
                 })
                 .Step("flight of projectiles", c =>
                 {

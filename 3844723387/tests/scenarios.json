@@ -390,13 +390,13 @@
       "description": "Dao Essence comes back a little every year (more with insight) and never above its most. The quality of a book is drawn around a mean set by insight, luck and realm. The chance to comprehend an effect seen in a battle depends on the martial art that showed it: lower above the player's realm and for a high quality, none without a martial art. NPCs (who know every effect) sometimes create a martial art, learn and equip it.",
       "preconditions": "Test save loaded (world map), NPCs alive",
       "steps": [
-        "Yearly Dao Essence from 2 and from the most",
+        "Yearly Dao Essence from 2, from the most, and for a player who never spent any; an NPC by growth turns (0, 1, 12)",
         "Quality odds and 400 rolls",
         "Comprehension chances by realm and quality",
         "3 NPCs create a martial art; a normal year"
       ],
       "expected": [
-        "Dao Essence +yearly, capped",
+        "Dao Essence +yearly, capped; back too for a unit that never spent any; an NPC: nothing off its turn, a twelfth of its year a turn, its year in 12 turns",
         "Odds add up to 100%, rolls around the mean, better with insight",
         "Small chance, lower for a higher realm / quality, none without a cast",
         "The NPCs learnt and may equip their martial art (their realm); few NPCs a year",
@@ -491,6 +491,24 @@
         "The city sells a copy of NPC arts (at most NpcArtStock, created by NPCs, at most a realm above the player): paid, the book in the bag keeps the art, once a year",
         "The Manuals button studies those of the bag and lists what is missing",
         "Not enough insight / realm: refused, the manual kept; with UnlockAllForms every form is known"
+      ]
+    },
+    {
+      "id": "TG-09",
+      "kind": "auto",
+      "feature": "Core",
+      "title": "Dao of Creation without its optional mods (Taoist, Myriad Races)",
+      "description": "Run with the runner's switch -RequiredModsOnly (only ModLib and Dao of Creation loaded; skipped when Taoist or Myriad Races is loaded): what Dao of Creation reads from them falls back (no Taoist damage pipeline, extra hits at their own price, no lasting resistance from a race or a constitution), its events are up, the Dao Insight window opens, a month runs to its end. summary.json of the run: unexpectedMods empty.",
+      "preconditions": "Test save loaded; the game started with -RequiredModsOnly",
+      "steps": [
+        "Check the optional mods are not loaded",
+        "Open the Dao Insight window",
+        "Next month"
+      ],
+      "expected": [
+        "TaoistLoaded false, ExtraHitMul 1, no lasting resistance on the player",
+        "SkillForgeEvent cached, DocApi ready, the window opens",
+        "The month ends, nothing thrown, the player alive"
       ]
     },
     {

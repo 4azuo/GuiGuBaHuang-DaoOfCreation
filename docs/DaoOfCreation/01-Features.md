@@ -176,8 +176,8 @@ stages, learnt at once.
 
 ## Dao Essence, NPCs
 
-- **Dao Essence** (most 100) paid per book (kind + complexity) / fusion, back every year by insight.
-- **NPCs** (know every effect) sometimes create, learn and equip a martial art (yearly). Copies made by the game (learn,
+- **Dao Essence** (most 100, StartEssence 50) paid per book (kind + complexity) / fusion, back by insight, spent some or not: the player every year, an NPC a twelfth of its year on each growth turn (ModLib `GrowTurnHelper`: every month alone; with Taoist one group of NPCs a month, a turn every S&M `GrowUpSpeed` months, so the NPCs grow slower as in Taoist).
+- **NPCs** (know every effect) sometimes create, learn and equip a martial art (on their growth turns, `NpcYearlyChance` / 12 a turn). Copies made by the game (learn,
   teach) keep their book.
 
 ## Options, DocApi

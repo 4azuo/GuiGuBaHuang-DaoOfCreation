@@ -25,7 +25,7 @@ namespace MOD_rLvJjS.Mod
     ///   battle may be comprehended; using forged martial arts gives comprehension points.
     /// - Arts Fusion (opened by comprehension points + realm, then a story): two forged books of a kind become one with
     ///   the stages of both.
-    /// - Dao Essence comes back slowly every year; NPCs sometimes create a martial art of their own (yearly).
+    /// - Dao Essence comes back slowly: the player every year, the NPCs on their growth turns (GrowTurnHelper, Taoist GrowUpSpeed); NPCs sometimes create a martial art of their own (on their turns too).
     /// </summary>
     [Cache(ModConst.SKILL_FORGE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
     public partial class SkillForgeEvent : ModEvent
@@ -116,7 +116,7 @@ namespace MOD_rLvJjS.Mod
         public void SetEssence(WorldUnitBase w, float value)
         {
             var id = w?.GetUnitId();
-            if (id != null) Essence[id] = (float)Math.Round(Math.Max(0, Math.Min(Cfg.MaxEssence, value)), 2);
+            if (id != null) Essence[id] = (float)Math.Round(Math.Max(0, Math.Min(Cfg.MaxEssence, value)), 3);
         }
 
         /// <summary>A basis of a unit ("basisBlade"...).</summary>
@@ -536,18 +536,43 @@ namespace MOD_rLvJjS.Mod
 
         // ------------------------------------------------------------------ yearly
 
-        /// <summary>Dao Essence back for every unit that has used some; NPCs may create a martial art.</summary>
+        /// <summary>The player's Dao Essence of the year; the dead taken out of Essence; the books of the dead forgotten.</summary>
         public override void OnYearly()
         {
             base.OnYearly();
             foreach (var id in Essence.Keys.ToList())
             {
                 var w = g.world.unit.GetUnit(id);
-                if (w == null || w.isDie) { if (id != PlayerId) Essence.Remove(id); continue; }
-                SetEssence(w, Essence[id] + DocAchievements.Essence(w, ForgeFormula.YearlyEssence(Talent(w))));
+                if ((w == null || w.isDie) && id != PlayerId) Essence.Remove(id);
             }
+            PlayerYearlyEssence();
             ForgetUnownedBooks();
-            NpcsCreate();
+        }
+
+        /// <summary>The NPCs on their growth turn: Dao Essence back, maybe a martial art created (NpcsGrow).</summary>
+        public override void OnMonthly()
+        {
+            base.OnMonthly();
+            NpcsGrow();
+        }
+
+        /// <summary>Dao Essence of a year back to the player, whether it has spent some or not (StartEssence before).</summary>
+        public void PlayerYearlyEssence()
+        {
+            var w = g.world.playerUnit;
+            if (w == null || w.isDie) return;
+            SetEssence(w, GetEssence(w) + DocAchievements.Essence(w, ForgeFormula.YearlyEssence(Talent(w))));
+        }
+
+        /// <summary>
+        /// Dao Essence of an NPC for <paramref name="turns"/> growth turns: a twelfth of its year a turn (12 turns = a year;
+        /// with Taoist a turn comes every GrowUpSpeed months, the NPCs grow slower, as in Taoist). Whether it has spent some
+        /// or not (StartEssence before).
+        /// </summary>
+        public void NpcEssence(WorldUnitBase w, int turns)
+        {
+            if (w == null || w.isDie || w.IsPlayer() || turns <= 0) return;
+            SetEssence(w, GetEssence(w) + ForgeFormula.YearlyEssence(Talent(w)) * turns / 12f);
         }
 
         /// <summary>Books forgotten (tests).</summary>
@@ -586,25 +611,32 @@ namespace MOD_rLvJjS.Mod
             return n;
         }
 
-        /// <summary>Martial arts created by NPCs this year (tests).</summary>
-        public static int NpcCreatedLastYear { get; private set; }
+        /// <summary>Martial arts created by NPCs in the last NpcsGrow (tests).</summary>
+        public static int NpcCreatedLastRun { get; private set; }
 
-        /// <summary>Every NPC alive: a small chance (insight) to create an attack martial art, learn and use it.</summary>
-        public void NpcsCreate(float chanceFactor = 1f)
+        /// <summary>
+        /// Every NPC alive on its growth turn (ModLib GrowTurnHelper: every month without Taoist; with Taoist one group of
+        /// NPCs a month, a turn every GrowUpSpeed months): Dao Essence back (NpcEssence), and a small chance (insight) to
+        /// create a martial art, learn and use it: NpcYearlyChance a year, a twelfth of it a turn.
+        /// </summary>
+        public void NpcsGrow()
         {
-            NpcCreatedLastYear = 0;
+            NpcCreatedLastRun = 0;
             var units = ModMain.Store?.WUnits;
             if (units == null) return;
             var npcBooks = Books.Values.Count(x => x.CreatorId != PlayerId && x.SourceId == null);
             foreach (var w in units)
             {
-                if (npcBooks >= Cfg.NpcMaxBooks) break;
                 if (w == null || w.isDie || w.IsPlayer()) continue;
-                if (_random.NextDouble() >= ForgeFormula.NpcChance(Talent(w)) * chanceFactor) continue;
-                if (NpcCreate(w) != null) { npcBooks++; NpcCreatedLastYear++; NpcCreated++; }
+                var turns = GrowTurnHelper.Turns(w);
+                if (turns <= 0) continue;
+                NpcEssence(w, turns);
+                if (npcBooks >= Cfg.NpcMaxBooks) continue;
+                if (_random.NextDouble() >= ForgeFormula.NpcChance(Talent(w)) * turns / 12f) continue;
+                if (NpcCreate(w) != null) { npcBooks++; NpcCreatedLastRun++; NpcCreated++; }
             }
-            if (NpcCreatedLastYear > 0)
-                DebugHelper.WriteLine($"Dao Insight: {NpcCreatedLastYear} NPC martial art(s) this year");
+            if (NpcCreatedLastRun > 0)
+                DebugHelper.WriteLine($"Dao Insight: {NpcCreatedLastRun} NPC martial art(s) this month");
         }
 
         /// <summary>

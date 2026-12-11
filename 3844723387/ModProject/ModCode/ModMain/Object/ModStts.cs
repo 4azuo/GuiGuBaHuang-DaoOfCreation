@@ -81,7 +81,7 @@ namespace MOD_rLvJjS.Object
             public float StartEssence { get; set; } = 50f;
             /// <summary>Most Dao Essence a unit can hold.</summary>
             public float MaxEssence { get; set; } = 100f;
-            /// <summary>Dao Essence back every year: YearlyEssence + YearlyEssencePerTalent x insight (talent) = insight/100: insight 80 -> 0.8 a year (the years of a cultivator are long).</summary>
+            /// <summary>Dao Essence back every year: YearlyEssence + YearlyEssencePerTalent x insight (talent) = insight/100: insight 80 -> 0.8 a year (the years of a cultivator are long). The player once a year; an NPC a twelfth of it on each growth turn (ModLib GrowTurnHelper: every month alone, every Taoist GrowUpSpeed months with Taoist).</summary>
             public float YearlyEssence { get; set; } = 0f;
             public float YearlyEssencePerTalent { get; set; } = 0.01f;
 
@@ -504,7 +504,7 @@ namespace MOD_rLvJjS.Object
             /// <summary>Most stages (effects) of a fused martial art.</summary>
             public int MaxStages { get; set; } = 4;
 
-            /// <summary>Chance a year an NPC creates a martial art, x (1 + insight / 100); most books of NPCs remembered.</summary>
+            /// <summary>Chance a year an NPC creates a martial art, x (1 + insight / 100), a twelfth of it on each growth turn of the NPC (with Taoist slower: a turn every GrowUpSpeed months); most books of NPCs remembered.</summary>
             public float NpcYearlyChance { get; set; } = 0.003f;
             public int NpcMaxBooks { get; set; } = 300;
         }

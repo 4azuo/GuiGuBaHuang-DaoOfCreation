@@ -16,7 +16,7 @@ namespace MOD_rLvJjS.Helper
     /// SkillForge.BattlePanel): one compact row per slot - martial art, spirit art, movement, ultimate, then the heart arts -
     /// its game icon at the edge, its name and state on its left (ready, its cooldown, sealed, out of control, MP short...:
     /// the reason a cast would be refused, ForgeBattle.Check). Only the mouse over a row shows the dark tip: what the art is
-    /// (kind, realm, quality, training, damage of a cast, its stages with their numbers, statuses, flaws, MP, cooldown,
+    /// (kind, realm, quality, damage of a cast, its stages with their numbers, statuses, flaws, MP, cooldown,
     /// trigger) with the icons of the game, its state and why. Its title folds / unfolds it. A canvas of its own, read every
     /// frame (the states every STATE_EVERY s).
     /// </summary>
@@ -325,7 +325,7 @@ namespace MOD_rLvJjS.Helper
 
         private static string Line(string icon, string label, object value) => $"{ForgeUIHelper.Icon(icon)} {ForgeUIHelper.Paint(LABEL, label)} <b>{value}</b>";
 
-        /// <summary>A forged art: kind, realm, quality, training, damage of a cast, its stages with their numbers and statuses,
+        /// <summary>A forged art: kind, realm, quality, damage of a cast, its stages with their numbers and statuses,
         /// flaws, MP, cooldown, trigger; its state and why.</summary>
         private static string ForgedTip(UnitCtrlBase p, WorldUnitBase w, ForgedBook b, string state, string reason)
         {
@@ -335,9 +335,7 @@ namespace MOD_rLvJjS.Helper
             };
             if (!string.IsNullOrEmpty(b.Desc)) lines.Add($"<i>{b.Desc}</i>");
             lines.Add(Line(ForgeUIHelper.TypeIcon(b.MartialType), GameTool.LS("doc_skillforge_martial_type"), SkillForgeEvent.TypeName(b.MartialType)));
-            var m = SkillForgeEvent.Mastery(w, b.SoleId);
-            var max = SkillForgeEvent.MaxMasteryOf(w, b.SoleId);
-            lines.Add($"{Line("jingli", GameTool.LS("doc_skillforge_realm"), b.Grade)}   {Line("huafu", GameTool.LS("doc_skillforge_quality"), b.Level)}   {Line("jineng", GameTool.LS("doc_skillforge_training"), ForgeUIHelper.Paint(m >= max ? GOOD : BAD, $"{m}/{max}"))}");
+            lines.Add($"{Line("jingli", GameTool.LS("doc_skillforge_realm"), b.Grade)}   {Line("huafu", GameTool.LS("doc_skillforge_quality"), b.Level)}");
             var budget = ForgeFormula.CastsStages(b.MartialType) ? SkillForgeEvent.PlayerBudget(b.MartialType, b.Level, b.Fused, b.Boosts, b.Grade) : 0L;
             if (budget > 0) lines.Add(Line("shanghaiweili", GameTool.LS("doc_bp_damage"), budget));
             // the stages: what they do, their hits, where

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10T16:30:12",
+  "updatedAt": "2026-12-11T11:35:56",
   "counts": {
-    "OK": 20,
+    "OK": 21,
     "NG": 1,
     "SKIP": 1,
     "NOT RUN": 0,
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-12-10T16:30:12",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-162724",
+      "lastRun": "2026-12-11T11:35:56",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261211-113332",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -818,8 +818,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight rules: Dao Essence, quality, comprehension chance, NPC martial arts",
       "result": "OK",
-      "lastRun": "2026-12-09T18:45:50",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-183042",
+      "lastRun": "2026-12-11T11:35:56",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261211-113332",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -887,7 +887,11 @@
         "TG-04-62": "OK",
         "TG-04-63": "OK",
         "TG-04-64": "OK",
-        "TG-04-65": "OK"
+        "TG-04-65": "OK",
+        "TG-04-66": "OK",
+        "TG-04-67": "OK",
+        "TG-04-68": "OK",
+        "TG-04-69": "OK"
       }
     },
     {
@@ -1067,6 +1071,30 @@
         "TG-08-57": "OK",
         "TG-08-58": "OK",
         "TG-08-59": "OK"
+      }
+    },
+    {
+      "id": "TG-09",
+      "kind": "auto",
+      "feature": "Core",
+      "title": "Dao of Creation without its optional mods (Taoist, Myriad Races)",
+      "result": "OK",
+      "lastRun": "2026-12-11T11:35:56",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261211-113332",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-09-01": "OK",
+        "TG-09-02": "OK",
+        "TG-09-03": "OK",
+        "TG-09-04": "OK",
+        "TG-09-05": "OK",
+        "TG-09-06": "OK",
+        "TG-09-07": "OK",
+        "TG-09-08": "OK",
+        "TG-09-09": "OK",
+        "TG-09-10": "OK",
+        "TG-09-11": "OK"
       }
     },
     {

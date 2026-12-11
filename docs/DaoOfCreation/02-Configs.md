@@ -9,7 +9,7 @@ Keys starting with `__` are comments.
 |---|---|---|
 | `BaseConfigs.VerboseLog` | `false` | more lines in the ModLib log (debug) |
 | `SkillForge.StartEssence` / `MaxEssence` | `50` / `100` | Dao Essence of a unit that never forged / most it holds |
-| `SkillForge.YearlyEssence` / `YearlyEssencePerTalent` | `0` / `0.01` | Dao Essence back every year = base + insight x this = insight/100 (insight 80: 0.8; a book of 10-40: decades) |
+| `SkillForge.YearlyEssence` / `YearlyEssencePerTalent` | `0` / `0.01` | Dao Essence back every year = base + insight x this = insight/100 (insight 80: 0.8; a book of 10-40: decades); the player once a year, an NPC a twelfth of it on each growth turn (ModLib `GrowTurnHelper`: every month alone, every S&M `GrowUpSpeed` months with Taoist: the NPCs slower, as in Taoist) |
 | `SkillForge.CostSkillLeft` / `CostSkillRight` / `CostStep` / `CostUltimate` / `CostAbility` | `10` / `20` / `10` / `40` / `20` | Dao Essence of a book by kind (Ability = heart art, passive) |
 | `SkillForge.CostPerExtra` | `1.5` | Dao Essence per hit / strike beyond the first |
 | `SkillForge.PointsPerExtraProjectile` / `CostPerExtraProjectile` | `4` / `2.5` | creation points / Dao Essence per projectile beyond the first (more than another hit) |
@@ -83,7 +83,7 @@ Keys starting with `__` are comments.
 | `SkillForge.UnlockGradeFactor` / `UnlockLevelFactor` / `UnlockMinFactor` / `UnlockMaxFactor` | `0.25` / `0.12` / `0.1` / `3` | x (1 + f x (player realm - its realm)), x (1 - f x (its quality - 1)), bounds |
 | `SkillForge.FusionMastery` | `0` | training level both learnt martial arts need to be fused (0: their highest = quality + realm + 1, at most XII) |
 | `SkillForge.FusionInsightNeeded` / `InsightPerBattleMax` / `FusionMinGrade` / `MaxStages` | `100` / `10` / `3` / `4` | comprehension points (1 per use in battle, at most 10 a battle) and realm to open Arts Fusion; most stages of a fused martial art |
-| `SkillForge.NpcYearlyChance` / `NpcMaxBooks` | `0.003` / `300` | chance a year an NPC creates a martial art (x (1 + insight/100)); most NPC books |
+| `SkillForge.NpcYearlyChance` / `NpcMaxBooks` | `0.003` / `300` | chance a year an NPC creates a martial art (x (1 + insight/100)), a twelfth of it on each growth turn of the NPC (as Dao Essence); most NPC books |
 
 ## Other files
 
