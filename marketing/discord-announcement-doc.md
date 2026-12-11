@@ -28,4 +28,4 @@ Needs **ModLib v2.3.12+** at the **top of the mod list**. Restart the game after
 - **Source:** <https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation>
 
 Questions and bugs: **#doc-discussion** and **#doc-bug-reports**.
-Free and open source (MIT). A 👍 on the Workshop helps a lot, or a coffee on [Ko-fi](<https://ko-fi.com/fouru>). **Show us your craziest arts!** 👇
+Free and open source (MIT). A 👍 on the Workshop helps a lot, or a coffee on [Ko-fi](<https://ko-fi.com/fouru>) · [Patreon](<https://www.patreon.com/cw/Fouru>). **Show us your craziest arts!** 👇

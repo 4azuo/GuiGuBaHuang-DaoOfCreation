@@ -1,0 +1,9 @@
+# Accepted findings of scan-suspicious.py: <file or DLL name>|<indicator>. Every line was reviewed:
+# say why next to a group of lines (a comment). A new finding fails the security workflow.
+# Reviewed 2026-12-10:
+# - native-call: the promotion pictures (TR01_Promo, an autotest tool).
+# - ModLib.dll: see the allowlist of GuiGuBaHuang-ModLib.
+3844723387/ModProject/ModCode/ModMain/AutoTest/Scenarios/Tool/TR01_Promo.cs|native-call
+ModLib.dll|dynamic-code
+ModLib.dll|network-http
+ModLib.dll|network-socket

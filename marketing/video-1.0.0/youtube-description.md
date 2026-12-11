@@ -23,6 +23,7 @@ Dao of Creation lets you create your own martial arts in Tale of Immortal (鬼�
 ▶ Taoist (optional, works together): https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078
 💻 Source code (open source, MIT): https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation
 ♥ Support the work on Ko-fi: https://ko-fi.com/fouru
+♥ Patreon: https://www.patreon.com/cw/Fouru
 💬 Discord (news, questions, bug reports): https://discord.gg/XKaP3EYfw
 
 ⚙ How to install
