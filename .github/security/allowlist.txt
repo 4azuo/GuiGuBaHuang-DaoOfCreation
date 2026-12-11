@@ -3,7 +3,12 @@
 # Reviewed 2026-12-10:
 # - native-call: the promotion pictures (TR01_Promo, an autotest tool).
 # - ModLib.dll: see the allowlist of GuiGuBaHuang-ModLib.
+# Reviewed 2026-12-11 (ModLib 2.4.6): ModLib.dll native-call (the Windows file dialog; DPAPI keeping the keys of
+#   the Fouru account encrypted for the Windows user) and process-start (an http / https link, a folder or a log opened
+#   for the player: WebsiteHelper.OpenUrl, SupportHelper, LicenseHelper...): see the allowlist of GuiGuBaHuang-ModLib.
 3844723387/ModProject/ModCode/ModMain/AutoTest/Scenarios/Tool/TR01_Promo.cs|native-call
 ModLib.dll|dynamic-code
+ModLib.dll|native-call
 ModLib.dll|network-http
 ModLib.dll|network-socket
+ModLib.dll|process-start

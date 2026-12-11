@@ -2,8 +2,8 @@
     "modVersion":  "1.2.2",
     "melonLoaderVersion":  "0.7.3",
     "modFolder":  "Mod_rLvJjS",
-    "modLibVersion":  "2.4.5",
+    "modLibVersion":  "2.4.6",
     "files":  {
-                  "Mod_rLvJjS/ModCode/dll/MOD_rLvJjS.dll":  "200d001e7a03ee87dbf7111bb61d35b0e9f56ad5bd57fcf8dd60389007e1e9d8"
+                  "Mod_rLvJjS/ModCode/dll/MOD_rLvJjS.dll":  "6401244bc0a7ed5497449224bc8edabd83d39486ea9fe3c3ce3e9e44942d13e6"
               }
 }
