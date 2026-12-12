@@ -1,26 +1,21 @@
 @everyone
-# Dao of Creation v1.1.0 is out!
-Make your own martial arts from the effects you comprehend in battle, then fuse two of them into one. In this update I reviewed how the effects combine and fixed the combos that were too strong or too weak.
-Needs **ModLib v2.3.12+** at the **top of the mod list**. Restart the game after updating.
+# Dao of Creation v1.2.2 is out!
+Make your own martial arts from the effects you comprehend in battle, then fuse two of them into one. This update fixes Dao Essence and spreads the growth of the NPCs over the year.
+Needs **ModLib v2.4.6+** at the **top of the mod list**. Restart the game after updating.
 
-## New effects
-- **Blind**: the screen goes dark except for a small circle around you. A blinded enemy's arts miss to the side
-- **Root** is now a status
-- **Seal by kind**: every art, one slot, a random slot, heart arts, or treasures and pills. A narrower seal costs less and lasts longer
-- **Stance resistance**: a chance to shrug off statuses, pushes, pulls and binding zones
+## Fixes
+- **Dao Essence** now comes back every year even if you have never created a martial art. Before, it stayed at 50 until your first one
+- The tooltip of the arts panel in battle no longer shows the training level of the art
 
-## Balance
-- Summons are priced by monster tier
-- Pushes and pulls move big bodies less. The largest monsters and bosses don't move at all
-- A plain status and stacks of the same status no longer weaken each other: the stronger one counts
-- Flaws give back insight according to how much they really hurt the art
-- Fusion conditions look at the enemies in reach. A status the art applies itself gives half the bonus
-- Freeze, stun and seal now stop heart arts too
+## NPCs
+- NPCs get their Dao Essence back and create their martial arts over the months instead of all at the new year
+- With **Taoist**, they follow its S&M **GrowUpSpeed** (one group of NPCs a month), like the growth of the NPCs in Taoist
 
-## In battle
-- **Arts panel** on the right edge: which arts are ready, and why the others aren't. You can fold it or turn it off in the options
-- When a cast fails, the game tells you why
-- **Smoother crowded battles**: the hits of a cast are spread over a few frames
+## Since 1.1.0
+- **Achievements** (1.2.0): 15 milestones of Dao Insight, Arts Fusion and the manuals. Each one gives a lasting bonus to the quality of your arts, your comprehension or your Dao Essence
+- **Summons** are as strong as a share of their caster, whatever monster they look like
+- With Taoist, its achievements and ward pills resist the statuses of the forged arts, and its monsters may carry Burning, Venomous, Frost or Thunder
+- The arts panel, the status icons and the blind screen are no longer drawn over a game window opened in battle. The windows of the mod keep their shape on 16:10 and 21:9 screens (1.2.1)
 
 ## Links
 - **Steam:** <https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387>
