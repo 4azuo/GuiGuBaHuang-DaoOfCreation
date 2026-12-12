@@ -1,107 +1,92 @@
 [h1]Dao of Creation — v1.2.2[/h1]
 [b]Create your own martial arts.[/b] Every effect you see in battle can be comprehended, and every comprehended effect can become a martial art of your own: its pattern, its numbers, its status, its flaws, its icon, its name. Then [b]fuse two of them[/b] into one art with several stages.
-Free for everyone (open source, MIT). News, updates, questions and bug reports: the Discord server (discord.gg/42Qw4jH8Ru).
+Free for everyone (open source, MIT). News, questions and bug reports: the Discord server (discord.gg/42Qw4jH8Ru).
 
 [h2]Requirements and install[/h2]
 [list]
-[*]Fouru's ModLib v2.4.6 or newer (Steam Workshop, id 3385996759); [b]move ModLib to the TOP of your mod list[/b], then [b]restart the game[/b]
-[*]Dao of Creation: subscribe on the Steam Workshop (id 3844723387); manual install: the zip of a GitHub release, its Mod_rLvJjS folder copied into the ModExportData folder of the game (the folder of guigubahuang.exe), without the Workshop subscription
+[*]Fouru's ModLib v2.4.8 or newer (Steam Workshop, id 3385996759); [b]move ModLib to the TOP of your mod list[/b], then [b]restart the game[/b]
+[*]Manual install (no Workshop): the Mod_rLvJjS folder of a GitHub release zip, copied into the ModExportData folder of the game
 [/list]
 
 [h2]★ New in 1.2.2[/h2]
 [list]
-[*]Dao Essence now comes back every year even if you have never created a martial art (it stayed at 50 until the first one)
-[*]NPCs get their Dao Essence back and create their martial arts over the months instead of all at the new year; with Taoist they follow its S&M [b]GrowUpSpeed[/b] (one group of NPCs a month), like the growth of the NPCs in Taoist
-[*]The tooltip of the arts panel in battle no longer shows the training level of the art
-[*]Needs [b]ModLib 2.4.6[/b] or newer; the Discord invite is new (discord.gg/42Qw4jH8Ru, it does not expire)
+[*]Dao Essence comes back every year even if you have never created a martial art (it stayed at 50 until the first one)
+[*]NPCs regain Dao Essence and create their arts over the months instead of all at the new year; with Taoist they follow its S&M [b]GrowUpSpeed[/b]
+[*]The tooltip of the arts panel in battle no longer shows the training level
+[*]Needs [b]ModLib 2.4.6[/b]; new Discord invite (it does not expire)
 [/list]
-
-[h2]★ New in 1.2.1[/h2]
-[list]
-[*]In battle, the arts panel, the status icons and the dark screen of blindness are no longer drawn over a window of the game opened during a battle; the windows of the mod stay in shape on 16:10 and 21:9 screens (ModLib 2.4.5)
-[/list]
-
-[h2]★ New in 1.2.0[/h2]
-[list]
-[*][b]Achievements[/b] (with ModLib 2.4.0): 15 milestones of Dao Insight, Arts Fusion and the manuals; each one gives a lasting bonus to the quality of your arts, to your comprehension or to your Dao Essence
-[*][b]Summons[/b] are as strong as a share of their caster (raised or lowered by the options of the art), whatever monster they take the look of
-[*]A status keeps its effect on screen when it is hit again (no flicker)
-[*]Lasting resistances to the statuses of the forged arts: with Taoist, its achievements and its ward pills (sold in towns) resist them; its monsters may carry Burning, Venomous, Frost or Thunder
-[*]Forged arts count in the battle power (shared by the mods of ModLib 2.4.0)
-[/list]
+Earlier versions: see the Change Notes tab.
 
 [h2]★ Dao Insight[/h2]
 A button in the martial art tab of your character window, right of "Unlearn".
 [b]1. Effect[/b]
 [list]
-[*]The effects you have comprehended, filtered by the kind of martial art they suit: attack, spell, step, ultimate, heart art
-[*]Each effect plays on a small arena, with its attribute, the patterns it allows and the basis it needs
+[*]The effects you have comprehended, by the kind of art they suit: attack, spell, step, ultimate, heart art; each one plays on a small arena
 [*]Effects are comprehended in battle: when a martial art shows an effect, you may grasp it (better chances from higher realms and qualities)
 [/list]
 [b]2. Settings[/b]
 [list]
 [*]Patterns: projectiles, strike, rain, aura, and for spells, ultimates and heart arts also stance, summon, trap and field
-[*]One slider per number of the pattern: count, spread, speed, range, radius, hits, interval, duration
-[*][b]Size[/b]: a larger effect covers a wider area but hits softer (its power is spread) and costs more MP; a small one hits harder
-[*][b]Effect angle[/b]: turn an effect drawn sideways (a flying sword lying flat) until it points where it flies; only its look
-[*]Summons: monsters of the game fight for you; choose whether they move to fight or stay where they are called. A stronger monster costs more insight, Dao Essence and MP
-[*]Stances can also give a [b]resistance[/b]: a chance to shrug off statuses, pushes, pulls and binding zones
-[*]Heart arts cast by themselves: battle start, periodic, when hit, on a kill, low HP, low MP, after a martial art...
+[*]One slider per number: count, spread, speed, range, radius, hits, interval, duration
+[*][b]Size[/b]: a larger effect covers more but hits softer and costs more MP; [b]Effect angle[/b] turns an effect drawn sideways
+[*]Summons: monsters of the game fight for you, as strong as a share of their caster; they move to fight or stay where called
+[*]Stances can give a [b]resistance[/b] to statuses, pushes, pulls and binding zones
+[*]Heart arts cast by themselves: battle start, periodic, when hit, on a kill, low HP / MP, after a martial art...
 [/list]
 [b]3. Trade-offs[/b]
 [list]
-[*][b]A status of its attribute[/b]: burn, poison, bleed, chill, freeze, paralyze, stun, armor break, weaken, knockback, seal, root, [b]blind[/b] (the screen goes dark but a small circle around you; a blinded foe's arts go wide). A damage status has its own tick rate and extra damage a tick
-[*][b]Stacking[/b] statuses grow with every hit; a plain status and stacks of the same kind never weaken each other
-[*][b]Seal[/b] what you choose: every art, one slot (martial art, spirit art, movement, ultimate), one slot at random, the heart arts, or treasures and pills. A narrower seal is cheaper and lasts longer
+[*][b]A status of its attribute[/b]: burn, poison, bleed, chill, freeze, paralyze, stun, armor break, weaken, knockback, seal, root, [b]blind[/b] (the screen goes dark but a small circle around you). Statuses can [b]stack[/b] with every hit
+[*][b]Seal[/b] what you choose: every art, one slot, a random slot, the heart arts, or treasures and pills. A narrower seal is cheaper and lasts longer
 [*]Pushes and pulls move a larger body less; the largest monsters and bosses stand firm
 [*][b]Power options[/b]: spend MP, sacrifice HP, cast longer, cool down longer, desperation
-[*][b]Flaws[/b] give insight back and raise the quality: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish, slow start, mana burn. A flaw gives back as much as it really hurts the art (a wild aim on an aura gives nothing)
+[*][b]Flaws[/b] give insight back and raise the quality: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish, slow start, mana burn; as much as they really hurt the art
 [/list]
 [b]4. Show[/b]
 [list]
-[*]The cast on the arena, the damage of a hit and of a cast, the estimate on a target of your realm, the reach, cooldown and MP
-[*]Pick the icon among the skill icons of the game that suit the effect, give it a name and a description
-[*]The book is made at your realm; its quality comes from your insight, luck and realm
+[*]The cast on the arena, the damage of a hit and of a cast, the estimate on a target of your realm, reach, cooldown and MP
+[*]Pick the icon among the skill icons of the game, give it a name and a description
 [/list]
 [b]Insight and Dao Essence[/b]
 [list]
-[*]Every option costs [b]insight[/b] (creation points): a martial art may need at most your insight. The insight you leave unused raises its quality
+[*]Every option costs [b]insight[/b]: an art may need at most your insight; what you leave unused raises its quality
 [*]Making a book costs [b]Dao Essence[/b], which comes back every year with your insight
-[*]Drafts: keep up to 10 unfinished designs; when an NPC hits you with its own forged art, you may note its structure
+[*]Drafts: keep up to 10 designs; when an NPC hits you with its forged art, you may note its structure
 [/list]
 
 [h2]★ Arts Fusion[/h2]
 [list]
 [*]Opened by your comprehension of the Dao (uses of your forged arts in battle) and your realm, then a story
-[*]Two learnt forged arts of one kind, trained to their highest level, become one: both stages, played one after the other
-[*]A later stage can wait for a condition and hits harder when it is met: the previous stage hit, the target below half HP, the target has a status (read on the enemies within its reach; a status the art puts itself gives half the bonus)
-[*]Realm and quality the mean of the two, flaws and MP of both, the longest cooldown, at most 4 stages
+[*]Two learnt forged arts of one kind, trained to their highest level, become one: both stages, one after the other (at most 4)
+[*]A later stage can wait for a condition and hits harder when it is met: the previous stage hit, the target below half HP, the target has a status
 [/list]
+
+[h2]★ Achievements[/h2]
+15 milestones of Dao Insight, Arts Fusion and the manuals; each one gives a lasting bonus to the quality of your arts, your comprehension or your Dao Essence.
 
 [h2]In battle[/h2]
 [list]
-[*][b]Arts panel[/b] at the right edge: your arts from active to passive, ready or not and why (cooldown, sealed, MP short...); the mouse over one shows it in detail. Fold it by its title, or turn it off in the options
-[*]A cast that cannot be made tells you why (MP short, sealed, a flaw that holds it)
-[*]Crowded battles stay smooth: the hits of a cast are spread over a few frames
+[*][b]Arts panel[/b] at the right edge: your arts, ready or not and why (cooldown, sealed, MP short...); fold it or turn it off in the options
+[*]A cast that cannot be made tells you why; crowded battles stay smooth
+[*]Forged arts count in the battle power
 [/list]
 
 [h2]The world creates too[/h2]
 [list]
-[*]NPCs know every effect: some create, learn and use martial arts of their own every year
-[*]Forged arts can be taught and learnt like any martial art of the game; copies keep their book
+[*]NPCs know every effect: some create, learn and use martial arts of their own
+[*]Forged arts can be taught and learnt like any martial art; bosses may leave manuals
 [/list]
 
 [h2]Compatibility[/h2]
 [list]
-[*]Works together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078]Taoist[/url]: its damage pipeline counts forged hits by their attribute and as the martial art they replace; with Taoist, extra hits, projectiles and faster ticks cost more insight (Taoist adds to every hit)
-[*]With Taoist, the options of Dao of Creation show in [b]S&M Configs[/b]; without it, edit [i]globals\options.json[/i] in the mod's cache folder (the "Dao of Creation" button of the title screen opens that folder)
+[*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078]Taoist[/url]: its damage counts forged hits by attribute; its achievements and ward pills resist the forged statuses; extra hits cost more insight
+[*]Options: in [b]S&M Configs[/b] with Taoist; without it, [i]globals\options.json[/i] in the mod's cache folder (the "Dao of Creation" button of the title screen opens it)
 [*]Only the 12 attributes of the game: blade, spear, sword, fist, palm, finger, fire, frost, thunder, wind, earth, wood
 [/list]
 
 [h2]Links[/h2]
 [list]
-[*]Nexus Mods: [url=https://www.nexusmods.com/taleofimmortal/mods/93]https://www.nexusmods.com/taleofimmortal/mods/93[/url] (manual download)
+[*]Nexus Mods: [url=https://www.nexusmods.com/taleofimmortal/mods/93]https://www.nexusmods.com/taleofimmortal/mods/93[/url]
 [*]Discord: [url=https://discord.gg/42Qw4jH8Ru]Fouru Community[/url] (#discussion, #bug-reports)
-[*]Source code (open source, MIT): [url=https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation]https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation[/url]
-[*]Errors are sent to the author (BugSplat, only when you allow it on the title screen) with the last lines of the mod log
+[*]Source (MIT): [url=https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation]https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation[/url]
+[*]Errors are sent to the author (BugSplat, only if you allow it on the title screen) with the last lines of the mod log
 [/list]
