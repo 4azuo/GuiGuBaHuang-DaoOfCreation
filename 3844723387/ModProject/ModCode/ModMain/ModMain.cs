@@ -21,6 +21,14 @@ namespace MOD_rLvJjS
         public const string SUPPORT_NAME = "Dao of Creation";
         public const string SUPPORT_INFO = "doc_ui_support_info";
 
+        /// <summary>Key source of the signed releases (ModLib ModSignatureHelper, docs/guide/10-Signing.md of ModLib): the
+        /// public keys of the author, fetched again at each start; no key yet: not signed, no warning.</summary>
+        public const string SIGNATURE_KEY_URL = "https://fpage.site/keys/rLvJjS.json";
+
+        /// <summary>The mods trusted offline (ModLib ModSignatureHelper): the public key of ModLib's signed releases. A ModLib
+        /// unsigned (2.4.7 or older) shows "ModLib !" on the overlay: released only with ModLib 2.4.8 signed.</summary>
+        public const string SIGNATURE_TRUSTS = "flQrxq=key:prtuJXb-f6R53OvIMtdMV_aRWw6rsaWZGfLBlhDpJCTzhbAcUGwiUvabu9HcBJyFgCtluBaJ620Hs6-g18Qdemsabxu_SiHeqHvRbuyu7dluFJaP-nPqOpZ4T5TJyY3EPiOtITfYl4MBgclNbV6UpTrhITDrWY7Q8R5xuKgKouqAaPuVSb7UHh9A5gUT6U8WGOUpdYhIr_li7_ysHSAAsxVoEZMLU9dKlgXQOi3-zuUcVAWi7YEQs88SMuNSV4ZXjim9TUmkOMy8C1fuiXIf16D0eP0suRh-kOKakXbQl4gTseSlTnQg70MVJIE_2ADjhloPbaUravbS4GoGfdB3nQ";
+
         /// <summary>Settings of ModConf/mod_configs.json.</summary>
         public ModStts ModSettings { get; private set; }
 

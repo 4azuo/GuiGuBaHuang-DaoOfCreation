@@ -12,3 +12,6 @@ ModLib.dll|native-call
 ModLib.dll|network-http
 ModLib.dll|network-socket
 ModLib.dll|process-start
+# Reviewed 2026-12-14: MOD_rLvJjS.dll network-socket: the stand-in of the website in the autotests TG-10 / TG-11 (FakeSite,
+#   a TcpListener on 127.0.0.1 only, made by the scenarios of a run); the mod itself reaches fpage.site through ModLib WebAccount.
+MOD_rLvJjS.dll|network-socket

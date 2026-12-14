@@ -105,7 +105,7 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>
         /// An effect found to be a unit of a skill (a UnitCtrlBaseMono in it; noted by BattleEffectHelper.CreateEffectSafe the
-        /// first time): taken out of Dao Insight for the session (BattleEffectHelper.UnitEffects: EffectCatalogHelper.IsBanned) and reported once (BugSplat with the log: to be
+        /// first time): taken out of Dao Insight for the session (BattleEffectHelper.UnitEffects: EffectCatalogHelper.IsBanned) and reported once (crash reports with the log: to be
         /// added to BannedEffects; made here so that the report goes to Dao of Creation).
         /// </summary>
         public static void ReportUnitEffect(string path)

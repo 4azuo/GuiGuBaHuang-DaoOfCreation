@@ -27,7 +27,7 @@ For this release I went through how all the effects work together and fixed the 
 
 ## Thank you
 
-Dao of Creation and ModLib are free and open source (MIT), and they will stay that way. I make them in my free time, and a lot of that time goes into testing every effect and combo in the game.
+Dao of Creation and ModLib are free and source available (Fouru Mod License), and they will stay free. I make them in my free time, and a lot of that time goes into testing every effect and combo in the game.
 
 If you enjoy the mods, a coffee here helps me keep going: more effects, more fixes, and updates after each game patch. Thank you to everyone who has already supported me, reported a bug or shared their crazy arts. You are the reason this mod keeps growing. ☕
 

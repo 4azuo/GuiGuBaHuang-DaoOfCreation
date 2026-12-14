@@ -1,3 +1,4 @@
+using EGameTypeData;
 using MOD_rLvJjS.Const;
 using ModLib.Attributes;
 using ModLib.AutoTest;
@@ -21,7 +22,7 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>
         /// Local stand-in of BugSplat for the whole run: the errors the scenarios cause on purpose (e.g. TB-03, a banned
-        /// effect of Dao Insight) never reach the BugSplat database of the players' reports.
+        /// effect of Dao Insight) never reach the server of the players' reports (BugSplat, the Endpoint fpage.site).
         /// </summary>
         private static MockBugSplatServer _bugSplat;
 
@@ -31,9 +32,31 @@ namespace MOD_rLvJjS.Mod
         /// </summary>
         protected override void OnRequestLoaded(AutoTestRequest request)
         {
+            _testRun = true;
             UITitleScreenEvent.NoIntro = true;
             if (_bugSplat == null) _bugSplat = new MockBugSplatServer();
             CrashReportHelper.ServerUrlOverride = _bugSplat.BaseUrl;
+            // the reports of the run never reach the real Endpoint (fpage.site) either: the local stand-in gets them
+            // (it answers 404: the report fails and is logged, nothing leaves the machine)
+            try
+            {
+                foreach (var s in CrashReportHelper.Mods.Values)
+                    if (!string.IsNullOrEmpty(s.Endpoint)) s.Endpoint = _bugSplat.BaseUrl + "/api/crash";
+            }
+            catch (System.Exception ex) { DebugHelper.WriteLine($"[AUTOTEST] crash report endpoints not redirected: {ex.Message}"); }
+        }
+
+        private static bool _testRun;
+
+        /// <summary>
+        /// The Eye of Providence window (GodEye) the game opens by itself after the intro of a new character: closed at once
+        /// (it covered the screenshots of the first scenario after TP-01, as in Taoist).
+        /// </summary>
+        public override void OnOpenUIEnd(OpenUIEnd e)
+        {
+            base.OnOpenUIEnd(e);
+            if (!_testRun || e?.uiType?.uiName != "GodEye") return;
+            try { g.ui.CloseUI(e.ui); DebugHelper.WriteLine("[AUTOTEST] GodEye opened by the game: closed"); } catch { }
         }
 
         /// <summary>TP-01 creates the test character when the run asks for it.</summary>

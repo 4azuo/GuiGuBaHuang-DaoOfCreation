@@ -142,3 +142,6 @@ logs/unittests/
 # Setup scripts of ModLib downloaded by scripts/setup/install.ps1 before the clone
 scripts/setup/modlib-setup/
 
+# Signature of a local build (sign-mod.ps1 before the Workshop upload; the CI signs the zips itself)
+3844723387/debug*/*/ModSignature.json
+3844723387/debug*/*/ModSignature.sig

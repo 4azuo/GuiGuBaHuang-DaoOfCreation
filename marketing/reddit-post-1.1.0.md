@@ -8,7 +8,7 @@
 
 Hi cultivators!
 
-**Dao of Creation** lets you **build your own martial arts**. You comprehend the effects you see in battle, then turn them into arts of your own: you choose the pattern, the numbers, the status, the flaws, the icon and the name. Later you can **fuse two arts** into one art with several stages. It is free and open source (MIT).
+**Dao of Creation** lets you **build your own martial arts**. You comprehend the effects you see in battle, then turn them into arts of your own: you choose the pattern, the numbers, the status, the flaws, the icon and the name. Later you can **fuse two arts** into one art with several stages. It is free, source available (Fouru Mod License).
 
 Version **1.1.0** is out (the previous one was 1.0.4). For this release I went through how the effects work together and fixed the combos that were too strong or too weak.
 

@@ -3,6 +3,7 @@
     "modName": "Mod_rLvJjS",
     "releaseName": "DaoOfCreation",
     "releaseRequires": "ModLib",
+    "signingKeyId": "2026-12-doc",
     "versionFile": "ModProject/ModCode/ModMain/Const/ModConst.cs",
     "versionPattern": "DAO_OF_CREATION_VERSION\\s*=\\s*\"([^\"]+)\"",
     "steamWorkshopPath": "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1468810",

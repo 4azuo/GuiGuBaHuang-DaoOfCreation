@@ -43,7 +43,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
                 }, 800)
                 .Step("error reports window", c =>
                 {
-                    // the consent window of ModLib (BugSplat): Dao of Creation listed (ModConf/crash_reports.json); the answer of
+                    // the consent window of ModLib (crash reports): Dao of Creation listed (ModConf/crash_reports.json); the answer of
                     // the player is put back afterwards
                     var t = ModTitleEvent.Instance;
                     if (!c.Assert(t != null, "ModLib title event")) return;
@@ -56,7 +56,10 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Title
                     c.Info(text.Replace("\n", " | "));
                     c.Assert(Static("ConsentWindow")?.GetValue(null) != null, "the window is open");
                     c.Assert(text.Contains("Dao of Creation"), "Dao of Creation is listed among the mods sending reports");
-                    c.Assert(text.Contains("BugSplat"), "the service is named");
+                    // where the reports go: the host of the Endpoint (fpage.site; in a run, the local stand-in)
+                    ModLib.Helper.CrashReportHelper.Mods.TryGetValue("rLvJjS", out var s);
+                    var host = ModLib.Helper.CrashReportHelper.EndpointHost(s?.Endpoint);
+                    c.Assert(host != null && text.Contains(host), $"the server is named ({host})");
                 }, 1500)
                 .Step("error reports answer kept", c =>
                 {
