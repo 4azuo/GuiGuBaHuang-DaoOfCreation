@@ -1,0 +1,502 @@
+[
+	{
+		"id": "-1200003000",
+		"key": "doc_web_fouru_name",
+		"en|ch|tc|kr": "Fouru サイト"
+	},
+	{
+		"id": "-1200003001",
+		"key": "doc_web_fouru_intro",
+		"en|ch|tc|kr": "Dao of Creation の功法ライブラリ：自分の武技を共有し、他のプレイヤーの武技を探せます。"
+	},
+	{
+		"id": "-1200003002",
+		"key": "doc_web_title",
+		"en|ch|tc|kr": "功法ライブラリ"
+	},
+	{
+		"id": "-1200003003",
+		"key": "doc_web_upload",
+		"en|ch|tc|kr": "アップロード"
+	},
+	{
+		"id": "-1200003004",
+		"key": "doc_web_uploaded",
+		"en|ch|tc|kr": "「{0}」を功法ライブラリに公開しました：\n{1}"
+	},
+	{
+		"id": "-1200003005",
+		"key": "doc_web_err_duplicate",
+		"en|ch|tc|kr": "この武技はすでにアップロード済みです：\n{1}"
+	},
+	{
+		"id": "-1200003006",
+		"key": "doc_web_err_no_slot",
+		"en|ch|tc|kr": "アップロード枠がありません（アカウントの枠は {2}）。サイトで功法を削除するか、サポーターになると枠が増えます。"
+	},
+	{
+		"id": "-1200003007",
+		"key": "doc_web_err_invalid_code",
+		"en|ch|tc|kr": "サイトがこの武技を読み込めませんでした。"
+	},
+	{
+		"id": "-1200003008",
+		"key": "doc_web_err_invalid_design",
+		"en|ch|tc|kr": "サイトがこの武技を拒否しました：ゲームのルールに反しています（{3}）。"
+	},
+	{
+		"id": "-1200003009",
+		"key": "doc_web_err_signed_out",
+		"en|ch|tc|kr": "アカウントの連携が切れました。もう一度アップロードを押すと連携します。"
+	},
+	{
+		"id": "-1200003010",
+		"key": "doc_web_err_permission",
+		"en|ch|tc|kr": "サイトはこのアカウントで Dao of Creation による功法のアップロードを許可していません。"
+	},
+	{
+		"id": "-1200003011",
+		"key": "doc_web_err_banned",
+		"en|ch|tc|kr": "このアカウントは功法をアップロードできません。"
+	},
+	{
+		"id": "-1200003012",
+		"key": "doc_web_err_outdated",
+		"en|ch|tc|kr": "この Dao of Creation のバージョンはサイトには古すぎます。MOD を更新してください。"
+	},
+	{
+		"id": "-1200003013",
+		"key": "doc_web_err_busy",
+		"en|ch|tc|kr": "アップロードが多すぎます。しばらくしてから再度お試しください。"
+	},
+	{
+		"id": "-1200003014",
+		"key": "doc_web_err_unreachable",
+		"en|ch|tc|kr": "サイトから応答がありません。接続を確認してもう一度お試しください。"
+	},
+	{
+		"id": "-1200003015",
+		"key": "doc_web_err_error",
+		"en|ch|tc|kr": "アップロードに失敗しました。しばらくしてから再度お試しください。"
+	},
+	{
+		"id": "-1200003016",
+		"key": "doc_web_err_link_stopped",
+		"en|ch|tc|kr": "アカウントが連携されなかったため、何もアップロードしていません。"
+	},
+	{
+		"id": "-1200003017",
+		"key": "doc_web_err_sync_off",
+		"en|ch|tc|kr": "{0} との通信はアカウントページ（ModLib）でオフになっています。功法ライブラリを使うにはオンにしてください。"
+	},
+	{
+		"id": "-1200003018",
+		"key": "doc_web_download_hint",
+		"en|ch|tc|kr": "ライブラリの功法のアドレス（サイト上のページ）か番号をコピーしてから、「コピーしたリンクを開く」を押してください。"
+	},
+	{
+		"id": "-1200003019",
+		"key": "doc_web_downloaded",
+		"en|ch|tc|kr": "草案「{0}」をダウンロードしました（作者 {1}）。"
+	},
+	{
+		"id": "-1200003020",
+		"key": "doc_web_err_not_found",
+		"en|ch|tc|kr": "この功法はライブラリにありません（削除、非公開、または番号の誤り）。"
+	},
+	{
+		"id": "-1200003021",
+		"key": "doc_web_err_quota",
+		"en|ch|tc|kr": "今月のダウンロード回数を使い切りました。詳しくはサイトをご覧ください。"
+	},
+	{
+		"id": "-1200003022",
+		"key": "doc_web_err_signed_out_download",
+		"en|ch|tc|kr": "アカウントの連携が切れました。もう一度ダウンロードを押すと連携します。"
+	},
+	{
+		"id": "-1200003023",
+		"key": "doc_web_err_permission_download",
+		"en|ch|tc|kr": "サイトはこのアカウントで Dao of Creation による功法のダウンロードを許可していません。"
+	},
+	{
+		"id": "-1200003024",
+		"key": "doc_web_err_banned_download",
+		"en|ch|tc|kr": "このアカウントは功法をダウンロードできません。"
+	},
+	{
+		"id": "-1200003025",
+		"key": "doc_web_err_busy_download",
+		"en|ch|tc|kr": "ダウンロードが多すぎます。しばらくしてから再度お試しください。"
+	},
+	{
+		"id": "-1200003026",
+		"key": "doc_web_err_error_download",
+		"en|ch|tc|kr": "ダウンロードに失敗しました。しばらくしてから再度お試しください。"
+	},
+	{
+		"id": "-1200003027",
+		"key": "doc_web_err_link_stopped_download",
+		"en|ch|tc|kr": "アカウントが連携されなかったため、何もダウンロードしていません。"
+	},
+	{
+		"id": "-1200003028",
+		"key": "doc_web_library",
+		"en|ch|tc|kr": "功法ライブラリ"
+	},
+	{
+		"id": "-1200003029",
+		"key": "doc_lib_back",
+		"en|ch|tc|kr": "戻る"
+	},
+	{
+		"id": "-1200003030",
+		"key": "doc_lib_tab_all",
+		"en|ch|tc|kr": "すべての功法"
+	},
+	{
+		"id": "-1200003031",
+		"key": "doc_lib_tab_mine",
+		"en|ch|tc|kr": "自分の功法"
+	},
+	{
+		"id": "-1200003032",
+		"key": "doc_lib_all_kinds",
+		"en|ch|tc|kr": "すべての種類"
+	},
+	{
+		"id": "-1200003033",
+		"key": "doc_lib_all_elements",
+		"en|ch|tc|kr": "すべての属性"
+	},
+	{
+		"id": "-1200003034",
+		"key": "doc_lib_all_patterns",
+		"en|ch|tc|kr": "すべての形態"
+	},
+	{
+		"id": "-1200003035",
+		"key": "doc_lib_all_statuses",
+		"en|ch|tc|kr": "すべての状態"
+	},
+	{
+		"id": "-1200003036",
+		"key": "doc_lib_all_realms",
+		"en|ch|tc|kr": "すべての境界"
+	},
+	{
+		"id": "-1200003037",
+		"key": "doc_lib_el_fire",
+		"en|ch|tc|kr": "火"
+	},
+	{
+		"id": "-1200003038",
+		"key": "doc_lib_el_frost",
+		"en|ch|tc|kr": "氷"
+	},
+	{
+		"id": "-1200003039",
+		"key": "doc_lib_el_earth",
+		"en|ch|tc|kr": "土"
+	},
+	{
+		"id": "-1200003040",
+		"key": "doc_lib_el_thunder",
+		"en|ch|tc|kr": "雷"
+	},
+	{
+		"id": "-1200003041",
+		"key": "doc_lib_el_wood",
+		"en|ch|tc|kr": "木"
+	},
+	{
+		"id": "-1200003042",
+		"key": "doc_lib_el_wind",
+		"en|ch|tc|kr": "風"
+	},
+	{
+		"id": "-1200003043",
+		"key": "doc_lib_el_sword",
+		"en|ch|tc|kr": "剣"
+	},
+	{
+		"id": "-1200003044",
+		"key": "doc_lib_el_blade",
+		"en|ch|tc|kr": "刀"
+	},
+	{
+		"id": "-1200003045",
+		"key": "doc_lib_el_spear",
+		"en|ch|tc|kr": "槍"
+	},
+	{
+		"id": "-1200003046",
+		"key": "doc_lib_el_fist",
+		"en|ch|tc|kr": "拳"
+	},
+	{
+		"id": "-1200003047",
+		"key": "doc_lib_el_palm",
+		"en|ch|tc|kr": "掌"
+	},
+	{
+		"id": "-1200003048",
+		"key": "doc_lib_el_finger",
+		"en|ch|tc|kr": "指"
+	},
+	{
+		"id": "-1200003049",
+		"key": "doc_lib_realm_n",
+		"en|ch|tc|kr": "境界 {0}"
+	},
+	{
+		"id": "-1200003050",
+		"key": "doc_lib_realm",
+		"en|ch|tc|kr": "境界"
+	},
+	{
+		"id": "-1200003051",
+		"key": "doc_lib_sort_new",
+		"en|ch|tc|kr": "新しい順"
+	},
+	{
+		"id": "-1200003052",
+		"key": "doc_lib_sort_liked",
+		"en|ch|tc|kr": "いいね順"
+	},
+	{
+		"id": "-1200003053",
+		"key": "doc_lib_sort_copied",
+		"en|ch|tc|kr": "習得数順"
+	},
+	{
+		"id": "-1200003054",
+		"key": "doc_lib_sort_points",
+		"en|ch|tc|kr": "ポイント順"
+	},
+	{
+		"id": "-1200003055",
+		"key": "doc_lib_page",
+		"en|ch|tc|kr": "{0} ページ"
+	},
+	{
+		"id": "-1200003056",
+		"key": "doc_lib_loading",
+		"en|ch|tc|kr": "読み込み中..."
+	},
+	{
+		"id": "-1200003057",
+		"key": "doc_lib_none",
+		"en|ch|tc|kr": "功法が見つかりません。検索語かフィルターを変えてください。"
+	},
+	{
+		"id": "-1200003058",
+		"key": "doc_lib_none_mine",
+		"en|ch|tc|kr": "まだ功法を公開していません。Dao Insight で草案を選び、アップロードを押してください。"
+	},
+	{
+		"id": "-1200003059",
+		"key": "doc_lib_by",
+		"en|ch|tc|kr": "作者：{0}"
+	},
+	{
+		"id": "-1200003060",
+		"key": "doc_lib_likes",
+		"en|ch|tc|kr": "いいね"
+	},
+	{
+		"id": "-1200003061",
+		"key": "doc_lib_copies",
+		"en|ch|tc|kr": "習得数"
+	},
+	{
+		"id": "-1200003062",
+		"key": "doc_lib_hidden",
+		"en|ch|tc|kr": "非公開：自分だけが見られます。"
+	},
+	{
+		"id": "-1200003063",
+		"key": "doc_lib_not_valid",
+		"en|ch|tc|kr": "この設計は現在のルールに合っていません。鍛造時に拒否されることがあります。"
+	},
+	{
+		"id": "-1200003064",
+		"key": "doc_lib_liked",
+		"en|ch|tc|kr": "この功法にいいねしています。"
+	},
+	{
+		"id": "-1200003065",
+		"key": "doc_lib_learn",
+		"en|ch|tc|kr": "草案として習得"
+	},
+	{
+		"id": "-1200003066",
+		"key": "doc_lib_like",
+		"en|ch|tc|kr": "いいね"
+	},
+	{
+		"id": "-1200003067",
+		"key": "doc_lib_unlike",
+		"en|ch|tc|kr": "いいね取り消し"
+	},
+	{
+		"id": "-1200003068",
+		"key": "doc_lib_paste",
+		"en|ch|tc|kr": "コピーしたリンクを開く"
+	},
+	{
+		"id": "-1200003069",
+		"key": "doc_lib_name",
+		"en|ch|tc|kr": "名前"
+	},
+	{
+		"id": "-1200003070",
+		"key": "doc_lib_desc",
+		"en|ch|tc|kr": "説明"
+	},
+	{
+		"id": "-1200003071",
+		"key": "doc_lib_save",
+		"en|ch|tc|kr": "保存"
+	},
+	{
+		"id": "-1200003072",
+		"key": "doc_lib_hide",
+		"en|ch|tc|kr": "非公開にする"
+	},
+	{
+		"id": "-1200003073",
+		"key": "doc_lib_show",
+		"en|ch|tc|kr": "公開する"
+	},
+	{
+		"id": "-1200003074",
+		"key": "doc_lib_delete",
+		"en|ch|tc|kr": "削除"
+	},
+	{
+		"id": "-1200003075",
+		"key": "doc_lib_delete_ask",
+		"en|ch|tc|kr": "「{0}」を功法ライブラリから削除しますか？いいねは失われますが、ゲーム内の草案は残ります。"
+	},
+	{
+		"id": "-1200003076",
+		"key": "doc_lib_saved",
+		"en|ch|tc|kr": "「{0}」を保存しました。"
+	},
+	{
+		"id": "-1200003077",
+		"key": "doc_lib_deleted",
+		"en|ch|tc|kr": "「{0}」をライブラリから削除しました。"
+	},
+	{
+		"id": "-1200003078",
+		"key": "doc_lib_hidden_now",
+		"en|ch|tc|kr": "「{0}」を非公開にしました。"
+	},
+	{
+		"id": "-1200003079",
+		"key": "doc_lib_shown_now",
+		"en|ch|tc|kr": "「{0}」を公開しました。"
+	},
+	{
+		"id": "-1200003080",
+		"key": "doc_lib_err_no_name",
+		"en|ch|tc|kr": "功法に名前を付けてください。"
+	},
+	{
+		"id": "-1200003081",
+		"key": "doc_lib_err_not_found",
+		"en|ch|tc|kr": "この功法はもうライブラリにありません。"
+	},
+	{
+		"id": "-1200003082",
+		"key": "doc_lib_err_signed_out",
+		"en|ch|tc|kr": "サイトでアカウントがログアウトされました。ライブラリを開き直して連携してください。"
+	},
+	{
+		"id": "-1200003083",
+		"key": "doc_lib_err_permission",
+		"en|ch|tc|kr": "Dao of Creation はサイトでこの操作ができません。MOD を更新してください。"
+	},
+	{
+		"id": "-1200003084",
+		"key": "doc_lib_err_banned",
+		"en|ch|tc|kr": "現在、あなたのアカウントはサイトでこの操作ができません。"
+	},
+	{
+		"id": "-1200003085",
+		"key": "doc_lib_err_own_art",
+		"en|ch|tc|kr": "自分の功法にはいいねできません。"
+	},
+	{
+		"id": "-1200003086",
+		"key": "doc_lib_err_invalid",
+		"en|ch|tc|kr": "サイトが変更を拒否しました。名前と説明を確認してください。"
+	},
+	{
+		"id": "-1200003087",
+		"key": "doc_lib_err_busy",
+		"en|ch|tc|kr": "リクエストが多すぎます。少ししてから再度お試しください。"
+	},
+	{
+		"id": "-1200003088",
+		"key": "doc_lib_err_maintenance",
+		"en|ch|tc|kr": "サイトはメンテナンス中です。後でもう一度お試しください。"
+	},
+	{
+		"id": "-1200003089",
+		"key": "doc_lib_err_error",
+		"en|ch|tc|kr": "サイトの応答が正しくありません。後でもう一度お試しください。"
+	},
+	{
+		"id": "-1200003090",
+		"key": "doc_lib_err_link_stopped",
+		"en|ch|tc|kr": "アカウントが連携されなかったため、ライブラリを開いていません。"
+	},
+	{
+		"id": "-1200003091",
+		"key": "doc_lib_tab_liked",
+		"en|ch|tc|kr": "いいねした功法"
+	},
+	{
+		"id": "-1200003092",
+		"key": "doc_lib_none_liked",
+		"en|ch|tc|kr": "まだいいねした功法はありません。ライブラリの功法でいいねを押してください。"
+	},
+	{
+		"id": "-1200003093",
+		"key": "doc_lib_page_total",
+		"en|ch|tc|kr": "{0} ページ · {1} 件"
+	},
+	{
+		"id": "-1200003094",
+		"key": "doc_lib_dates",
+		"en|ch|tc|kr": "{0}（設計更新 {1}）"
+	},
+	{
+		"id": "-1200003095",
+		"key": "doc_lib_design",
+		"en|ch|tc|kr": "設計を更新"
+	},
+	{
+		"id": "-1200003096",
+		"key": "doc_lib_design_ask",
+		"en|ch|tc|kr": "「{0}」の設計を草案「{1}」に置き換えますか？名前、説明、いいね、習得数はそのままです。"
+	},
+	{
+		"id": "-1200003097",
+		"key": "doc_lib_design_no_draft",
+		"en|ch|tc|kr": "Dao Insight で草案を選んでからライブラリを開いてください。その草案が新しい設計になります。"
+	},
+	{
+		"id": "-1200003098",
+		"key": "doc_lib_design_saved",
+		"en|ch|tc|kr": "「{0}」の設計を更新しました。"
+	},
+	{
+		"id": "-1200003099",
+		"key": "doc_lib_err_unsupported",
+		"en|ch|tc|kr": "サイトはまだこの操作に対応していません。更新後にもう一度お試しください。"
+	}
+]

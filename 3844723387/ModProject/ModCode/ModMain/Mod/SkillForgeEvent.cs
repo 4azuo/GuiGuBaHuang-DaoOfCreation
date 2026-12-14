@@ -375,6 +375,7 @@ namespace MOD_rLvJjS.Mod
         public override void OnMonoUpdate()
         {
             base.OnMonoUpdate();
+            CheckLibraryAnswers();
             var dt = Time.deltaTime;
             var t = ProfileHelper.Now();
             if (ForgeBattle.Busy) ForgeBattle.Update(dt);

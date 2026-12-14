@@ -1,0 +1,502 @@
+[
+	{
+		"id": "-1200003000",
+		"key": "doc_web_fouru_name",
+		"en|ch|tc|kr": "Fouru-Website"
+	},
+	{
+		"id": "-1200003001",
+		"key": "doc_web_fouru_intro",
+		"en|ch|tc|kr": "Die Kunstbibliothek von Dao of Creation: teile deine Kampfkünste, finde die anderer Spieler."
+	},
+	{
+		"id": "-1200003002",
+		"key": "doc_web_title",
+		"en|ch|tc|kr": "Kunstbibliothek"
+	},
+	{
+		"id": "-1200003003",
+		"key": "doc_web_upload",
+		"en|ch|tc|kr": "Hochladen"
+	},
+	{
+		"id": "-1200003004",
+		"key": "doc_web_uploaded",
+		"en|ch|tc|kr": "\"{0}\" ist in der Kunstbibliothek:\n{1}"
+	},
+	{
+		"id": "-1200003005",
+		"key": "doc_web_err_duplicate",
+		"en|ch|tc|kr": "Diese Kampfkunst hast du schon hochgeladen:\n{1}"
+	},
+	{
+		"id": "-1200003006",
+		"key": "doc_web_err_no_slot",
+		"en|ch|tc|kr": "Kein Upload-Platz mehr frei ({2} für dein Konto). Lösche eine deiner Künste auf der Website oder werde Unterstützer für mehr Plätze."
+	},
+	{
+		"id": "-1200003007",
+		"key": "doc_web_err_invalid_code",
+		"en|ch|tc|kr": "Die Website konnte diese Kampfkunst nicht lesen."
+	},
+	{
+		"id": "-1200003008",
+		"key": "doc_web_err_invalid_design",
+		"en|ch|tc|kr": "Die Website hat diese Kampfkunst abgelehnt: sie verstößt gegen Regeln des Spiels ({3})."
+	},
+	{
+		"id": "-1200003009",
+		"key": "doc_web_err_signed_out",
+		"en|ch|tc|kr": "Dein Konto ist nicht mehr verbunden. Drücke erneut auf Hochladen, um es zu verbinden."
+	},
+	{
+		"id": "-1200003010",
+		"key": "doc_web_err_permission",
+		"en|ch|tc|kr": "Die Website erlaubt Dao of Creation nicht, für dieses Konto Künste hochzuladen."
+	},
+	{
+		"id": "-1200003011",
+		"key": "doc_web_err_banned",
+		"en|ch|tc|kr": "Dieses Konto kann keine Künste hochladen."
+	},
+	{
+		"id": "-1200003012",
+		"key": "doc_web_err_outdated",
+		"en|ch|tc|kr": "Diese Version von Dao of Creation ist zu alt für die Website: aktualisiere die Mod."
+	},
+	{
+		"id": "-1200003013",
+		"key": "doc_web_err_busy",
+		"en|ch|tc|kr": "Gerade zu viele Uploads: versuche es später noch einmal."
+	},
+	{
+		"id": "-1200003014",
+		"key": "doc_web_err_unreachable",
+		"en|ch|tc|kr": "Keine Antwort von der Website: prüfe deine Verbindung und versuche es erneut."
+	},
+	{
+		"id": "-1200003015",
+		"key": "doc_web_err_error",
+		"en|ch|tc|kr": "Das Hochladen ist fehlgeschlagen: versuche es später noch einmal."
+	},
+	{
+		"id": "-1200003016",
+		"key": "doc_web_err_link_stopped",
+		"en|ch|tc|kr": "Das Konto wurde nicht verbunden: nichts wurde hochgeladen."
+	},
+	{
+		"id": "-1200003017",
+		"key": "doc_web_err_sync_off",
+		"en|ch|tc|kr": "Verbindungen zur {0} sind auf ihrer Kontoseite (ModLib) ausgeschaltet: schalte sie ein, um die Kunstbibliothek zu nutzen."
+	},
+	{
+		"id": "-1200003018",
+		"key": "doc_web_download_hint",
+		"en|ch|tc|kr": "Kopiere die Adresse einer Kunst der Bibliothek (ihre Seite auf der Website) oder ihre Nummer und drücke dann auf „Kopierten Link öffnen“."
+	},
+	{
+		"id": "-1200003019",
+		"key": "doc_web_downloaded",
+		"en|ch|tc|kr": "Entwurf \"{0}\" heruntergeladen (von {1})."
+	},
+	{
+		"id": "-1200003020",
+		"key": "doc_web_err_not_found",
+		"en|ch|tc|kr": "Diese Kunst ist nicht in der Bibliothek (gelöscht, verborgen oder falsche Nummer)."
+	},
+	{
+		"id": "-1200003021",
+		"key": "doc_web_err_quota",
+		"en|ch|tc|kr": "Für dein Konto sind diesen Monat keine Downloads mehr übrig: mehr dazu auf der Website."
+	},
+	{
+		"id": "-1200003022",
+		"key": "doc_web_err_signed_out_download",
+		"en|ch|tc|kr": "Dein Konto ist nicht mehr verbunden. Drücke erneut auf Herunterladen, um es zu verbinden."
+	},
+	{
+		"id": "-1200003023",
+		"key": "doc_web_err_permission_download",
+		"en|ch|tc|kr": "Die Website erlaubt Dao of Creation nicht, für dieses Konto Künste herunterzuladen."
+	},
+	{
+		"id": "-1200003024",
+		"key": "doc_web_err_banned_download",
+		"en|ch|tc|kr": "Dieses Konto kann keine Künste herunterladen."
+	},
+	{
+		"id": "-1200003025",
+		"key": "doc_web_err_busy_download",
+		"en|ch|tc|kr": "Gerade zu viele Downloads: versuche es später noch einmal."
+	},
+	{
+		"id": "-1200003026",
+		"key": "doc_web_err_error_download",
+		"en|ch|tc|kr": "Das Herunterladen ist fehlgeschlagen: versuche es später noch einmal."
+	},
+	{
+		"id": "-1200003027",
+		"key": "doc_web_err_link_stopped_download",
+		"en|ch|tc|kr": "Das Konto wurde nicht verbunden: nichts wurde heruntergeladen."
+	},
+	{
+		"id": "-1200003028",
+		"key": "doc_web_library",
+		"en|ch|tc|kr": "Kunstbibliothek"
+	},
+	{
+		"id": "-1200003029",
+		"key": "doc_lib_back",
+		"en|ch|tc|kr": "Zurück"
+	},
+	{
+		"id": "-1200003030",
+		"key": "doc_lib_tab_all",
+		"en|ch|tc|kr": "Alle Künste"
+	},
+	{
+		"id": "-1200003031",
+		"key": "doc_lib_tab_mine",
+		"en|ch|tc|kr": "Meine Künste"
+	},
+	{
+		"id": "-1200003032",
+		"key": "doc_lib_all_kinds",
+		"en|ch|tc|kr": "Alle Arten"
+	},
+	{
+		"id": "-1200003033",
+		"key": "doc_lib_all_elements",
+		"en|ch|tc|kr": "Alle Elemente"
+	},
+	{
+		"id": "-1200003034",
+		"key": "doc_lib_all_patterns",
+		"en|ch|tc|kr": "Alle Muster"
+	},
+	{
+		"id": "-1200003035",
+		"key": "doc_lib_all_statuses",
+		"en|ch|tc|kr": "Alle Zustände"
+	},
+	{
+		"id": "-1200003036",
+		"key": "doc_lib_all_realms",
+		"en|ch|tc|kr": "Alle Reiche"
+	},
+	{
+		"id": "-1200003037",
+		"key": "doc_lib_el_fire",
+		"en|ch|tc|kr": "Feuer"
+	},
+	{
+		"id": "-1200003038",
+		"key": "doc_lib_el_frost",
+		"en|ch|tc|kr": "Frost"
+	},
+	{
+		"id": "-1200003039",
+		"key": "doc_lib_el_earth",
+		"en|ch|tc|kr": "Erde"
+	},
+	{
+		"id": "-1200003040",
+		"key": "doc_lib_el_thunder",
+		"en|ch|tc|kr": "Donner"
+	},
+	{
+		"id": "-1200003041",
+		"key": "doc_lib_el_wood",
+		"en|ch|tc|kr": "Holz"
+	},
+	{
+		"id": "-1200003042",
+		"key": "doc_lib_el_wind",
+		"en|ch|tc|kr": "Wind"
+	},
+	{
+		"id": "-1200003043",
+		"key": "doc_lib_el_sword",
+		"en|ch|tc|kr": "Schwert"
+	},
+	{
+		"id": "-1200003044",
+		"key": "doc_lib_el_blade",
+		"en|ch|tc|kr": "Klinge"
+	},
+	{
+		"id": "-1200003045",
+		"key": "doc_lib_el_spear",
+		"en|ch|tc|kr": "Speer"
+	},
+	{
+		"id": "-1200003046",
+		"key": "doc_lib_el_fist",
+		"en|ch|tc|kr": "Faust"
+	},
+	{
+		"id": "-1200003047",
+		"key": "doc_lib_el_palm",
+		"en|ch|tc|kr": "Handfläche"
+	},
+	{
+		"id": "-1200003048",
+		"key": "doc_lib_el_finger",
+		"en|ch|tc|kr": "Finger"
+	},
+	{
+		"id": "-1200003049",
+		"key": "doc_lib_realm_n",
+		"en|ch|tc|kr": "Reich {0}"
+	},
+	{
+		"id": "-1200003050",
+		"key": "doc_lib_realm",
+		"en|ch|tc|kr": "Reich"
+	},
+	{
+		"id": "-1200003051",
+		"key": "doc_lib_sort_new",
+		"en|ch|tc|kr": "Neueste zuerst"
+	},
+	{
+		"id": "-1200003052",
+		"key": "doc_lib_sort_liked",
+		"en|ch|tc|kr": "Beliebteste"
+	},
+	{
+		"id": "-1200003053",
+		"key": "doc_lib_sort_copied",
+		"en|ch|tc|kr": "Am meisten gelernt"
+	},
+	{
+		"id": "-1200003054",
+		"key": "doc_lib_sort_points",
+		"en|ch|tc|kr": "Meiste Punkte"
+	},
+	{
+		"id": "-1200003055",
+		"key": "doc_lib_page",
+		"en|ch|tc|kr": "Seite {0}"
+	},
+	{
+		"id": "-1200003056",
+		"key": "doc_lib_loading",
+		"en|ch|tc|kr": "Wird geladen..."
+	},
+	{
+		"id": "-1200003057",
+		"key": "doc_lib_none",
+		"en|ch|tc|kr": "Keine Kunst gefunden: ändere die Suche oder die Filter."
+	},
+	{
+		"id": "-1200003058",
+		"key": "doc_lib_none_mine",
+		"en|ch|tc|kr": "Du hast hier noch keine Kunst hochgeladen: wähle in Dao Insight einen Entwurf und drücke Hochladen."
+	},
+	{
+		"id": "-1200003059",
+		"key": "doc_lib_by",
+		"en|ch|tc|kr": "Von {0}"
+	},
+	{
+		"id": "-1200003060",
+		"key": "doc_lib_likes",
+		"en|ch|tc|kr": "Likes"
+	},
+	{
+		"id": "-1200003061",
+		"key": "doc_lib_copies",
+		"en|ch|tc|kr": "Gelernt"
+	},
+	{
+		"id": "-1200003062",
+		"key": "doc_lib_hidden",
+		"en|ch|tc|kr": "Verborgen: nur du siehst sie."
+	},
+	{
+		"id": "-1200003063",
+		"key": "doc_lib_not_valid",
+		"en|ch|tc|kr": "Dieser Entwurf folgt nicht mehr den heutigen Regeln: er kann beim Schmieden abgelehnt werden."
+	},
+	{
+		"id": "-1200003064",
+		"key": "doc_lib_liked",
+		"en|ch|tc|kr": "Dir gefällt diese Kunst."
+	},
+	{
+		"id": "-1200003065",
+		"key": "doc_lib_learn",
+		"en|ch|tc|kr": "Als Entwurf lernen"
+	},
+	{
+		"id": "-1200003066",
+		"key": "doc_lib_like",
+		"en|ch|tc|kr": "Gefällt mir"
+	},
+	{
+		"id": "-1200003067",
+		"key": "doc_lib_unlike",
+		"en|ch|tc|kr": "Gefällt mir nicht mehr"
+	},
+	{
+		"id": "-1200003068",
+		"key": "doc_lib_paste",
+		"en|ch|tc|kr": "Kopierten Link öffnen"
+	},
+	{
+		"id": "-1200003069",
+		"key": "doc_lib_name",
+		"en|ch|tc|kr": "Name"
+	},
+	{
+		"id": "-1200003070",
+		"key": "doc_lib_desc",
+		"en|ch|tc|kr": "Beschreibung"
+	},
+	{
+		"id": "-1200003071",
+		"key": "doc_lib_save",
+		"en|ch|tc|kr": "Speichern"
+	},
+	{
+		"id": "-1200003072",
+		"key": "doc_lib_hide",
+		"en|ch|tc|kr": "Verbergen"
+	},
+	{
+		"id": "-1200003073",
+		"key": "doc_lib_show",
+		"en|ch|tc|kr": "Zeigen"
+	},
+	{
+		"id": "-1200003074",
+		"key": "doc_lib_delete",
+		"en|ch|tc|kr": "Löschen"
+	},
+	{
+		"id": "-1200003075",
+		"key": "doc_lib_delete_ask",
+		"en|ch|tc|kr": "\"{0}\" aus der Kunstbibliothek löschen? Ihre Likes gehen verloren; dein Entwurf im Spiel bleibt."
+	},
+	{
+		"id": "-1200003076",
+		"key": "doc_lib_saved",
+		"en|ch|tc|kr": "\"{0}\" gespeichert."
+	},
+	{
+		"id": "-1200003077",
+		"key": "doc_lib_deleted",
+		"en|ch|tc|kr": "\"{0}\" aus der Bibliothek gelöscht."
+	},
+	{
+		"id": "-1200003078",
+		"key": "doc_lib_hidden_now",
+		"en|ch|tc|kr": "\"{0}\" ist verborgen."
+	},
+	{
+		"id": "-1200003079",
+		"key": "doc_lib_shown_now",
+		"en|ch|tc|kr": "\"{0}\" ist für alle sichtbar."
+	},
+	{
+		"id": "-1200003080",
+		"key": "doc_lib_err_no_name",
+		"en|ch|tc|kr": "Gib der Kunst einen Namen."
+	},
+	{
+		"id": "-1200003081",
+		"key": "doc_lib_err_not_found",
+		"en|ch|tc|kr": "Diese Kunst ist nicht mehr in der Bibliothek."
+	},
+	{
+		"id": "-1200003082",
+		"key": "doc_lib_err_signed_out",
+		"en|ch|tc|kr": "Das Konto wurde auf der Website abgemeldet: öffne die Bibliothek erneut, um es zu verbinden."
+	},
+	{
+		"id": "-1200003083",
+		"key": "doc_lib_err_permission",
+		"en|ch|tc|kr": "Dao of Creation darf das auf der Website nicht: aktualisiere die Mod."
+	},
+	{
+		"id": "-1200003084",
+		"key": "doc_lib_err_banned",
+		"en|ch|tc|kr": "Dein Konto darf das auf der Website derzeit nicht."
+	},
+	{
+		"id": "-1200003085",
+		"key": "doc_lib_err_own_art",
+		"en|ch|tc|kr": "Deine eigene Kunst kannst du nicht liken."
+	},
+	{
+		"id": "-1200003086",
+		"key": "doc_lib_err_invalid",
+		"en|ch|tc|kr": "Die Website hat die Änderung abgelehnt: prüfe Name und Beschreibung."
+	},
+	{
+		"id": "-1200003087",
+		"key": "doc_lib_err_busy",
+		"en|ch|tc|kr": "Gerade zu viele Anfragen: versuche es gleich noch einmal."
+	},
+	{
+		"id": "-1200003088",
+		"key": "doc_lib_err_maintenance",
+		"en|ch|tc|kr": "Die Website wird gewartet: versuche es später noch einmal."
+	},
+	{
+		"id": "-1200003089",
+		"key": "doc_lib_err_error",
+		"en|ch|tc|kr": "Die Website hat nicht wie erwartet geantwortet: versuche es später noch einmal."
+	},
+	{
+		"id": "-1200003090",
+		"key": "doc_lib_err_link_stopped",
+		"en|ch|tc|kr": "Das Konto wurde nicht verbunden: die Bibliothek wurde nicht geöffnet."
+	},
+	{
+		"id": "-1200003091",
+		"key": "doc_lib_tab_liked",
+		"en|ch|tc|kr": "Gefällt mir"
+	},
+	{
+		"id": "-1200003092",
+		"key": "doc_lib_none_liked",
+		"en|ch|tc|kr": "Dir gefällt noch keine Kunst: drücke bei einer Kunst der Bibliothek auf Gefällt mir."
+	},
+	{
+		"id": "-1200003093",
+		"key": "doc_lib_page_total",
+		"en|ch|tc|kr": "Seite {0} · {1} Künste"
+	},
+	{
+		"id": "-1200003094",
+		"key": "doc_lib_dates",
+		"en|ch|tc|kr": "{0} (Entwurf vom {1})"
+	},
+	{
+		"id": "-1200003095",
+		"key": "doc_lib_design",
+		"en|ch|tc|kr": "Entwurf ersetzen"
+	},
+	{
+		"id": "-1200003096",
+		"key": "doc_lib_design_ask",
+		"en|ch|tc|kr": "Den Entwurf von \"{0}\" durch deinen Entwurf \"{1}\" ersetzen? Name, Beschreibung, Likes und Lernzahl bleiben."
+	},
+	{
+		"id": "-1200003097",
+		"key": "doc_lib_design_no_draft",
+		"en|ch|tc|kr": "Wähle in Dao Insight einen Entwurf und öffne dann die Bibliothek: dieser Entwurf wird der neue."
+	},
+	{
+		"id": "-1200003098",
+		"key": "doc_lib_design_saved",
+		"en|ch|tc|kr": "Der Entwurf von \"{0}\" ist ersetzt."
+	},
+	{
+		"id": "-1200003099",
+		"key": "doc_lib_err_unsupported",
+		"en|ch|tc|kr": "Die Website kann das noch nicht: versuche es nach ihrem Update erneut."
+	}
+]

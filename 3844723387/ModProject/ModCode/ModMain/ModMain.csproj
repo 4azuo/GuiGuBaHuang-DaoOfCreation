@@ -37,12 +37,17 @@
     <Compile Include="Const\ModConst.cs" />
     <Compile Include="Object\ModStts.cs" />
     <Compile Include="Object\ForgedBook.cs" />
+    <Compile Include="Helper\ArtDownload.cs" />
+    <Compile Include="Helper\ArtLibrary.cs" />
+    <Compile Include="Helper\ArtUpload.cs" />
     <Compile Include="Helper\DocAchievements.cs" />
     <Compile Include="Helper\EffectCatalogHelper.cs" />
     <Compile Include="Helper\EffectPreview.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\ForgeHitEvent.cs" />
     <Compile Include="Mod\SkillForgeEvent.cs" />
+    <Compile Include="Mod\SkillForgeEvent.Library.cs" />
+    <Compile Include="Mod\SkillForgeEvent.Browse.cs" />
     <Compile Include="Mod\SkillForgeEvent.Manuals.cs" />
     <Compile Include="Mod\SkillForgeEvent.Window.cs" />
     <Compile Include="Mod\ForgedSkill.cs" />
@@ -52,6 +57,7 @@
     <Compile Include="Object\ForgeStage.cs" />
     <Compile Include="Object\ForgeBoosts.cs" />
     <Compile Include="Helper\ForgeForms.cs" />
+    <Compile Include="Helper\FouruWebsite.cs" />
     <Compile Include="Helper\ForgeFormula.cs" />
     <Compile Include="Helper\ForgeSim.cs" />
     <Compile Include="Helper\ForgeBattle.cs" />
@@ -80,6 +86,8 @@
     <Compile Include="AutoTest\Scenarios\Core\TG09_Standalone.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG07_TaoistApi.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG08_Manuals.cs" />
+    <Compile Include="AutoTest\Scenarios\Skill\TG10_ArtLibrary.cs" />
+    <Compile Include="AutoTest\Scenarios\Skill\TG11_ArtLibraryWindow.cs" />
     <Compile Include="AutoTest\Scenarios\Tool\TR01_Promo.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG02_SkillForge.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG03_SkillForgeLearnTeach.cs" />

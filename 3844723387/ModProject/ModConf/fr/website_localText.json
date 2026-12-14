@@ -1,0 +1,502 @@
+[
+	{
+		"id": "-1200003000",
+		"key": "doc_web_fouru_name",
+		"en|ch|tc|kr": "Site de Fouru"
+	},
+	{
+		"id": "-1200003001",
+		"key": "doc_web_fouru_intro",
+		"en|ch|tc|kr": "La bibliothèque d'arts de Dao of Creation : partagez vos arts martiaux, trouvez ceux des autres joueurs."
+	},
+	{
+		"id": "-1200003002",
+		"key": "doc_web_title",
+		"en|ch|tc|kr": "Bibliothèque d'arts"
+	},
+	{
+		"id": "-1200003003",
+		"key": "doc_web_upload",
+		"en|ch|tc|kr": "Publier"
+	},
+	{
+		"id": "-1200003004",
+		"key": "doc_web_uploaded",
+		"en|ch|tc|kr": "« {0} » est dans la bibliothèque d'arts :\n{1}"
+	},
+	{
+		"id": "-1200003005",
+		"key": "doc_web_err_duplicate",
+		"en|ch|tc|kr": "Vous avez déjà publié cet art martial :\n{1}"
+	},
+	{
+		"id": "-1200003006",
+		"key": "doc_web_err_no_slot",
+		"en|ch|tc|kr": "Plus d'emplacement de publication ({2} pour votre compte). Supprimez un de vos arts sur le site, ou devenez soutien pour en avoir plus."
+	},
+	{
+		"id": "-1200003007",
+		"key": "doc_web_err_invalid_code",
+		"en|ch|tc|kr": "Le site n'a pas pu lire cet art martial."
+	},
+	{
+		"id": "-1200003008",
+		"key": "doc_web_err_invalid_design",
+		"en|ch|tc|kr": "Le site a refusé cet art martial : il enfreint des règles du jeu ({3})."
+	},
+	{
+		"id": "-1200003009",
+		"key": "doc_web_err_signed_out",
+		"en|ch|tc|kr": "Votre compte n'est plus lié. Appuyez de nouveau sur Publier pour le lier."
+	},
+	{
+		"id": "-1200003010",
+		"key": "doc_web_err_permission",
+		"en|ch|tc|kr": "Le site ne permet pas à Dao of Creation de publier des arts pour ce compte."
+	},
+	{
+		"id": "-1200003011",
+		"key": "doc_web_err_banned",
+		"en|ch|tc|kr": "Ce compte ne peut pas publier d'arts."
+	},
+	{
+		"id": "-1200003012",
+		"key": "doc_web_err_outdated",
+		"en|ch|tc|kr": "Cette version de Dao of Creation est trop ancienne pour le site : mettez le mod à jour."
+	},
+	{
+		"id": "-1200003013",
+		"key": "doc_web_err_busy",
+		"en|ch|tc|kr": "Trop de publications pour le moment : réessayez plus tard."
+	},
+	{
+		"id": "-1200003014",
+		"key": "doc_web_err_unreachable",
+		"en|ch|tc|kr": "Le site ne répond pas : vérifiez votre connexion et réessayez."
+	},
+	{
+		"id": "-1200003015",
+		"key": "doc_web_err_error",
+		"en|ch|tc|kr": "La publication a échoué : réessayez plus tard."
+	},
+	{
+		"id": "-1200003016",
+		"key": "doc_web_err_link_stopped",
+		"en|ch|tc|kr": "Le compte n'a pas été lié : rien n'a été publié."
+	},
+	{
+		"id": "-1200003017",
+		"key": "doc_web_err_sync_off",
+		"en|ch|tc|kr": "Les échanges avec {0} sont désactivés dans sa page de compte (ModLib) : activez-les pour utiliser la bibliothèque d'arts."
+	},
+	{
+		"id": "-1200003018",
+		"key": "doc_web_download_hint",
+		"en|ch|tc|kr": "Copiez l'adresse d'un art de la bibliothèque (sa page sur le site) ou son numéro, puis appuyez sur « Ouvrir le lien copié »."
+	},
+	{
+		"id": "-1200003019",
+		"key": "doc_web_downloaded",
+		"en|ch|tc|kr": "Brouillon « {0} » téléchargé (par {1})."
+	},
+	{
+		"id": "-1200003020",
+		"key": "doc_web_err_not_found",
+		"en|ch|tc|kr": "Cet art n'est pas dans la bibliothèque (supprimé, masqué ou mauvais numéro)."
+	},
+	{
+		"id": "-1200003021",
+		"key": "doc_web_err_quota",
+		"en|ch|tc|kr": "Plus de téléchargement disponible pour votre compte ce mois-ci : voir le site."
+	},
+	{
+		"id": "-1200003022",
+		"key": "doc_web_err_signed_out_download",
+		"en|ch|tc|kr": "Votre compte n'est plus lié. Appuyez de nouveau sur Télécharger pour le lier."
+	},
+	{
+		"id": "-1200003023",
+		"key": "doc_web_err_permission_download",
+		"en|ch|tc|kr": "Le site ne permet pas à Dao of Creation de télécharger des arts pour ce compte."
+	},
+	{
+		"id": "-1200003024",
+		"key": "doc_web_err_banned_download",
+		"en|ch|tc|kr": "Ce compte ne peut pas télécharger d'arts."
+	},
+	{
+		"id": "-1200003025",
+		"key": "doc_web_err_busy_download",
+		"en|ch|tc|kr": "Trop de téléchargements pour le moment : réessayez plus tard."
+	},
+	{
+		"id": "-1200003026",
+		"key": "doc_web_err_error_download",
+		"en|ch|tc|kr": "Le téléchargement a échoué : réessayez plus tard."
+	},
+	{
+		"id": "-1200003027",
+		"key": "doc_web_err_link_stopped_download",
+		"en|ch|tc|kr": "Le compte n'a pas été lié : rien n'a été téléchargé."
+	},
+	{
+		"id": "-1200003028",
+		"key": "doc_web_library",
+		"en|ch|tc|kr": "Bibliothèque"
+	},
+	{
+		"id": "-1200003029",
+		"key": "doc_lib_back",
+		"en|ch|tc|kr": "Retour"
+	},
+	{
+		"id": "-1200003030",
+		"key": "doc_lib_tab_all",
+		"en|ch|tc|kr": "Tous les arts"
+	},
+	{
+		"id": "-1200003031",
+		"key": "doc_lib_tab_mine",
+		"en|ch|tc|kr": "Mes arts"
+	},
+	{
+		"id": "-1200003032",
+		"key": "doc_lib_all_kinds",
+		"en|ch|tc|kr": "Tous les types"
+	},
+	{
+		"id": "-1200003033",
+		"key": "doc_lib_all_elements",
+		"en|ch|tc|kr": "Tous les éléments"
+	},
+	{
+		"id": "-1200003034",
+		"key": "doc_lib_all_patterns",
+		"en|ch|tc|kr": "Tous les motifs"
+	},
+	{
+		"id": "-1200003035",
+		"key": "doc_lib_all_statuses",
+		"en|ch|tc|kr": "Tous les états"
+	},
+	{
+		"id": "-1200003036",
+		"key": "doc_lib_all_realms",
+		"en|ch|tc|kr": "Tous les royaumes"
+	},
+	{
+		"id": "-1200003037",
+		"key": "doc_lib_el_fire",
+		"en|ch|tc|kr": "Feu"
+	},
+	{
+		"id": "-1200003038",
+		"key": "doc_lib_el_frost",
+		"en|ch|tc|kr": "Givre"
+	},
+	{
+		"id": "-1200003039",
+		"key": "doc_lib_el_earth",
+		"en|ch|tc|kr": "Terre"
+	},
+	{
+		"id": "-1200003040",
+		"key": "doc_lib_el_thunder",
+		"en|ch|tc|kr": "Foudre"
+	},
+	{
+		"id": "-1200003041",
+		"key": "doc_lib_el_wood",
+		"en|ch|tc|kr": "Bois"
+	},
+	{
+		"id": "-1200003042",
+		"key": "doc_lib_el_wind",
+		"en|ch|tc|kr": "Vent"
+	},
+	{
+		"id": "-1200003043",
+		"key": "doc_lib_el_sword",
+		"en|ch|tc|kr": "Épée"
+	},
+	{
+		"id": "-1200003044",
+		"key": "doc_lib_el_blade",
+		"en|ch|tc|kr": "Sabre"
+	},
+	{
+		"id": "-1200003045",
+		"key": "doc_lib_el_spear",
+		"en|ch|tc|kr": "Lance"
+	},
+	{
+		"id": "-1200003046",
+		"key": "doc_lib_el_fist",
+		"en|ch|tc|kr": "Poing"
+	},
+	{
+		"id": "-1200003047",
+		"key": "doc_lib_el_palm",
+		"en|ch|tc|kr": "Paume"
+	},
+	{
+		"id": "-1200003048",
+		"key": "doc_lib_el_finger",
+		"en|ch|tc|kr": "Doigt"
+	},
+	{
+		"id": "-1200003049",
+		"key": "doc_lib_realm_n",
+		"en|ch|tc|kr": "Royaume {0}"
+	},
+	{
+		"id": "-1200003050",
+		"key": "doc_lib_realm",
+		"en|ch|tc|kr": "Royaume"
+	},
+	{
+		"id": "-1200003051",
+		"key": "doc_lib_sort_new",
+		"en|ch|tc|kr": "Plus récents"
+	},
+	{
+		"id": "-1200003052",
+		"key": "doc_lib_sort_liked",
+		"en|ch|tc|kr": "Plus aimés"
+	},
+	{
+		"id": "-1200003053",
+		"key": "doc_lib_sort_copied",
+		"en|ch|tc|kr": "Plus appris"
+	},
+	{
+		"id": "-1200003054",
+		"key": "doc_lib_sort_points",
+		"en|ch|tc|kr": "Plus de points"
+	},
+	{
+		"id": "-1200003055",
+		"key": "doc_lib_page",
+		"en|ch|tc|kr": "Page {0}"
+	},
+	{
+		"id": "-1200003056",
+		"key": "doc_lib_loading",
+		"en|ch|tc|kr": "Chargement..."
+	},
+	{
+		"id": "-1200003057",
+		"key": "doc_lib_none",
+		"en|ch|tc|kr": "Aucun art trouvé : modifiez la recherche ou les filtres."
+	},
+	{
+		"id": "-1200003058",
+		"key": "doc_lib_none_mine",
+		"en|ch|tc|kr": "Vous n'avez encore publié aucun art : choisissez un brouillon dans Dao Insight et appuyez sur Publier."
+	},
+	{
+		"id": "-1200003059",
+		"key": "doc_lib_by",
+		"en|ch|tc|kr": "Par {0}"
+	},
+	{
+		"id": "-1200003060",
+		"key": "doc_lib_likes",
+		"en|ch|tc|kr": "J'aime"
+	},
+	{
+		"id": "-1200003061",
+		"key": "doc_lib_copies",
+		"en|ch|tc|kr": "Appris"
+	},
+	{
+		"id": "-1200003062",
+		"key": "doc_lib_hidden",
+		"en|ch|tc|kr": "Masqué : vous seul le voyez."
+	},
+	{
+		"id": "-1200003063",
+		"key": "doc_lib_not_valid",
+		"en|ch|tc|kr": "Ce modèle ne suit plus les règles actuelles : il peut être refusé à la forge."
+	},
+	{
+		"id": "-1200003064",
+		"key": "doc_lib_liked",
+		"en|ch|tc|kr": "Vous aimez cet art."
+	},
+	{
+		"id": "-1200003065",
+		"key": "doc_lib_learn",
+		"en|ch|tc|kr": "Apprendre en brouillon"
+	},
+	{
+		"id": "-1200003066",
+		"key": "doc_lib_like",
+		"en|ch|tc|kr": "J'aime"
+	},
+	{
+		"id": "-1200003067",
+		"key": "doc_lib_unlike",
+		"en|ch|tc|kr": "Je n'aime plus"
+	},
+	{
+		"id": "-1200003068",
+		"key": "doc_lib_paste",
+		"en|ch|tc|kr": "Ouvrir le lien copié"
+	},
+	{
+		"id": "-1200003069",
+		"key": "doc_lib_name",
+		"en|ch|tc|kr": "Nom"
+	},
+	{
+		"id": "-1200003070",
+		"key": "doc_lib_desc",
+		"en|ch|tc|kr": "Description"
+	},
+	{
+		"id": "-1200003071",
+		"key": "doc_lib_save",
+		"en|ch|tc|kr": "Enregistrer"
+	},
+	{
+		"id": "-1200003072",
+		"key": "doc_lib_hide",
+		"en|ch|tc|kr": "Masquer"
+	},
+	{
+		"id": "-1200003073",
+		"key": "doc_lib_show",
+		"en|ch|tc|kr": "Afficher"
+	},
+	{
+		"id": "-1200003074",
+		"key": "doc_lib_delete",
+		"en|ch|tc|kr": "Supprimer"
+	},
+	{
+		"id": "-1200003075",
+		"key": "doc_lib_delete_ask",
+		"en|ch|tc|kr": "Supprimer « {0} » de la bibliothèque d'arts ? Ses j'aime sont perdus ; votre brouillon dans le jeu reste."
+	},
+	{
+		"id": "-1200003076",
+		"key": "doc_lib_saved",
+		"en|ch|tc|kr": "« {0} » enregistré."
+	},
+	{
+		"id": "-1200003077",
+		"key": "doc_lib_deleted",
+		"en|ch|tc|kr": "« {0} » supprimé de la bibliothèque."
+	},
+	{
+		"id": "-1200003078",
+		"key": "doc_lib_hidden_now",
+		"en|ch|tc|kr": "« {0} » est masqué."
+	},
+	{
+		"id": "-1200003079",
+		"key": "doc_lib_shown_now",
+		"en|ch|tc|kr": "« {0} » est visible de tous."
+	},
+	{
+		"id": "-1200003080",
+		"key": "doc_lib_err_no_name",
+		"en|ch|tc|kr": "Donnez un nom à l'art."
+	},
+	{
+		"id": "-1200003081",
+		"key": "doc_lib_err_not_found",
+		"en|ch|tc|kr": "Cet art n'est plus dans la bibliothèque."
+	},
+	{
+		"id": "-1200003082",
+		"key": "doc_lib_err_signed_out",
+		"en|ch|tc|kr": "Le compte a été déconnecté du site : rouvrez la bibliothèque pour le lier."
+	},
+	{
+		"id": "-1200003083",
+		"key": "doc_lib_err_permission",
+		"en|ch|tc|kr": "Dao of Creation ne peut pas faire cela sur le site : mettez le mod à jour."
+	},
+	{
+		"id": "-1200003084",
+		"key": "doc_lib_err_banned",
+		"en|ch|tc|kr": "Votre compte ne peut pas faire cela sur le site pour le moment."
+	},
+	{
+		"id": "-1200003085",
+		"key": "doc_lib_err_own_art",
+		"en|ch|tc|kr": "Vous ne pouvez pas aimer votre propre art."
+	},
+	{
+		"id": "-1200003086",
+		"key": "doc_lib_err_invalid",
+		"en|ch|tc|kr": "Le site a refusé la modification : vérifiez le nom et la description."
+	},
+	{
+		"id": "-1200003087",
+		"key": "doc_lib_err_busy",
+		"en|ch|tc|kr": "Trop de requêtes : réessayez dans un instant."
+	},
+	{
+		"id": "-1200003088",
+		"key": "doc_lib_err_maintenance",
+		"en|ch|tc|kr": "Le site est en maintenance : réessayez plus tard."
+	},
+	{
+		"id": "-1200003089",
+		"key": "doc_lib_err_error",
+		"en|ch|tc|kr": "Le site n'a pas répondu comme prévu : réessayez plus tard."
+	},
+	{
+		"id": "-1200003090",
+		"key": "doc_lib_err_link_stopped",
+		"en|ch|tc|kr": "Le compte n'a pas été lié : la bibliothèque n'a pas été ouverte."
+	},
+	{
+		"id": "-1200003091",
+		"key": "doc_lib_tab_liked",
+		"en|ch|tc|kr": "Aimés"
+	},
+	{
+		"id": "-1200003092",
+		"key": "doc_lib_none_liked",
+		"en|ch|tc|kr": "Vous n'aimez encore aucun art : appuyez sur J'aime sur un art de la bibliothèque."
+	},
+	{
+		"id": "-1200003093",
+		"key": "doc_lib_page_total",
+		"en|ch|tc|kr": "Page {0} · {1} arts"
+	},
+	{
+		"id": "-1200003094",
+		"key": "doc_lib_dates",
+		"en|ch|tc|kr": "{0} (modèle du {1})"
+	},
+	{
+		"id": "-1200003095",
+		"key": "doc_lib_design",
+		"en|ch|tc|kr": "Mettre à jour le modèle"
+	},
+	{
+		"id": "-1200003096",
+		"key": "doc_lib_design_ask",
+		"en|ch|tc|kr": "Remplacer le modèle de « {0} » par votre brouillon « {1} » ? Son nom, sa description, ses j'aime et son nombre d'apprentissages restent."
+	},
+	{
+		"id": "-1200003097",
+		"key": "doc_lib_design_no_draft",
+		"en|ch|tc|kr": "Choisissez un brouillon dans Dao Insight, puis ouvrez la bibliothèque : ce brouillon devient le modèle."
+	},
+	{
+		"id": "-1200003098",
+		"key": "doc_lib_design_saved",
+		"en|ch|tc|kr": "Le modèle de « {0} » est mis à jour."
+	},
+	{
+		"id": "-1200003099",
+		"key": "doc_lib_err_unsupported",
+		"en|ch|tc|kr": "Le site ne sait pas encore faire cela : réessayez après sa mise à jour."
+	}
+]

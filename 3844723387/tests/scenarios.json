@@ -512,6 +512,64 @@
       ]
     },
     {
+      "id": "TG-10",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Art library: Upload and Download of drafts on the Fouru website",
+      "description": "The art library of the Fouru website from the drafts of Dao Insight (page 1, under Copy code / Paste code; Download is also Open copied link of the Art library window, TG-11), against a website of the test (a local server, a test session of the account: no real account, no browser). Upload: the draft sent as its DOC1 code by POST /api/integrate/tol/v1/arts with the token and X-Fouru-Mod of Dao of Creation, the answers told in a message (uploaded with the page of the art, already uploaded, no permission). Download: the art named by the address of its page (or its number) copied by the player, GET /api/integrate/tol/v1/arts/{id}/code, the code made a draft (listed, selected), an art not found told. The player's sync off, no buttons and no link while the website has no address. The player's drafts and settings are restored.",
+      "preconditions": "Test save loaded",
+      "steps": [
+        "A draft, a website of the test, open Dao Insight",
+        "Drafts page: Upload",
+        "Upload again twice",
+        "Download: not an address, then the page of an art",
+        "Download an art that is not there",
+        "Sync off: Upload, Download",
+        "No address: Upload, Art library, Download",
+        "Restore"
+      ],
+      "expected": [
+        "Upload and Art library buttons on the drafts page",
+        "One POST to /api/integrate/tol/v1/arts: the token, X-Fouru-Mod tol/dao-of-creation@<version>, the DOC1 code and the name of the draft; the player told its page",
+        "Already uploaded: its page told; 403 client_scope: the reason told",
+        "Not an address: the player told what to copy, no call; the page of an art: one GET of its code, a new draft of its name listed and selected, the player told its name and author",
+        "404: told, no draft more",
+        "Nothing sent, the player told the sync is off",
+        "No buttons, no library window, nothing sent, no link started, the player told the website is not open"
+      ]
+    },
+    {
+      "id": "TG-11",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Art library window: browse, search, learn, like, change, redesign and delete one's own arts",
+      "description": "The Art Library window (Art library of the drafts page of Dao Insight) against a website of the test (TG-10's local server, a test session of the account named test: no real account, no browser). All arts: the first page asked (GET /api/integrate/tol/v1/arts?sort=new&page=1 with the token and X-Fouru-Mod), the first art opened (GET /tol/v1/arts/{id}: its description and code, its design described, its effect played), the numbers of the filters (GET /tol/v1/arts/facets: after the names of the values; the website's answers to it kept apart), liked (POST .../like), learnt as a draft (GET .../code). Liked arts (liked=1, with its numbers). My arts (author=test): the author's fields with its name, renamed and described (PATCH), a new design (PATCH with only the code of a draft: the art answered in its place, same id), hidden (PATCH hidden), deleted (DELETE, the page asked again: empty). A filter (kind) and the other list in the path; a 503 answer told in the window. Back: Dao Insight on its drafts, the learnt draft selected. The player's drafts and settings are restored.",
+      "preconditions": "Test save loaded",
+      "steps": [
+        "A website of the test; Art library",
+        "All arts: the first art opened; Like",
+        "Learn as draft",
+        "Liked arts",
+        "My arts: Save a new name and description",
+        "Update design",
+        "Hide, Delete",
+        "Kind filter; All arts (503)",
+        "Back",
+        "Restore"
+      ],
+      "expected": [
+        "Dao Insight closed, the library open; GET of the first page then of the first art; one art listed, a next page; its description and code; no author's fields; GET /tol/v1/arts/facets: total 1, Spell (1), Attack (0)",
+        "POST /tol/v1/arts/77/like; liked, its likes 6",
+        "GET /tol/v1/arts/77/code; a draft of the art",
+        "GET ...?liked=1 then /tol/v1/arts/77: liked, another's; facets?liked=1",
+        "GET ...?author=test then /tol/v1/arts/42; the author's fields with its name; Like refused; PATCH {name, description}; the player told",
+        "PATCH {code} only; the art answered in its place (id 42, its code, 20 points), its name kept",
+        "PATCH {hidden:true}; DELETE /tol/v1/arts/42 then the page again, empty, nothing selected",
+        "kind=spell&author=test, then kind=spell without the author; 503: maintenance, nothing listed",
+        "The library closed, Dao Insight on its drafts with the learnt draft selected"
+      ]
+    },
+    {
       "id": "TR-01",
       "kind": "tool",
       "feature": "Promo",

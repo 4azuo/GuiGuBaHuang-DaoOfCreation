@@ -73,6 +73,51 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
   `SkillForgeEvent.ImportDraft`: unknown kind / effect refused, renamed when the player has a draft of that name; its effect,
   forms and insight are checked when it is written); a structure of an NPC's forged art that hits the player may be noted as
   a draft (`SeeTechnique`).
+- **Art library** (the Fouru website), from the drafts of page 1 (`SkillForgeEvent.Library.cs`; header
+  `X-Fouru-Mod: tol/dao-of-creation@<version>`, the permissions of the website for that client):
+  - "Upload" (under "Copy code") sends the selected draft (`Helper/ArtUpload.cs`: POST `/api/integrate/tol/v1/arts` with
+    its DOC1 code, name and description, permission `arts:upload`); the answer told: the page of the art, already uploaded
+    (its page), no slot left (the slots of the account), a design the game cannot make, and the errors below.
+  - "Art library" (under "Paste code") opens the **Art Library window** (`SkillForgeEvent.Browse.cs`, `Helper/ArtLibrary.cs`;
+    Dao Insight is closed under it, "Back" opens it again on its drafts with the draft learnt last selected):
+    - three lists: **All arts**, **My arts** (`author=<the account>`: with the hidden ones) and **Liked** (`liked=1`: the
+      arts the player liked); search by the name of the art or of its effect, filters kind / element / pattern / status /
+      realm, order newest / most liked / most learnt / most points; pages of 24 (GET `/api/integrate/tol/v1/arts?...`,
+      "<" / ">" while the website says there is more);
+    - the number of arts of each filter value after its name ("Fire (3)": each filter counted with the others, not its
+      own) and the total under the list (GET `/tol/v1/arts/facets` with the search, once the list and its first art are
+      answered; asked again after a new search, a deletion or a new design; no numbers when it fails);
+    - the selected art: its effect plays, its design is described as a draft is (kind, effect, stages, flaws, points
+      against the player's limit, a locked effect), with its author, realm, likes, times learnt, upload date, hidden, no
+      longer valid under today's rules (GET `/tol/v1/arts/{id}`: the code read there is not counted as a copy);
+    - **Learn as draft**: the art's code asked (the Download below) and made a draft, forged later as any draft, with its
+      price (no martial art is given);
+    - **Like / Unlike** another player's art (POST / DELETE `/tol/v1/arts/{id}/like`, permission `arts:like`);
+    - the player's own art: **Name**, **Description** and **Save** (PATCH `/tol/v1/arts/{id}`), **Hide / Show** (PATCH
+      `hidden`), **Delete** after a question (DELETE; the page asked again), **Update design** (in the place of Like) after a
+      question: the draft selected in Dao Insight when the library was opened becomes its design (PATCH `/tol/v1/arts/{id}`
+      with its code only; the website checks it as an upload and keeps the id, name, description, likes and copies; the
+      art answered is shown in its place, with the date of its design). Refused: not a DOC1, against the rules of the game,
+      another of the player's arts has it (its page); a website older than the call: "cannot do this yet";
+    - one call at a time (the buttons wait), its failure told in the window or in a message (not found, signed out, no
+      permission, banned or muted, one's own art, refused change or design, too many calls, maintenance, mod too old, no
+      answer).
+  - "Open copied link" (Art Library window) makes a draft of an art of the library: the player copies the address of its page
+    (`/tol/arts/view?id=N`) or its number, then presses it (`Helper/ArtDownload.cs`: GET
+    `/api/integrate/tol/v1/arts/{id}/code`, permission `arts:code`; free, the website counts the copy). The code goes
+    through `ImportDraft` as a pasted one (unknown kind / effect refused, renamed when the player has a draft of that
+    name); the new draft is listed and selected, the player told its name and author. Errors: not the address of an art
+    (what to copy), not found (deleted, hidden, wrong number), no download left (if the website limits them one day).
+  - The account is ModLib's website account "fouru" (`Helper/FouruWebsite.cs`, declared as Myriad Races declares it: one
+    link shared by the mods). It is linked only when the player presses Upload or Art library (`WebAccount.RequireLink`, next
+    page `/tol/arts`): straight in the browser, no window of the game describing the website, no "linked" notice; once
+    linked the action goes on. The calls run on a thread (ModLib `PostJson` / `GetJson`), their answers are told on the main
+    thread in a message; also told: signed out, no permission, banned, mod too old, too many calls, no answer, a failed link,
+    the player's sync off (account page of ModLib).
+  - The website: https://fpage.site (`FouruWebsite.API_BASE` = `https://fpage.site/api/integrate`, the same in Myriad
+    Races: the first declaration of "fouru" is the one every mod gets; the variable `FOURU_API_BASE` points to a
+    development server instead). The buttons are shown only while the account has an address (`IsOpen`). No donation link or support window in the game (ModLib
+    2.4.8). TG-10.
 - **Effects**: only the 12 attributes of the game (blade, spear, sword, fist, palm, finger, fire, frost, thunder, wind,
   earth, wood: ModLib `scripts/classify-effect-elements.py`); effects that are a unit of a skill are never offered
   (`BannedEffects`; one found when shown: taken out, its unit part removed - ModLib `BattleEffectHelper.RemoveUnitParts` -,

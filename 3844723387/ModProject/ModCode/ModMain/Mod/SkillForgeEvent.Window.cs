@@ -39,7 +39,7 @@ namespace MOD_rLvJjS.Mod
         public static bool DraftsMode { get; private set; }
         public static int SelectedDraft { get; private set; } = -1;
         private static UIItemButton _manualsButton;
-        private static UIItemButton _draftsButton, _deleteDraftButton, _searchButton, _copyCodeButton, _pasteCodeButton;
+        private static UIItemButton _draftsButton, _deleteDraftButton, _searchButton, _copyCodeButton, _pasteCodeButton, _uploadButton, _libraryButton;
 
         /// <summary>The open window (null: closed), its preview, the page shown (1-4).</summary>
         public static UICustom1 Window { get; private set; }
@@ -399,6 +399,7 @@ namespace MOD_rLvJjS.Mod
             TypeFilter = 0;
             Search();
             ShowTab(1);
+            BackToDrafts();
         }
 
         /// <summary>Closes the window and its preview.</summary>
@@ -422,12 +423,14 @@ namespace MOD_rLvJjS.Mod
             base.OnTimeUpdate1000ms();
             var forgeOpen = Window != null && Window.UI.IsExists();
             var fusionOpen = FusionWindow != null && FusionWindow.UI.IsExists();
-            if (Preview != null && !forgeOpen && !fusionOpen)
+            var libraryOpen = LibraryWindow != null && LibraryWindow.UI.IsExists();
+            if (Preview != null && !forgeOpen && !fusionOpen && !libraryOpen)
             {
                 Preview.Dispose();
                 Preview = null;
                 Window = null;
                 FusionWindow = null;
+                LibraryWindow = null;
                 Selected = null;
             }
             CheckFusionStory();
@@ -455,6 +458,8 @@ namespace MOD_rLvJjS.Mod
                 _deleteDraftButton.Active(DraftsMode);
                 _copyCodeButton.Active(DraftsMode);
                 _pasteCodeButton.Active(DraftsMode);
+                _uploadButton.Active(DraftsMode && LibraryOffered);
+                _libraryButton.Active(DraftsMode && LibraryOffered);
                 ShowPage(Page);
             }
             else
@@ -533,8 +538,16 @@ namespace MOD_rLvJjS.Mod
             _copyCodeButton = P1(ui.AddButton(listX - 78f, _top - 40f, () => ClickCopyCode(), GameTool.LS("doc_skillforge_draft_copy")).Size(146f, 32f).Align(TextAnchor.MiddleCenter));
             _copyCodeButton.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => DraftsMode && SelectedDraft >= 0) });
             _pasteCodeButton = P1(ui.AddButton(listX + 78f, _top - 40f, () => ClickPasteCode(), GameTool.LS("doc_skillforge_draft_paste")).Size(146f, 32f).Align(TextAnchor.MiddleCenter));
+            // the art library of the website: under "Copy code" / "Paste code", in the place of the search (only when the website is open)
+            _uploadButton = P1(ui.AddButton(listX - 78f, _top - 76f, () => ClickUpload(), GameTool.LS("doc_web_upload")).Size(146f, 32f).Align(TextAnchor.MiddleCenter));
+            _uploadButton.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => DraftsMode && SelectedDraft >= 0 && !Uploading) });
+            // the library window (browse, learn, like, the player's own arts)
+            _libraryButton = P1(ui.AddButton(listX + 78f, _top - 76f, () => ClickLibrary(), GameTool.LS("doc_web_library")).Size(146f, 32f).Align(TextAnchor.MiddleCenter));
+            _libraryButton.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => DraftsMode) });
             _copyCodeButton.Active(false);
             _pasteCodeButton.Active(false);
+            _uploadButton.Active(false);
+            _libraryButton.Active(false);
         }
 
         /// <summary>The code copied / pasted last (tests).</summary>
@@ -586,6 +599,8 @@ namespace MOD_rLvJjS.Mod
             _deleteDraftButton.Active(on && Tab == TAB_EFFECT);
             _copyCodeButton.Active(on && Tab == TAB_EFFECT);
             _pasteCodeButton.Active(on && Tab == TAB_EFFECT);
+            _uploadButton.Active(on && Tab == TAB_EFFECT && LibraryOffered);
+            _libraryButton.Active(on && Tab == TAB_EFFECT && LibraryOffered);
             if (on)
             {
                 Preview?.Clear();
