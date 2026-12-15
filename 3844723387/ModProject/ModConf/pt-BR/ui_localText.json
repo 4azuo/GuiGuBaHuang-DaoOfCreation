@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} não é suportado no ModLib {1}!\nInstale o ModLib {2} ou superior."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Aviso"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Forje suas próprias habilidades: funda, refine e molde técnicas num Dao só seu. Seu apoio financia novos caminhos de forja e efeitos."
+	}
+]

@@ -1,0 +1,3197 @@
+[
+	{
+		"id": "-1200001303",
+		"key": "doc_opt_title",
+		"en|ch|tc|kr": "Dao Stworzenia"
+	},
+	{
+		"id": "-1200001000",
+		"key": "doc_skillforge_button",
+		"en|ch|tc|kr": "Wgląd Dao"
+	},
+	{
+		"id": "-1200001001",
+		"key": "doc_skillforge_title",
+		"en|ch|tc|kr": "Wgląd Dao"
+	},
+	{
+		"id": "-1200001002",
+		"key": "doc_skillforge_close",
+		"en|ch|tc|kr": "Zamknij"
+	},
+	{
+		"id": "-1200001003",
+		"key": "doc_skillforge_no_catalog",
+		"en|ch|tc|kr": "Brakuje katalogu efektów (skillforge_effectcatalog.json)."
+	},
+	{
+		"id": "-1200001004",
+		"key": "doc_skillforge_kind_all",
+		"en|ch|tc|kr": "Wszystkie rodzaje sztuk walki"
+	},
+	{
+		"id": "-1200001005",
+		"key": "doc_skillforge_search",
+		"en|ch|tc|kr": "Szukaj"
+	},
+	{
+		"id": "-1200001008",
+		"key": "doc_skillforge_martial_type",
+		"en|ch|tc|kr": "Sztuka walki"
+	},
+	{
+		"id": "-1200001010",
+		"key": "doc_skillforge_create",
+		"en|ch|tc|kr": "Stwórz księgę"
+	},
+	{
+		"id": "-1200001011",
+		"key": "doc_skillforge_no_preview",
+		"en|ch|tc|kr": "(brak podglądu: nie można wczytać efektu)"
+	},
+	{
+		"id": "-1200001017",
+		"key": "doc_skillforge_failed",
+		"en|ch|tc|kr": "Nie udało się stworzyć księgi."
+	},
+	{
+		"id": "-1200001018",
+		"key": "doc_skillforge_created",
+		"en|ch|tc|kr": "\"{0}\" ({1}, królestwo {2}, jakość {3}) zostało spisane i trafiło do twojej torby."
+	},
+	{
+		"id": "-1200001020",
+		"key": "doc_skillforge_tab1",
+		"en|ch|tc|kr": "① Efekt"
+	},
+	{
+		"id": "-1200001021",
+		"key": "doc_skillforge_tab2",
+		"en|ch|tc|kr": "② Ustawienia"
+	},
+	{
+		"id": "-1200001022",
+		"key": "doc_skillforge_tab3",
+		"en|ch|tc|kr": "③ Kompromisy"
+	},
+	{
+		"id": "-1200001028",
+		"key": "doc_skillforge_next_settings",
+		"en|ch|tc|kr": "Ustawienia >"
+	},
+	{
+		"id": "-1200001029",
+		"key": "doc_skillforge_next_show",
+		"en|ch|tc|kr": "Pokaz >"
+	},
+	{
+		"id": "-1200001030",
+		"key": "doc_skillforge_back_effect",
+		"en|ch|tc|kr": "< Efekt"
+	},
+	{
+		"id": "-1200001031",
+		"key": "doc_skillforge_back_settings",
+		"en|ch|tc|kr": "< Ustawienia"
+	},
+	{
+		"id": "-1200001032",
+		"key": "doc_skillforge_pattern",
+		"en|ch|tc|kr": "Wzór"
+	},
+	{
+		"id": "-1200001033",
+		"key": "doc_skillforge_pattern_projectile",
+		"en|ch|tc|kr": "Pociski"
+	},
+	{
+		"id": "-1200001034",
+		"key": "doc_skillforge_pattern_strike",
+		"en|ch|tc|kr": "Uderzenie"
+	},
+	{
+		"id": "-1200001035",
+		"key": "doc_skillforge_pattern_rain",
+		"en|ch|tc|kr": "Deszcz"
+	},
+	{
+		"id": "-1200001440",
+		"key": "doc_form_rain",
+		"en|ch|tc|kr": "Deszcz"
+	},
+	{
+		"id": "-1200001036",
+		"key": "doc_skillforge_pattern_area",
+		"en|ch|tc|kr": "Aura"
+	},
+	{
+		"id": "-1200001444",
+		"key": "doc_form_area",
+		"en|ch|tc|kr": "Aura"
+	},
+	{
+		"id": "-1200001037",
+		"key": "doc_skillforge_p_delay",
+		"en|ch|tc|kr": "Czas rzucania"
+	},
+	{
+		"id": "-1200001356",
+		"key": "doc_help_delayms_t",
+		"en|ch|tc|kr": "Czas rzucania"
+	},
+	{
+		"id": "-1200001038",
+		"key": "doc_skillforge_p_scale",
+		"en|ch|tc|kr": "Rozmiar"
+	},
+	{
+		"id": "-1200001358",
+		"key": "doc_help_scale_t",
+		"en|ch|tc|kr": "Rozmiar"
+	},
+	{
+		"id": "-1200001039",
+		"key": "doc_skillforge_p_life",
+		"en|ch|tc|kr": "Czas trwania"
+	},
+	{
+		"id": "-1200001111",
+		"key": "doc_skillforge_duration_label",
+		"en|ch|tc|kr": "Czas trwania"
+	},
+	{
+		"id": "-1200001211",
+		"key": "doc_skillforge_status_sec",
+		"en|ch|tc|kr": "Czas trwania"
+	},
+	{
+		"id": "-1200001360",
+		"key": "doc_help_lifems_t",
+		"en|ch|tc|kr": "Czas trwania"
+	},
+	{
+		"id": "-1200001040",
+		"key": "doc_skillforge_p_count",
+		"en|ch|tc|kr": "Liczba"
+	},
+	{
+		"id": "-1200001362",
+		"key": "doc_help_count_t",
+		"en|ch|tc|kr": "Liczba"
+	},
+	{
+		"id": "-1200001041",
+		"key": "doc_skillforge_p_spread",
+		"en|ch|tc|kr": "Rozrzut"
+	},
+	{
+		"id": "-1200001042",
+		"key": "doc_skillforge_p_speed",
+		"en|ch|tc|kr": "Prędkość"
+	},
+	{
+		"id": "-1200001043",
+		"key": "doc_skillforge_p_range",
+		"en|ch|tc|kr": "Zasięg"
+	},
+	{
+		"id": "-1200001044",
+		"key": "doc_skillforge_p_radius",
+		"en|ch|tc|kr": "Promień"
+	},
+	{
+		"id": "-1200001045",
+		"key": "doc_skillforge_p_hits",
+		"en|ch|tc|kr": "Trafienia"
+	},
+	{
+		"id": "-1200001046",
+		"key": "doc_skillforge_p_interval",
+		"en|ch|tc|kr": "Odstęp"
+	},
+	{
+		"id": "-1200001368",
+		"key": "doc_help_intervalms_t",
+		"en|ch|tc|kr": "Odstęp"
+	},
+	{
+		"id": "-1200001047",
+		"key": "doc_skillforge_name_label",
+		"en|ch|tc|kr": "Nazwa"
+	},
+	{
+		"id": "-1200001055",
+		"key": "doc_skillforge_name",
+		"en|ch|tc|kr": "{0} {1} {2}"
+	},
+	{
+		"id": "-1200001056",
+		"key": "doc_skillforge_comprehended",
+		"en|ch|tc|kr": "Pojęto efekt {0}!"
+	},
+	{
+		"id": "-1200001057",
+		"key": "doc_skillforge_err_no_effect",
+		"en|ch|tc|kr": "Wybierz efekt."
+	},
+	{
+		"id": "-1200001058",
+		"key": "doc_skillforge_err_locked",
+		"en|ch|tc|kr": "Ten efekt nie został jeszcze pojęty."
+	},
+	{
+		"id": "-1200001059",
+		"key": "doc_skillforge_err_too_big",
+		"en|ch|tc|kr": "Ten efekt obejmuje całą bitwę: nie można go użyć."
+	},
+	{
+		"id": "-1200001060",
+		"key": "doc_skillforge_err_essence",
+		"en|ch|tc|kr": "Za mało Esencji Dao: potrzeba {0}, zostało {1}."
+	},
+	{
+		"id": "-1200001061",
+		"key": "doc_skillforge_fusion_button",
+		"en|ch|tc|kr": "Fuzja Sztuk"
+	},
+	{
+		"id": "-1200001063",
+		"key": "doc_skillforge_fusion_title",
+		"en|ch|tc|kr": "Fuzja Sztuk"
+	},
+	{
+		"id": "-1200001384",
+		"key": "doc_help_fusion_t",
+		"en|ch|tc|kr": "Fuzja Sztuk"
+	},
+	{
+		"id": "-1200001062",
+		"key": "doc_skillforge_fusion_locked_button",
+		"en|ch|tc|kr": "Fuzja Sztuk ({0}/{1})"
+	},
+	{
+		"id": "-1200001064",
+		"key": "doc_skillforge_fusion_requirements",
+		"en|ch|tc|kr": "Fuzja Sztuk jest dla ciebie wciąż zamknięta.\nPojęcie: {0}/{1} (używaj własnych sztuk walki w bitwie)\nWymagane królestwo: {2} (twoje: {3})"
+	},
+	{
+		"id": "-1200001065",
+		"key": "doc_skillforge_fusion_locked",
+		"en|ch|tc|kr": "Fuzja Sztuk nie jest jeszcze otwarta."
+	},
+	{
+		"id": "-1200001066",
+		"key": "doc_skillforge_fusion_opened",
+		"en|ch|tc|kr": "Fuzja Sztuk otwarta: dwie twoje sztuki walki mogą stać się jedną."
+	},
+	{
+		"id": "-1200001067",
+		"key": "doc_skillforge_story",
+		"en|ch|tc|kr": "Noc po nocy odtwarzasz sztuki, które stworzyłeś. Nagle nici qi dwóch technik ocierają się o siebie i łączą, jak dwa strumienie spotykające się w jednej rzece.\nDziesięć tysięcy metod wraca do jedności: co stworzyłeś, możesz też połączyć."
+	},
+	{
+		"id": "-1200001068",
+		"key": "doc_skillforge_story_opt",
+		"en|ch|tc|kr": "Pojmij Fuzję Sztuk"
+	},
+	{
+		"id": "-1200001070",
+		"key": "doc_skillforge_fusion_pick2",
+		"en|ch|tc|kr": "Wybierz dwie sztuki walki tego samego rodzaju."
+	},
+	{
+		"id": "-1200001071",
+		"key": "doc_skillforge_fusion_same_kind",
+		"en|ch|tc|kr": "Połączyć można tylko sztuki walki tego samego rodzaju."
+	},
+	{
+		"id": "-1200001072",
+		"key": "doc_skillforge_fusion_none",
+		"en|ch|tc|kr": "Brak wyuczonej własnej sztuki walki. Najpierw naucz się księgi stworzonej Wglądem Dao."
+	},
+	{
+		"id": "-1200001075",
+		"key": "doc_skillforge_fusion_do",
+		"en|ch|tc|kr": "Połącz"
+	},
+	{
+		"id": "-1200001391",
+		"key": "doc_skillforge_p_fuse",
+		"en|ch|tc|kr": "Połącz"
+	},
+	{
+		"id": "-1200001424",
+		"key": "doc_help_fusems_t",
+		"en|ch|tc|kr": "Połącz"
+	},
+	{
+		"id": "-1200001520",
+		"key": "doc_form_fuse",
+		"en|ch|tc|kr": "Połącz"
+	},
+	{
+		"id": "-1200001076",
+		"key": "doc_skillforge_fusion_done",
+		"en|ch|tc|kr": "\"{0}\" narodziła się: {1} etapów, królestwo {2}, jakość {3}."
+	},
+	{
+		"id": "-1200001077",
+		"key": "doc_skillforge_kind_left",
+		"en|ch|tc|kr": "Sztuka"
+	},
+	{
+		"id": "-1200001078",
+		"key": "doc_skillforge_kind_right",
+		"en|ch|tc|kr": "Zaklęcie"
+	},
+	{
+		"id": "-1200001312",
+		"key": "doc_opt_dmg_right",
+		"en|ch|tc|kr": "Zaklęcie"
+	},
+	{
+		"id": "-1200001079",
+		"key": "doc_skillforge_kind_step",
+		"en|ch|tc|kr": "Krok"
+	},
+	{
+		"id": "-1200001080",
+		"key": "doc_skillforge_kind_ultimate",
+		"en|ch|tc|kr": "Sztuka Najwyższa"
+	},
+	{
+		"id": "-1200001081",
+		"key": "doc_skillforge_pat_projectile",
+		"en|ch|tc|kr": "Lecący"
+	},
+	{
+		"id": "-1200001082",
+		"key": "doc_skillforge_pat_strike",
+		"en|ch|tc|kr": "Kruszący"
+	},
+	{
+		"id": "-1200001083",
+		"key": "doc_skillforge_pat_rain",
+		"en|ch|tc|kr": "Deszczowy"
+	},
+	{
+		"id": "-1200001084",
+		"key": "doc_skillforge_pat_area",
+		"en|ch|tc|kr": "Strzegący"
+	},
+	{
+		"id": "-1200001085",
+		"key": "doc_skillforge_el_fire",
+		"en|ch|tc|kr": "Płonący"
+	},
+	{
+		"id": "-1200001087",
+		"key": "doc_skillforge_el_frost",
+		"en|ch|tc|kr": "Mroźny"
+	},
+	{
+		"id": "-1200001089",
+		"key": "doc_skillforge_el_earth",
+		"en|ch|tc|kr": "Górski"
+	},
+	{
+		"id": "-1200001090",
+		"key": "doc_skillforge_el_thunder",
+		"en|ch|tc|kr": "Gromowy"
+	},
+	{
+		"id": "-1200001091",
+		"key": "doc_skillforge_el_wood",
+		"en|ch|tc|kr": "Zielony"
+	},
+	{
+		"id": "-1200001095",
+		"key": "doc_skillforge_el_wind",
+		"en|ch|tc|kr": "Wichrowy"
+	},
+	{
+		"id": "-1200001096",
+		"key": "doc_skillforge_el_sword",
+		"en|ch|tc|kr": "Miecz"
+	},
+	{
+		"id": "-1200001140",
+		"key": "doc_skillforge_basissword",
+		"en|ch|tc|kr": "Miecz"
+	},
+	{
+		"id": "-1200001098",
+		"key": "doc_skillforge_el_blade",
+		"en|ch|tc|kr": "Ostrze"
+	},
+	{
+		"id": "-1200001138",
+		"key": "doc_skillforge_basisblade",
+		"en|ch|tc|kr": "Ostrze"
+	},
+	{
+		"id": "-1200001099",
+		"key": "doc_skillforge_el_spear",
+		"en|ch|tc|kr": "Włócznia"
+	},
+	{
+		"id": "-1200001139",
+		"key": "doc_skillforge_basisspear",
+		"en|ch|tc|kr": "Włócznia"
+	},
+	{
+		"id": "-1200001100",
+		"key": "doc_skillforge_el_fist",
+		"en|ch|tc|kr": "Pięść"
+	},
+	{
+		"id": "-1200001141",
+		"key": "doc_skillforge_basisfist",
+		"en|ch|tc|kr": "Pięść"
+	},
+	{
+		"id": "-1200001101",
+		"key": "doc_skillforge_el_palm",
+		"en|ch|tc|kr": "Dłoń"
+	},
+	{
+		"id": "-1200001142",
+		"key": "doc_skillforge_basispalm",
+		"en|ch|tc|kr": "Dłoń"
+	},
+	{
+		"id": "-1200001102",
+		"key": "doc_skillforge_el_finger",
+		"en|ch|tc|kr": "Palec"
+	},
+	{
+		"id": "-1200001143",
+		"key": "doc_skillforge_basisfinger",
+		"en|ch|tc|kr": "Palec"
+	},
+	{
+		"id": "-1200001103",
+		"key": "doc_skillforge_el_none",
+		"en|ch|tc|kr": "Bezimienny"
+	},
+	{
+		"id": "-1200001104",
+		"key": "doc_skillforge_essence",
+		"en|ch|tc|kr": "Esencja Dao"
+	},
+	{
+		"id": "-1200001307",
+		"key": "doc_opt_g_essence",
+		"en|ch|tc|kr": "Esencja Dao"
+	},
+	{
+		"id": "-1200001105",
+		"key": "doc_skillforge_none_found",
+		"en|ch|tc|kr": "Żaden pojęty efekt tu nie pasuje. Obserwuj sztuki walki w bitwie, by pojąć więcej."
+	},
+	{
+		"id": "-1200001106",
+		"key": "doc_skillforge_page",
+		"en|ch|tc|kr": "{0}/{1} · {2} efektów"
+	},
+	{
+		"id": "-1200001107",
+		"key": "doc_skillforge_suits",
+		"en|ch|tc|kr": "Pasuje do"
+	},
+	{
+		"id": "-1200001108",
+		"key": "doc_skillforge_patterns_label",
+		"en|ch|tc|kr": "Wzory"
+	},
+	{
+		"id": "-1200001109",
+		"key": "doc_skillforge_element_label",
+		"en|ch|tc|kr": "Żywioł"
+	},
+	{
+		"id": "-1200001110",
+		"key": "doc_skillforge_usage_label",
+		"en|ch|tc|kr": "Pokazuje"
+	},
+	{
+		"id": "-1200001112",
+		"key": "doc_skillforge_tags_label",
+		"en|ch|tc|kr": "Tagi"
+	},
+	{
+		"id": "-1200001113",
+		"key": "doc_skillforge_ideas_label",
+		"en|ch|tc|kr": "Pomysły"
+	},
+	{
+		"id": "-1200001114",
+		"key": "doc_skillforge_cost",
+		"en|ch|tc|kr": "Esencja Dao (koszt / posiadane)"
+	},
+	{
+		"id": "-1200001115",
+		"key": "doc_skillforge_hit_power",
+		"en|ch|tc|kr": "Moc"
+	},
+	{
+		"id": "-1200001157",
+		"key": "doc_skillforge_boost_power",
+		"en|ch|tc|kr": "Moc"
+	},
+	{
+		"id": "-1200001116",
+		"key": "doc_skillforge_hit_power_value",
+		"en|ch|tc|kr": "{0} x {1} = {2} (przed obroną)"
+	},
+	{
+		"id": "-1200001117",
+		"key": "doc_skillforge_effect_kind",
+		"en|ch|tc|kr": "Efekt"
+	},
+	{
+		"id": "-1200001248",
+		"key": "doc_skillforge_effect_label",
+		"en|ch|tc|kr": "Efekt"
+	},
+	{
+		"id": "-1200001118",
+		"key": "doc_skillforge_step_note",
+		"en|ch|tc|kr": "zachowuje ruch z gry; efekt odtwarza się, gdy krok zostanie użyty"
+	},
+	{
+		"id": "-1200001119",
+		"key": "doc_skillforge_ability_note",
+		"en|ch|tc|kr": "pasywna: statystyki ze sztuki bazowej i jej przedrostków; sama rzuca swoje etapy (wyzwalacz)"
+	},
+	{
+		"id": "-1200001120",
+		"key": "doc_skillforge_realm",
+		"en|ch|tc|kr": "Królestwo księgi"
+	},
+	{
+		"id": "-1200001121",
+		"key": "doc_skillforge_insight_luck",
+		"en|ch|tc|kr": "Wgląd / szczęście"
+	},
+	{
+		"id": "-1200001122",
+		"key": "doc_skillforge_quality_odds",
+		"en|ch|tc|kr": "Szanse jakości"
+	},
+	{
+		"id": "-1200001123",
+		"key": "doc_skillforge_attack",
+		"en|ch|tc|kr": "Atak w bitwie"
+	},
+	{
+		"id": "-1200001124",
+		"key": "doc_skillforge_likely_quality",
+		"en|ch|tc|kr": "prawdopodobna jakość"
+	},
+	{
+		"id": "-1200001125",
+		"key": "doc_skillforge_on_target",
+		"en|ch|tc|kr": "Na celu"
+	},
+	{
+		"id": "-1200001126",
+		"key": "doc_skillforge_on_target_value",
+		"en|ch|tc|kr": "{0}/{1} trafień, {2}"
+	},
+	{
+		"id": "-1200001127",
+		"key": "doc_skillforge_kind_ability",
+		"en|ch|tc|kr": "Serce"
+	},
+	{
+		"id": "-1200001130",
+		"key": "doc_skillforge_fusion_hint",
+		"en|ch|tc|kr": "Wyuczone sztuki wytrenowane do najwyższego poziomu można połączyć"
+	},
+	{
+		"id": "-1200001131",
+		"key": "doc_skillforge_fusion_mastery",
+		"en|ch|tc|kr": "Obie sztuki walki muszą być wytrenowane do najwyższego poziomu (jakość + królestwo + 1)."
+	},
+	{
+		"id": "-1200001132",
+		"key": "doc_skillforge_fusion_mastery_short",
+		"en|ch|tc|kr": "trening {0}/{1}"
+	},
+	{
+		"id": "-1200001133",
+		"key": "doc_skillforge_quality",
+		"en|ch|tc|kr": "Jakość"
+	},
+	{
+		"id": "-1200001378",
+		"key": "doc_help_overview_t",
+		"en|ch|tc|kr": "Jakość"
+	},
+	{
+		"id": "-1200001134",
+		"key": "doc_skillforge_stages",
+		"en|ch|tc|kr": "Etapy"
+	},
+	{
+		"id": "-1200001135",
+		"key": "doc_skillforge_cooldown",
+		"en|ch|tc|kr": "Odnowienie"
+	},
+	{
+		"id": "-1200001687",
+		"key": "doc_bp_cooldown",
+		"en|ch|tc|kr": "Odnowienie"
+	},
+	{
+		"id": "-1200001136",
+		"key": "doc_skillforge_err_basis",
+		"en|ch|tc|kr": "Twoje {0} jest za niskie: potrzeba {1}, teraz {2}."
+	},
+	{
+		"id": "-1200001137",
+		"key": "doc_skillforge_requires",
+		"en|ch|tc|kr": "Wymaga"
+	},
+	{
+		"id": "-1200001144",
+		"key": "doc_skillforge_basisfire",
+		"en|ch|tc|kr": "Ogień"
+	},
+	{
+		"id": "-1200001145",
+		"key": "doc_skillforge_basisfroze",
+		"en|ch|tc|kr": "Woda"
+	},
+	{
+		"id": "-1200001146",
+		"key": "doc_skillforge_basisthunder",
+		"en|ch|tc|kr": "Błyskawica"
+	},
+	{
+		"id": "-1200001147",
+		"key": "doc_skillforge_basiswind",
+		"en|ch|tc|kr": "Wiatr"
+	},
+	{
+		"id": "-1200001148",
+		"key": "doc_skillforge_basisearth",
+		"en|ch|tc|kr": "Ziemia"
+	},
+	{
+		"id": "-1200001149",
+		"key": "doc_skillforge_basiswood",
+		"en|ch|tc|kr": "Drewno"
+	},
+	{
+		"id": "-1200001150",
+		"key": "doc_skillforge_boosts",
+		"en|ch|tc|kr": "Opcje mocy"
+	},
+	{
+		"id": "-1200001374",
+		"key": "doc_help_boosts_t",
+		"en|ch|tc|kr": "Opcje mocy"
+	},
+	{
+		"id": "-1200001151",
+		"key": "doc_skillforge_b_mp",
+		"en|ch|tc|kr": "Zużyte MP"
+	},
+	{
+		"id": "-1200001152",
+		"key": "doc_skillforge_b_hp",
+		"en|ch|tc|kr": "Ofiara krwi"
+	},
+	{
+		"id": "-1200001153",
+		"key": "doc_skillforge_b_delay",
+		"en|ch|tc|kr": "Dłuższe rzucanie"
+	},
+	{
+		"id": "-1200001154",
+		"key": "doc_skillforge_b_cooldown",
+		"en|ch|tc|kr": "Dłuższe odnowienie"
+	},
+	{
+		"id": "-1200001155",
+		"key": "doc_skillforge_b_desperate",
+		"en|ch|tc|kr": "Desperacja (HP < 50%)"
+	},
+	{
+		"id": "-1200001156",
+		"key": "doc_skillforge_b_desperate_short",
+		"en|ch|tc|kr": "HP < 50%"
+	},
+	{
+		"id": "-1200001158",
+		"key": "doc_skillforge_price",
+		"en|ch|tc|kr": "Cena za rzut"
+	},
+	{
+		"id": "-1200001159",
+		"key": "doc_skillforge_desc_label",
+		"en|ch|tc|kr": "Opis"
+	},
+	{
+		"id": "-1200001160",
+		"key": "doc_skillforge_fstep1",
+		"en|ch|tc|kr": "① Pierwsza sztuka"
+	},
+	{
+		"id": "-1200001161",
+		"key": "doc_skillforge_fstep2",
+		"en|ch|tc|kr": "② Druga sztuka"
+	},
+	{
+		"id": "-1200001162",
+		"key": "doc_skillforge_fstep3",
+		"en|ch|tc|kr": "③ Połącz"
+	},
+	{
+		"id": "-1200001163",
+		"key": "doc_skillforge_fusion_back",
+		"en|ch|tc|kr": "< Wstecz"
+	},
+	{
+		"id": "-1200001164",
+		"key": "doc_skillforge_fusion_next",
+		"en|ch|tc|kr": "Dalej >"
+	},
+	{
+		"id": "-1200001165",
+		"key": "doc_skillforge_fusion_hint1",
+		"en|ch|tc|kr": "Wybierz pierwszą wyuczoną własną sztukę walki"
+	},
+	{
+		"id": "-1200001166",
+		"key": "doc_skillforge_fusion_hint2",
+		"en|ch|tc|kr": "Wybierz drugą, tego samego rodzaju"
+	},
+	{
+		"id": "-1200001167",
+		"key": "doc_skillforge_fusion_none_kind",
+		"en|ch|tc|kr": "Brak innej wyuczonej sztuki walki tego rodzaju"
+	},
+	{
+		"id": "-1200001168",
+		"key": "doc_skillforge_fusion_first",
+		"en|ch|tc|kr": "Pierwsza sztuka"
+	},
+	{
+		"id": "-1200001169",
+		"key": "doc_skillforge_training",
+		"en|ch|tc|kr": "Trening"
+	},
+	{
+		"id": "-1200001170",
+		"key": "doc_skillforge_icon",
+		"en|ch|tc|kr": "Ikona (sztuka bazowa)"
+	},
+	{
+		"id": "-1200001171",
+		"key": "doc_skillforge_icon_random",
+		"en|ch|tc|kr": "losowo"
+	},
+	{
+		"id": "-1200001172",
+		"key": "doc_skillforge_pattern_summon",
+		"en|ch|tc|kr": "Przywołanie"
+	},
+	{
+		"id": "-1200001180",
+		"key": "doc_skillforge_summon_line",
+		"en|ch|tc|kr": "Przywołanie"
+	},
+	{
+		"id": "-1200001354",
+		"key": "doc_help_summon_t",
+		"en|ch|tc|kr": "Przywołanie"
+	},
+	{
+		"id": "-1200001173",
+		"key": "doc_skillforge_pattern_stance",
+		"en|ch|tc|kr": "Postawa"
+	},
+	{
+		"id": "-1200001175",
+		"key": "doc_skillforge_pat_stance",
+		"en|ch|tc|kr": "Postawa"
+	},
+	{
+		"id": "-1200001182",
+		"key": "doc_skillforge_stance_line",
+		"en|ch|tc|kr": "Postawa"
+	},
+	{
+		"id": "-1200001448",
+		"key": "doc_form_stance",
+		"en|ch|tc|kr": "Postawa"
+	},
+	{
+		"id": "-1200001174",
+		"key": "doc_skillforge_pat_summon",
+		"en|ch|tc|kr": "Wezwanie"
+	},
+	{
+		"id": "-1200001176",
+		"key": "doc_skillforge_p_heal",
+		"en|ch|tc|kr": "Leczenie"
+	},
+	{
+		"id": "-1200001177",
+		"key": "doc_skillforge_p_attack",
+		"en|ch|tc|kr": "Atak w górę"
+	},
+	{
+		"id": "-1200001178",
+		"key": "doc_skillforge_p_defense",
+		"en|ch|tc|kr": "Obrona w górę"
+	},
+	{
+		"id": "-1200001179",
+		"key": "doc_skillforge_summon_monster",
+		"en|ch|tc|kr": "Potwór"
+	},
+	{
+		"id": "-1200001181",
+		"key": "doc_skillforge_summon_value",
+		"en|ch|tc|kr": "{0} x{1} na {2:0} s"
+	},
+	{
+		"id": "-1200001183",
+		"key": "doc_skillforge_stance_value",
+		"en|ch|tc|kr": "+{0}% HP, +{1}% ataku, +{2}% obrony na {3:0} s"
+	},
+	{
+		"id": "-1200001184",
+		"key": "doc_skillforge_trigger",
+		"en|ch|tc|kr": "Wyzwalacz"
+	},
+	{
+		"id": "-1200001688",
+		"key": "doc_bp_trigger",
+		"en|ch|tc|kr": "Wyzwalacz"
+	},
+	{
+		"id": "-1200001185",
+		"key": "doc_skillforge_trigger_value",
+		"en|ch|tc|kr": "{0} ({1}%, odnowienie {2:0} s)"
+	},
+	{
+		"id": "-1200001186",
+		"key": "doc_skillforge_t_chance",
+		"en|ch|tc|kr": "Szansa"
+	},
+	{
+		"id": "-1200001210",
+		"key": "doc_skillforge_status_chance",
+		"en|ch|tc|kr": "Szansa"
+	},
+	{
+		"id": "-1200001187",
+		"key": "doc_skillforge_t_cooldown",
+		"en|ch|tc|kr": "Odnowienie wyzwalacza"
+	},
+	{
+		"id": "-1200001188",
+		"key": "doc_skillforge_t_value",
+		"en|ch|tc|kr": "Wartość"
+	},
+	{
+		"id": "-1200001189",
+		"key": "doc_skillforge_t_every",
+		"en|ch|tc|kr": "Co"
+	},
+	{
+		"id": "-1200001190",
+		"key": "doc_skillforge_t_hits",
+		"en|ch|tc|kr": "Potrzebne trafienia"
+	},
+	{
+		"id": "-1200001191",
+		"key": "doc_skillforge_t_below",
+		"en|ch|tc|kr": "Poniżej"
+	},
+	{
+		"id": "-1200001192",
+		"key": "doc_skillforge_trigger_battlestart",
+		"en|ch|tc|kr": "Początek bitwy"
+	},
+	{
+		"id": "-1200001193",
+		"key": "doc_skillforge_trigger_periodic",
+		"en|ch|tc|kr": "Okresowo"
+	},
+	{
+		"id": "-1200001194",
+		"key": "doc_skillforge_trigger_onhit",
+		"en|ch|tc|kr": "Po otrzymaniu ciosu"
+	},
+	{
+		"id": "-1200001195",
+		"key": "doc_skillforge_trigger_onkill",
+		"en|ch|tc|kr": "Po zabójstwie"
+	},
+	{
+		"id": "-1200001196",
+		"key": "doc_skillforge_trigger_lowhp",
+		"en|ch|tc|kr": "Niskie HP"
+	},
+	{
+		"id": "-1200001197",
+		"key": "doc_skillforge_trigger_afterskill",
+		"en|ch|tc|kr": "Po sztuce walki"
+	},
+	{
+		"id": "-1200001198",
+		"key": "doc_skillforge_trigger_afterstep",
+		"en|ch|tc|kr": "Po kroku"
+	},
+	{
+		"id": "-1200001199",
+		"key": "doc_skillforge_trigger_lowmp",
+		"en|ch|tc|kr": "Niskie MP"
+	},
+	{
+		"id": "-1200001200",
+		"key": "doc_skillforge_trigger_everyhits",
+		"en|ch|tc|kr": "Co N trafień"
+	},
+	{
+		"id": "-1200001201",
+		"key": "doc_skillforge_tab4",
+		"en|ch|tc|kr": "④ Pokaz"
+	},
+	{
+		"id": "-1200001202",
+		"key": "doc_skillforge_next_trade",
+		"en|ch|tc|kr": "Kompromisy >"
+	},
+	{
+		"id": "-1200001203",
+		"key": "doc_skillforge_back_trade",
+		"en|ch|tc|kr": "< Kompromisy"
+	},
+	{
+		"id": "-1200001204",
+		"key": "doc_skillforge_points",
+		"en|ch|tc|kr": "Wgląd (użyty / posiadany)"
+	},
+	{
+		"id": "-1200001205",
+		"key": "doc_skillforge_points_short",
+		"en|ch|tc|kr": "Wgląd"
+	},
+	{
+		"id": "-1200001206",
+		"key": "doc_skillforge_err_points",
+		"en|ch|tc|kr": "Za mało wglądu: ta sztuka potrzebuje {0}, masz {1}"
+	},
+	{
+		"id": "-1200001207",
+		"key": "doc_skillforge_err_bound_desperate",
+		"en|ch|tc|kr": "'Związany' i 'Desperacja' nie mogą być wybrane razem"
+	},
+	{
+		"id": "-1200001208",
+		"key": "doc_skillforge_status",
+		"en|ch|tc|kr": "Stan"
+	},
+	{
+		"id": "-1200001370",
+		"key": "doc_help_status_t",
+		"en|ch|tc|kr": "Stan"
+	},
+	{
+		"id": "-1200001209",
+		"key": "doc_skillforge_status_none",
+		"en|ch|tc|kr": "Brak"
+	},
+	{
+		"id": "-1200001416",
+		"key": "doc_skillforge_mark_none",
+		"en|ch|tc|kr": "Brak"
+	},
+	{
+		"id": "-1200001212",
+		"key": "doc_skillforge_status_value",
+		"en|ch|tc|kr": "{0} ({1}%, {2:0.#} s), obrażenia -{3}%"
+	},
+	{
+		"id": "-1200001213",
+		"key": "doc_skillforge_status_burn",
+		"en|ch|tc|kr": "Podpalenie"
+	},
+	{
+		"id": "-1200001214",
+		"key": "doc_skillforge_status_poison",
+		"en|ch|tc|kr": "Trucizna"
+	},
+	{
+		"id": "-1200001215",
+		"key": "doc_skillforge_status_bleed",
+		"en|ch|tc|kr": "Krwawienie"
+	},
+	{
+		"id": "-1200001216",
+		"key": "doc_skillforge_status_chill",
+		"en|ch|tc|kr": "Chłód"
+	},
+	{
+		"id": "-1200001217",
+		"key": "doc_skillforge_status_freeze",
+		"en|ch|tc|kr": "Zamrożenie"
+	},
+	{
+		"id": "-1200001218",
+		"key": "doc_skillforge_status_paralyze",
+		"en|ch|tc|kr": "Paraliż"
+	},
+	{
+		"id": "-1200001219",
+		"key": "doc_skillforge_status_stun",
+		"en|ch|tc|kr": "Ogłuszenie"
+	},
+	{
+		"id": "-1200001220",
+		"key": "doc_skillforge_status_armorbreak",
+		"en|ch|tc|kr": "Rozbicie pancerza"
+	},
+	{
+		"id": "-1200001221",
+		"key": "doc_skillforge_status_weaken",
+		"en|ch|tc|kr": "Osłabienie"
+	},
+	{
+		"id": "-1200001222",
+		"key": "doc_skillforge_status_knockback",
+		"en|ch|tc|kr": "Odrzut"
+	},
+	{
+		"id": "-1200001223",
+		"key": "doc_skillforge_status_seal",
+		"en|ch|tc|kr": "Pieczęć"
+	},
+	{
+		"id": "-1200001224",
+		"key": "doc_skillforge_flaws",
+		"en|ch|tc|kr": "Wady"
+	},
+	{
+		"id": "-1200001376",
+		"key": "doc_help_flaws_t",
+		"en|ch|tc|kr": "Wady"
+	},
+	{
+		"id": "-1200001225",
+		"key": "doc_skillforge_flaw_backlash",
+		"en|ch|tc|kr": "Odbicie"
+	},
+	{
+		"id": "-1200001226",
+		"key": "doc_skillforge_flaw_unstable",
+		"en|ch|tc|kr": "Niestabilny"
+	},
+	{
+		"id": "-1200001227",
+		"key": "doc_skillforge_flaw_drained",
+		"en|ch|tc|kr": "Wyczerpany"
+	},
+	{
+		"id": "-1200001228",
+		"key": "doc_skillforge_flaw_wild",
+		"en|ch|tc|kr": "Dziki cel"
+	},
+	{
+		"id": "-1200001229",
+		"key": "doc_skillforge_flaw_bound",
+		"en|ch|tc|kr": "Związany"
+	},
+	{
+		"id": "-1200001230",
+		"key": "doc_skillforge_flaw_rooted",
+		"en|ch|tc|kr": "Ukorzeniony"
+	},
+	{
+		"id": "-1200001641",
+		"key": "doc_skillforge_status_root",
+		"en|ch|tc|kr": "Ukorzeniony"
+	},
+	{
+		"id": "-1200001231",
+		"key": "doc_skillforge_flaw_selfhurt",
+		"en|ch|tc|kr": "Samookaleczenie"
+	},
+	{
+		"id": "-1200001232",
+		"key": "doc_skillforge_flaw_exposed",
+		"en|ch|tc|kr": "Odsłonięty"
+	},
+	{
+		"id": "-1200001233",
+		"key": "doc_skillforge_cond_always",
+		"en|ch|tc|kr": "Zawsze"
+	},
+	{
+		"id": "-1200001234",
+		"key": "doc_skillforge_cond_prevhit",
+		"en|ch|tc|kr": "Poprzedni etap trafił"
+	},
+	{
+		"id": "-1200001235",
+		"key": "doc_skillforge_cond_targetlowhp",
+		"en|ch|tc|kr": "Cel poniżej połowy HP"
+	},
+	{
+		"id": "-1200001236",
+		"key": "doc_skillforge_cond_targethasstatus",
+		"en|ch|tc|kr": "Cel ma stan"
+	},
+	{
+		"id": "-1200001237",
+		"key": "doc_skillforge_cond_stage",
+		"en|ch|tc|kr": "Etap {0}"
+	},
+	{
+		"id": "-1200001238",
+		"key": "doc_skillforge_drafts",
+		"en|ch|tc|kr": "Szkice ({0}/{1})"
+	},
+	{
+		"id": "-1200001239",
+		"key": "doc_skillforge_draft_back",
+		"en|ch|tc|kr": "< Efekty"
+	},
+	{
+		"id": "-1200001240",
+		"key": "doc_skillforge_draft_delete",
+		"en|ch|tc|kr": "Usuń szkic"
+	},
+	{
+		"id": "-1200001241",
+		"key": "doc_skillforge_draft_save",
+		"en|ch|tc|kr": "Zapisz szkic"
+	},
+	{
+		"id": "-1200001242",
+		"key": "doc_skillforge_draft_saved",
+		"en|ch|tc|kr": "Szkic '{0}' zapisany ({1}/{2})"
+	},
+	{
+		"id": "-1200001243",
+		"key": "doc_skillforge_draft_full",
+		"en|ch|tc|kr": "Szkice są pełne ({0}): usuń jeden na stronie Efekt"
+	},
+	{
+		"id": "-1200001244",
+		"key": "doc_skillforge_draft_none",
+		"en|ch|tc|kr": "Brak szkiców: zapisz jeden na stronie Pokaz"
+	},
+	{
+		"id": "-1200001245",
+		"key": "doc_skillforge_draft_hint",
+		"en|ch|tc|kr": "Wybierz szkic, potem Dalej, by wczytać jego ustawienia"
+	},
+	{
+		"id": "-1200001246",
+		"key": "doc_skillforge_draft_from",
+		"en|ch|tc|kr": "Zanotowane ze sztuki {0}"
+	},
+	{
+		"id": "-1200001247",
+		"key": "doc_skillforge_technique_noted",
+		"en|ch|tc|kr": "Zanotowałeś strukturę '{0}' ({1}): nowy szkic"
+	},
+	{
+		"id": "-1200001249",
+		"key": "doc_skillforge_price_base_mp",
+		"en|ch|tc|kr": "MP sztuki bazowej"
+	},
+	{
+		"id": "-1200001250",
+		"key": "doc_skillforge_price_max_mp",
+		"en|ch|tc|kr": "maks. MP"
+	},
+	{
+		"id": "-1200001251",
+		"key": "doc_skillforge_flaw_shortreach",
+		"en|ch|tc|kr": "Krótki zasięg"
+	},
+	{
+		"id": "-1200001252",
+		"key": "doc_skillforge_flaw_sluggish",
+		"en|ch|tc|kr": "Ociężały"
+	},
+	{
+		"id": "-1200001253",
+		"key": "doc_skillforge_flaw_slowstart",
+		"en|ch|tc|kr": "Powolny start"
+	},
+	{
+		"id": "-1200001254",
+		"key": "doc_skillforge_flaw_manaburn",
+		"en|ch|tc|kr": "Spalenie many"
+	},
+	{
+		"id": "-1200001255",
+		"key": "doc_skillforge_cond_label",
+		"en|ch|tc|kr": "Warunek"
+	},
+	{
+		"id": "-1200001256",
+		"key": "doc_skillforge_leftover",
+		"en|ch|tc|kr": "Wynik jakości"
+	},
+	{
+		"id": "-1200001257",
+		"key": "doc_skillforge_leftover_value",
+		"en|ch|tc|kr": "+{1} (pozostały wgląd {0}) +{2} (wady)"
+	},
+	{
+		"id": "-1200001258",
+		"key": "doc_skillforge_pattern_trap",
+		"en|ch|tc|kr": "Pułapka"
+	},
+	{
+		"id": "-1200001452",
+		"key": "doc_form_trap",
+		"en|ch|tc|kr": "Pułapka"
+	},
+	{
+		"id": "-1200001259",
+		"key": "doc_skillforge_pattern_field",
+		"en|ch|tc|kr": "Pole"
+	},
+	{
+		"id": "-1200001260",
+		"key": "doc_skillforge_pat_trap",
+		"en|ch|tc|kr": "Sidła"
+	},
+	{
+		"id": "-1200001261",
+		"key": "doc_skillforge_pat_field",
+		"en|ch|tc|kr": "Formacja"
+	},
+	{
+		"id": "-1200001407",
+		"key": "doc_skillforge_field",
+		"en|ch|tc|kr": "Formacja"
+	},
+	{
+		"id": "-1200001432",
+		"key": "doc_help_field_t",
+		"en|ch|tc|kr": "Formacja"
+	},
+	{
+		"id": "-1200001476",
+		"key": "doc_form_field",
+		"en|ch|tc|kr": "Formacja"
+	},
+	{
+		"id": "-1200001262",
+		"key": "doc_skillforge_fusion_mean",
+		"en|ch|tc|kr": "{0} (średnia z {1} i {2})"
+	},
+	{
+		"id": "-1200001263",
+		"key": "doc_skillforge_fusion_cooldown",
+		"en|ch|tc|kr": "{0} s (najdłuższe z {1} s / {2} s x{3})"
+	},
+	{
+		"id": "-1200001264",
+		"key": "doc_skillforge_fusion_too_many",
+		"en|ch|tc|kr": "Za dużo etapów: {0} (najwyżej {1})"
+	},
+	{
+		"id": "-1200001265",
+		"key": "doc_skillforge_panel_overview",
+		"en|ch|tc|kr": "Przegląd"
+	},
+	{
+		"id": "-1200001266",
+		"key": "doc_skillforge_panel_combat",
+		"en|ch|tc|kr": "W bitwie"
+	},
+	{
+		"id": "-1200001267",
+		"key": "doc_skillforge_panel_fused",
+		"en|ch|tc|kr": "Połączona sztuka"
+	},
+	{
+		"id": "-1200001268",
+		"key": "doc_skillforge_dmg_short",
+		"en|ch|tc|kr": "obr."
+	},
+	{
+		"id": "-1200001269",
+		"key": "doc_skillforge_breakdown",
+		"en|ch|tc|kr": "Moc rzutu"
+	},
+	{
+		"id": "-1200001270",
+		"key": "doc_skillforge_stage_mul",
+		"en|ch|tc|kr": "ten etap"
+	},
+	{
+		"id": "-1200001271",
+		"key": "doc_skillforge_area",
+		"en|ch|tc|kr": "Zasięg"
+	},
+	{
+		"id": "-1200001272",
+		"key": "doc_skillforge_area_projectile",
+		"en|ch|tc|kr": "zasięg {0}, szerokość {1}"
+	},
+	{
+		"id": "-1200001273",
+		"key": "doc_skillforge_area_radius",
+		"en|ch|tc|kr": "promień {0} (rozmiar x{1})"
+	},
+	{
+		"id": "-1200001274",
+		"key": "doc_skillforge_mp_now",
+		"en|ch|tc|kr": "= {0} twojego MP teraz"
+	},
+	{
+		"id": "-1200001275",
+		"key": "doc_skillforge_ready",
+		"en|ch|tc|kr": "Gotowe: księgę można stworzyć."
+	},
+	{
+		"id": "-1200001276",
+		"key": "doc_skillforge_fusion_ready",
+		"en|ch|tc|kr": "Gotowe: dwie sztuki można połączyć."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "sztuka serca wygląda jak jej księga w grze: brak ikony do wyboru"
+	},
+	{
+		"id": "-1200001278",
+		"key": "doc_skillforge_stage_numbers",
+		"en|ch|tc|kr": "{0} x{1} trafień · {2}"
+	},
+	{
+		"id": "-1200001279",
+		"key": "doc_skillforge_flawd_backlash",
+		"en|ch|tc|kr": "każdy rzut kosztuje {0}% maks. HP"
+	},
+	{
+		"id": "-1200001280",
+		"key": "doc_skillforge_flawd_unstable",
+		"en|ch|tc|kr": "{0}% szansy, że rzut się nie uda"
+	},
+	{
+		"id": "-1200001281",
+		"key": "doc_skillforge_flawd_drained",
+		"en|ch|tc|kr": "-{0}% obrony podczas rzucania i {1} s po"
+	},
+	{
+		"id": "-1200001282",
+		"key": "doc_skillforge_flawd_wild",
+		"en|ch|tc|kr": "celowanie odchylone do {0}°"
+	},
+	{
+		"id": "-1200001283",
+		"key": "doc_skillforge_flawd_bound",
+		"en|ch|tc|kr": "nie można rzucić poniżej połowy HP"
+	},
+	{
+		"id": "-1200001284",
+		"key": "doc_skillforge_flawd_rooted",
+		"en|ch|tc|kr": "nie można się ruszać podczas rzucania"
+	},
+	{
+		"id": "-1200001285",
+		"key": "doc_skillforge_flawd_selfhurt",
+		"en|ch|tc|kr": "{0}% każdego trafienia rani też rzucającego"
+	},
+	{
+		"id": "-1200001286",
+		"key": "doc_skillforge_flawd_exposed",
+		"en|ch|tc|kr": "-{0}% obrony w każdej bitwie, gdy założona"
+	},
+	{
+		"id": "-1200001287",
+		"key": "doc_skillforge_flawd_shortreach",
+		"en|ch|tc|kr": "zasięg i promień -{0}%"
+	},
+	{
+		"id": "-1200001288",
+		"key": "doc_skillforge_flawd_sluggish",
+		"en|ch|tc|kr": "-{0}% prędkości ruchu podczas rzucania i {1} s po"
+	},
+	{
+		"id": "-1200001289",
+		"key": "doc_skillforge_flawd_slowstart",
+		"en|ch|tc|kr": "nie można rzucić w pierwszych {1} s bitwy"
+	},
+	{
+		"id": "-1200001290",
+		"key": "doc_skillforge_flawd_manaburn",
+		"en|ch|tc|kr": "+{0}% maks. MP za każdy rzut"
+	},
+	{
+		"id": "-1200001291",
+		"key": "doc_skillforge_icon_pick",
+		"en|ch|tc|kr": "strona {0}/{1} · {2} ikon pasuje do efektów"
+	},
+	{
+		"id": "-1200001292",
+		"key": "doc_skillforge_icon_pick_random",
+		"en|ch|tc|kr": "losowo (kliknij jedną, by wybrać) · strona {0}/{1} · {2} pasuje do efektów"
+	},
+	{
+		"id": "-1200001293",
+		"key": "doc_skillforge_summon_move",
+		"en|ch|tc|kr": "Ruch"
+	},
+	{
+		"id": "-1200001294",
+		"key": "doc_skillforge_summon_moves",
+		"en|ch|tc|kr": "porusza się, by walczyć"
+	},
+	{
+		"id": "-1200001295",
+		"key": "doc_skillforge_summon_stays",
+		"en|ch|tc|kr": "stoi (losowe miejsce w promieniu)"
+	},
+	{
+		"id": "-1200001296",
+		"key": "doc_skillforge_summon_stay_line",
+		"en|ch|tc|kr": "stoi, losowe miejsca w promieniu {0:0.#}"
+	},
+	{
+		"id": "-1200001297",
+		"key": "doc_skillforge_summon_still",
+		"en|ch|tc|kr": " (stoi w miejscu)"
+	},
+	{
+		"id": "-1200001298",
+		"key": "doc_skillforge_dot_tick",
+		"en|ch|tc|kr": "Tyknięcie co"
+	},
+	{
+		"id": "-1200001299",
+		"key": "doc_skillforge_dot_flat",
+		"en|ch|tc|kr": "Moc tyknięcia"
+	},
+	{
+		"id": "-1200001300",
+		"key": "doc_skillforge_dot_atk",
+		"en|ch|tc|kr": "% ataku na tyknięcie"
+	},
+	{
+		"id": "-1200001301",
+		"key": "doc_skillforge_dot_line",
+		"en|ch|tc|kr": "{0} na tyknięcie co {1:0.##} s"
+	},
+	{
+		"id": "-1200001302",
+		"key": "doc_skillforge_taoist_mul",
+		"en|ch|tc|kr": "(Taoist x{0:0.#})"
+	},
+	{
+		"id": "-1200001304",
+		"key": "doc_opt_note",
+		"en|ch|tc|kr": "Wgląd Dao / Fuzja Sztuk; zachowane dla każdego zapisu, użyte przy następnym wczytaniu świata. Z Taoist każde dodatkowe trafienie, pocisk lub szybsze tyknięcie kosztuje x współczynnik Taoist (Taoist dodaje do każdego trafienia)."
+	},
+	{
+		"id": "-1200001305",
+		"key": "doc_opt_g_damage",
+		"en|ch|tc|kr": "Obrażenia"
+	},
+	{
+		"id": "-1200001380",
+		"key": "doc_help_combat_t",
+		"en|ch|tc|kr": "Obrażenia"
+	},
+	{
+		"id": "-1200001306",
+		"key": "doc_opt_g_insight",
+		"en|ch|tc|kr": "Wgląd (punkty tworzenia)"
+	},
+	{
+		"id": "-1200001308",
+		"key": "doc_opt_g_summon",
+		"en|ch|tc|kr": "Przywołania"
+	},
+	{
+		"id": "-1200001309",
+		"key": "doc_opt_g_dot",
+		"en|ch|tc|kr": "Obrażenia w czasie"
+	},
+	{
+		"id": "-1200001310",
+		"key": "doc_opt_x_attack",
+		"en|ch|tc|kr": "x moc królestwa"
+	},
+	{
+		"id": "-1200001311",
+		"key": "doc_opt_dmg_left",
+		"en|ch|tc|kr": "Sztuka ataku"
+	},
+	{
+		"id": "-1200001313",
+		"key": "doc_opt_dmg_ultimate",
+		"en|ch|tc|kr": "Sztuka najwyższa"
+	},
+	{
+		"id": "-1200001472",
+		"key": "doc_form_ultimate",
+		"en|ch|tc|kr": "Sztuka najwyższa"
+	},
+	{
+		"id": "-1200001314",
+		"key": "doc_opt_dmg_ability",
+		"en|ch|tc|kr": "Sztuka serca"
+	},
+	{
+		"id": "-1200001315",
+		"key": "doc_opt_scale_pow",
+		"en|ch|tc|kr": "Rozmiar rozprasza obrażenia"
+	},
+	{
+		"id": "-1200001316",
+		"key": "doc_opt_insight_factor",
+		"en|ch|tc|kr": "Dostępny wgląd"
+	},
+	{
+		"id": "-1200001317",
+		"key": "doc_opt_points_extra",
+		"en|ch|tc|kr": "Za dodatkowe trafienie"
+	},
+	{
+		"id": "-1200001323",
+		"key": "doc_opt_cost_extra",
+		"en|ch|tc|kr": "Za dodatkowe trafienie"
+	},
+	{
+		"id": "-1200001318",
+		"key": "doc_opt_points_projectile",
+		"en|ch|tc|kr": "Za dodatkowy pocisk"
+	},
+	{
+		"id": "-1200001324",
+		"key": "doc_opt_cost_projectile",
+		"en|ch|tc|kr": "Za dodatkowy pocisk"
+	},
+	{
+		"id": "-1200001319",
+		"key": "doc_opt_taoist_mul",
+		"en|ch|tc|kr": "Współczynnik Taoist"
+	},
+	{
+		"id": "-1200001320",
+		"key": "doc_opt_taoist_mul_desc",
+		"en|ch|tc|kr": "x dodatkowe trafienia, pociski, szybsze tyknięcia"
+	},
+	{
+		"id": "-1200001321",
+		"key": "doc_opt_max_essence",
+		"en|ch|tc|kr": "Maks. Esencji Dao"
+	},
+	{
+		"id": "-1200001322",
+		"key": "doc_opt_yearly_essence",
+		"en|ch|tc|kr": "Rocznie na wgląd"
+	},
+	{
+		"id": "-1200001325",
+		"key": "doc_opt_fusion_cost",
+		"en|ch|tc|kr": "Fuzja Sztuk (minimum)"
+	},
+	{
+		"id": "-1200001326",
+		"key": "doc_opt_max_drafts",
+		"en|ch|tc|kr": "Szkice"
+	},
+	{
+		"id": "-1200001346",
+		"key": "doc_help_drafts_t",
+		"en|ch|tc|kr": "Szkice"
+	},
+	{
+		"id": "-1200001327",
+		"key": "doc_opt_summon_hp",
+		"en|ch|tc|kr": "HP (x rzucający)"
+	},
+	{
+		"id": "-1200001328",
+		"key": "doc_opt_summon_atk",
+		"en|ch|tc|kr": "Atak (x rzucający)"
+	},
+	{
+		"id": "-1200001329",
+		"key": "doc_opt_summon_def",
+		"en|ch|tc|kr": "Obrona (x rzucający)"
+	},
+	{
+		"id": "-1200001330",
+		"key": "doc_opt_dot_rate",
+		"en|ch|tc|kr": "Wgląd za x1 tempa tyknięć"
+	},
+	{
+		"id": "-1200001331",
+		"key": "doc_opt_dot_flat",
+		"en|ch|tc|kr": "Maks. stała na tyknięcie"
+	},
+	{
+		"id": "-1200001332",
+		"key": "doc_opt_dot_atk",
+		"en|ch|tc|kr": "Maks. % ataku na tyknięcie"
+	},
+	{
+		"id": "-1200001333",
+		"key": "doc_skillforge_estimate",
+		"en|ch|tc|kr": "Na celu twojego królestwa"
+	},
+	{
+		"id": "-1200001334",
+		"key": "doc_skillforge_estimate_value",
+		"en|ch|tc|kr": "≈ {0} na trafienie, {1} na rzut ({2})"
+	},
+	{
+		"id": "-1200001335",
+		"key": "doc_skillforge_estimate_measured",
+		"en|ch|tc|kr": "z {0} trafień w twoich bitwach"
+	},
+	{
+		"id": "-1200001336",
+		"key": "doc_skillforge_estimate_default",
+		"en|ch|tc|kr": "szacunek, przed Taoist"
+	},
+	{
+		"id": "-1200001337",
+		"key": "doc_skillforge_p_homing",
+		"en|ch|tc|kr": "Naprowadzanie"
+	},
+	{
+		"id": "-1200001364",
+		"key": "doc_help_homingdeg_t",
+		"en|ch|tc|kr": "Naprowadzanie"
+	},
+	{
+		"id": "-1200001468",
+		"key": "doc_form_homing",
+		"en|ch|tc|kr": "Naprowadzanie"
+	},
+	{
+		"id": "-1200001338",
+		"key": "doc_skillforge_p_pierce",
+		"en|ch|tc|kr": "Przebicie"
+	},
+	{
+		"id": "-1200001366",
+		"key": "doc_help_pierce_t",
+		"en|ch|tc|kr": "Przebicie"
+	},
+	{
+		"id": "-1200001512",
+		"key": "doc_form_pierce",
+		"en|ch|tc|kr": "Przebicie"
+	},
+	{
+		"id": "-1200001339",
+		"key": "doc_skillforge_hit_cap",
+		"en|ch|tc|kr": "Najwyżej {0}% HP kultywatora twojego królestwa"
+	},
+	{
+		"id": "-1200001340",
+		"key": "doc_opt_hit_cap",
+		"en|ch|tc|kr": "Maks. obrażenia na rzut"
+	},
+	{
+		"id": "-1200001341",
+		"key": "doc_opt_hit_cap_desc",
+		"en|ch|tc|kr": "x HP kultywatora, 0: bez limitu"
+	},
+	{
+		"id": "-1200001342",
+		"key": "doc_help_essence_t",
+		"en|ch|tc|kr": "Esencja Dao, wgląd"
+	},
+	{
+		"id": "-1200001343",
+		"key": "doc_help_essence",
+		"en|ch|tc|kr": "Esencja Dao jest zużywana na spisanie sztuki walki; wraca powoli, wgląd / 100 na rok. Kultywator liczy w dekadach.\n\nPunkty wglądu: wszystko, co dodajesz do sztuki, wymaga wglądu, a może ona użyć najwyżej twojego wglądu. Wady zwracają trochę. Niewykorzystany wgląd zwiększa szansę na lepszą jakość."
+	},
+	{
+		"id": "-1200001344",
+		"key": "doc_help_effects_t",
+		"en|ch|tc|kr": "Efekty"
+	},
+	{
+		"id": "-1200001345",
+		"key": "doc_help_effects",
+		"en|ch|tc|kr": "Każdy efekt wizualny sztuki walki ujrzany w bitwie można pojąć: mała szansa, lepsza z wglądem, gorsza dla sztuki walki powyżej twojego królestwa lub wysokiej jakości.\n\nEfekt ma atrybuty (ogień, miecz...): stworzenie z niego sztuki walki wymaga części tej podstawy, więcej dla dużego efektu i dla sztuki najwyższej. Filtr zostawia efekty pasujące do rodzaju sztuki walki."
+	},
+	{
+		"id": "-1200001347",
+		"key": "doc_help_drafts",
+		"en|ch|tc|kr": "Szkic przechowuje niedokończoną sztukę walki (efekt, liczby, opcje, nazwę) bez kosztów; 'Kopiuj kod' / 'Wklej kod' dzielą się szkicem z innymi graczami. Trafienie stworzoną sztuką NPC może zanotować jej strukturę jako szkic: nadal potrzebujesz jej efektu, by ją spisać."
+	},
+	{
+		"id": "-1200001348",
+		"key": "doc_help_type_t",
+		"en|ch|tc|kr": "Rodzaj sztuki walki"
+	},
+	{
+		"id": "-1200001349",
+		"key": "doc_help_type",
+		"en|ch|tc|kr": "Atak: szybki i tani. Zaklęcie: silniejsze, może też przywoływać, przyjąć postawę, zastawić pułapki lub pole. Sztuka najwyższa: najsilniejsza, długie odnowienie. Krok: zmienia się tylko wygląd. Sztuka serca: rzuca się sama, gdy zajdzie jej wyzwalacz.\n\nUstawione etapy zastępują strzał z gry."
+	},
+	{
+		"id": "-1200001350",
+		"key": "doc_help_pattern_t",
+		"en|ch|tc|kr": "Jak trafia"
+	},
+	{
+		"id": "-1200001351",
+		"key": "doc_help_pattern",
+		"en|ch|tc|kr": "Pocisk leci w kierunku celowania. Uderzenie trafia punkt celu. Deszcz spada wokół niego. Obszar zostaje na tobie. Pułapka czeka na wroga. Pole trafia to, co w nim stoi. Przywołanie wzywa potwory, postawa wzmacnia cię (bez obrażeń).\n\nObrażenia rzutu są dzielone między trafienia: więcej trafień to nie więcej obrażeń, tylko lepsza szansa, że któreś trafi."
+	},
+	{
+		"id": "-1200001352",
+		"key": "doc_help_trigger_t",
+		"en|ch|tc|kr": "Wyzwalacz sztuki serca"
+	},
+	{
+		"id": "-1200001353",
+		"key": "doc_help_trigger",
+		"en|ch|tc|kr": "Gdy zajdzie wyzwalacz, sztuka serca rzuca się zgodnie ze swoją szansą, potem odpoczywa przez odnowienie. Wyższa szansa i krótkie odnowienie wymagają więcej wglądu. Niskie HP / niskie MP działają raz na bitwę."
+	},
+	{
+		"id": "-1200001355",
+		"key": "doc_help_summon",
+		"en|ch|tc|kr": "Potwory mają część twojego HP, ataku i obrony i odchodzą, gdy ich czas minie. Ruchome potwory walczą blisko ciebie i wracają, gdy oddalą się za bardzo; te, które stoją, pojawiają się w losowych miejscach w promieniu. Niektóre potwory nigdy się nie ruszają."
+	},
+	{
+		"id": "-1200001357",
+		"key": "doc_help_delayms",
+		"en|ch|tc|kr": "Opóźnienie przed startem tego etapu. Nic nie kosztuje, ale wróg ma czas, by się oddalić."
+	},
+	{
+		"id": "-1200001359",
+		"key": "doc_help_scale",
+		"en|ch|tc|kr": "Większy efekt sięga więcej celów, ale jego moc się rozprasza: mniej obrażeń, więcej MP. Mniejszy uderza mocniej w mały punkt. Oba wymagają wglądu."
+	},
+	{
+		"id": "-1200001361",
+		"key": "doc_help_lifems",
+		"en|ch|tc|kr": "Jak długo efekt trwa. Dla pola, pułapki, przywołania lub postawy to czas działania (pole trafia częściej, odnowienie jest co najmniej tak długie); dla pozostałych to tylko wygląd."
+	},
+	{
+		"id": "-1200001363",
+		"key": "doc_help_count",
+		"en|ch|tc|kr": "Pociski, uderzenia, pułapki lub potwory. Obrażenia rzutu są dzielone między nie, a każdy po pierwszym wymaga wglądu i Esencji Dao. Z Taoist kosztują więcej: dodaje on własne obrażenia do każdego trafienia."
+	},
+	{
+		"id": "-1200001365",
+		"key": "doc_help_homingdeg",
+		"en|ch|tc|kr": "Stopnie na sekundę, o jakie pociski skręcają ku najbliższemu wrogowi przed nimi. Szybki pocisk potrzebuje silnego naprowadzania, by skręcić na czas."
+	},
+	{
+		"id": "-1200001367",
+		"key": "doc_help_pierce",
+		"en|ch|tc|kr": "Cele, przez które pocisk przechodzi po pierwszym; słabnie po każdym. Cel jest trafiany raz tym samym pociskiem."
+	},
+	{
+		"id": "-1200001369",
+		"key": "doc_help_intervalms",
+		"en|ch|tc|kr": "Czas między dwoma trafieniami. Dla pola krótszy odstęp oznacza więcej trafień w jego czasie (więcej wglądu, każde trafienie słabsze)."
+	},
+	{
+		"id": "-1200001371",
+		"key": "doc_help_status",
+		"en|ch|tc|kr": "Co atrybuty efektu mogą nałożyć na cel: podpalenie (ogień), truciznę, zamrożenie (mróz), ogłuszenie... Obniża to obrażenia etapu i wymaga wglądu, Esencji Dao, czasem MP. Szansa jest losowana przy każdym trafieniu. Kontrola trwa krócej na bossie; chroniony boss jest zamiast tego spowalniany."
+	},
+	{
+		"id": "-1200001372",
+		"key": "doc_help_dot_t",
+		"en|ch|tc|kr": "Tyknięcia obrażeń"
+	},
+	{
+		"id": "-1200001373",
+		"key": "doc_help_dot",
+		"en|ch|tc|kr": "Stan zadaje obrażenia w tyknięciach. Szybsze tempo nie zmienia jego obrażeń na sekundę, ale z modami dodającymi do każdego trafienia (Taoist) liczy się częściej: kosztuje więcej. Moc tyknięcia (% mocy królestwa) i % ataku są dodawane do każdego tyknięcia; poniżej 0 zwracają wgląd."
+	},
+	{
+		"id": "-1200001375",
+		"key": "doc_help_boosts",
+		"en|ch|tc|kr": "Więcej obrażeń za cenę płaconą przy każdym rzucie: MP, HP, dłuższe rzucanie, dłuższe odnowienie, albo tylko gdy masz mniej niż połowę HP (desperacja). Gdy nie można zapłacić ceny, nic nie zostaje rzucone. Wymagają wglądu."
+	},
+	{
+		"id": "-1200001377",
+		"key": "doc_help_flaws",
+		"en|ch|tc|kr": "Wada przyjęta na stałe: zwraca wgląd, obniża cenę w Esencji Dao i poprawia jakość. Połączona sztuka walki zachowuje wady obu. Szczegóły każdej wybranej wady są na stronie 4."
+	},
+	{
+		"id": "-1200001379",
+		"key": "doc_help_overview",
+		"en|ch|tc|kr": "Jakość (1-6) jest losowana przy tworzeniu: wokół średniej wyznaczonej przez twój wgląd, szczęście i królestwo, lepsza z wadami i z niewykorzystanym wglądem. Każda jakość dodaje obrażeń. Królestwo księgi jest twoje."
+	},
+	{
+		"id": "-1200001381",
+		"key": "doc_help_combat",
+		"en|ch|tc|kr": "Moc = moc królestwa sztuki x rodzaj x jakość x opcje, dzielona przez trafienia. 100 to cały twój atak; gra odejmuje obronę (najwyżej 70%) i odporność celu. Szacunek wykorzystuje to, co dotąd zrobiły twoje trafienia.\n\nJeden rzut nigdy nie zabiera więcej niż część HP kultywatora (więcej na niższym królestwie, mniej na wyższym); potwory nie mają takiego limitu."
+	},
+	{
+		"id": "-1200001382",
+		"key": "doc_help_icon_t",
+		"en|ch|tc|kr": "Ikona"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Ikona to ikona sztuki walki z gry tego samego rodzaju i królestwa, podstawy twojej księgi: daje ona też pasywne afiksy z gry. Pokazywane są te pasujące do atrybutów efektu; brak wyboru: jedna losowo."
+	},
+	{
+		"id": "-1200001385",
+		"key": "doc_help_fusion",
+		"en|ch|tc|kr": "Dwie stworzone sztuki walki tego samego rodzaju, wyuczone i wytrenowane do najwyższego poziomu, stają się jedną: najpierw działa pierwsza, potem druga. Obie zostają zapomniane. Kosztuje to Esencję Dao, więcej MP przy każdym rzucie i dłuższe odnowienie, za wyższe obrażenia i może lepszą jakość."
+	},
+	{
+		"id": "-1200001386",
+		"key": "doc_help_condition_t",
+		"en|ch|tc|kr": "Warunki"
+	},
+	{
+		"id": "-1200001387",
+		"key": "doc_help_condition",
+		"en|ch|tc|kr": "Etap po pierwszym może czekać na warunek: poprzedni etap trafił, cel ma mało HP, cel ma stan. Zadaje więcej obrażeń, ale nic nie robi, gdy warunek nie jest spełniony. Stan w pierwszym etapie dobrze łączy się z ostatnim."
+	},
+	{
+		"id": "-1200001388",
+		"key": "doc_help_fused_t",
+		"en|ch|tc|kr": "Połączona sztuka walki"
+	},
+	{
+		"id": "-1200001389",
+		"key": "doc_help_fused",
+		"en|ch|tc|kr": "Przyjmuje średnie królestwo i średnią jakość obu (szansa na +1), etapy, wady i opcje mocy obu. Odnowienie to dłuższe z dwóch, wydłużone."
+	},
+	{
+		"id": "-1200001390",
+		"key": "doc_skillforge_p_scatter",
+		"en|ch|tc|kr": "Rozproszenie"
+	},
+	{
+		"id": "-1200001422",
+		"key": "doc_help_scatter_t",
+		"en|ch|tc|kr": "Rozproszenie"
+	},
+	{
+		"id": "-1200001516",
+		"key": "doc_form_scatter",
+		"en|ch|tc|kr": "Rozproszenie"
+	},
+	{
+		"id": "-1200001392",
+		"key": "doc_skillforge_path",
+		"en|ch|tc|kr": "Tor"
+	},
+	{
+		"id": "-1200001426",
+		"key": "doc_help_path_t",
+		"en|ch|tc|kr": "Tor"
+	},
+	{
+		"id": "-1200001393",
+		"key": "doc_skillforge_path_straight",
+		"en|ch|tc|kr": "Prosto"
+	},
+	{
+		"id": "-1200001394",
+		"key": "doc_skillforge_path_wave",
+		"en|ch|tc|kr": "Fala"
+	},
+	{
+		"id": "-1200001460",
+		"key": "doc_form_wave",
+		"en|ch|tc|kr": "Fala"
+	},
+	{
+		"id": "-1200001395",
+		"key": "doc_skillforge_path_arc",
+		"en|ch|tc|kr": "Kleszcze"
+	},
+	{
+		"id": "-1200001496",
+		"key": "doc_form_arc",
+		"en|ch|tc|kr": "Kleszcze"
+	},
+	{
+		"id": "-1200001396",
+		"key": "doc_skillforge_path_boomerang",
+		"en|ch|tc|kr": "Bumerang"
+	},
+	{
+		"id": "-1200001500",
+		"key": "doc_form_boomerang",
+		"en|ch|tc|kr": "Bumerang"
+	},
+	{
+		"id": "-1200001397",
+		"key": "doc_skillforge_path_bounce",
+		"en|ch|tc|kr": "Odbicie"
+	},
+	{
+		"id": "-1200001504",
+		"key": "doc_form_bounce",
+		"en|ch|tc|kr": "Odbicie"
+	},
+	{
+		"id": "-1200001398",
+		"key": "doc_skillforge_rhythm",
+		"en|ch|tc|kr": "Wypuszczenie"
+	},
+	{
+		"id": "-1200001428",
+		"key": "doc_help_rhythm_t",
+		"en|ch|tc|kr": "Wypuszczenie"
+	},
+	{
+		"id": "-1200001399",
+		"key": "doc_skillforge_rhythm_together",
+		"en|ch|tc|kr": "Wszystkie naraz"
+	},
+	{
+		"id": "-1200001400",
+		"key": "doc_skillforge_rhythm_sequence",
+		"en|ch|tc|kr": "Jeden po drugim"
+	},
+	{
+		"id": "-1200001401",
+		"key": "doc_skillforge_rhythm_hover",
+		"en|ch|tc|kr": "Zbierz, potem wypuść"
+	},
+	{
+		"id": "-1200001402",
+		"key": "doc_skillforge_layout",
+		"en|ch|tc|kr": "Układ"
+	},
+	{
+		"id": "-1200001430",
+		"key": "doc_help_layout_t",
+		"en|ch|tc|kr": "Układ"
+	},
+	{
+		"id": "-1200001403",
+		"key": "doc_skillforge_layout_ring",
+		"en|ch|tc|kr": "Pierścień wokół celu"
+	},
+	{
+		"id": "-1200001404",
+		"key": "doc_skillforge_layout_line",
+		"en|ch|tc|kr": "Linia w poprzek"
+	},
+	{
+		"id": "-1200001405",
+		"key": "doc_skillforge_layout_path",
+		"en|ch|tc|kr": "Wzdłuż drogi"
+	},
+	{
+		"id": "-1200001406",
+		"key": "doc_skillforge_layout_caster",
+		"en|ch|tc|kr": "Wokół siebie"
+	},
+	{
+		"id": "-1200001408",
+		"key": "doc_skillforge_field_steady",
+		"en|ch|tc|kr": "Stałe"
+	},
+	{
+		"id": "-1200001409",
+		"key": "doc_skillforge_field_grow",
+		"en|ch|tc|kr": "Rosnące"
+	},
+	{
+		"id": "-1200001410",
+		"key": "doc_skillforge_field_shrink",
+		"en|ch|tc|kr": "Zacieśniające się"
+	},
+	{
+		"id": "-1200001411",
+		"key": "doc_skillforge_field_pull",
+		"en|ch|tc|kr": "Wciągające"
+	},
+	{
+		"id": "-1200001412",
+		"key": "doc_skillforge_field_heal",
+		"en|ch|tc|kr": "Leczenie (sojusznicy)"
+	},
+	{
+		"id": "-1200001413",
+		"key": "doc_skillforge_field_might",
+		"en|ch|tc|kr": "Atak w górę (sojusznicy)"
+	},
+	{
+		"id": "-1200001414",
+		"key": "doc_skillforge_field_guard",
+		"en|ch|tc|kr": "Obrona w górę (sojusznicy)"
+	},
+	{
+		"id": "-1200001415",
+		"key": "doc_skillforge_mark",
+		"en|ch|tc|kr": "Znaki"
+	},
+	{
+		"id": "-1200001524",
+		"key": "doc_form_mark",
+		"en|ch|tc|kr": "Znaki"
+	},
+	{
+		"id": "-1200001417",
+		"key": "doc_skillforge_mark_apply",
+		"en|ch|tc|kr": "Nałóż znak"
+	},
+	{
+		"id": "-1200001418",
+		"key": "doc_skillforge_mark_detonate",
+		"en|ch|tc|kr": "Rozerwij znaki"
+	},
+	{
+		"id": "-1200001419",
+		"key": "doc_skillforge_react_conduct",
+		"en|ch|tc|kr": "Przewodzenie: mróz roznosi paraliż"
+	},
+	{
+		"id": "-1200001420",
+		"key": "doc_skillforge_react_wildfire",
+		"en|ch|tc|kr": "Pożar: trucizna roznosi podpalenie"
+	},
+	{
+		"id": "-1200001421",
+		"key": "doc_skillforge_react_firestorm",
+		"en|ch|tc|kr": "Burza ognia: podmuch rozsadza płomienie"
+	},
+	{
+		"id": "-1200001423",
+		"key": "doc_help_scatter",
+		"en|ch|tc|kr": "Oddaj część obrażeń: dodatkowe pociski, uderzenia lub pułapki kosztują mniej wglądu i Esencji Dao, i dozwolonych jest więcej (jeden na 10%). Z Taoist zniżka jest mniejsza, bo Taoist dodaje obrażenia do każdego trafienia."
+	},
+	{
+		"id": "-1200001425",
+		"key": "doc_help_fusems",
+		"en|ch|tc|kr": "Dotknięta pułapka lub zastawione pole czeka przed trafieniem: wrogowie, którzy to zauważą, mogą odejść, ale im dłużej czeka, tym mocniej trafia."
+	},
+	{
+		"id": "-1200001427",
+		"key": "doc_help_path",
+		"en|ch|tc|kr": "Prosto: w kierunku celowania (może się naprowadzać). Fala: kołysze się na boki. Kleszcze: wylatuje na obie strony, zamykając się na celu. Bumerang: przelatuje przez wrogów i wraca, może trafić dwa razy (obrażenia dzielone na oba). Odbicie: skacze do najbliższego innego wroga, słabsze za każdym razem."
+	},
+	{
+		"id": "-1200001429",
+		"key": "doc_help_rhythm",
+		"en|ch|tc|kr": "Wszystkie naraz; jeden po drugim (odstęp ustawiany niżej: trudniej uniknąć wszystkich); albo zbierają się wokół ciebie, potem wszystkie lecą do wskazanego punktu."
+	},
+	{
+		"id": "-1200001431",
+		"key": "doc_help_layout",
+		"en|ch|tc|kr": "Gdzie zastawiane są pułapki: wokół punktu celu, w linii w poprzek celowania, wzdłuż drogi do niego, albo wokół ciebie (straż)."
+	},
+	{
+		"id": "-1200001433",
+		"key": "doc_help_field",
+		"en|ch|tc|kr": "Stałe, rosnące, zacieśniające się, albo wciągające wrogów do środka przy każdym trafieniu (nie bossów). Trzy ostatnie nikogo nie trafiają: zostają wokół ciebie i leczą, albo podnoszą atak lub obronę twoją i sojuszników, którzy w nich stoją."
+	},
+	{
+		"id": "-1200001434",
+		"key": "doc_help_mark_t",
+		"en|ch|tc|kr": "Znaki, reakcje"
+	},
+	{
+		"id": "-1200001435",
+		"key": "doc_help_mark",
+		"en|ch|tc|kr": "Etap może nakładać znaki na to, co trafia (nieco słabszy); inny je rozrywa: więcej obrażeń za znak, potem znikają. Dobre dla dwóch sztuk używanych na zmianę lub dwóch połączonych etapów.\n\nReakcje zachodzą same, gdy dwa stany spotkają się na celu: mróz + paraliż roznosi paraliż, podpalenie + trucizna roznosi podpalenie, podpalenie + odrzut wywołuje wybuch ognia."
+	},
+	{
+		"id": "-1200001436",
+		"key": "doc_form_ability",
+		"en|ch|tc|kr": "Sztuka Serca"
+	},
+	{
+		"id": "-1200001437",
+		"key": "doc_formd_ability",
+		"en|ch|tc|kr": "Twórz sztuki serca, które rzucają się same."
+	},
+	{
+		"id": "-1200001438",
+		"key": "item_name384472301",
+		"en|ch|tc|kr": "Podręcznik: Sztuka Serca"
+	},
+	{
+		"id": "-1200001439",
+		"key": "item_desc384472301",
+		"en|ch|tc|kr": "Twórz sztuki serca, które rzucają się same. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001441",
+		"key": "doc_formd_rain",
+		"en|ch|tc|kr": "Uderzenia spadające wokół celu."
+	},
+	{
+		"id": "-1200001442",
+		"key": "item_name384472302",
+		"en|ch|tc|kr": "Podręcznik: Deszcz"
+	},
+	{
+		"id": "-1200001443",
+		"key": "item_desc384472302",
+		"en|ch|tc|kr": "Uderzenia spadające wokół celu. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001445",
+		"key": "doc_formd_area",
+		"en|ch|tc|kr": "Efekt, który zostaje na tobie i trafia dookoła."
+	},
+	{
+		"id": "-1200001446",
+		"key": "item_name384472303",
+		"en|ch|tc|kr": "Podręcznik: Aura"
+	},
+	{
+		"id": "-1200001447",
+		"key": "item_desc384472303",
+		"en|ch|tc|kr": "Efekt, który zostaje na tobie i trafia dookoła. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001449",
+		"key": "doc_formd_stance",
+		"en|ch|tc|kr": "Postawa, która cię leczy lub wzmacnia."
+	},
+	{
+		"id": "-1200001450",
+		"key": "item_name384472304",
+		"en|ch|tc|kr": "Podręcznik: Postawa"
+	},
+	{
+		"id": "-1200001451",
+		"key": "item_desc384472304",
+		"en|ch|tc|kr": "Postawa, która cię leczy lub wzmacnia. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001453",
+		"key": "doc_formd_trap",
+		"en|ch|tc|kr": "Pułapki czekające na wroga."
+	},
+	{
+		"id": "-1200001454",
+		"key": "item_name384472305",
+		"en|ch|tc|kr": "Podręcznik: Pułapka"
+	},
+	{
+		"id": "-1200001455",
+		"key": "item_desc384472305",
+		"en|ch|tc|kr": "Pułapki czekające na wroga. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001456",
+		"key": "doc_form_layout",
+		"en|ch|tc|kr": "Układy Pułapek"
+	},
+	{
+		"id": "-1200001457",
+		"key": "doc_formd_layout",
+		"en|ch|tc|kr": "Zastawiaj pułapki w linii, wzdłuż drogi, wokół siebie."
+	},
+	{
+		"id": "-1200001458",
+		"key": "item_name384472306",
+		"en|ch|tc|kr": "Podręcznik: Układy Pułapek"
+	},
+	{
+		"id": "-1200001459",
+		"key": "item_desc384472306",
+		"en|ch|tc|kr": "Zastawiaj pułapki w linii, wzdłuż drogi, wokół siebie. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001461",
+		"key": "doc_formd_wave",
+		"en|ch|tc|kr": "Pociski kołyszące się na boki."
+	},
+	{
+		"id": "-1200001462",
+		"key": "item_name384472307",
+		"en|ch|tc|kr": "Podręcznik: Fala"
+	},
+	{
+		"id": "-1200001463",
+		"key": "item_desc384472307",
+		"en|ch|tc|kr": "Pociski kołyszące się na boki. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001464",
+		"key": "doc_form_sequence",
+		"en|ch|tc|kr": "Kolejne Wypuszczenie"
+	},
+	{
+		"id": "-1200001465",
+		"key": "doc_formd_sequence",
+		"en|ch|tc|kr": "Pociski wylatujące jeden po drugim."
+	},
+	{
+		"id": "-1200001466",
+		"key": "item_name384472308",
+		"en|ch|tc|kr": "Podręcznik: Kolejne Wypuszczenie"
+	},
+	{
+		"id": "-1200001467",
+		"key": "item_desc384472308",
+		"en|ch|tc|kr": "Pociski wylatujące jeden po drugim. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001469",
+		"key": "doc_formd_homing",
+		"en|ch|tc|kr": "Pociski skręcające ku wrogowi."
+	},
+	{
+		"id": "-1200001470",
+		"key": "item_name384472309",
+		"en|ch|tc|kr": "Podręcznik: Naprowadzanie"
+	},
+	{
+		"id": "-1200001471",
+		"key": "item_desc384472309",
+		"en|ch|tc|kr": "Pociski skręcające ku wrogowi. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001473",
+		"key": "doc_formd_ultimate",
+		"en|ch|tc|kr": "Twórz sztuki najwyższe."
+	},
+	{
+		"id": "-1200001474",
+		"key": "item_name384472310",
+		"en|ch|tc|kr": "Podręcznik: Sztuka Najwyższa"
+	},
+	{
+		"id": "-1200001475",
+		"key": "item_desc384472310",
+		"en|ch|tc|kr": "Twórz sztuki najwyższe. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001477",
+		"key": "doc_formd_field",
+		"en|ch|tc|kr": "Formacje, które zostają na ziemi."
+	},
+	{
+		"id": "-1200001478",
+		"key": "item_name384472311",
+		"en|ch|tc|kr": "Podręcznik: Formacja"
+	},
+	{
+		"id": "-1200001479",
+		"key": "item_desc384472311",
+		"en|ch|tc|kr": "Formacje, które zostają na ziemi. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001480",
+		"key": "doc_form_fieldshape",
+		"en|ch|tc|kr": "Ruchome Formacje"
+	},
+	{
+		"id": "-1200001481",
+		"key": "doc_formd_fieldshape",
+		"en|ch|tc|kr": "Formacje, które rosną lub się zacieśniają."
+	},
+	{
+		"id": "-1200001482",
+		"key": "item_name384472312",
+		"en|ch|tc|kr": "Podręcznik: Ruchome Formacje"
+	},
+	{
+		"id": "-1200001483",
+		"key": "item_desc384472312",
+		"en|ch|tc|kr": "Formacje, które rosną lub się zacieśniają. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001484",
+		"key": "doc_form_fieldpull",
+		"en|ch|tc|kr": "Formacja Przyciągania"
+	},
+	{
+		"id": "-1200001485",
+		"key": "doc_formd_fieldpull",
+		"en|ch|tc|kr": "Formacje wciągające wrogów."
+	},
+	{
+		"id": "-1200001486",
+		"key": "item_name384472313",
+		"en|ch|tc|kr": "Podręcznik: Formacja Przyciągania"
+	},
+	{
+		"id": "-1200001487",
+		"key": "item_desc384472313",
+		"en|ch|tc|kr": "Formacje wciągające wrogów. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001488",
+		"key": "doc_form_fieldsupport",
+		"en|ch|tc|kr": "Formacje Strażnicze"
+	},
+	{
+		"id": "-1200001489",
+		"key": "doc_formd_fieldsupport",
+		"en|ch|tc|kr": "Formacje leczące lub wzmacniające sojuszników."
+	},
+	{
+		"id": "-1200001490",
+		"key": "item_name384472314",
+		"en|ch|tc|kr": "Podręcznik: Formacje Strażnicze"
+	},
+	{
+		"id": "-1200001491",
+		"key": "item_desc384472314",
+		"en|ch|tc|kr": "Formacje leczące lub wzmacniające sojuszników. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001492",
+		"key": "doc_form_summon",
+		"en|ch|tc|kr": "Przywoływanie"
+	},
+	{
+		"id": "-1200001493",
+		"key": "doc_formd_summon",
+		"en|ch|tc|kr": "Wezwij potwory, by walczyły za ciebie."
+	},
+	{
+		"id": "-1200001494",
+		"key": "item_name384472315",
+		"en|ch|tc|kr": "Podręcznik: Przywoływanie"
+	},
+	{
+		"id": "-1200001495",
+		"key": "item_desc384472315",
+		"en|ch|tc|kr": "Wezwij potwory, by walczyły za ciebie. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001497",
+		"key": "doc_formd_arc",
+		"en|ch|tc|kr": "Pociski zamykające się z obu stron."
+	},
+	{
+		"id": "-1200001498",
+		"key": "item_name384472316",
+		"en|ch|tc|kr": "Podręcznik: Kleszcze"
+	},
+	{
+		"id": "-1200001499",
+		"key": "item_desc384472316",
+		"en|ch|tc|kr": "Pociski zamykające się z obu stron. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001501",
+		"key": "doc_formd_boomerang",
+		"en|ch|tc|kr": "Pociski, które wracają."
+	},
+	{
+		"id": "-1200001502",
+		"key": "item_name384472317",
+		"en|ch|tc|kr": "Podręcznik: Bumerang"
+	},
+	{
+		"id": "-1200001503",
+		"key": "item_desc384472317",
+		"en|ch|tc|kr": "Pociski, które wracają. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001505",
+		"key": "doc_formd_bounce",
+		"en|ch|tc|kr": "Pociski skaczące do innych wrogów."
+	},
+	{
+		"id": "-1200001506",
+		"key": "item_name384472318",
+		"en|ch|tc|kr": "Podręcznik: Odbicie"
+	},
+	{
+		"id": "-1200001507",
+		"key": "item_desc384472318",
+		"en|ch|tc|kr": "Pociski skaczące do innych wrogów. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001508",
+		"key": "doc_form_hover",
+		"en|ch|tc|kr": "Zebrane Wypuszczenie"
+	},
+	{
+		"id": "-1200001509",
+		"key": "doc_formd_hover",
+		"en|ch|tc|kr": "Pociski, które się zbierają, potem lecą razem."
+	},
+	{
+		"id": "-1200001510",
+		"key": "item_name384472319",
+		"en|ch|tc|kr": "Podręcznik: Zebrane Wypuszczenie"
+	},
+	{
+		"id": "-1200001511",
+		"key": "item_desc384472319",
+		"en|ch|tc|kr": "Pociski, które się zbierają, potem lecą razem. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001513",
+		"key": "doc_formd_pierce",
+		"en|ch|tc|kr": "Pociski przechodzące przez wrogów."
+	},
+	{
+		"id": "-1200001514",
+		"key": "item_name384472320",
+		"en|ch|tc|kr": "Podręcznik: Przebicie"
+	},
+	{
+		"id": "-1200001515",
+		"key": "item_desc384472320",
+		"en|ch|tc|kr": "Pociski przechodzące przez wrogów. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001517",
+		"key": "doc_formd_scatter",
+		"en|ch|tc|kr": "Wymień obrażenia na więcej pocisków."
+	},
+	{
+		"id": "-1200001518",
+		"key": "item_name384472321",
+		"en|ch|tc|kr": "Podręcznik: Rozproszenie"
+	},
+	{
+		"id": "-1200001519",
+		"key": "item_desc384472321",
+		"en|ch|tc|kr": "Wymień obrażenia na więcej pocisków. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001521",
+		"key": "doc_formd_fuse",
+		"en|ch|tc|kr": "Pułapki i formacje, które czekają, potem trafiają mocniej."
+	},
+	{
+		"id": "-1200001522",
+		"key": "item_name384472322",
+		"en|ch|tc|kr": "Podręcznik: Lont"
+	},
+	{
+		"id": "-1200001523",
+		"key": "item_desc384472322",
+		"en|ch|tc|kr": "Pułapki i formacje, które czekają, potem trafiają mocniej. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001525",
+		"key": "doc_formd_mark",
+		"en|ch|tc|kr": "Znaki do nakładania i rozrywania."
+	},
+	{
+		"id": "-1200001526",
+		"key": "item_name384472323",
+		"en|ch|tc|kr": "Podręcznik: Znaki"
+	},
+	{
+		"id": "-1200001527",
+		"key": "item_desc384472323",
+		"en|ch|tc|kr": "Znaki do nakładania i rozrywania. Przestudiuj go, by użyć tej formy we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001528",
+		"key": "doc_form_locked",
+		"en|ch|tc|kr": "(potrzebny podręcznik)"
+	},
+	{
+		"id": "-1200001529",
+		"key": "doc_form_manuals",
+		"en|ch|tc|kr": "Podręczniki Wglądu Dao"
+	},
+	{
+		"id": "-1200001530",
+		"key": "doc_form_manuals_button",
+		"en|ch|tc|kr": "Podręczniki ({0}/{1})"
+	},
+	{
+		"id": "-1200001531",
+		"key": "doc_form_study",
+		"en|ch|tc|kr": "Studiuj"
+	},
+	{
+		"id": "-1200001532",
+		"key": "doc_form_known",
+		"en|ch|tc|kr": "Już znasz: {0}"
+	},
+	{
+		"id": "-1200001533",
+		"key": "doc_form_learnt",
+		"en|ch|tc|kr": "Wyuczono: {0}"
+	},
+	{
+		"id": "-1200001534",
+		"key": "doc_form_dropped",
+		"en|ch|tc|kr": "Boss zostawił podręcznik: {0}"
+	},
+	{
+		"id": "-1200001535",
+		"key": "doc_form_bought",
+		"en|ch|tc|kr": "Kupiono podręcznik: {0}"
+	},
+	{
+		"id": "-1200001536",
+		"key": "doc_form_err",
+		"en|ch|tc|kr": "Najpierw przestudiuj podręcznik: {0}"
+	},
+	{
+		"id": "-1200001537",
+		"key": "doc_form_list_known",
+		"en|ch|tc|kr": "Znane: {0}"
+	},
+	{
+		"id": "-1200001538",
+		"key": "doc_form_list_basic",
+		"en|ch|tc|kr": "Sprzedawane w miastach (i zostawiane przez bossów): {0}"
+	},
+	{
+		"id": "-1200001539",
+		"key": "doc_form_list_advanced",
+		"en|ch|tc|kr": "Zostawiane tylko przez bossów: {0}"
+	},
+	{
+		"id": "-1200001540",
+		"key": "doc_form_shop_head",
+		"en|ch|tc|kr": "Podręczniki tego roku. Twoje kamienie duchowe: {0}"
+	},
+	{
+		"id": "-1200001541",
+		"key": "doc_form_shop_known",
+		"en|ch|tc|kr": "Znane"
+	},
+	{
+		"id": "-1200001542",
+		"key": "doc_help_manuals_t",
+		"en|ch|tc|kr": "Podręczniki"
+	},
+	{
+		"id": "-1200001544",
+		"key": "doc_opt_g_manuals",
+		"en|ch|tc|kr": "Podręczniki"
+	},
+	{
+		"id": "-1200001543",
+		"key": "doc_help_manuals",
+		"en|ch|tc|kr": "Ataki, zaklęcia i kroki z pociskami lub uderzeniami zna każdy. Pozostałych form uczy się z podręczników: podstawowe są sprzedawane w miastach (księgarnia, targ; zmieniają się co roku), inne czasem zostawiają zabici bossowie. Studiowanie wymaga dość wglądu, a dla trudniejszych także królestwa. Przestudiuj jeden z torby albo naciśnij Podręczniki, by przestudiować wszystkie możliwe i zobaczyć, czego brakuje.\n\nOpcja moda odblokowuje każdą formę bez podręczników."
+	},
+	{
+		"id": "-1200001545",
+		"key": "doc_opt_manuals",
+		"en|ch|tc|kr": "Odblokuj każdą formę"
+	},
+	{
+		"id": "-1200001546",
+		"key": "doc_opt_manuals_desc",
+		"en|ch|tc|kr": "wł.: podręczniki niepotrzebne"
+	},
+	{
+		"id": "-1200001547",
+		"key": "doc_opt_manual_boss",
+		"en|ch|tc|kr": "Szansa z bossa"
+	},
+	{
+		"id": "-1200001548",
+		"key": "doc_opt_manual_price",
+		"en|ch|tc|kr": "Cena w mieście"
+	},
+	{
+		"id": "-1200001549",
+		"key": "doc_form_needs",
+		"en|ch|tc|kr": "wgląd {0}, królestwo {1}"
+	},
+	{
+		"id": "-1200001550",
+		"key": "doc_form_cannot",
+		"en|ch|tc|kr": "Nie możesz jeszcze studiować {0}: {1}"
+	},
+	{
+		"id": "-1200001551",
+		"key": "doc_opt_g_stats",
+		"en|ch|tc|kr": "Liczby balansu"
+	},
+	{
+		"id": "-1200001552",
+		"key": "doc_opt_stats",
+		"en|ch|tc|kr": "Zachowaj liczby balansu"
+	},
+	{
+		"id": "-1200001553",
+		"key": "doc_opt_stats_desc",
+		"en|ch|tc|kr": "tylko na tym PC; wyślij je z raportem balansu"
+	},
+	{
+		"id": "-1200001554",
+		"key": "doc_skillforge_draft_copy",
+		"en|ch|tc|kr": "Kopiuj kod"
+	},
+	{
+		"id": "-1200001555",
+		"key": "doc_skillforge_draft_paste",
+		"en|ch|tc|kr": "Wklej kod"
+	},
+	{
+		"id": "-1200001556",
+		"key": "doc_skillforge_draft_copied",
+		"en|ch|tc|kr": "Skopiowano kod '{0}': inny gracz dodaje go do szkiców przez Wklej kod"
+	},
+	{
+		"id": "-1200001557",
+		"key": "doc_skillforge_draft_imported",
+		"en|ch|tc|kr": "Dodano szkic '{0}' z kodu"
+	},
+	{
+		"id": "-1200001558",
+		"key": "doc_skillforge_draft_bad_code",
+		"en|ch|tc|kr": "Schowek nie zawiera kodu szkicu Dao of Creation"
+	},
+	{
+		"id": "-1200001559",
+		"key": "doc_skillforge_draft_unknown",
+		"en|ch|tc|kr": "Ten szkic używa rodzaju lub efektu, którego ta wersja nie ma"
+	},
+	{
+		"id": "-1200001560",
+		"key": "doc_npcart_title",
+		"en|ch|tc|kr": "Sztuki walki stworzone przez kultywatorów (po jednej kopii, raz w roku)"
+	},
+	{
+		"id": "-1200001561",
+		"key": "doc_npcart_desc",
+		"en|ch|tc|kr": "{0}, królestwo {1}, jakość {2}; autor: {3}"
+	},
+	{
+		"id": "-1200001562",
+		"key": "doc_npcart_bought",
+		"en|ch|tc|kr": "Kupiono kopię '{0}': w twojej torbie"
+	},
+	{
+		"id": "-1200001563",
+		"key": "doc_npcart_sold",
+		"en|ch|tc|kr": "Kupione w tym roku"
+	},
+	{
+		"id": "-1200001564",
+		"key": "doc_skillforge_p_angle",
+		"en|ch|tc|kr": "Kąt efektu"
+	},
+	{
+		"id": "-1200001565",
+		"key": "doc_help_angledeg_t",
+		"en|ch|tc|kr": "Kąt efektu"
+	},
+	{
+		"id": "-1200001566",
+		"key": "doc_help_angledeg",
+		"en|ch|tc|kr": "Obraca efekt względem jego własnego kierunku. Niektóre efekty są narysowane bokiem (latający miecz leżący płasko): obracaj je, aż wskażą kierunek lotu. Tylko wygląd: obrażenia i trafienia się nie zmieniają."
+	},
+	{
+		"id": "-1200001567",
+		"key": "doc_skillforge_status_stack",
+		"en|ch|tc|kr": "Kumulacja"
+	},
+	{
+		"id": "-1200001568",
+		"key": "doc_skillforge_status_stack_value",
+		"en|ch|tc|kr": "kumuluje się do {0} razy, po {1}% stanu"
+	},
+	{
+		"id": "-1200001569",
+		"key": "doc_skillforge_err_mp",
+		"en|ch|tc|kr": "Rzut wymagałby {0}% maks. MP: więcej niż całość"
+	},
+	{
+		"id": "-1200001570",
+		"key": "doc_skillforge_err_slowstart_start",
+		"en|ch|tc|kr": "'Powolny start' i wyzwalacz początku bitwy nie mogą być wybrane razem: nigdy by nie zadziałał"
+	},
+	{
+		"id": "-1200001571",
+		"key": "doc_skillforge_err_bound_lowhp",
+		"en|ch|tc|kr": "'Związany' (powyżej połowy HP) i wyzwalacz niskiego HP przy połowie HP lub niżej nie mogą być wybrane razem: nigdy by nie zadziałał"
+	},
+	{
+		"id": "-1200001600",
+		"key": "doc_form_fieldtime",
+		"en|ch|tc|kr": "Formacja Spowolnionego Czasu"
+	},
+	{
+		"id": "-1200001601",
+		"key": "doc_formd_fieldtime",
+		"en|ch|tc|kr": "Formacja, w której czas płynie wolno: wrogowie w niej poruszają się, odnawiają sztuki i wystrzeliwują pociski wolniej."
+	},
+	{
+		"id": "-1200001602",
+		"key": "doc_form_fieldbind",
+		"en|ch|tc|kr": "Formacja Wiążąca"
+	},
+	{
+		"id": "-1200001603",
+		"key": "doc_formd_fieldbind",
+		"en|ch|tc|kr": "Formacja, która wiąże wrogów wchodzących do niej: przez chwilę nie mogą się ruszać, ale wciąż walczą."
+	},
+	{
+		"id": "-1200001604",
+		"key": "doc_form_fieldgravity",
+		"en|ch|tc|kr": "Formacja Grawitacji"
+	},
+	{
+		"id": "-1200001605",
+		"key": "doc_formd_fieldgravity",
+		"en|ch|tc|kr": "Formacja, która stale przyciąga wrogów do swojego środka."
+	},
+	{
+		"id": "-1200001606",
+		"key": "doc_form_fieldgale",
+		"en|ch|tc|kr": "Ściana Wichru"
+	},
+	{
+		"id": "-1200001607",
+		"key": "doc_formd_fieldgale",
+		"en|ch|tc|kr": "Formacja wiatru, która wypycha wrogów i nie pozwala im wejść."
+	},
+	{
+		"id": "-1200001608",
+		"key": "doc_form_seek",
+		"en|ch|tc|kr": "Pościg Duszy"
+	},
+	{
+		"id": "-1200001609",
+		"key": "doc_formd_seek",
+		"en|ch|tc|kr": "Naprowadzane pociski namierzają cel i ścigają go wszędzie: najbliższego, najsłabszego lub oznaczonego."
+	},
+	{
+		"id": "-1200001610",
+		"key": "doc_form_root",
+		"en|ch|tc|kr": "Ukorzenienie"
+	},
+	{
+		"id": "-1200001611",
+		"key": "doc_formd_root",
+		"en|ch|tc|kr": "Stan ziemi i drewna: cel nie może się ruszać ani robić kroków, ale wciąż używa swoich sztuk."
+	},
+	{
+		"id": "-1200001612",
+		"key": "doc_form_clone",
+		"en|ch|tc|kr": "Klon Awatara"
+	},
+	{
+		"id": "-1200001613",
+		"key": "doc_formd_clone",
+		"en|ch|tc|kr": "Wezwij swojego sobowtóra, który przez chwilę walczy u twego boku, poruszając się lub stojąc tam, gdzie się pojawi."
+	},
+	{
+		"id": "-1200001614",
+		"key": "item_name384472324",
+		"en|ch|tc|kr": "Podręcznik: Formacja Spowolnionego Czasu"
+	},
+	{
+		"id": "-1200001615",
+		"key": "item_desc384472324",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by tworzyć formacje spowalniające czas we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001616",
+		"key": "item_name384472325",
+		"en|ch|tc|kr": "Podręcznik: Formacja Wiążąca"
+	},
+	{
+		"id": "-1200001617",
+		"key": "item_desc384472325",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by tworzyć formacje wiążące we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001618",
+		"key": "item_name384472326",
+		"en|ch|tc|kr": "Podręcznik: Formacja Grawitacji"
+	},
+	{
+		"id": "-1200001619",
+		"key": "item_desc384472326",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by tworzyć formacje przyciągające wrogów we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001620",
+		"key": "item_name384472327",
+		"en|ch|tc|kr": "Podręcznik: Ściana Wichru"
+	},
+	{
+		"id": "-1200001621",
+		"key": "item_desc384472327",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by tworzyć ściany wiatru we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001622",
+		"key": "item_name384472328",
+		"en|ch|tc|kr": "Podręcznik: Pościg Duszy"
+	},
+	{
+		"id": "-1200001623",
+		"key": "item_desc384472328",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by tworzyć pociski namierzające cel we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001624",
+		"key": "item_name384472329",
+		"en|ch|tc|kr": "Podręcznik: Ukorzenienie"
+	},
+	{
+		"id": "-1200001625",
+		"key": "item_desc384472329",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by unieruchamiać cele w miejscu we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001626",
+		"key": "item_name384472330",
+		"en|ch|tc|kr": "Podręcznik: Klon Awatara"
+	},
+	{
+		"id": "-1200001627",
+		"key": "item_desc384472330",
+		"en|ch|tc|kr": "Rzadka tajna sztuka zostawiana przez silnych bossów. Przestudiuj ją, by wzywać swojego sobowtóra we Wglądzie Dao."
+	},
+	{
+		"id": "-1200001628",
+		"key": "doc_skillforge_field_timeslow",
+		"en|ch|tc|kr": "Spowolniony czas"
+	},
+	{
+		"id": "-1200001629",
+		"key": "doc_skillforge_field_bind",
+		"en|ch|tc|kr": "Wiązanie"
+	},
+	{
+		"id": "-1200001630",
+		"key": "doc_skillforge_field_gravity",
+		"en|ch|tc|kr": "Grawitacja"
+	},
+	{
+		"id": "-1200001631",
+		"key": "doc_skillforge_field_gale",
+		"en|ch|tc|kr": "Ściana wichru"
+	},
+	{
+		"id": "-1200001632",
+		"key": "doc_skillforge_seek",
+		"en|ch|tc|kr": "Cel"
+	},
+	{
+		"id": "-1200001633",
+		"key": "doc_skillforge_seek_front",
+		"en|ch|tc|kr": "Najbliższy z przodu"
+	},
+	{
+		"id": "-1200001634",
+		"key": "doc_skillforge_seek_locknearest",
+		"en|ch|tc|kr": "Namierz: najbliższy"
+	},
+	{
+		"id": "-1200001635",
+		"key": "doc_skillforge_seek_lockweakest",
+		"en|ch|tc|kr": "Namierz: najsłabszy"
+	},
+	{
+		"id": "-1200001636",
+		"key": "doc_skillforge_seek_lockmarked",
+		"en|ch|tc|kr": "Namierz: oznaczony"
+	},
+	{
+		"id": "-1200001637",
+		"key": "doc_help_seek_t",
+		"en|ch|tc|kr": "Cel naprowadzanego pocisku"
+	},
+	{
+		"id": "-1200001638",
+		"key": "doc_help_seek",
+		"en|ch|tc|kr": "Naprowadzany pocisk skręca ku najbliższemu wrogowi przed sobą i nigdy nie zawraca. Z Pościgiem Duszy (rzadki podręcznik) namierza cel przy wylocie - najbliższego, tego z najmniejszym HP lub noszącego twoje znaki - i ściga go w dowolnym kierunku, aż zginie, potem następnego. Wciąż skręca tylko tak szybko, jak pozwala jego naprowadzanie."
+	},
+	{
+		"id": "-1200001639",
+		"key": "doc_skillforge_pattern_clone",
+		"en|ch|tc|kr": "Klon"
+	},
+	{
+		"id": "-1200001648",
+		"key": "doc_special_clone_line",
+		"en|ch|tc|kr": "Klon"
+	},
+	{
+		"id": "-1200001640",
+		"key": "doc_skillforge_pat_clone",
+		"en|ch|tc|kr": "Awatar"
+	},
+	{
+		"id": "-1200001642",
+		"key": "doc_special_err_misfit",
+		"en|ch|tc|kr": "Ten efekt nie wygląda na to, co robi: {0}. Wybierz efekt, który pasuje."
+	},
+	{
+		"id": "-1200001643",
+		"key": "doc_special_misfit_mark",
+		"en|ch|tc|kr": "(nie pasuje do efektu)"
+	},
+	{
+		"id": "-1200001644",
+		"key": "doc_special_line",
+		"en|ch|tc|kr": "Efekt specjalny"
+	},
+	{
+		"id": "-1200001645",
+		"key": "doc_special_value",
+		"en|ch|tc|kr": "{0}, {1} s, utrzymanie {2}% {3} na sekundę"
+	},
+	{
+		"id": "-1200001646",
+		"key": "doc_special_mp",
+		"en|ch|tc|kr": "MP"
+	},
+	{
+		"id": "-1200001647",
+		"key": "doc_special_sp",
+		"en|ch|tc|kr": "SP"
+	},
+	{
+		"id": "-1200001649",
+		"key": "doc_special_clone_value",
+		"en|ch|tc|kr": "{0}% twojego HP, ataku i obrony, {1} s"
+	},
+	{
+		"id": "-1200001650",
+		"key": "doc_special_clone_moves",
+		"en|ch|tc|kr": "porusza się i walczy"
+	},
+	{
+		"id": "-1200001651",
+		"key": "doc_special_clone_stays",
+		"en|ch|tc|kr": "stoi tam, gdzie się pojawi"
+	},
+	{
+		"id": "-1200001652",
+		"key": "doc_skillforge_p_resist",
+		"en|ch|tc|kr": "Odporność"
+	},
+	{
+		"id": "-1200001653",
+		"key": "doc_skillforge_stance_resist",
+		"en|ch|tc|kr": ", odpiera {0}% szkodliwych efektów (stany, pchnięcie / przyciąganie, strefy)"
+	},
+	{
+		"id": "-1200001654",
+		"key": "doc_skillforge_status_blind",
+		"en|ch|tc|kr": "Oślepienie"
+	},
+	{
+		"id": "-1200001655",
+		"key": "doc_skillforge_seal",
+		"en|ch|tc|kr": "Pieczęcie"
+	},
+	{
+		"id": "-1200001656",
+		"key": "doc_skillforge_seal_all",
+		"en|ch|tc|kr": "Każda sztuka"
+	},
+	{
+		"id": "-1200001657",
+		"key": "doc_skillforge_seal_skillleft",
+		"en|ch|tc|kr": "Slot sztuki walki"
+	},
+	{
+		"id": "-1200001658",
+		"key": "doc_skillforge_seal_skillright",
+		"en|ch|tc|kr": "Slot sztuki duchowej"
+	},
+	{
+		"id": "-1200001659",
+		"key": "doc_skillforge_seal_step",
+		"en|ch|tc|kr": "Slot ruchu"
+	},
+	{
+		"id": "-1200001660",
+		"key": "doc_skillforge_seal_ultimate",
+		"en|ch|tc|kr": "Slot sztuki najwyższej"
+	},
+	{
+		"id": "-1200001661",
+		"key": "doc_skillforge_seal_random",
+		"en|ch|tc|kr": "Jeden losowy slot"
+	},
+	{
+		"id": "-1200001662",
+		"key": "doc_skillforge_seal_heart",
+		"en|ch|tc|kr": "Sztuki serca"
+	},
+	{
+		"id": "-1200001663",
+		"key": "doc_skillforge_seal_treasure",
+		"en|ch|tc|kr": "Skarby i pigułki"
+	},
+	{
+		"id": "-1200001664",
+		"key": "doc_skillforge_nocast_mp",
+		"en|ch|tc|kr": "{0}: za mało MP (potrzeba {1}, zostało {2})"
+	},
+	{
+		"id": "-1200001665",
+		"key": "doc_skillforge_nocast_overmp",
+		"en|ch|tc|kr": "{0} wymaga {1}% twojego MP na rzut, więcej niż całość: wykuj ją ponownie"
+	},
+	{
+		"id": "-1200001666",
+		"key": "doc_skillforge_nocast_hp",
+		"en|ch|tc|kr": "{0}: za mało HP, by zapłacić cenę (potrzeba {1}, zostało {2})"
+	},
+	{
+		"id": "-1200001667",
+		"key": "doc_skillforge_nocast_bound",
+		"en|ch|tc|kr": "{0} działa tylko powyżej połowy HP"
+	},
+	{
+		"id": "-1200001668",
+		"key": "doc_skillforge_nocast_desperate",
+		"en|ch|tc|kr": "{0} działa tylko poniżej połowy HP"
+	},
+	{
+		"id": "-1200001669",
+		"key": "doc_skillforge_nocast_slowstart",
+		"en|ch|tc|kr": "{0} można użyć za {1} s"
+	},
+	{
+		"id": "-1200001670",
+		"key": "doc_skillforge_nocast_sealed",
+		"en|ch|tc|kr": "{0} jest zapieczętowana"
+	},
+	{
+		"id": "-1200001671",
+		"key": "doc_skillforge_cond_prevhit_no",
+		"en|ch|tc|kr": "Poprzedni etap nigdy nie trafia (postawa, przywołanie, klon, pole wsparcia): nie można wybrać \"poprzedni etap trafił\""
+	},
+	{
+		"id": "-1200001672",
+		"key": "doc_skillforge_flaw_idle",
+		"en|ch|tc|kr": "(brak efektu na tej sztuce)"
+	},
+	{
+		"id": "-1200001673",
+		"key": "doc_bp_title",
+		"en|ch|tc|kr": "Sztuki"
+	},
+	{
+		"id": "-1200001674",
+		"key": "doc_bp_ready",
+		"en|ch|tc|kr": "Gotowa"
+	},
+	{
+		"id": "-1200001675",
+		"key": "doc_bp_cd",
+		"en|ch|tc|kr": "Odnowienie {0} s"
+	},
+	{
+		"id": "-1200001676",
+		"key": "doc_bp_waiting",
+		"en|ch|tc|kr": "Czeka: {0}"
+	},
+	{
+		"id": "-1200001677",
+		"key": "doc_bp_sealed",
+		"en|ch|tc|kr": "Zapieczętowana"
+	},
+	{
+		"id": "-1200001678",
+		"key": "doc_bp_noctrl",
+		"en|ch|tc|kr": "Bez kontroli"
+	},
+	{
+		"id": "-1200001679",
+		"key": "doc_skillforge_nocast_noctrl",
+		"en|ch|tc|kr": "{0}: tracisz kontrolę (ogłuszenie, paraliż)"
+	},
+	{
+		"id": "-1200001680",
+		"key": "doc_bp_mp",
+		"en|ch|tc|kr": "MP {1}/{0}"
+	},
+	{
+		"id": "-1200001681",
+		"key": "doc_bp_overmp",
+		"en|ch|tc|kr": "Wymaga {0}% MP"
+	},
+	{
+		"id": "-1200001682",
+		"key": "doc_bp_hp",
+		"en|ch|tc|kr": "Za mało HP"
+	},
+	{
+		"id": "-1200001683",
+		"key": "doc_bp_bound",
+		"en|ch|tc|kr": "Wymaga HP > 1/2"
+	},
+	{
+		"id": "-1200001684",
+		"key": "doc_bp_desperate",
+		"en|ch|tc|kr": "Wymaga HP < 1/2"
+	},
+	{
+		"id": "-1200001685",
+		"key": "doc_bp_slowstart",
+		"en|ch|tc|kr": "Za {0} s"
+	},
+	{
+		"id": "-1200001686",
+		"key": "doc_bp_mp_cast",
+		"en|ch|tc|kr": "MP na rzut"
+	},
+	{
+		"id": "-1200001689",
+		"key": "doc_bp_state",
+		"en|ch|tc|kr": "Stan:"
+	},
+	{
+		"id": "-1200001690",
+		"key": "doc_opt_battle_panel",
+		"en|ch|tc|kr": "Panel sztuk w bitwie"
+	},
+	{
+		"id": "-1200001691",
+		"key": "doc_opt_battle_panel_desc",
+		"en|ch|tc|kr": "Przy prawej krawędzi bitwy: twoje sztuki od aktywnych do pasywnych, ich stan i dlaczego której nie można teraz użyć; najechanie myszą pokazuje szczegóły; kliknij tytuł, by go zwinąć."
+	},
+	{
+		"id": "-1200001692",
+		"key": "doc_opt_g_battle",
+		"en|ch|tc|kr": "Bitwa"
+	},
+	{
+		"id": "-1200001693",
+		"key": "doc_bp_damage",
+		"en|ch|tc|kr": "Obrażenia rzutu (jeden cel)"
+	},
+	{
+		"id": "-1200001694",
+		"key": "doc_opt_status_icons",
+		"en|ch|tc|kr": "Ikony stanów w bitwie"
+	},
+	{
+		"id": "-1200001695",
+		"key": "doc_opt_status_icons_desc",
+		"en|ch|tc|kr": "Stany wykutych sztuk jako ikony z pozostałymi sekundami i kumulacjami: twoje nad twoim paskiem Energii, bossa pod jego paskiem u góry, innych jednostek pod paskiem nad ich głową; najechanie myszą pokazuje nazwę."
+	},
+	{
+		"id": "-1200001696",
+		"key": "doc_si_resist",
+		"en|ch|tc|kr": "Odporność {0}%"
+	},
+	{
+		"id": "-1200001697",
+		"key": "doc_preview_trace",
+		"en|ch|tc|kr": "W bitwie część tego efektu podąża za celem: tutaj zostaje tam, gdzie się zaczyna."
+	},
+	{
+		"id": "-1200001698",
+		"key": "doc_preview_call",
+		"en|ch|tc|kr": "W bitwie część tego efektu odtwarza bitwa (przy trafieniu, wyzwalaczu): tutaj jest tylko pokazana na początku."
+	}
+]

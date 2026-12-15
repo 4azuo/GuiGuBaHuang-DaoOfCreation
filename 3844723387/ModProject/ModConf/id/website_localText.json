@@ -1,0 +1,502 @@
+[
+	{
+		"id": "-1200003069",
+		"key": "doc_lib_name",
+		"en|ch|tc|kr": "Nama"
+	},
+	{
+		"id": "-1200003038",
+		"key": "doc_lib_el_frost",
+		"en|ch|tc|kr": "Beku"
+	},
+	{
+		"id": "-1200003040",
+		"key": "doc_lib_el_thunder",
+		"en|ch|tc|kr": "Guntur"
+	},
+	{
+		"id": "-1200003043",
+		"key": "doc_lib_el_sword",
+		"en|ch|tc|kr": "Pedang"
+	},
+	{
+		"id": "-1200003044",
+		"key": "doc_lib_el_blade",
+		"en|ch|tc|kr": "Golok"
+	},
+	{
+		"id": "-1200003045",
+		"key": "doc_lib_el_spear",
+		"en|ch|tc|kr": "Tombak"
+	},
+	{
+		"id": "-1200003046",
+		"key": "doc_lib_el_fist",
+		"en|ch|tc|kr": "Tinju"
+	},
+	{
+		"id": "-1200003047",
+		"key": "doc_lib_el_palm",
+		"en|ch|tc|kr": "Telapak"
+	},
+	{
+		"id": "-1200003048",
+		"key": "doc_lib_el_finger",
+		"en|ch|tc|kr": "Jari"
+	},
+	{
+		"id": "-1200003037",
+		"key": "doc_lib_el_fire",
+		"en|ch|tc|kr": "Api"
+	},
+	{
+		"id": "-1200003042",
+		"key": "doc_lib_el_wind",
+		"en|ch|tc|kr": "Angin"
+	},
+	{
+		"id": "-1200003039",
+		"key": "doc_lib_el_earth",
+		"en|ch|tc|kr": "Tanah"
+	},
+	{
+		"id": "-1200003041",
+		"key": "doc_lib_el_wood",
+		"en|ch|tc|kr": "Kayu"
+	},
+	{
+		"id": "-1200003070",
+		"key": "doc_lib_desc",
+		"en|ch|tc|kr": "Deskripsi"
+	},
+	{
+		"id": "-1200003000",
+		"key": "doc_web_fouru_name",
+		"en|ch|tc|kr": "Situs Fouru"
+	},
+	{
+		"id": "-1200003001",
+		"key": "doc_web_fouru_intro",
+		"en|ch|tc|kr": "Perpustakaan seni Dao of Creation: bagikan seni bela dirimu, temukan milik pemain lain."
+	},
+	{
+		"id": "-1200003002",
+		"key": "doc_web_title",
+		"en|ch|tc|kr": "Perpustakaan seni"
+	},
+	{
+		"id": "-1200003028",
+		"key": "doc_web_library",
+		"en|ch|tc|kr": "Perpustakaan seni"
+	},
+	{
+		"id": "-1200003003",
+		"key": "doc_web_upload",
+		"en|ch|tc|kr": "Unggah"
+	},
+	{
+		"id": "-1200003004",
+		"key": "doc_web_uploaded",
+		"en|ch|tc|kr": "\"{0}\" ada di perpustakaan seni:\n{1}"
+	},
+	{
+		"id": "-1200003005",
+		"key": "doc_web_err_duplicate",
+		"en|ch|tc|kr": "Kamu sudah mengunggah seni bela diri ini:\n{1}"
+	},
+	{
+		"id": "-1200003006",
+		"key": "doc_web_err_no_slot",
+		"en|ch|tc|kr": "Tidak ada slot unggahan tersisa ({2} untuk akunmu). Hapus salah satu senimu di situs, atau jadilah pendukung untuk slot lebih banyak."
+	},
+	{
+		"id": "-1200003007",
+		"key": "doc_web_err_invalid_code",
+		"en|ch|tc|kr": "Situs tidak dapat membaca seni bela diri ini."
+	},
+	{
+		"id": "-1200003008",
+		"key": "doc_web_err_invalid_design",
+		"en|ch|tc|kr": "Situs menolak seni bela diri ini: melanggar aturan game ({3})."
+	},
+	{
+		"id": "-1200003009",
+		"key": "doc_web_err_signed_out",
+		"en|ch|tc|kr": "Akunmu tidak lagi tertaut. Tekan Unggah lagi untuk menautkannya."
+	},
+	{
+		"id": "-1200003010",
+		"key": "doc_web_err_permission",
+		"en|ch|tc|kr": "Situs tidak mengizinkan Dao of Creation mengunggah seni untuk akun ini."
+	},
+	{
+		"id": "-1200003011",
+		"key": "doc_web_err_banned",
+		"en|ch|tc|kr": "Akun ini tidak dapat mengunggah seni."
+	},
+	{
+		"id": "-1200003012",
+		"key": "doc_web_err_outdated",
+		"en|ch|tc|kr": "Versi Dao of Creation ini terlalu lama untuk situs: perbarui mod."
+	},
+	{
+		"id": "-1200003013",
+		"key": "doc_web_err_busy",
+		"en|ch|tc|kr": "Terlalu banyak unggahan untuk saat ini: coba lagi nanti."
+	},
+	{
+		"id": "-1200003014",
+		"key": "doc_web_err_unreachable",
+		"en|ch|tc|kr": "Tidak ada jawaban dari situs: periksa koneksimu dan coba lagi."
+	},
+	{
+		"id": "-1200003015",
+		"key": "doc_web_err_error",
+		"en|ch|tc|kr": "Unggahan gagal: coba lagi nanti."
+	},
+	{
+		"id": "-1200003016",
+		"key": "doc_web_err_link_stopped",
+		"en|ch|tc|kr": "Akun tidak tertaut: tidak ada yang diunggah."
+	},
+	{
+		"id": "-1200003017",
+		"key": "doc_web_err_sync_off",
+		"en|ch|tc|kr": "Panggilan ke {0} dimatikan di halaman akunnya (ModLib): nyalakan untuk memakai perpustakaan seni."
+	},
+	{
+		"id": "-1200003018",
+		"key": "doc_web_download_hint",
+		"en|ch|tc|kr": "Salin alamat sebuah seni dari perpustakaan (halamannya di situs) atau nomornya, lalu tekan Buka tautan yang disalin."
+	},
+	{
+		"id": "-1200003019",
+		"key": "doc_web_downloaded",
+		"en|ch|tc|kr": "Draf \"{0}\" diunduh (oleh {1})."
+	},
+	{
+		"id": "-1200003020",
+		"key": "doc_web_err_not_found",
+		"en|ch|tc|kr": "Seni ini tidak ada di perpustakaan (dihapus, disembunyikan, atau nomor salah)."
+	},
+	{
+		"id": "-1200003021",
+		"key": "doc_web_err_quota",
+		"en|ch|tc|kr": "Tidak ada unduhan tersisa untuk akunmu bulan ini: lihat situs untuk lebih banyak."
+	},
+	{
+		"id": "-1200003022",
+		"key": "doc_web_err_signed_out_download",
+		"en|ch|tc|kr": "Akunmu tidak lagi tertaut. Tekan Unduh lagi untuk menautkannya."
+	},
+	{
+		"id": "-1200003023",
+		"key": "doc_web_err_permission_download",
+		"en|ch|tc|kr": "Situs tidak mengizinkan Dao of Creation mengunduh seni untuk akun ini."
+	},
+	{
+		"id": "-1200003024",
+		"key": "doc_web_err_banned_download",
+		"en|ch|tc|kr": "Akun ini tidak dapat mengunduh seni."
+	},
+	{
+		"id": "-1200003025",
+		"key": "doc_web_err_busy_download",
+		"en|ch|tc|kr": "Terlalu banyak unduhan untuk saat ini: coba lagi nanti."
+	},
+	{
+		"id": "-1200003026",
+		"key": "doc_web_err_error_download",
+		"en|ch|tc|kr": "Unduhan gagal: coba lagi nanti."
+	},
+	{
+		"id": "-1200003027",
+		"key": "doc_web_err_link_stopped_download",
+		"en|ch|tc|kr": "Akun tidak tertaut: tidak ada yang diunduh."
+	},
+	{
+		"id": "-1200003029",
+		"key": "doc_lib_back",
+		"en|ch|tc|kr": "Kembali"
+	},
+	{
+		"id": "-1200003030",
+		"key": "doc_lib_tab_all",
+		"en|ch|tc|kr": "Semua seni"
+	},
+	{
+		"id": "-1200003031",
+		"key": "doc_lib_tab_mine",
+		"en|ch|tc|kr": "Seniku"
+	},
+	{
+		"id": "-1200003032",
+		"key": "doc_lib_all_kinds",
+		"en|ch|tc|kr": "Semua jenis"
+	},
+	{
+		"id": "-1200003033",
+		"key": "doc_lib_all_elements",
+		"en|ch|tc|kr": "Semua elemen"
+	},
+	{
+		"id": "-1200003034",
+		"key": "doc_lib_all_patterns",
+		"en|ch|tc|kr": "Semua pola"
+	},
+	{
+		"id": "-1200003035",
+		"key": "doc_lib_all_statuses",
+		"en|ch|tc|kr": "Semua status"
+	},
+	{
+		"id": "-1200003036",
+		"key": "doc_lib_all_realms",
+		"en|ch|tc|kr": "Semua alam"
+	},
+	{
+		"id": "-1200003049",
+		"key": "doc_lib_realm_n",
+		"en|ch|tc|kr": "Alam {0}"
+	},
+	{
+		"id": "-1200003050",
+		"key": "doc_lib_realm",
+		"en|ch|tc|kr": "Alam"
+	},
+	{
+		"id": "-1200003051",
+		"key": "doc_lib_sort_new",
+		"en|ch|tc|kr": "Terbaru"
+	},
+	{
+		"id": "-1200003052",
+		"key": "doc_lib_sort_liked",
+		"en|ch|tc|kr": "Paling disukai"
+	},
+	{
+		"id": "-1200003053",
+		"key": "doc_lib_sort_copied",
+		"en|ch|tc|kr": "Paling banyak dipelajari"
+	},
+	{
+		"id": "-1200003054",
+		"key": "doc_lib_sort_points",
+		"en|ch|tc|kr": "Poin terbanyak"
+	},
+	{
+		"id": "-1200003055",
+		"key": "doc_lib_page",
+		"en|ch|tc|kr": "Halaman {0}"
+	},
+	{
+		"id": "-1200003056",
+		"key": "doc_lib_loading",
+		"en|ch|tc|kr": "Memuat..."
+	},
+	{
+		"id": "-1200003057",
+		"key": "doc_lib_none",
+		"en|ch|tc|kr": "Tidak ada seni ditemukan: ubah pencarian atau filter."
+	},
+	{
+		"id": "-1200003058",
+		"key": "doc_lib_none_mine",
+		"en|ch|tc|kr": "Kamu belum mengunggah seni apa pun di sini: pilih draf di Wawasan Dao dan tekan Unggah."
+	},
+	{
+		"id": "-1200003059",
+		"key": "doc_lib_by",
+		"en|ch|tc|kr": "Oleh {0}"
+	},
+	{
+		"id": "-1200003060",
+		"key": "doc_lib_likes",
+		"en|ch|tc|kr": "Suka"
+	},
+	{
+		"id": "-1200003061",
+		"key": "doc_lib_copies",
+		"en|ch|tc|kr": "Dipelajari"
+	},
+	{
+		"id": "-1200003062",
+		"key": "doc_lib_hidden",
+		"en|ch|tc|kr": "Disembunyikan: hanya kamu yang melihatnya."
+	},
+	{
+		"id": "-1200003063",
+		"key": "doc_lib_not_valid",
+		"en|ch|tc|kr": "Desain ini tidak lagi mengikuti aturan saat ini: mungkin ditolak saat ditempa."
+	},
+	{
+		"id": "-1200003064",
+		"key": "doc_lib_liked",
+		"en|ch|tc|kr": "Kamu menyukai seni ini."
+	},
+	{
+		"id": "-1200003065",
+		"key": "doc_lib_learn",
+		"en|ch|tc|kr": "Pelajari sebagai draf"
+	},
+	{
+		"id": "-1200003066",
+		"key": "doc_lib_like",
+		"en|ch|tc|kr": "Suka"
+	},
+	{
+		"id": "-1200003067",
+		"key": "doc_lib_unlike",
+		"en|ch|tc|kr": "Batal suka"
+	},
+	{
+		"id": "-1200003068",
+		"key": "doc_lib_paste",
+		"en|ch|tc|kr": "Buka tautan yang disalin"
+	},
+	{
+		"id": "-1200003071",
+		"key": "doc_lib_save",
+		"en|ch|tc|kr": "Simpan"
+	},
+	{
+		"id": "-1200003072",
+		"key": "doc_lib_hide",
+		"en|ch|tc|kr": "Sembunyikan"
+	},
+	{
+		"id": "-1200003073",
+		"key": "doc_lib_show",
+		"en|ch|tc|kr": "Tampilkan"
+	},
+	{
+		"id": "-1200003074",
+		"key": "doc_lib_delete",
+		"en|ch|tc|kr": "Hapus"
+	},
+	{
+		"id": "-1200003075",
+		"key": "doc_lib_delete_ask",
+		"en|ch|tc|kr": "Hapus \"{0}\" dari perpustakaan seni? Suka-nya hilang; drafmu di game tetap ada."
+	},
+	{
+		"id": "-1200003076",
+		"key": "doc_lib_saved",
+		"en|ch|tc|kr": "\"{0}\" disimpan."
+	},
+	{
+		"id": "-1200003077",
+		"key": "doc_lib_deleted",
+		"en|ch|tc|kr": "\"{0}\" dihapus dari perpustakaan."
+	},
+	{
+		"id": "-1200003078",
+		"key": "doc_lib_hidden_now",
+		"en|ch|tc|kr": "\"{0}\" disembunyikan."
+	},
+	{
+		"id": "-1200003079",
+		"key": "doc_lib_shown_now",
+		"en|ch|tc|kr": "\"{0}\" ditampilkan untuk semua orang."
+	},
+	{
+		"id": "-1200003080",
+		"key": "doc_lib_err_no_name",
+		"en|ch|tc|kr": "Beri nama seni ini."
+	},
+	{
+		"id": "-1200003081",
+		"key": "doc_lib_err_not_found",
+		"en|ch|tc|kr": "Seni ini tidak lagi ada di perpustakaan."
+	},
+	{
+		"id": "-1200003082",
+		"key": "doc_lib_err_signed_out",
+		"en|ch|tc|kr": "Akun telah keluar dari situs: buka perpustakaan lagi untuk menautkannya."
+	},
+	{
+		"id": "-1200003083",
+		"key": "doc_lib_err_permission",
+		"en|ch|tc|kr": "Dao of Creation tidak boleh melakukan ini di situs: perbarui mod."
+	},
+	{
+		"id": "-1200003084",
+		"key": "doc_lib_err_banned",
+		"en|ch|tc|kr": "Akunmu tidak boleh melakukan ini di situs sekarang."
+	},
+	{
+		"id": "-1200003085",
+		"key": "doc_lib_err_own_art",
+		"en|ch|tc|kr": "Kamu tidak bisa menyukai senimu sendiri."
+	},
+	{
+		"id": "-1200003086",
+		"key": "doc_lib_err_invalid",
+		"en|ch|tc|kr": "Situs menolak perubahan: periksa nama dan deskripsi."
+	},
+	{
+		"id": "-1200003087",
+		"key": "doc_lib_err_busy",
+		"en|ch|tc|kr": "Terlalu banyak permintaan sekarang: coba lagi sebentar lagi."
+	},
+	{
+		"id": "-1200003088",
+		"key": "doc_lib_err_maintenance",
+		"en|ch|tc|kr": "Situs sedang dalam pemeliharaan: coba lagi nanti."
+	},
+	{
+		"id": "-1200003089",
+		"key": "doc_lib_err_error",
+		"en|ch|tc|kr": "Situs tidak menjawab seperti yang diharapkan: coba lagi nanti."
+	},
+	{
+		"id": "-1200003090",
+		"key": "doc_lib_err_link_stopped",
+		"en|ch|tc|kr": "Akun tidak tertaut: perpustakaan tidak dibuka."
+	},
+	{
+		"id": "-1200003091",
+		"key": "doc_lib_tab_liked",
+		"en|ch|tc|kr": "Disukai"
+	},
+	{
+		"id": "-1200003092",
+		"key": "doc_lib_none_liked",
+		"en|ch|tc|kr": "Kamu belum menyukai seni apa pun: tekan Suka pada sebuah seni di perpustakaan."
+	},
+	{
+		"id": "-1200003093",
+		"key": "doc_lib_page_total",
+		"en|ch|tc|kr": "Halaman {0} · total {1}"
+	},
+	{
+		"id": "-1200003094",
+		"key": "doc_lib_dates",
+		"en|ch|tc|kr": "{0} (desain dari {1})"
+	},
+	{
+		"id": "-1200003095",
+		"key": "doc_lib_design",
+		"en|ch|tc|kr": "Perbarui desain"
+	},
+	{
+		"id": "-1200003096",
+		"key": "doc_lib_design_ask",
+		"en|ch|tc|kr": "Ganti desain \"{0}\" dengan drafmu \"{1}\"? Nama, deskripsi, suka, dan jumlah dipelajarinya tetap."
+	},
+	{
+		"id": "-1200003097",
+		"key": "doc_lib_design_no_draft",
+		"en|ch|tc|kr": "Pilih draf di Wawasan Dao, lalu buka perpustakaan: draf itu menjadi desainnya."
+	},
+	{
+		"id": "-1200003098",
+		"key": "doc_lib_design_saved",
+		"en|ch|tc|kr": "Desain \"{0}\" telah diperbarui."
+	},
+	{
+		"id": "-1200003099",
+		"key": "doc_lib_err_unsupported",
+		"en|ch|tc|kr": "Situs belum bisa melakukan ini: coba lagi setelah situs diperbarui."
+	}
+]

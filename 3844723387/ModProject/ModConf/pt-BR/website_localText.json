@@ -1,0 +1,502 @@
+[
+	{
+		"id": "-1200003069",
+		"key": "doc_lib_name",
+		"en|ch|tc|kr": "Nome"
+	},
+	{
+		"id": "-1200003038",
+		"key": "doc_lib_el_frost",
+		"en|ch|tc|kr": "Gélida"
+	},
+	{
+		"id": "-1200003040",
+		"key": "doc_lib_el_thunder",
+		"en|ch|tc|kr": "Trovão"
+	},
+	{
+		"id": "-1200003043",
+		"key": "doc_lib_el_sword",
+		"en|ch|tc|kr": "Espada"
+	},
+	{
+		"id": "-1200003044",
+		"key": "doc_lib_el_blade",
+		"en|ch|tc|kr": "Lâmina"
+	},
+	{
+		"id": "-1200003045",
+		"key": "doc_lib_el_spear",
+		"en|ch|tc|kr": "Lança"
+	},
+	{
+		"id": "-1200003046",
+		"key": "doc_lib_el_fist",
+		"en|ch|tc|kr": "Punho"
+	},
+	{
+		"id": "-1200003047",
+		"key": "doc_lib_el_palm",
+		"en|ch|tc|kr": "Palma"
+	},
+	{
+		"id": "-1200003048",
+		"key": "doc_lib_el_finger",
+		"en|ch|tc|kr": "Dedo"
+	},
+	{
+		"id": "-1200003037",
+		"key": "doc_lib_el_fire",
+		"en|ch|tc|kr": "Fogo"
+	},
+	{
+		"id": "-1200003042",
+		"key": "doc_lib_el_wind",
+		"en|ch|tc|kr": "Vento"
+	},
+	{
+		"id": "-1200003039",
+		"key": "doc_lib_el_earth",
+		"en|ch|tc|kr": "Terra"
+	},
+	{
+		"id": "-1200003041",
+		"key": "doc_lib_el_wood",
+		"en|ch|tc|kr": "Madeira"
+	},
+	{
+		"id": "-1200003070",
+		"key": "doc_lib_desc",
+		"en|ch|tc|kr": "Descrição"
+	},
+	{
+		"id": "-1200003000",
+		"key": "doc_web_fouru_name",
+		"en|ch|tc|kr": "Site Fouru"
+	},
+	{
+		"id": "-1200003001",
+		"key": "doc_web_fouru_intro",
+		"en|ch|tc|kr": "A biblioteca de artes do Dao of Creation: compartilhe suas artes marciais, encontre as de outros jogadores."
+	},
+	{
+		"id": "-1200003002",
+		"key": "doc_web_title",
+		"en|ch|tc|kr": "Biblioteca de artes"
+	},
+	{
+		"id": "-1200003028",
+		"key": "doc_web_library",
+		"en|ch|tc|kr": "Biblioteca de artes"
+	},
+	{
+		"id": "-1200003003",
+		"key": "doc_web_upload",
+		"en|ch|tc|kr": "Enviar"
+	},
+	{
+		"id": "-1200003004",
+		"key": "doc_web_uploaded",
+		"en|ch|tc|kr": "\"{0}\" está na biblioteca de artes:\n{1}"
+	},
+	{
+		"id": "-1200003005",
+		"key": "doc_web_err_duplicate",
+		"en|ch|tc|kr": "Você já enviou esta arte marcial:\n{1}"
+	},
+	{
+		"id": "-1200003006",
+		"key": "doc_web_err_no_slot",
+		"en|ch|tc|kr": "Nenhum espaço de envio restante ({2} para sua conta). Apague uma das suas artes no site, ou torne-se apoiador para ter mais espaços."
+	},
+	{
+		"id": "-1200003007",
+		"key": "doc_web_err_invalid_code",
+		"en|ch|tc|kr": "O site não conseguiu ler esta arte marcial."
+	},
+	{
+		"id": "-1200003008",
+		"key": "doc_web_err_invalid_design",
+		"en|ch|tc|kr": "O site recusou esta arte marcial: ela quebra regras do jogo ({3})."
+	},
+	{
+		"id": "-1200003009",
+		"key": "doc_web_err_signed_out",
+		"en|ch|tc|kr": "Sua conta não está mais vinculada. Pressione Enviar de novo para vinculá-la."
+	},
+	{
+		"id": "-1200003010",
+		"key": "doc_web_err_permission",
+		"en|ch|tc|kr": "O site não permite que o Dao of Creation envie artes para esta conta."
+	},
+	{
+		"id": "-1200003011",
+		"key": "doc_web_err_banned",
+		"en|ch|tc|kr": "Esta conta não pode enviar artes."
+	},
+	{
+		"id": "-1200003012",
+		"key": "doc_web_err_outdated",
+		"en|ch|tc|kr": "Esta versão do Dao of Creation é antiga demais para o site: atualize o mod."
+	},
+	{
+		"id": "-1200003013",
+		"key": "doc_web_err_busy",
+		"en|ch|tc|kr": "Envios demais por agora: tente de novo mais tarde."
+	},
+	{
+		"id": "-1200003014",
+		"key": "doc_web_err_unreachable",
+		"en|ch|tc|kr": "Sem resposta do site: verifique sua conexão e tente de novo."
+	},
+	{
+		"id": "-1200003015",
+		"key": "doc_web_err_error",
+		"en|ch|tc|kr": "O envio falhou: tente de novo mais tarde."
+	},
+	{
+		"id": "-1200003016",
+		"key": "doc_web_err_link_stopped",
+		"en|ch|tc|kr": "A conta não foi vinculada: nada foi enviado."
+	},
+	{
+		"id": "-1200003017",
+		"key": "doc_web_err_sync_off",
+		"en|ch|tc|kr": "As chamadas para {0} estão desativadas na página da conta (ModLib): ative-as para usar a biblioteca de artes."
+	},
+	{
+		"id": "-1200003018",
+		"key": "doc_web_download_hint",
+		"en|ch|tc|kr": "Copie o endereço de uma arte da biblioteca (sua página no site) ou o número dela, depois pressione Abrir link copiado."
+	},
+	{
+		"id": "-1200003019",
+		"key": "doc_web_downloaded",
+		"en|ch|tc|kr": "Rascunho \"{0}\" baixado (por {1})."
+	},
+	{
+		"id": "-1200003020",
+		"key": "doc_web_err_not_found",
+		"en|ch|tc|kr": "Esta arte não está na biblioteca (apagada, oculta ou número errado)."
+	},
+	{
+		"id": "-1200003021",
+		"key": "doc_web_err_quota",
+		"en|ch|tc|kr": "Nenhum download restante para sua conta este mês: veja o site para mais."
+	},
+	{
+		"id": "-1200003022",
+		"key": "doc_web_err_signed_out_download",
+		"en|ch|tc|kr": "Sua conta não está mais vinculada. Pressione Baixar de novo para vinculá-la."
+	},
+	{
+		"id": "-1200003023",
+		"key": "doc_web_err_permission_download",
+		"en|ch|tc|kr": "O site não permite que o Dao of Creation baixe artes para esta conta."
+	},
+	{
+		"id": "-1200003024",
+		"key": "doc_web_err_banned_download",
+		"en|ch|tc|kr": "Esta conta não pode baixar artes."
+	},
+	{
+		"id": "-1200003025",
+		"key": "doc_web_err_busy_download",
+		"en|ch|tc|kr": "Downloads demais por agora: tente de novo mais tarde."
+	},
+	{
+		"id": "-1200003026",
+		"key": "doc_web_err_error_download",
+		"en|ch|tc|kr": "O download falhou: tente de novo mais tarde."
+	},
+	{
+		"id": "-1200003027",
+		"key": "doc_web_err_link_stopped_download",
+		"en|ch|tc|kr": "A conta não foi vinculada: nada foi baixado."
+	},
+	{
+		"id": "-1200003029",
+		"key": "doc_lib_back",
+		"en|ch|tc|kr": "Voltar"
+	},
+	{
+		"id": "-1200003030",
+		"key": "doc_lib_tab_all",
+		"en|ch|tc|kr": "Todas as artes"
+	},
+	{
+		"id": "-1200003031",
+		"key": "doc_lib_tab_mine",
+		"en|ch|tc|kr": "Minhas artes"
+	},
+	{
+		"id": "-1200003032",
+		"key": "doc_lib_all_kinds",
+		"en|ch|tc|kr": "Todos os tipos"
+	},
+	{
+		"id": "-1200003033",
+		"key": "doc_lib_all_elements",
+		"en|ch|tc|kr": "Todos os elementos"
+	},
+	{
+		"id": "-1200003034",
+		"key": "doc_lib_all_patterns",
+		"en|ch|tc|kr": "Todos os padrões"
+	},
+	{
+		"id": "-1200003035",
+		"key": "doc_lib_all_statuses",
+		"en|ch|tc|kr": "Todos os estados"
+	},
+	{
+		"id": "-1200003036",
+		"key": "doc_lib_all_realms",
+		"en|ch|tc|kr": "Todos os reinos"
+	},
+	{
+		"id": "-1200003049",
+		"key": "doc_lib_realm_n",
+		"en|ch|tc|kr": "Reino {0}"
+	},
+	{
+		"id": "-1200003050",
+		"key": "doc_lib_realm",
+		"en|ch|tc|kr": "Reino"
+	},
+	{
+		"id": "-1200003051",
+		"key": "doc_lib_sort_new",
+		"en|ch|tc|kr": "Mais recentes"
+	},
+	{
+		"id": "-1200003052",
+		"key": "doc_lib_sort_liked",
+		"en|ch|tc|kr": "Mais curtidas"
+	},
+	{
+		"id": "-1200003053",
+		"key": "doc_lib_sort_copied",
+		"en|ch|tc|kr": "Mais aprendidas"
+	},
+	{
+		"id": "-1200003054",
+		"key": "doc_lib_sort_points",
+		"en|ch|tc|kr": "Mais pontos"
+	},
+	{
+		"id": "-1200003055",
+		"key": "doc_lib_page",
+		"en|ch|tc|kr": "Página {0}"
+	},
+	{
+		"id": "-1200003056",
+		"key": "doc_lib_loading",
+		"en|ch|tc|kr": "Carregando..."
+	},
+	{
+		"id": "-1200003057",
+		"key": "doc_lib_none",
+		"en|ch|tc|kr": "Nenhuma arte encontrada: mude a busca ou os filtros."
+	},
+	{
+		"id": "-1200003058",
+		"key": "doc_lib_none_mine",
+		"en|ch|tc|kr": "Você ainda não enviou nenhuma arte aqui: selecione um rascunho na Percepção do Dao e pressione Enviar."
+	},
+	{
+		"id": "-1200003059",
+		"key": "doc_lib_by",
+		"en|ch|tc|kr": "Por {0}"
+	},
+	{
+		"id": "-1200003060",
+		"key": "doc_lib_likes",
+		"en|ch|tc|kr": "Curtidas"
+	},
+	{
+		"id": "-1200003061",
+		"key": "doc_lib_copies",
+		"en|ch|tc|kr": "Aprendida"
+	},
+	{
+		"id": "-1200003062",
+		"key": "doc_lib_hidden",
+		"en|ch|tc|kr": "Oculta: só você a vê."
+	},
+	{
+		"id": "-1200003063",
+		"key": "doc_lib_not_valid",
+		"en|ch|tc|kr": "Este design não segue mais as regras atuais: pode ser recusado ao ser forjado."
+	},
+	{
+		"id": "-1200003064",
+		"key": "doc_lib_liked",
+		"en|ch|tc|kr": "Você curte esta arte."
+	},
+	{
+		"id": "-1200003065",
+		"key": "doc_lib_learn",
+		"en|ch|tc|kr": "Aprender como rascunho"
+	},
+	{
+		"id": "-1200003066",
+		"key": "doc_lib_like",
+		"en|ch|tc|kr": "Curtir"
+	},
+	{
+		"id": "-1200003067",
+		"key": "doc_lib_unlike",
+		"en|ch|tc|kr": "Descurtir"
+	},
+	{
+		"id": "-1200003068",
+		"key": "doc_lib_paste",
+		"en|ch|tc|kr": "Abrir link copiado"
+	},
+	{
+		"id": "-1200003071",
+		"key": "doc_lib_save",
+		"en|ch|tc|kr": "Salvar"
+	},
+	{
+		"id": "-1200003072",
+		"key": "doc_lib_hide",
+		"en|ch|tc|kr": "Ocultar"
+	},
+	{
+		"id": "-1200003073",
+		"key": "doc_lib_show",
+		"en|ch|tc|kr": "Mostrar"
+	},
+	{
+		"id": "-1200003074",
+		"key": "doc_lib_delete",
+		"en|ch|tc|kr": "Apagar"
+	},
+	{
+		"id": "-1200003075",
+		"key": "doc_lib_delete_ask",
+		"en|ch|tc|kr": "Apagar \"{0}\" da biblioteca de artes? As curtidas são perdidas; seu rascunho no jogo permanece."
+	},
+	{
+		"id": "-1200003076",
+		"key": "doc_lib_saved",
+		"en|ch|tc|kr": "\"{0}\" salva."
+	},
+	{
+		"id": "-1200003077",
+		"key": "doc_lib_deleted",
+		"en|ch|tc|kr": "\"{0}\" apagada da biblioteca."
+	},
+	{
+		"id": "-1200003078",
+		"key": "doc_lib_hidden_now",
+		"en|ch|tc|kr": "\"{0}\" está oculta."
+	},
+	{
+		"id": "-1200003079",
+		"key": "doc_lib_shown_now",
+		"en|ch|tc|kr": "\"{0}\" é mostrada a todos."
+	},
+	{
+		"id": "-1200003080",
+		"key": "doc_lib_err_no_name",
+		"en|ch|tc|kr": "Dê um nome à arte."
+	},
+	{
+		"id": "-1200003081",
+		"key": "doc_lib_err_not_found",
+		"en|ch|tc|kr": "Esta arte não está mais na biblioteca."
+	},
+	{
+		"id": "-1200003082",
+		"key": "doc_lib_err_signed_out",
+		"en|ch|tc|kr": "A conta foi desconectada do site: abra a biblioteca de novo para vinculá-la."
+	},
+	{
+		"id": "-1200003083",
+		"key": "doc_lib_err_permission",
+		"en|ch|tc|kr": "O Dao of Creation não pode fazer isto no site: atualize o mod."
+	},
+	{
+		"id": "-1200003084",
+		"key": "doc_lib_err_banned",
+		"en|ch|tc|kr": "Sua conta não pode fazer isto no site agora."
+	},
+	{
+		"id": "-1200003085",
+		"key": "doc_lib_err_own_art",
+		"en|ch|tc|kr": "Você não pode curtir sua própria arte."
+	},
+	{
+		"id": "-1200003086",
+		"key": "doc_lib_err_invalid",
+		"en|ch|tc|kr": "O site recusou a alteração: verifique o nome e a descrição."
+	},
+	{
+		"id": "-1200003087",
+		"key": "doc_lib_err_busy",
+		"en|ch|tc|kr": "Pedidos demais agora: tente de novo em um momento."
+	},
+	{
+		"id": "-1200003088",
+		"key": "doc_lib_err_maintenance",
+		"en|ch|tc|kr": "O site está em manutenção: tente de novo mais tarde."
+	},
+	{
+		"id": "-1200003089",
+		"key": "doc_lib_err_error",
+		"en|ch|tc|kr": "O site não respondeu como esperado: tente de novo mais tarde."
+	},
+	{
+		"id": "-1200003090",
+		"key": "doc_lib_err_link_stopped",
+		"en|ch|tc|kr": "A conta não foi vinculada: a biblioteca não foi aberta."
+	},
+	{
+		"id": "-1200003091",
+		"key": "doc_lib_tab_liked",
+		"en|ch|tc|kr": "Curtidas"
+	},
+	{
+		"id": "-1200003092",
+		"key": "doc_lib_none_liked",
+		"en|ch|tc|kr": "Você ainda não curtiu nenhuma arte: pressione Curtir numa arte da biblioteca."
+	},
+	{
+		"id": "-1200003093",
+		"key": "doc_lib_page_total",
+		"en|ch|tc|kr": "Página {0} · total {1}"
+	},
+	{
+		"id": "-1200003094",
+		"key": "doc_lib_dates",
+		"en|ch|tc|kr": "{0} (design de {1})"
+	},
+	{
+		"id": "-1200003095",
+		"key": "doc_lib_design",
+		"en|ch|tc|kr": "Atualizar design"
+	},
+	{
+		"id": "-1200003096",
+		"key": "doc_lib_design_ask",
+		"en|ch|tc|kr": "Substituir o design de \"{0}\" pelo seu rascunho \"{1}\"? Nome, descrição, curtidas e número de aprendizados permanecem."
+	},
+	{
+		"id": "-1200003097",
+		"key": "doc_lib_design_no_draft",
+		"en|ch|tc|kr": "Selecione um rascunho na Percepção do Dao, depois abra a biblioteca: esse rascunho se torna o design."
+	},
+	{
+		"id": "-1200003098",
+		"key": "doc_lib_design_saved",
+		"en|ch|tc|kr": "O design de \"{0}\" foi atualizado."
+	},
+	{
+		"id": "-1200003099",
+		"key": "doc_lib_err_unsupported",
+		"en|ch|tc|kr": "O site ainda não pode fazer isto: tente de novo depois que ele for atualizado."
+	}
+]

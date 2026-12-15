@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0}, ModLib {1} ile desteklenmiyor!\nLütfen ModLib {2} veya üstünü yükleyin."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Uyarı"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Kendi becerilerini döv: teknikleri birleştir, arıt ve yalnızca sana ait bir Dao'ya biçimlendir. Desteğin yeni dövme yollarını ve efektleri finanse eder."
+	}
+]

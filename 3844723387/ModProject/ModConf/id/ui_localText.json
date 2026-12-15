@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} tidak didukung di ModLib {1}!\nSilakan pasang ModLib {2} atau lebih baru."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Peringatan"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Tempa skillmu sendiri: fusikan, sempurnakan, dan bentuk teknik menjadi Dao yang hanya milikmu. Dukunganmu mendanai jalur tempa dan efek baru."
+	}
+]

@@ -1,0 +1,17 @@
+[
+	{
+		"id": "-1200000000",
+		"key": "doc_ui_modlib_too_old",
+		"en|ch|tc|kr": "Dao of Creation {0} nie jest obsługiwany w ModLib {1}!\nZainstaluj ModLib {2} lub nowszy."
+	},
+	{
+		"id": "-1200000001",
+		"key": "doc_ui_warning",
+		"en|ch|tc|kr": "Ostrzeżenie"
+	},
+	{
+		"id": "-1200000002",
+		"key": "doc_ui_support_info",
+		"en|ch|tc|kr": "Wykuwaj własne umiejętności: łącz, udoskonalaj i kształtuj techniki w Dao tylko twoje. Twoje wsparcie finansuje nowe ścieżki kucia i efekty."
+	}
+]
