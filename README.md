@@ -53,4 +53,4 @@ Every script is also a VS Code task (`.vscode/tasks.json`). Start with [GuiGuBaH
 
 ## License
 
-[Fouru Mod License 1.0](LICENSE): read and learn from the code, reuse parts of it in a mod of your own (with credit); no re-release of Dao of Creation as it is or with small changes, no malware or scam. Versions released before it stay MIT. GuiGuBaHuang-ModLib and the third-party libraries keep their own licenses.
+[Fouru Mod License 1.1](LICENSE): read and learn from the code, reuse parts of it in a mod of your own (with credit); no re-release of Dao of Creation as it is or with small changes, no malware or scam, no commercial use without a written agreement. Versions released before it stay MIT. GuiGuBaHuang-ModLib and the third-party libraries keep their own licenses.
