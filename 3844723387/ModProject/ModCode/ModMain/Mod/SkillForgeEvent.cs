@@ -405,6 +405,9 @@ namespace MOD_rLvJjS.Mod
             if (ForgeZones.Count > 0) ForgeZones.Update();
             ProfileHelper.Add("zones", t);
             Preview?.Update(dt);
+            t = ProfileHelper.Now();
+            try { BookTooltip.Update(dt); } catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: book tooltip: {ex.Message}"); BookTooltip.Clear(); }
+            ProfileHelper.Add("book tooltip", t);
             ProfileHelper.Frame(Time.unscaledDeltaTime);
         }
 
@@ -501,6 +504,8 @@ namespace MOD_rLvJjS.Mod
             // the base chosen by the player (its icon), else a random one
             // the base chosen by the player (its icon), else a random one among those whose icon suits the effect
             var suited = EffectCatalogHelper.Icons.Suited(bases, EffectCatalogHelper.Find(stages[0].EffectPath)?.Attributes(), b => IconName(b, type));
+            // a heart art: drawn among the bases the unit has the basis to learn (the player chooses the element on page 4)
+            if (type == ForgeFormula.ABILITY && !bases.Contains(baseId)) suited = HeartBases.Learnable(w, suited, grade);
             var prop = SkillHelper.NewMartial((MartialType)type, bases.Contains(baseId) ? baseId : suited[_random.Next(suited.Count)], grade, level);
             if (prop == null) { error = GameTool.LS("doc_skillforge_failed"); return null; }
             w.AddUnitProp(prop);

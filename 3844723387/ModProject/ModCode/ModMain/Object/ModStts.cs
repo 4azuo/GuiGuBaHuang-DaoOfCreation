@@ -171,6 +171,9 @@ namespace MOD_rLvJjS.Object
             public bool BalanceStats { get; set; } = true;
             /// <summary>The panel of the player's arts in a battle (right edge: icons, states, reasons; an option of the player).</summary>
             public bool BattlePanel { get; set; } = true;
+            /// <summary>The tooltip of a forged art beside the game's window of a martial art: its effect played, what it does
+            /// (Helper/BookTooltip; an option of the player).</summary>
+            public bool BookTooltip { get; set; } = true;
             /// <summary>The statuses of the mod as icons in a battle: above the player's MP bar, under a boss's bar, under the
             /// bar over the other units (Helper/StatusIcons; an option of the player).</summary>
             public bool StatusIcons { get; set; } = true;

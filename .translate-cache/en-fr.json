@@ -551,5 +551,14 @@
 "Create a martial art at realm {0} or above.": "Créez un art martial au royaume {0} ou plus.",
 "Quality of the created arts +{0}": "Qualité des arts créés +{0}",
 "Comprehension chance +{0} %": "Chance de compréhension +{0} %",
-"Dao Essence a year +{0} %": "Essence du Dao par an +{0} %"
+"Dao Essence a year +{0} %": "Essence du Dao par an +{0} %",
+"random among the elements you can learn": "au hasard parmi les éléments que vous pouvez apprendre",
+"The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).": "L'icône est celle d'un art martial du jeu du même type et du même royaume, la base de votre livre : elle donne aussi les affixes passifs du jeu. Celles qui conviennent aux attributs de l'effet sont affichées ; aucune choisie : une au hasard. Un art du cœur n'a pas d'icône : choisissez plutôt son élément, la base qu'il demande pour être appris (au hasard : un que vous pouvez apprendre).",
+"Random (one you can learn)": "Au hasard (un que vous pouvez apprendre)",
+"Any basis": "N'importe quelle base",
+"needs {0} (you: {1})": "requiert {0} (vous : {1})",
+"you have the basis to learn it": "vous avez la base pour l'apprendre",
+"you cannot learn it: {0} {1} needed, you have {2}": "vous ne pouvez pas l'apprendre : {0} {1} requis, vous avez {2}",
+"Tooltip of the forged arts": "Infobulle des arts créés",
+"Beside the game's window of a martial art made with Dao Insight (learnt or a book): its effect played and what it does (stages, statuses, flaws, trigger, element).": "À côté de la fenêtre du jeu d'un art martial créé avec l'Intuition du Dao (appris ou en livre) : son effet joué et ce qu'il fait (étapes, statuts, défauts, déclencheur, élément)."
 }

@@ -1365,11 +1365,6 @@
 		"en|ch|tc|kr": "Siap: kedua seni dapat difusikan."
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "seni hati terlihat seperti kitabnya di game: tidak ada ikon untuk dipilih"
-	},
-	{
 		"id": "-1200001278",
 		"key": "doc_skillforge_stage_numbers",
 		"en|ch|tc|kr": "{0} x{1} hantaman · {2}"
@@ -1843,11 +1838,6 @@
 		"id": "-1200001382",
 		"key": "doc_help_icon_t",
 		"en|ch|tc|kr": "Ikon"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "Ikonnya adalah ikon seni bela diri game dari jenis dan alam yang sama, dasar kitabmu: ia juga memberi afiks pasif dari game. Yang cocok dengan atribut efek ditampilkan; tidak ada yang dipilih: satu secara acak."
 	},
 	{
 		"id": "-1200001385",
@@ -3193,5 +3183,60 @@
 		"id": "-1200001698",
 		"key": "doc_preview_call",
 		"en|ch|tc|kr": "Dalam pertempuran, sebagian efek ini dimainkan oleh pertempuran (saat hantaman, pemicu): di sini hanya ditampilkan saat dimulai."
+	},
+	{
+		"id": "-1200001699",
+		"key": "doc_skillforge_icon_heart_label",
+		"en|ch|tc|kr": "Elemen"
+	},
+	{
+		"id": "-1200001705",
+		"key": "doc_heart_el_label",
+		"en|ch|tc|kr": "Elemen"
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "acak di antara elemen yang bisa kamu pelajari"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Ikonnya adalah ikon seni bela diri game dengan jenis dan ranah yang sama, dasar bukumu: ia juga memberi afiks pasif game. Yang cocok dengan atribut efek ditampilkan; tidak memilih: satu secara acak. Seni hati tidak punya ikon: pilih elemennya, dasar yang dibutuhkan untuk mempelajarinya (acak: yang bisa kamu pelajari)."
+	},
+	{
+		"id": "-1200001700",
+		"key": "doc_heart_el_random",
+		"en|ch|tc|kr": "Acak (yang bisa kamu pelajari)"
+	},
+	{
+		"id": "-1200001701",
+		"key": "doc_heart_el_any",
+		"en|ch|tc|kr": "Dasar apa saja"
+	},
+	{
+		"id": "-1200001702",
+		"key": "doc_heart_el_needs",
+		"en|ch|tc|kr": "perlu {0} (kamu: {1})"
+	},
+	{
+		"id": "-1200001703",
+		"key": "doc_heart_el_ok",
+		"en|ch|tc|kr": "kamu punya dasar untuk mempelajarinya"
+	},
+	{
+		"id": "-1200001704",
+		"key": "doc_heart_el_cannot",
+		"en|ch|tc|kr": "kamu tidak bisa mempelajarinya: perlu {0} {1}, kamu punya {2}"
+	},
+	{
+		"id": "-1200001706",
+		"key": "doc_opt_book_tooltip",
+		"en|ch|tc|kr": "Tooltip seni ciptaan"
+	},
+	{
+		"id": "-1200001707",
+		"key": "doc_opt_book_tooltip_desc",
+		"en|ch|tc|kr": "Di samping jendela game untuk seni bela diri yang dibuat dengan Wawasan Dao (sudah dipelajari atau buku): efeknya diputar dan apa yang dilakukannya (tahap, status, cacat, pemicu, elemen)."
 	}
 ]

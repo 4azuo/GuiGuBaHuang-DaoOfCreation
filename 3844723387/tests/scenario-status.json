@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-14T12:43:01",
+  "updatedAt": "2026-12-22T11:26:06",
   "counts": {
-    "OK": 24,
+    "OK": 23,
     "NG": 1,
-    "SKIP": 0,
+    "SKIP": 1,
     "NOT RUN": 0,
     "-": 1
   },
@@ -36,27 +36,12 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "OK",
-      "lastRun": "2026-12-14T12:43:01",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261214-123704-s2",
+      "result": "SKIP",
+      "lastRun": "2026-12-22T11:26:06",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261222-112230",
       "tester": "autotest",
       "note": null,
-      "checks": {
-        "TP-01-01": "OK",
-        "TP-01-02": "OK",
-        "TP-01-03": "OK",
-        "TP-01-04": "OK",
-        "TP-01-05": "OK",
-        "TP-01-06": "OK",
-        "TP-01-07": "OK",
-        "TP-01-08": "OK",
-        "TP-01-09": "OK",
-        "TP-01-10": "OK",
-        "TP-01-11": "OK",
-        "TP-01-12": "OK",
-        "TP-01-13": "OK",
-        "TP-01-14": "OK"
-      }
+      "checks": {}
     },
     {
       "id": "TG-01",
@@ -81,8 +66,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-12-10T13:19:57",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261210-131154",
+      "lastRun": "2026-12-22T11:26:06",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261222-112230",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -221,7 +206,26 @@
         "TG-02-133": "OK",
         "TG-02-134": "OK",
         "TG-02-135": "OK",
-        "TG-02-136": "OK"
+        "TG-02-136": "OK",
+        "TG-02-137": "OK",
+        "TG-02-138": "OK",
+        "TG-02-139": "OK",
+        "TG-02-140": "OK",
+        "TG-02-141": "OK",
+        "TG-02-142": "OK",
+        "TG-02-143": "OK",
+        "TG-02-144": "OK",
+        "TG-02-145": "OK",
+        "TG-02-146": "OK",
+        "TG-02-147": "OK",
+        "TG-02-148": "OK",
+        "TG-02-149": "OK",
+        "TG-02-150": "OK",
+        "TG-02-151": "OK",
+        "TG-02-152": "OK",
+        "TG-02-153": "OK",
+        "TG-02-154": "OK",
+        "TG-02-155": "OK"
       }
     },
     {

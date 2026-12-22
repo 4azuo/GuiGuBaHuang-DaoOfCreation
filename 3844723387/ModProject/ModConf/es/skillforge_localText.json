@@ -1345,11 +1345,6 @@
 		"en|ch|tc|kr": "Listo: las dos artes se pueden fusionar."
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "un arte del corazón se ve como su libro en el juego: no hay icono que elegir"
-	},
-	{
 		"id": "-1200001278",
 		"key": "doc_skillforge_stage_numbers",
 		"en|ch|tc|kr": "{0} x{1} impactos · {2}"
@@ -1828,11 +1823,6 @@
 		"id": "-1200001382",
 		"key": "doc_help_icon_t",
 		"en|ch|tc|kr": "Icono"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "El icono es el de un arte marcial del juego del mismo tipo y reino, la base de tu libro: también da los afijos pasivos del juego. Se muestran los que encajan con los atributos del efecto; si no eliges ninguno: uno al azar."
 	},
 	{
 		"id": "-1200001385",
@@ -3193,5 +3183,60 @@
 		"id": "-1200001698",
 		"key": "doc_preview_call",
 		"en|ch|tc|kr": "En combate, una parte de este efecto la reproduce el combate (al impactar, al activarse): aquí solo se muestra como empieza."
+	},
+	{
+		"id": "-1200001699",
+		"key": "doc_skillforge_icon_heart_label",
+		"en|ch|tc|kr": "Elemento"
+	},
+	{
+		"id": "-1200001705",
+		"key": "doc_heart_el_label",
+		"en|ch|tc|kr": "Elemento"
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "al azar entre los elementos que puedes aprender"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "El icono es el de un arte marcial del juego del mismo tipo y reino, la base de tu libro: también da los afijos pasivos del juego. Se muestran los que encajan con los atributos del efecto; si no eliges ninguno: uno al azar. Un arte del corazón no tiene icono: elige en su lugar su elemento, la base que pide para aprenderlo (al azar: uno que puedas aprender)."
+	},
+	{
+		"id": "-1200001700",
+		"key": "doc_heart_el_random",
+		"en|ch|tc|kr": "Al azar (uno que puedas aprender)"
+	},
+	{
+		"id": "-1200001701",
+		"key": "doc_heart_el_any",
+		"en|ch|tc|kr": "Cualquier base"
+	},
+	{
+		"id": "-1200001702",
+		"key": "doc_heart_el_needs",
+		"en|ch|tc|kr": "necesita {0} (tú: {1})"
+	},
+	{
+		"id": "-1200001703",
+		"key": "doc_heart_el_ok",
+		"en|ch|tc|kr": "tienes la base para aprenderlo"
+	},
+	{
+		"id": "-1200001704",
+		"key": "doc_heart_el_cannot",
+		"en|ch|tc|kr": "no puedes aprenderlo: se necesita {0} {1}, tienes {2}"
+	},
+	{
+		"id": "-1200001706",
+		"key": "doc_opt_book_tooltip",
+		"en|ch|tc|kr": "Descripción emergente de las artes creadas"
+	},
+	{
+		"id": "-1200001707",
+		"key": "doc_opt_book_tooltip_desc",
+		"en|ch|tc|kr": "Junto a la ventana del juego de un arte marcial creado con Percepción del Dao (aprendido o en libro): se reproduce su efecto y lo que hace (etapas, estados, defectos, activador, elemento)."
 	}
 ]

@@ -327,7 +327,15 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>A forged art: kind, realm, quality, damage of a cast, its stages with their numbers and statuses,
         /// flaws, MP, cooldown, trigger; its state and why.</summary>
-        private static string ForgedTip(UnitCtrlBase p, WorldUnitBase w, ForgedBook b, string state, string reason)
+        private static string ForgedTip(UnitCtrlBase p, WorldUnitBase w, ForgedBook b, string state, string reason) =>
+            Finish(ForgedLines(w, b, p.data.maxMP.value), state, reason);
+
+        /// <summary>
+        /// What a forged art is, for a dark box (the tip of the panel, the tooltip of a book: BookTooltip): kind, realm,
+        /// quality, damage of a cast, its stages with their numbers, statuses, flaws, MP (of <paramref name="maxMp"/>),
+        /// cooldown, trigger of a heart art.
+        /// </summary>
+        public static List<string> ForgedLines(WorldUnitBase w, ForgedBook b, float maxMp)
         {
             var lines = new List<string>
             {
@@ -352,10 +360,10 @@ namespace MOD_rLvJjS.Helper
             if (b.Flaws != null && b.Flaws.Count > 0)
                 foreach (var f in b.Flaws) lines.Add($"{ForgeUIHelper.Icon("huixin")} {ForgeUIHelper.Paint(BAD, ForgeUIHelper.FlawText(f))}: {ForgeUIHelper.Paint(WAIT, SkillForgeEvent.FlawDetail(f))}");
             var mp = ForgeFormula.TotalMpPercent(b.Boosts, b.Stages, b.ExtraMpPercent, b.Flaws);
-            lines.Add($"{Line("lingli", GameTool.LS("doc_bp_mp_cast"), $"{mp}% ({Math.Ceiling(p.data.maxMP.value * mp / 100.0)})")}   {Line("jinenglengque", GameTool.LS("doc_bp_cooldown"), $"{(b.MartialType == ForgeFormula.ABILITY ? b.TriggerCooldown : ForgeFormula.BookCooldown(b)):0.#} s")}");
+            lines.Add($"{Line("lingli", GameTool.LS("doc_bp_mp_cast"), $"{mp}% ({Math.Ceiling(maxMp * mp / 100.0)})")}   {Line("jinenglengque", GameTool.LS("doc_bp_cooldown"), $"{(b.MartialType == ForgeFormula.ABILITY ? b.TriggerCooldown : ForgeFormula.BookCooldown(b)):0.#} s")}");
             if (b.MartialType == ForgeFormula.ABILITY)
                 lines.Add(Line("gailv", GameTool.LS("doc_bp_trigger"), $"{SkillForgeEvent.TriggerName(b.Trigger)} ({b.TriggerChance}%)"));
-            return Finish(lines, state, reason);
+            return lines;
         }
 
         /// <summary>An art of the game: kind, realm, quality, MP, cooldown; its state and why.</summary>
@@ -372,14 +380,19 @@ namespace MOD_rLvJjS.Helper
             return Finish(lines, state, reason);
         }
 
+        /// <summary>The colors of the forge window (a light paper) made light for a dark box.</summary>
+        public static string Darken(string text) =>
+            text.Replace(ForgeUIHelper.TITLE, HEAD).Replace(ForgeUIHelper.LABEL, LABEL).Replace(ForgeUIHelper.GOOD, GOOD).Replace(ForgeUIHelper.BAD, BAD);
+
+        /// <summary>A label and a value in the colors of the dark box.</summary>
+        public static string DarkLine(string icon, string label, object value) => Line(icon, label, value);
+
         private static string Finish(List<string> lines, string state, string reason)
         {
             lines.Add("");
             lines.Add($"{ForgeUIHelper.Paint(LABEL, GameTool.LS("doc_bp_state"))} {state}");
             if (!string.IsNullOrEmpty(reason)) lines.Add(ForgeUIHelper.Paint(BAD, reason));
-            // the colors of the forge window (a light paper) made light for the dark tip
-            var text = string.Join("\n", lines);
-            return text.Replace(ForgeUIHelper.TITLE, HEAD).Replace(ForgeUIHelper.LABEL, LABEL).Replace(ForgeUIHelper.GOOD, GOOD).Replace(ForgeUIHelper.BAD, BAD);
+            return Darken(string.Join("\n", lines));
         }
     }
 }

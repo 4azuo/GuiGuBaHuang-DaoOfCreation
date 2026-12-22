@@ -551,5 +551,14 @@
 "Create a martial art at realm {0} or above.": "Crea un arte marcial en el reino {0} o superior.",
 "Quality of the created arts +{0}": "Calidad de las artes creadas +{0}",
 "Comprehension chance +{0} %": "Probabilidad de comprensión +{0} %",
-"Dao Essence a year +{0} %": "Esencia del Dao al año +{0} %"
+"Dao Essence a year +{0} %": "Esencia del Dao al año +{0} %",
+"random among the elements you can learn": "al azar entre los elementos que puedes aprender",
+"The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).": "El icono es el de un arte marcial del juego del mismo tipo y reino, la base de tu libro: también da los afijos pasivos del juego. Se muestran los que encajan con los atributos del efecto; si no eliges ninguno: uno al azar. Un arte del corazón no tiene icono: elige en su lugar su elemento, la base que pide para aprenderlo (al azar: uno que puedas aprender).",
+"Random (one you can learn)": "Al azar (uno que puedas aprender)",
+"Any basis": "Cualquier base",
+"needs {0} (you: {1})": "necesita {0} (tú: {1})",
+"you have the basis to learn it": "tienes la base para aprenderlo",
+"you cannot learn it: {0} {1} needed, you have {2}": "no puedes aprenderlo: se necesita {0} {1}, tienes {2}",
+"Tooltip of the forged arts": "Descripción emergente de las artes creadas",
+"Beside the game's window of a martial art made with Dao Insight (learnt or a book): its effect played and what it does (stages, statuses, flaws, trigger, element).": "Junto a la ventana del juego de un arte marcial creado con Percepción del Dao (aprendido o en libro): se reproduce su efecto y lo que hace (etapas, estados, defectos, activador, elemento)."
 }

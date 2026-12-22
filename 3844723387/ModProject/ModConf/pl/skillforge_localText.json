@@ -1365,11 +1365,6 @@
 		"en|ch|tc|kr": "Gotowe: dwie sztuki można połączyć."
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "sztuka serca wygląda jak jej księga w grze: brak ikony do wyboru"
-	},
-	{
 		"id": "-1200001278",
 		"key": "doc_skillforge_stage_numbers",
 		"en|ch|tc|kr": "{0} x{1} trafień · {2}"
@@ -1843,11 +1838,6 @@
 		"id": "-1200001382",
 		"key": "doc_help_icon_t",
 		"en|ch|tc|kr": "Ikona"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "Ikona to ikona sztuki walki z gry tego samego rodzaju i królestwa, podstawy twojej księgi: daje ona też pasywne afiksy z gry. Pokazywane są te pasujące do atrybutów efektu; brak wyboru: jedna losowo."
 	},
 	{
 		"id": "-1200001385",
@@ -3193,5 +3183,60 @@
 		"id": "-1200001698",
 		"key": "doc_preview_call",
 		"en|ch|tc|kr": "W bitwie część tego efektu odtwarza bitwa (przy trafieniu, wyzwalaczu): tutaj jest tylko pokazana na początku."
+	},
+	{
+		"id": "-1200001699",
+		"key": "doc_skillforge_icon_heart_label",
+		"en|ch|tc|kr": "Żywioł"
+	},
+	{
+		"id": "-1200001705",
+		"key": "doc_heart_el_label",
+		"en|ch|tc|kr": "Żywioł"
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "losowo spośród żywiołów, których możesz się nauczyć"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Ikona pochodzi ze sztuki walki gry tego samego rodzaju i królestwa, podstawy twojej księgi: daje też pasywne afiksy gry. Pokazane są te, które pasują do atrybutów efektu; nic nie wybrano: jedna losowo. Sztuka serca nie ma ikony: wybierz zamiast tego jej żywioł, podstawę wymaganą do nauki (losowo: taki, którego możesz się nauczyć)."
+	},
+	{
+		"id": "-1200001700",
+		"key": "doc_heart_el_random",
+		"en|ch|tc|kr": "Losowo (taki, którego możesz się nauczyć)"
+	},
+	{
+		"id": "-1200001701",
+		"key": "doc_heart_el_any",
+		"en|ch|tc|kr": "Dowolna podstawa"
+	},
+	{
+		"id": "-1200001702",
+		"key": "doc_heart_el_needs",
+		"en|ch|tc|kr": "wymaga {0} (ty: {1})"
+	},
+	{
+		"id": "-1200001703",
+		"key": "doc_heart_el_ok",
+		"en|ch|tc|kr": "masz podstawę, by się jej nauczyć"
+	},
+	{
+		"id": "-1200001704",
+		"key": "doc_heart_el_cannot",
+		"en|ch|tc|kr": "nie możesz się jej nauczyć: potrzeba {0} {1}, masz {2}"
+	},
+	{
+		"id": "-1200001706",
+		"key": "doc_opt_book_tooltip",
+		"en|ch|tc|kr": "Podpowiedź stworzonych sztuk"
+	},
+	{
+		"id": "-1200001707",
+		"key": "doc_opt_book_tooltip_desc",
+		"en|ch|tc|kr": "Obok okna gry sztuki walki stworzonej Wglądem Dao (wyuczonej lub księgi): odtwarzany jej efekt i co robi (etapy, stany, wady, wyzwalacz, żywioł)."
 	}
 ]

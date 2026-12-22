@@ -551,5 +551,14 @@
 "Create a martial art at realm {0} or above.": "สร้างวิชาการต่อสู้ที่ขอบเขต {0} ขึ้นไป",
 "Quality of the created arts +{0}": "คุณภาพของวิชาที่สร้าง +{0}",
 "Comprehension chance +{0} %": "โอกาสหยั่งรู้ +{0} %",
-"Dao Essence a year +{0} %": "แก่นเต๋าต่อปี +{0} %"
+"Dao Essence a year +{0} %": "แก่นเต๋าต่อปี +{0} %",
+"random among the elements you can learn": "สุ่มจากธาตุที่คุณเรียนได้",
+"The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).": "ไอคอนมาจากวิชาของเกมที่ชนิดและขั้นเดียวกัน ซึ่งเป็นฐานของคัมภีร์คุณ และยังให้คุณสมบัติติดตัวของเกมด้วย จะแสดงเฉพาะที่เข้ากับคุณสมบัติของเอฟเฟกต์ หากไม่เลือก: สุ่มหนึ่งอัน วิชาใจไม่มีไอคอน: ให้เลือกธาตุของมันแทน คือพื้นฐานที่ต้องมีเพื่อเรียน (สุ่ม: อันที่คุณเรียนได้)",
+"Random (one you can learn)": "สุ่ม (อันที่คุณเรียนได้)",
+"Any basis": "พื้นฐานใดก็ได้",
+"needs {0} (you: {1})": "ต้องการ {0} (คุณ: {1})",
+"you have the basis to learn it": "คุณมีพื้นฐานพอที่จะเรียน",
+"you cannot learn it: {0} {1} needed, you have {2}": "คุณเรียนไม่ได้: ต้องการ{0} {1} คุณมี {2}",
+"Tooltip of the forged arts": "คำแนะนำของวิชาที่สร้าง",
+"Beside the game's window of a martial art made with Dao Insight (learnt or a book): its effect played and what it does (stages, statuses, flaws, trigger, element).": "ข้างหน้าต่างของเกมสำหรับวิชาที่สร้างด้วยหยั่งรู้เต๋า (ที่เรียนแล้วหรือคัมภีร์): เล่นเอฟเฟกต์และแสดงสิ่งที่มันทำ (ขั้น สถานะ จุดด้อย ตัวกระตุ้น ธาตุ)"
 }

@@ -52,7 +52,7 @@ namespace MOD_rLvJjS.AutoTest
         }
 
         /// <summary>A basis of the player ("basisThunder"...) at least <paramref name="min"/>.</summary>
-        private static void RaiseBasis(string key, int min)
+        public static void RaiseBasis(string key, int min)
         {
             var have = SkillForgeEvent.Basis(Player, key);
             if (have >= min) return;

@@ -87,6 +87,10 @@ namespace MOD_rLvJjS.Mod
         private static UIItemButton _iconPrev, _iconNext;
         private static readonly List<UIItemImage> _iconFrame = new List<UIItemImage>();
         private static UIItemImage _iconGlow;
+        /// <summary>Page 4 of a heart art: its element (the basis asked to learn it) in place of the icons; choice 0: random.</summary>
+        private static UIItemSelect _heartSelect;
+        /// <summary>The elements of the choice (index 0: random among those the player can learn).</summary>
+        public static List<string> HeartChoices { get; private set; } = new List<string>();
         /// <summary>Pages 2-3: the power options and the description of the martial art being made.</summary>
         public static ForgeBoosts DraftBoosts { get; private set; } = new ForgeBoosts();
         public static string DraftDesc { get; private set; }
@@ -1721,6 +1725,9 @@ namespace MOD_rLvJjS.Mod
                 _iconImages.Add(img);
             }
             _iconNext = P4(ui.AddButton(_left + COL_B + 70f + ICONS * 62f - 12f, iconsY, () => ShowIcons(_iconPage + 1), ">").Size(32f, 52f).Align(TextAnchor.MiddleCenter));
+            // a heart art: the element in place of the icons (its options set by LoadIcons)
+            _heartSelect = P4(ui.AddSelect(_left + COL_B + 220f, iconsY + 8f, new[] { "-" }, 0).Size(380f, 30f));
+            _heartSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => { if (!_loading) ChooseHeartElement((int)v); }) });
             // the notice: inside the frame, under the icons
             _noticeText = P4(AddPanelText(ui, _left + COL_B + 5f, iconsY - 34f, 70f + ICONS * 62f + 10f, 64f, 14));
             _noticeY = _noticeText.Item.rectTransform.anchoredPosition.y;
@@ -1996,8 +2003,55 @@ namespace MOD_rLvJjS.Mod
             // only the icons that suit the effect (their pictures: SkillIconHelper), all when none does
             IconBases = EffectCatalogHelper.Icons.Suited(SkillHelper.GetMartialBaseIds((MartialType)DraftType, grade), Selected?.Attributes(), b => IconName(b, DraftType));
             if (!IconBases.Contains(DraftBaseId)) DraftBaseId = 0;
+            if (DraftType == ForgeFormula.ABILITY) LoadHeartChoices(grade);
             ShowIcons(DraftBaseId > 0 ? IconBases.IndexOf(DraftBaseId) / ICONS : 0);
         }
+
+        /// <summary>The elements of a heart art at the realm: what each asks to be learnt, what the player has.</summary>
+        private static void LoadHeartChoices(int grade)
+        {
+            var w = g.world.playerUnit;
+            HeartChoices = new List<string> { null };
+            HeartChoices.AddRange(HeartBases.Elements(grade));
+            var texts = HeartChoices.Select(el =>
+            {
+                if (el == null) return GameTool.LS("doc_heart_el_random");
+                var req = HeartBases.ElementRequirement(el, grade);
+                var name = HeartBases.ElementName(el);
+                if (req.Key == null) return name;
+                var have = HeartBases.Have(w, req.Key);
+                var ok = HeartBases.CanLearnElement(w, el, grade);
+                return $"{name}  {Paint(ok ? GOOD : BAD, LocalTextHelper.LSF("doc_heart_el_needs", req.Value, have))}";
+            }).ToArray();
+            _loading = true;
+            try
+            {
+                _heartSelect.SetSelections(texts);
+                var el0 = DraftBaseId > 0 ? HeartBases.ElementOf(DraftBaseId) : null;
+                _heartSelect.SelectIndex(Math.Max(0, HeartChoices.IndexOf(el0)), true);
+            }
+            finally { _loading = false; }
+        }
+
+        /// <summary>Choice <paramref name="index"/> of the element of a heart art: a base of it (0: random among those the player can learn).</summary>
+        public static void ChooseHeartElement(int index)
+        {
+            if (Window == null || DraftType != ForgeFormula.ABILITY || index < 0 || index >= HeartChoices.Count) return;
+            var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit.GetGradeLvl()));
+            var el = HeartChoices[index];
+            DraftBaseId = el == null ? 0 : HeartBases.RandomOf(el, grade);
+            if (_heartSelect != null && _heartSelect.SelectedIndex != index)
+            {
+                _loading = true;
+                try { _heartSelect.SelectIndex(index, true); } finally { _loading = false; }
+            }
+            ShowIcons(_iconPage);
+            RefreshTexts();
+        }
+
+        /// <summary>The element of the heart art being made (null: random) (tests).</summary>
+        public static string HeartElement => DraftType == ForgeFormula.ABILITY && DraftBaseId > 0 ? HeartBases.ElementOf(DraftBaseId) : null;
+        public static bool HeartSelectShown => _heartSelect != null && _heartSelect.IsActive();
 
         /// <summary>Page <paramref name="page"/> of the icons; the chosen one framed in gold.</summary>
         private static void ShowIcons(int page)
@@ -2011,11 +2065,12 @@ namespace MOD_rLvJjS.Mod
             _iconPrev?.Active(Tab == TAB_SHOW && !heart && pages > 1);
             _iconNext?.Active(Tab == TAB_SHOW && !heart && pages > 1);
             foreach (var f in _iconFrame) f.Active(Tab == TAB_SHOW && !heart);
-            // no icon row (heart art): the notice moves up under the label
+            // a heart art: the choice of its element in the row of the icons (the notice stays under it)
+            _heartSelect?.Active(Tab == TAB_SHOW && heart);
             if (_noticeText != null)
             {
                 var rt = _noticeText.Item.rectTransform;
-                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, _noticeY + (heart ? NOTICE_UP : 0f));
+                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, _noticeY);
             }
             var level = ExpectedLevel();
             for (var i = 0; i < ICONS; i++)
@@ -2032,8 +2087,19 @@ namespace MOD_rLvJjS.Mod
             }
             // the chosen icon glows (when it is on this page); the label: the page, how many suit
             UIGlowHelper.Place(_iconGlow, glowAt >= 0 ? _iconButtons[glowAt] : null, glowAt >= 0 && Tab == TAB_SHOW && !heart);
-            if (heart) { _iconText?.Set(Line("jineng", GameTool.LS("doc_skillforge_icon"), GameTool.LS("doc_skillforge_icon_heart"))); return; }
+            if (heart) { _iconText?.Set(Line("jineng", GameTool.LS("doc_skillforge_icon_heart_label"), HeartElementText())); return; }
             _iconText?.Set(Line("jineng", GameTool.LS("doc_skillforge_icon"), IconPickText(DraftBaseId > 0, _iconPage, pages, IconBases.Count)));
+        }
+
+        /// <summary>The label of the element of a heart art: random (learnable), or the one chosen and whether the player can learn it.</summary>
+        private static string HeartElementText()
+        {
+            if (DraftBaseId <= 0) return GameTool.LS("doc_skillforge_icon_heart");
+            var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit.GetGradeLvl()));
+            var w = g.world.playerUnit;
+            if (HeartBases.CanLearn(w, DraftBaseId, grade)) return GameTool.LS("doc_heart_el_ok");
+            var req = HeartBases.Requirement(DraftBaseId, grade);
+            return Paint(BAD, LocalTextHelper.LSF("doc_heart_el_cannot", HeartBases.ElementName(req.Key), req.Value, HeartBases.Have(w, req.Key)));
         }
 
         private static UnityEngine.U2D.SpriteAtlas _skillAtlas;
@@ -2092,15 +2158,30 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Icons shown with a sprite on page 3 (tests).</summary>
         public static int IconsShown => _iconImages.Count(x => x.IsActive() && x.Item.sprite != null);
 
-        /// <summary>Name and description typed on page 3 (tests).</summary>
+        /// <summary>
+        /// Name and description typed on page 4 (tests): put in the inputs as the player types them, the draft reads them
+        /// from the inputs (ChangeAct of UIItemInput, ModLib 2.4.14).
+        /// </summary>
         public static void SetNameDesc(string name, string desc)
         {
             if (Window == null) return;
             _nameInput.Set(name ?? "");
             _descInput.Set(desc ?? "");
-            DraftName = name;
-            DraftDesc = desc;
-            RefreshTexts();
+        }
+
+        /// <summary>The name input selected with its caret, as a click of the player does (tests: the keys of the game while typing).</summary>
+        public static void FocusNameInput()
+        {
+            if (Window == null || _nameInput?.Item == null) return;
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(_nameInput.Item.gameObject);
+            _nameInput.Item.ActivateInputField();
+        }
+
+        /// <summary>The name input left (tests).</summary>
+        public static void BlurNameInput()
+        {
+            _nameInput?.Item?.DeactivateInputField();
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
         }
 
         /// <summary>The texts of pages 2 and 3 (tests).</summary>

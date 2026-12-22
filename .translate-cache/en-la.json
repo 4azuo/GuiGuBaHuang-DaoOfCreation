@@ -551,5 +551,14 @@
 "Create a martial art at realm {0} or above.": "Crea artem martialem in regno {0} vel superiore.",
 "Quality of the created arts +{0}": "Qualitas artium creatarum +{0}",
 "Comprehension chance +{0} %": "Facultas intellegendi +{0} %",
-"Dao Essence a year +{0} %": "Essentia Dao in annum +{0} %"
+"Dao Essence a year +{0} %": "Essentia Dao in annum +{0} %",
+"random among the elements you can learn": "fortuito inter elementa quae discere potes",
+"The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).": "Imago est artis martialis ludi eiusdem generis et regni, fundamentum libri tui: etiam affixa passiva ludi dat. Quae attributis effectus conveniunt monstrantur; nulla electa: una fortuito. Ars cordis imaginem non habet: elige potius elementum eius, fundamentum quod ad discendum postulat (fortuito: quod discere potes).",
+"Random (one you can learn)": "Fortuito (quod discere potes)",
+"Any basis": "Quodlibet fundamentum",
+"needs {0} (you: {1})": "{0} opus est (tu: {1})",
+"you have the basis to learn it": "fundamentum habes ad eam discendam",
+"you cannot learn it: {0} {1} needed, you have {2}": "eam discere non potes: {0} {1} opus est, habes {2}",
+"Tooltip of the forged arts": "Indicium artium creatarum",
+"Beside the game's window of a martial art made with Dao Insight (learnt or a book): its effect played and what it does (stages, statuses, flaws, trigger, element).": "Iuxta fenestram ludi artis martialis Intellectu Dao factae (discitae vel libri): effectus eius agitur et quid faciat (gradus, status, vitia, incitamentum, elementum)."
 }

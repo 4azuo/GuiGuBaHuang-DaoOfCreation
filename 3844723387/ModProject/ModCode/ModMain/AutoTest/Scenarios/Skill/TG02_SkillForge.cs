@@ -52,6 +52,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
         {
             float essenceBefore = 0;
             var chosenBase = 0;
+            string forgedId = null;
             int numbers = 0;
             var sc = new Scenario { Id = "TG-02", Feature = "SkillForgeEvent", Title = "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals" }
                 .Step("player window", c =>
@@ -203,11 +204,47 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 }, 1500)
                 .Step("heart art shown", c =>
                 {
-                    // page 4 of a heart art: no icon to choose (no frame, no glow), the notice moved up under the label
+                    // page 4 of a heart art: no icon to choose (no frame, no glow) but its element (Vack 2026-12: a random
+                    // element could not be learnt), the notice under the choice
                     SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SHOW);
                     c.Assert(!SkillForgeEvent.IconPickerShown, "no icon picker for a heart art");
                     c.AssertEqual(-1, SkillForgeEvent.IconGlowed, "no icon glows");
-                    c.Assert(System.Math.Abs(SkillForgeEvent.NoticeRaised - SkillForgeEvent.NOTICE_UP) < 0.5f, $"the notice moved up under the label ({SkillForgeEvent.NoticeRaised})");
+                    c.Assert(SkillForgeEvent.HeartSelectShown, "the element of the heart art is chosen");
+                    c.Assert(System.Math.Abs(SkillForgeEvent.NoticeRaised) < 0.5f, $"the notice under the choice ({SkillForgeEvent.NoticeRaised})");
+                    var grade = System.Math.Max(SkillForgeEvent.MIN_GRADE, System.Math.Min(SkillForgeEvent.MAX_GRADE, Player.GetGradeLvl()));
+                    c.Info($"elements: {string.Join(", ", SkillForgeEvent.HeartChoices.Skip(1).Select(el => $"{el} {HeartBases.ElementRequirement(el, grade).Value} {(HeartBases.CanLearnElement(Player, el, grade) ? "ok" : "no")}"))}");
+                    c.Assert(SkillForgeEvent.HeartChoices.Count >= 2 && SkillForgeEvent.HeartChoices[0] == null, $"random, then the elements ({SkillForgeEvent.HeartChoices.Count - 1})");
+                    c.AssertEqual(0, SkillForgeEvent.DraftBaseId, "random at first");
+                    // an element chosen: a base of it; random again
+                    var learnable = SkillForgeEvent.HeartChoices.FindIndex(el => el != null && HeartBases.CanLearnElement(Player, el, grade));
+                    if (learnable < 0)
+                    {
+                        // a new character may lack every basis: one raised to what its element asks, the choices read again
+                        var el0 = SkillForgeEvent.HeartChoices.First(el => el != null && el != HeartBases.ANY);
+                        var req0 = HeartBases.ElementRequirement(el0, grade);
+                        RaiseBasis(HeartBases.BasisKey(req0.Key), req0.Value);
+                        SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SHOW);
+                        learnable = SkillForgeEvent.HeartChoices.FindIndex(el => el != null && HeartBases.CanLearnElement(Player, el, grade));
+                        c.Info($"{el0} raised to {req0.Value}: element {learnable} learnable");
+                    }
+                    if (c.Assert(learnable > 0, "an element the player can learn"))
+                    {
+                        SkillForgeEvent.ChooseHeartElement(learnable);
+                        c.AssertEqual(SkillForgeEvent.HeartChoices[learnable], SkillForgeEvent.HeartElement, "the base is of the element chosen");
+                        c.Assert(HeartBases.CanLearn(Player, SkillForgeEvent.DraftBaseId, grade), "the player can learn it");
+                    }
+                    var blocked = SkillForgeEvent.HeartChoices.FindIndex(el => el != null && !HeartBases.CanLearnElement(Player, el, grade));
+                    if (blocked > 0)
+                    {
+                        SkillForgeEvent.ChooseHeartElement(blocked);
+                        c.Assert(!HeartBases.CanLearn(Player, SkillForgeEvent.DraftBaseId, grade), $"{SkillForgeEvent.HeartChoices[blocked]}: the player cannot learn it");
+                    }
+                    SkillForgeEvent.ChooseHeartElement(0);
+                    c.AssertEqual(0, SkillForgeEvent.DraftBaseId, "random again");
+                    // random: drawn among the bases the player can learn
+                    var bases = SkillHelper.GetMartialBaseIds(MartialType.Ability, grade);
+                    var drawn = HeartBases.Learnable(Player, bases, grade);
+                    c.Assert(drawn.All(b => HeartBases.CanLearn(Player, b, grade)) || drawn.Count == bases.Count, $"random among the {drawn.Count} of {bases.Count} bases the player can learn");
                     c.Info(SkillForgeEvent.ShowText?.Replace("\n", " | "));
                 }, 1500)
                 .Step("summon and stance", c =>
@@ -388,6 +425,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SHOW);
                     numbers = SkillForgeEvent.Preview.NumbersShown;
                     SkillForgeEvent.SetNameDesc("Thunder Test Spell", "A spell made by the autotest");
+                    // the texts typed in the inputs are those of the draft (Vack 2026-12: the default name was kept)
+                    c.AssertEqual("Thunder Test Spell", SkillForgeEvent.DraftName, "the name typed is the name of the draft");
+                    c.AssertEqual("A spell made by the autotest", SkillForgeEvent.DraftDesc, "the description typed is the one of the draft");
+                    // typing: the keys of the game answer "not pressed" (ModLib UIInputFocusGuard, 2.4.14)
+                    SkillForgeEvent.FocusNameInput();
                     // the icon: the third base of the kind
                     c.Info($"icons: {SkillForgeEvent.IconsShown} shown of {SkillForgeEvent.IconBases.Count} bases");
                     c.Assert(SkillForgeEvent.IconsShown > 0, "icons of the martial arts of the kind shown");
@@ -405,6 +447,22 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(System.Math.Abs(SkillForgeEvent.NoticeRaised) < 0.5f, "the notice under the icons, inside the frame");
                     chosenBase = SkillForgeEvent.DraftBaseId;
                 }, 0)
+                .Wait("typing in the name", c => ModLib.Object.UIInputFocusGuard.Typing, 3000, 100, 0)
+                .Step("keys of the game while typing", c =>
+                {
+                    foreach (var m in new[]
+                    {
+                        HarmonyLib.AccessTools.Method(typeof(UnityEngine.Input), nameof(UnityEngine.Input.GetKeyDown), new[] { typeof(UnityEngine.KeyCode) }),
+                        HarmonyLib.AccessTools.Method(typeof(UnityEngine.Input), nameof(UnityEngine.Input.GetKey), new[] { typeof(UnityEngine.KeyCode) }),
+                        HarmonyLib.AccessTools.Method(typeof(InputSDK), nameof(InputSDK.GetKeyDown), new[] { typeof(InputButton) }),
+                    })
+                    {
+                        var info = m == null ? null : HarmonyLib.Harmony.GetPatchInfo(m);
+                        c.Assert(info != null && info.Prefixes.Any(x => x.owner == "ModLib.UIInputFocusGuard"), $"{m?.DeclaringType?.Name}.{m?.Name} answers 'not pressed' while typing");
+                    }
+                    SkillForgeEvent.BlurNameInput();
+                }, 300)
+                .Wait("not typing", c => !ModLib.Object.UIInputFocusGuard.Typing, 3000, 100, 0)
                 .Wait("cast shown", c => (SkillForgeEvent.Preview?.SimRuns ?? 0) >= 1, 15000, 200, 0)
                 .Step("damage shown", c =>
                 {
@@ -425,6 +483,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     var cost = ForgeFormula.Cost(SkillForgeEvent.DraftType, new[] { SkillForgeEvent.Draft }, SkillForgeEvent.DraftFlaws);
                     var book = SkillForgeEvent.ClickCreate();
                     if (!c.Assert(book != null, $"book made: {SkillForgeEvent.LastError}")) return;
+                    forgedId = book.SoleId;
                     var prop = Player.GetUnitProps().FirstOrDefault(x => x.soleID == book.SoleId);
                     if (!c.Assert(prop != null, "book in the bag")) return;
                     var m = prop.To<DataProps.MartialData>();
@@ -516,7 +575,30 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 {
                     c.Assert(UnityEngine.GameObject.Find("DOC_EffectPreview") == null, "preview camera/effect objects destroyed");
                     CloseAll(UIType.PlayerInfo);
-                });
+                })
+                .Step("book of the bag", c =>
+                {
+                    // the game's window of the book: the tooltip of the forged art beside it (Vack 2026-12: the book did not
+                    // say what it does)
+                    var prop = Player.GetUnitProps().FirstOrDefault(x => x.soleID == forgedId);
+                    if (!c.Assert(prop != null, "the book made is in the bag")) return;
+                    g.ui.OpenUISafe<UIMartialPropInfo>(UIType.MartialPropInfo).InitData(Player, prop.To<DataProps.MartialData>(), false);
+                }, 300)
+                .Wait("tooltip shown", c => BookTooltip.ShownSoleId == forgedId, 5000, 100)
+                .Wait("tooltip arena played", c => (BookTooltip.Preview?.SimRuns ?? 0) >= 1, 15000, 200, 0)
+                .Step("tooltip", c =>
+                {
+                    var text = BookTooltip.ShownText ?? "";
+                    c.Info(text.Replace("\n", " | "));
+                    c.Assert(text.Contains("Thunder Test Spell"), "its name");
+                    c.Assert(text.Contains("A spell made by the autotest"), "its description");
+                    c.Assert(text.Contains(SkillForgeEvent.TypeName(ForgeFormula.SKILL_RIGHT)), "its kind");
+                    c.Assert(BookTooltip.Preview.HasFigures && BookTooltip.Preview.LastRunSpawns >= 5, $"its effect played in the arena ({BookTooltip.Preview.LastRunSpawns} effects)");
+                    c.Assert(BookTooltip.ClearOfWindow, $"beside the game's window, not over it ({BookTooltip.PlaceInfo})");
+                    c.Snap("book-tooltip");
+                }, 500)
+                .Step("book window closed", c => g.ui.CloseUI(UIType.MartialPropInfo), 300)
+                .Wait("tooltip removed", c => BookTooltip.ShownSoleId == null && BookTooltip.Preview == null, 3000, 100);
         }
     }
 }

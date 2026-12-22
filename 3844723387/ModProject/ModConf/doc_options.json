@@ -255,6 +255,13 @@
    "Desc": "doc_opt_battle_panel_desc"
   },
   {
+   "Key": "SkillForge.BookTooltip",
+   "Type": "bool",
+   "Label": "doc_opt_book_tooltip",
+   "Group": "doc_opt_g_insight",
+   "Desc": "doc_opt_book_tooltip_desc"
+  },
+  {
    "Key": "SkillForge.StatusIcons",
    "Type": "bool",
    "Label": "doc_opt_status_icons",

@@ -1345,11 +1345,6 @@
 		"en|ch|tc|kr": "Prêt : les deux arts peuvent être fusionnés."
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "un art du cœur ressemble à son livre dans le jeu : pas d'icône à choisir"
-	},
-	{
 		"id": "-1200001278",
 		"key": "doc_skillforge_stage_numbers",
 		"en|ch|tc|kr": "{0} x{1} coups · {2}"
@@ -1828,11 +1823,6 @@
 		"id": "-1200001382",
 		"key": "doc_help_icon_t",
 		"en|ch|tc|kr": "Icône"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "L'icône est celle d'un art martial du jeu du même type et du même royaume, la base de votre livre : il donne aussi les affixes passifs du jeu. Ceux qui conviennent aux attributs de l'effet sont affichés ; aucun choisi : un au hasard."
 	},
 	{
 		"id": "-1200001385",
@@ -3193,5 +3183,60 @@
 		"id": "-1200001698",
 		"key": "doc_preview_call",
 		"en|ch|tc|kr": "En combat, une partie de cet effet est jouée par le combat (à l'impact, au déclenchement) : ici, elle n'est montrée que telle qu'elle commence."
+	},
+	{
+		"id": "-1200001699",
+		"key": "doc_skillforge_icon_heart_label",
+		"en|ch|tc|kr": "Élément"
+	},
+	{
+		"id": "-1200001705",
+		"key": "doc_heart_el_label",
+		"en|ch|tc|kr": "Élément"
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "au hasard parmi les éléments que vous pouvez apprendre"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "L'icône est celle d'un art martial du jeu du même type et du même royaume, la base de votre livre : elle donne aussi les affixes passifs du jeu. Celles qui conviennent aux attributs de l'effet sont affichées ; aucune choisie : une au hasard. Un art du cœur n'a pas d'icône : choisissez plutôt son élément, la base qu'il demande pour être appris (au hasard : un que vous pouvez apprendre)."
+	},
+	{
+		"id": "-1200001700",
+		"key": "doc_heart_el_random",
+		"en|ch|tc|kr": "Au hasard (un que vous pouvez apprendre)"
+	},
+	{
+		"id": "-1200001701",
+		"key": "doc_heart_el_any",
+		"en|ch|tc|kr": "N'importe quelle base"
+	},
+	{
+		"id": "-1200001702",
+		"key": "doc_heart_el_needs",
+		"en|ch|tc|kr": "requiert {0} (vous : {1})"
+	},
+	{
+		"id": "-1200001703",
+		"key": "doc_heart_el_ok",
+		"en|ch|tc|kr": "vous avez la base pour l'apprendre"
+	},
+	{
+		"id": "-1200001704",
+		"key": "doc_heart_el_cannot",
+		"en|ch|tc|kr": "vous ne pouvez pas l'apprendre : {0} {1} requis, vous avez {2}"
+	},
+	{
+		"id": "-1200001706",
+		"key": "doc_opt_book_tooltip",
+		"en|ch|tc|kr": "Infobulle des arts créés"
+	},
+	{
+		"id": "-1200001707",
+		"key": "doc_opt_book_tooltip_desc",
+		"en|ch|tc|kr": "À côté de la fenêtre du jeu d'un art martial créé avec l'Intuition du Dao (appris ou en livre) : son effet joué et ce qu'il fait (étapes, statuts, défauts, déclencheur, élément)."
 	}
 ]

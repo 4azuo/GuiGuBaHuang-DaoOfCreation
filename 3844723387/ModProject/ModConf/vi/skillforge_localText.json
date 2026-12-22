@@ -1225,11 +1225,6 @@
 		"en|ch|tc|kr": "Sẵn sàng: có thể hợp nhất hai võ học."
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "tâm pháp trong game hiển thị bằng hình cuốn sách: không có icon để chọn"
-	},
-	{
 		"id": "-1200001278",
 		"key": "doc_skillforge_stage_numbers",
 		"en|ch|tc|kr": "{0} x{1} đòn · {2}"
@@ -1753,11 +1748,6 @@
     "id": "-1200001382",
     "key": "doc_help_icon_t",
     "en|ch|tc|kr": "Biểu tượng"
-  },
-  {
-    "id": "-1200001383",
-    "key": "doc_help_icon",
-    "en|ch|tc|kr": "Biểu tượng lấy từ công pháp cùng loại, cùng cảnh giới của game, là nền của sách và cũng quyết định các dòng thuộc tính của game. Chỉ hiện những cái hợp thuộc tính hiệu ứng; không chọn thì lấy ngẫu nhiên."
   },
   {
     "id": "-1200001384",
@@ -3193,5 +3183,60 @@
 		"id": "-1200001698",
 		"key": "doc_preview_call",
 		"en|ch|tc|kr": "Trong trận, một phần hiệu ứng này do trận đánh kích hoạt (khi trúng đòn, khi phát động): ở đây chỉ hiện trạng thái ban đầu."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "ngẫu nhiên trong các hệ bạn học được"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Biểu tượng lấy từ công pháp cùng loại, cùng cảnh giới của game, là nền của sách và cũng quyết định các dòng thuộc tính của game. Chỉ hiện những cái hợp thuộc tính hiệu ứng; không chọn thì lấy ngẫu nhiên. Tâm pháp không có biểu tượng: thay vào đó chọn hệ của nó, tức căn cơ cần để học (ngẫu nhiên: hệ bạn học được)."
+	},
+	{
+		"id": "-1200001699",
+		"key": "doc_skillforge_icon_heart_label",
+		"en|ch|tc|kr": "Hệ"
+	},
+	{
+		"id": "-1200001705",
+		"key": "doc_heart_el_label",
+		"en|ch|tc|kr": "Hệ"
+	},
+	{
+		"id": "-1200001700",
+		"key": "doc_heart_el_random",
+		"en|ch|tc|kr": "Ngẫu nhiên (hệ bạn học được)"
+	},
+	{
+		"id": "-1200001701",
+		"key": "doc_heart_el_any",
+		"en|ch|tc|kr": "Căn cơ bất kỳ"
+	},
+	{
+		"id": "-1200001702",
+		"key": "doc_heart_el_needs",
+		"en|ch|tc|kr": "cần {0} (bạn: {1})"
+	},
+	{
+		"id": "-1200001703",
+		"key": "doc_heart_el_ok",
+		"en|ch|tc|kr": "bạn đủ căn cơ để học"
+	},
+	{
+		"id": "-1200001704",
+		"key": "doc_heart_el_cannot",
+		"en|ch|tc|kr": "bạn không học được: cần {0} {1}, bạn có {2}"
+	},
+	{
+		"id": "-1200001706",
+		"key": "doc_opt_book_tooltip",
+		"en|ch|tc|kr": "Tooltip của võ học tự tạo"
+	},
+	{
+		"id": "-1200001707",
+		"key": "doc_opt_book_tooltip_desc",
+		"en|ch|tc|kr": "Bên cạnh cửa sổ của game cho võ học tạo bằng Ngộ Pháp (đã học hoặc sách): phát hiệu ứng và cho thấy nó làm gì (các tầng, trạng thái, khuyết điểm, kích hoạt, hệ)."
 	}
 ]

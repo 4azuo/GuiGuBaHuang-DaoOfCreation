@@ -1345,11 +1345,6 @@
 		"en|ch|tc|kr": "Paratum: duae artes confundi possunt."
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "ars cordis similis est libro suo in ludo: nulla imago eligenda"
-	},
-	{
 		"id": "-1200001278",
 		"key": "doc_skillforge_stage_numbers",
 		"en|ch|tc|kr": "{0} x{1} ictus · {2}"
@@ -1828,11 +1823,6 @@
 		"id": "-1200001382",
 		"key": "doc_help_icon_t",
 		"en|ch|tc|kr": "Imago"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "Imago est artis martialis ludi eiusdem generis et regni, basis libri tui: etiam affixa passiva ludi dat. Quae proprietatibus effectus conveniunt ostenduntur; nulla electa: una fortuito."
 	},
 	{
 		"id": "-1200001385",
@@ -3193,5 +3183,60 @@
 		"id": "-1200001698",
 		"key": "doc_preview_call",
 		"en|ch|tc|kr": "In proelio pars huius effectus a proelio agitur (ictu, causa): hic tantum ut incipit ostenditur."
+	},
+	{
+		"id": "-1200001699",
+		"key": "doc_skillforge_icon_heart_label",
+		"en|ch|tc|kr": "Elementum"
+	},
+	{
+		"id": "-1200001705",
+		"key": "doc_heart_el_label",
+		"en|ch|tc|kr": "Elementum"
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "fortuito inter elementa quae discere potes"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Imago est artis martialis ludi eiusdem generis et regni, fundamentum libri tui: etiam affixa passiva ludi dat. Quae attributis effectus conveniunt monstrantur; nulla electa: una fortuito. Ars cordis imaginem non habet: elige potius elementum eius, fundamentum quod ad discendum postulat (fortuito: quod discere potes)."
+	},
+	{
+		"id": "-1200001700",
+		"key": "doc_heart_el_random",
+		"en|ch|tc|kr": "Fortuito (quod discere potes)"
+	},
+	{
+		"id": "-1200001701",
+		"key": "doc_heart_el_any",
+		"en|ch|tc|kr": "Quodlibet fundamentum"
+	},
+	{
+		"id": "-1200001702",
+		"key": "doc_heart_el_needs",
+		"en|ch|tc|kr": "{0} opus est (tu: {1})"
+	},
+	{
+		"id": "-1200001703",
+		"key": "doc_heart_el_ok",
+		"en|ch|tc|kr": "fundamentum habes ad eam discendam"
+	},
+	{
+		"id": "-1200001704",
+		"key": "doc_heart_el_cannot",
+		"en|ch|tc|kr": "eam discere non potes: {0} {1} opus est, habes {2}"
+	},
+	{
+		"id": "-1200001706",
+		"key": "doc_opt_book_tooltip",
+		"en|ch|tc|kr": "Indicium artium creatarum"
+	},
+	{
+		"id": "-1200001707",
+		"key": "doc_opt_book_tooltip_desc",
+		"en|ch|tc|kr": "Iuxta fenestram ludi artis martialis Intellectu Dao factae (discitae vel libri): effectus eius agitur et quid faciat (gradus, status, vitia, incitamentum, elementum)."
 	}
 ]

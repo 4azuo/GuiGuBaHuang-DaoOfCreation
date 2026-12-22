@@ -683,5 +683,14 @@
 "Replace the design of \"{0}\" with your draft \"{1}\"? Its name, description, likes and learnt count stay.": "Zastąpić projekt \"{0}\" twoim szkicem \"{1}\"? Nazwa, opis, polubienia i liczba nauk zostają.",
 "Select a draft in Dao Insight, then open the library: that draft becomes the design.": "Wybierz szkic we Wglądzie Dao, potem otwórz bibliotekę: ten szkic stanie się projektem.",
 "The design of \"{0}\" is updated.": "Projekt \"{0}\" został zaktualizowany.",
-"The website cannot do this yet: try again after it is updated.": "Strona nie potrafi jeszcze tego zrobić: spróbuj ponownie po jej aktualizacji."
+"The website cannot do this yet: try again after it is updated.": "Strona nie potrafi jeszcze tego zrobić: spróbuj ponownie po jej aktualizacji.",
+"random among the elements you can learn": "losowo spośród żywiołów, których możesz się nauczyć",
+"The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).": "Ikona pochodzi ze sztuki walki gry tego samego rodzaju i królestwa, podstawy twojej księgi: daje też pasywne afiksy gry. Pokazane są te, które pasują do atrybutów efektu; nic nie wybrano: jedna losowo. Sztuka serca nie ma ikony: wybierz zamiast tego jej żywioł, podstawę wymaganą do nauki (losowo: taki, którego możesz się nauczyć).",
+"Random (one you can learn)": "Losowo (taki, którego możesz się nauczyć)",
+"Any basis": "Dowolna podstawa",
+"needs {0} (you: {1})": "wymaga {0} (ty: {1})",
+"you have the basis to learn it": "masz podstawę, by się jej nauczyć",
+"you cannot learn it: {0} {1} needed, you have {2}": "nie możesz się jej nauczyć: potrzeba {0} {1}, masz {2}",
+"Tooltip of the forged arts": "Podpowiedź stworzonych sztuk",
+"Beside the game's window of a martial art made with Dao Insight (learnt or a book): its effect played and what it does (stages, statuses, flaws, trigger, element).": "Obok okna gry sztuki walki stworzonej Wglądem Dao (wyuczonej lub księgi): odtwarzany jej efekt i co robi (etapy, stany, wady, wyzwalacz, żywioł)."
 }

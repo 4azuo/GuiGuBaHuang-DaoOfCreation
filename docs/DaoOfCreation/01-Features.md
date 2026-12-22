@@ -13,6 +13,7 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
 | Manuals (`Helper/ForgeForms`, `SkillForgeEvent.Manuals`) | Save, player | [The forms are learnt from manuals; copies of the NPCs' arts sold](#manuals) | `Forms`, `FormsReady`, `NpcArtsBought` | `UnlockAllForms`, `ManualBossChance`, `ManualInsight*`, `ManualRealm*`, `ManualPrice` (options of the player), `ManualStock`, `NpcArtStock`, `NpcArtPricePerGrade`, `NpcArtPriceQuality` | TG-08, TB-04 |
 | Special effects (`Helper/ForgeZones`, `ForgeSim`, `ForgeStatuses`; [06-Special-Effects-Survey](06-Special-Effects-Survey.md)) | Dao Insight pages 2-3, battle | [Zones, Soul Chase, rooting, clone](#special-effects) | - | `Specials`, `ManualSpecial*`, `ManualInsightSpecial`, `ManualRealmSpecial`, `ZonePlayerFactor`, `Statuses.Root` | TB-08, TB-09 (probes), TB-10 |
 | Battle panel (`Helper/BattlePanel`) | Battle | [The player's arts at the right edge, their state and why](#battle-panel) | - | `BattlePanel` (option of the player) | TB-03, TB-12 |
+| Tooltip of a forged art (`Helper/BookTooltip`) | Map, windows of the game | [Beside the game's window of a forged art: its effect played, what it does](#tooltip-of-a-forged-art) | - | `BookTooltip` (option of the player) | TG-02 |
 | Status icons (`Helper/StatusIcons`) | Battle | [The statuses of the mod as icons: player, bosses, other units](#status-icons) | - | `StatusIcons` (option of the player) | TB-07, TB-14 |
 | "?" buttons (`ForgeUIHelper.AddHelp`, ModLib `UIHelper.AddHelpButton`) | Dao Insight, Arts Fusion windows | Explanations of the pages and of the numbers that are hard to read (texts `doc_help_<subject>`, title `doc_help_<subject>_t`) | - | - | TG-02, TG-05 |
 | Balance numbers (`Helper/DocStats`, ModLib `BalanceStatsHelper`) | Global, battle + creation | [Numbers of the play for the balance, on the player's computer](#balance-numbers) | balance-stats.json | `BalanceStats` (option of the player) | - |
@@ -57,7 +58,12 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
    used / left, Dao Essence), in battle (damage of a cast and how it is made, the estimate on a target of the player's realm
    - the hit value x the share a target loses, measured in the player's battles: `SkillForgeEvent.Landed`, else
    `DefaultLandedRatio` - hits, reach, cooldown, MP in % and in MP, status, each flaw and what it does) - and a band with the
-   icons and a notice (why it cannot be made). The icon (none for a heart art: the game shows its book) is the base martial
+   icons and a notice (why it cannot be made). A heart art has no icon (the game shows its book): its **element** is chosen
+   instead (`Helper/HeartBases`: the basis its base asks to be learnt, `basType` / `basRequire` of `BattleAbilityBase`, read
+   with the game's own numbers: `martialInfo.basType` / `basRequire` of a book of the base, `UnitActionPropMartialStudy.IsBasRequire`; each choice shows what it needs
+   and what the player has, red when the player could not learn it); random: a base the player can learn (NPCs too). The
+   name and description typed are those of the book (ModLib 2.4.17: `ChangeAct` of the inputs; before, the default name
+   stayed); while the player types, the keys of the game do nothing (ModLib `UIInputFocusGuard`). The icon is the base martial
    art: its skill icon of the atlas CommonSkillIcon, only those whose tags (`ModConf/skillforge_icontags.json`, from
    `GuiGuBaHuang-ModLib/docs/GameAssets/SkillIcons/tags.json`) share an element of the effect; random when none is chosen.
    The cast (`Helper/ForgeSim`, played again and again) goes from the player to a target NPC (their battle models, `BattleModelTool`)
@@ -173,6 +179,15 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
 - **Load**: at most `MaxHitsPerFrame` game hits a frame (casts, status ticks: the others wait for the next frames, in their
   order, all made within about `HitCatchUpFrames` frames), the unit list read once a frame, a zone looks for the enemies in it every 0.1 s and pulls / pushes them every
   frame; the time the mod takes in a battle is measured by ModLib `ProfileHelper` (on only in tests: TB-13).
+
+### Tooltip of a forged art
+
+`Helper/BookTooltip`, option `BookTooltip`: while the game shows a martial art made with Dao Insight (`UIMartialInfo`: an art
+learnt; `UIMartialPropInfo`: a book), a dark box beside its window (right, else left, on the screen; a child of the window,
+closed with it): its effect played in a small arena (`EffectPreview`, the stages as they are cast, again and again), then
+its description, kind, realm, quality, damage of a cast, stages with their numbers and statuses, flaws, MP, cooldown, the
+trigger of a heart art and the element / basis it asks (`BattlePanel.ForgedLines`). The game's own window still shows the
+stats of the base and its prefixes only.
 
 ### Battle panel
 

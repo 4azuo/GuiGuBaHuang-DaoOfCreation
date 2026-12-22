@@ -1962,10 +1962,10 @@
   {
     "id": -1200001277,
     "key": "doc_skillforge_icon_heart",
-    "en": "a heart art looks like its book in the game: no icon to choose",
-    "ch": "心法在游戏中显示为其书本：无图标可选",
-    "tc": "心法在遊戲中顯示為其書本：無圖示可選",
-    "kr": "심법은 게임에서 책으로 표시됩니다: 고를 아이콘 없음"
+    "en": "random among the elements you can learn",
+    "ch": "在你能学会的属性中随机",
+    "tc": "在你能學會的屬性中隨機",
+    "kr": "배울 수 있는 속성 중 무작위"
   },
   {
     "id": -1200001278,
@@ -2810,10 +2810,10 @@
   {
     "id": -1200001383,
     "key": "doc_help_icon",
-    "en": "The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random.",
-    "ch": "图标来自游戏中同类别、同境界的功法，即你的书的基础，也决定游戏词条。只显示与特效属性相符的；不选则随机。",
-    "tc": "圖示來自遊戲中同類別、同境界的功法，即你的書的基礎，也決定遊戲詞條。只顯示與特效屬性相符的；不選則隨機。",
-    "kr": "아이콘은 게임의 같은 종류와 경지 공법, 즉 책의 바탕이며 게임의 접사도 정합니다. 이펙트 속성에 맞는 것만 보이고, 고르지 않으면 무작위입니다."
+    "en": "The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).",
+    "ch": "图标来自游戏中同类别、同境界的功法，即你的书的基础，也决定游戏词条。只显示与特效属性相符的；不选则随机。心法没有图标：改为选择其属性，即学习它所需的根基（随机：你能学会的）。",
+    "tc": "圖示來自遊戲中同類別、同境界的功法，即你的書的基礎，也決定遊戲詞條。只顯示與特效屬性相符的；不選則隨機。心法沒有圖示：改為選擇其屬性，即學習它所需的根基（隨機：你能學會的）。",
+    "kr": "아이콘은 게임의 같은 종류와 경지 공법, 즉 책의 바탕이며 게임의 접사도 정합니다. 이펙트 속성에 맞는 것만 보이고, 고르지 않으면 무작위입니다. 심법은 아이콘이 없습니다: 대신 속성, 즉 배우는 데 필요한 자질을 고릅니다(무작위: 배울 수 있는 것)."
   },
   {
     "id": -1200001384,
@@ -5110,5 +5110,77 @@
     "ch": "战斗中，此特效的一部分由战斗触发（命中、触发时）：此处仅显示其初始状态。",
     "tc": "戰鬥中，此特效的一部分由戰鬥觸發（命中、觸發時）：此處僅顯示其初始狀態。",
     "kr": "전투에서는 이 효과의 일부가 전투에 의해 재생됩니다(명중, 발동 시). 여기서는 시작 상태만 보입니다."
+  },
+  {
+    "id": -1200001699,
+    "key": "doc_skillforge_icon_heart_label",
+    "en": "Element",
+    "ch": "属性",
+    "tc": "屬性",
+    "kr": "속성"
+  },
+  {
+    "id": -1200001700,
+    "key": "doc_heart_el_random",
+    "en": "Random (one you can learn)",
+    "ch": "随机（你能学会的）",
+    "tc": "隨機（你能學會的）",
+    "kr": "무작위 (배울 수 있는 것)"
+  },
+  {
+    "id": -1200001701,
+    "key": "doc_heart_el_any",
+    "en": "Any basis",
+    "ch": "任意根基",
+    "tc": "任意根基",
+    "kr": "아무 자질"
+  },
+  {
+    "id": -1200001702,
+    "key": "doc_heart_el_needs",
+    "en": "needs {0} (you: {1})",
+    "ch": "需要 {0}（你：{1}）",
+    "tc": "需要 {0}（你：{1}）",
+    "kr": "필요 {0} (보유: {1})"
+  },
+  {
+    "id": -1200001703,
+    "key": "doc_heart_el_ok",
+    "en": "you have the basis to learn it",
+    "ch": "你有学习它所需的根基",
+    "tc": "你有學習它所需的根基",
+    "kr": "배우는 데 필요한 자질이 있습니다"
+  },
+  {
+    "id": -1200001704,
+    "key": "doc_heart_el_cannot",
+    "en": "you cannot learn it: {0} {1} needed, you have {2}",
+    "ch": "你学不会：需要{0} {1}，你只有 {2}",
+    "tc": "你學不會：需要{0} {1}，你只有 {2}",
+    "kr": "배울 수 없습니다: {0} {1} 필요, 보유 {2}"
+  },
+  {
+    "id": -1200001705,
+    "key": "doc_heart_el_label",
+    "en": "Element",
+    "ch": "属性",
+    "tc": "屬性",
+    "kr": "속성"
+  },
+  {
+    "id": -1200001706,
+    "key": "doc_opt_book_tooltip",
+    "en": "Tooltip of the forged arts",
+    "ch": "自创功法的提示框",
+    "tc": "自創功法的提示框",
+    "kr": "창작 무공 툴팁"
+  },
+  {
+    "id": -1200001707,
+    "key": "doc_opt_book_tooltip_desc",
+    "en": "Beside the game's window of a martial art made with Dao Insight (learnt or a book): its effect played and what it does (stages, statuses, flaws, trigger, element).",
+    "ch": "在由道悟创造的功法的游戏窗口旁（已学或书本）：播放其特效并显示其作用（阶段、状态、缺陷、触发、属性）。",
+    "tc": "在由道悟創造的功法的遊戲視窗旁（已學或書本）：播放其特效並顯示其作用（階段、狀態、缺陷、觸發、屬性）。",
+    "kr": "도오로 만든 무공의 게임 창 옆(배운 것 또는 책): 이펙트를 재생하고 하는 일을 보여 줍니다(단계, 상태, 결함, 발동, 속성)."
   }
 ]
