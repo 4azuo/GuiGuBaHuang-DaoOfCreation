@@ -1962,10 +1962,10 @@
   {
     "id": -1200001277,
     "key": "doc_skillforge_icon_heart",
-    "en": "random among the elements you can learn",
-    "ch": "在你能学会的属性中随机",
-    "tc": "在你能學會的屬性中隨機",
-    "kr": "배울 수 있는 속성 중 무작위"
+    "en": "{0}, the element of the effect",
+    "ch": "{0}，特效的属性",
+    "tc": "{0}，特效的屬性",
+    "kr": "{0}, 이펙트의 속성"
   },
   {
     "id": -1200001278,
@@ -2810,10 +2810,10 @@
   {
     "id": -1200001383,
     "key": "doc_help_icon",
-    "en": "The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: choose its element instead, the basis it asks to be learnt (random: one you can learn).",
-    "ch": "图标来自游戏中同类别、同境界的功法，即你的书的基础，也决定游戏词条。只显示与特效属性相符的；不选则随机。心法没有图标：改为选择其属性，即学习它所需的根基（随机：你能学会的）。",
-    "tc": "圖示來自遊戲中同類別、同境界的功法，即你的書的基礎，也決定遊戲詞條。只顯示與特效屬性相符的；不選則隨機。心法沒有圖示：改為選擇其屬性，即學習它所需的根基（隨機：你能學會的）。",
-    "kr": "아이콘은 게임의 같은 종류와 경지 공법, 즉 책의 바탕이며 게임의 접사도 정합니다. 이펙트 속성에 맞는 것만 보이고, 고르지 않으면 무작위입니다. 심법은 아이콘이 없습니다: 대신 속성, 즉 배우는 데 필요한 자질을 고릅니다(무작위: 배울 수 있는 것)."
+    "en": "The icon is that of a martial art of the game of the same kind and realm, the base of your book: it also gives the passive affixes of the game. Those that suit the attributes of the effect are shown; none chosen: one at random. A heart art has no icon: its base is one of the element of its effect (an effect of no basis: any basis), the basis it asks to be learnt.",
+    "ch": "图标来自游戏中同类别、同境界的功法，即你的书的基础，也决定游戏词条。只显示与特效属性相符的；不选则随机。心法没有图标：其基础取自特效的属性（无根基的特效：任意根基），即学习它所需的根基。",
+    "tc": "圖示來自遊戲中同類別、同境界的功法，即你的書的基礎，也決定遊戲詞條。只顯示與特效屬性相符的；不選則隨機。心法沒有圖示：其基礎取自特效的屬性（無根基的特效：任意根基），即學習它所需的根基。",
+    "kr": "아이콘은 게임의 같은 종류와 경지 공법, 즉 책의 바탕이며 게임의 접사도 정합니다. 이펙트 속성에 맞는 것만 보이고, 고르지 않으면 무작위입니다. 심법은 아이콘이 없습니다: 바탕은 이펙트의 속성에서 정해지며(자질이 없는 이펙트: 아무 자질), 배우는 데 필요한 자질이 됩니다."
   },
   {
     "id": -1200001384,
@@ -4066,10 +4066,10 @@
   {
     "id": -1200001540,
     "key": "doc_form_shop_head",
-    "en": "Manuals of this year. Your spirit stones: {0}",
-    "ch": "本年秘籍。灵石：{0}",
-    "tc": "本年秘籍。靈石：{0}",
-    "kr": "올해의 비급. 영석: {0}"
+    "en": "Manuals of this year. You have [icon:zm_lingshi] {0}",
+    "ch": "本年秘籍。你有 [icon:zm_lingshi] {0}",
+    "tc": "本年秘籍。你有 [icon:zm_lingshi] {0}",
+    "kr": "올해의 비급. 보유 [icon:zm_lingshi] {0}"
   },
   {
     "id": -1200001541,
@@ -5120,14 +5120,6 @@
     "kr": "속성"
   },
   {
-    "id": -1200001700,
-    "key": "doc_heart_el_random",
-    "en": "Random (one you can learn)",
-    "ch": "随机（你能学会的）",
-    "tc": "隨機（你能學會的）",
-    "kr": "무작위 (배울 수 있는 것)"
-  },
-  {
     "id": -1200001701,
     "key": "doc_heart_el_any",
     "en": "Any basis",
@@ -5142,22 +5134,6 @@
     "ch": "需要 {0}（你：{1}）",
     "tc": "需要 {0}（你：{1}）",
     "kr": "필요 {0} (보유: {1})"
-  },
-  {
-    "id": -1200001703,
-    "key": "doc_heart_el_ok",
-    "en": "you have the basis to learn it",
-    "ch": "你有学习它所需的根基",
-    "tc": "你有學習它所需的根基",
-    "kr": "배우는 데 필요한 자질이 있습니다"
-  },
-  {
-    "id": -1200001704,
-    "key": "doc_heart_el_cannot",
-    "en": "you cannot learn it: {0} {1} needed, you have {2}",
-    "ch": "你学不会：需要{0} {1}，你只有 {2}",
-    "tc": "你學不會：需要{0} {1}，你只有 {2}",
-    "kr": "배울 수 없습니다: {0} {1} 필요, 보유 {2}"
   },
   {
     "id": -1200001705,
@@ -5182,5 +5158,221 @@
     "ch": "在由道悟创造的功法的游戏窗口旁（已学或书本）：播放其特效并显示其作用（阶段、状态、缺陷、触发、属性）。",
     "tc": "在由道悟創造的功法的遊戲視窗旁（已學或書本）：播放其特效並顯示其作用（階段、狀態、缺陷、觸發、屬性）。",
     "kr": "도오로 만든 무공의 게임 창 옆(배운 것 또는 책): 이펙트를 재생하고 하는 일을 보여 줍니다(단계, 상태, 결함, 발동, 속성)."
+  },
+  {
+    "id": -1200001708,
+    "key": "doc_skillforge_created_draft",
+    "en": "Its draft is kept on page 1 (Drafts {0}/{1}): load it there to make it again or change it.",
+    "ch": "其草稿已保存在第1页（草稿 {0}/{1}）：可在那里载入，再次创作或修改。",
+    "tc": "其草稿已保存在第1頁（草稿 {0}/{1}）：可在那裡載入，再次創作或修改。",
+    "kr": "초안이 1페이지에 보관되었습니다 (초안 {0}/{1}): 거기서 불러와 다시 만들거나 고칠 수 있습니다."
+  },
+  {
+    "id": -1200001709,
+    "key": "doc_skillforge_created_nodraft",
+    "en": "Its draft could not be kept: {0}",
+    "ch": "无法保存其草稿：{0}",
+    "tc": "無法保存其草稿：{0}",
+    "kr": "초안을 보관하지 못했습니다: {0}"
+  },
+  {
+    "id": -1200001710,
+    "key": "doc_draft_sec_cost",
+    "en": "Cost",
+    "ch": "消耗",
+    "tc": "消耗",
+    "kr": "비용"
+  },
+  {
+    "id": -1200001711,
+    "key": "doc_draft_needs_manuals",
+    "en": "Manuals needed: {0}",
+    "ch": "需要秘籍：{0}",
+    "tc": "需要秘籍：{0}",
+    "kr": "필요한 비급: {0}"
+  },
+  {
+    "id": -1200001712,
+    "key": "doc_draft_can_make",
+    "en": "Can be made now",
+    "ch": "现在即可创作",
+    "tc": "現在即可創作",
+    "kr": "지금 만들 수 있습니다"
+  },
+  {
+    "id": -1200001713,
+    "key": "doc_draft_saved_at",
+    "en": "Saved {0}",
+    "ch": "保存于 {0}",
+    "tc": "保存於 {0}",
+    "kr": "저장: {0}"
+  },
+  {
+    "id": -1200001714,
+    "key": "doc_tip_sec_art",
+    "en": "Martial art",
+    "ch": "功法",
+    "tc": "功法",
+    "kr": "공법"
+  },
+  {
+    "id": -1200001715,
+    "key": "doc_manuals_back",
+    "en": "Back",
+    "ch": "返回",
+    "tc": "返回",
+    "kr": "돌아가기"
+  },
+  {
+    "id": -1200001716,
+    "key": "doc_manuals_rail",
+    "en": "Manuals",
+    "ch": "秘籍",
+    "tc": "秘籍",
+    "kr": "비급"
+  },
+  {
+    "id": -1200001717,
+    "key": "doc_manuals_basic",
+    "en": "Basic",
+    "ch": "基础",
+    "tc": "基礎",
+    "kr": "기본"
+  },
+  {
+    "id": -1200001718,
+    "key": "doc_manuals_advanced",
+    "en": "Advanced",
+    "ch": "进阶",
+    "tc": "進階",
+    "kr": "고급"
+  },
+  {
+    "id": -1200001719,
+    "key": "doc_manuals_special",
+    "en": "Special",
+    "ch": "特殊",
+    "tc": "特殊",
+    "kr": "특수"
+  },
+  {
+    "id": -1200001720,
+    "key": "doc_manuals_head",
+    "en": "Forms known {0}/{1} · your insight {2}, realm {3}",
+    "ch": "已知形式 {0}/{1} · 你的悟性 {2}，境界 {3}",
+    "tc": "已知形式 {0}/{1} · 你的悟性 {2}，境界 {3}",
+    "kr": "아는 형식 {0}/{1} · 오성 {2}, 경지 {3}"
+  },
+  {
+    "id": -1200001721,
+    "key": "doc_manuals_src_basic",
+    "en": "Sold in the markets and book shops of the cities ([icon:zm_lingshi] {0} each, a few a year), also left by bosses",
+    "ch": "在城市的集市和书店出售（每本 [icon:zm_lingshi] {0}，每年几本），首领也会掉落",
+    "tc": "在城市的集市和書店出售（每本 [icon:zm_lingshi] {0}，每年幾本），首領也會掉落",
+    "kr": "도시의 시장과 서점에서 판매 (권당 [icon:zm_lingshi] {0}, 해마다 몇 권), 보스도 남깁니다"
+  },
+  {
+    "id": -1200001722,
+    "key": "doc_manuals_src_advanced",
+    "en": "Left by bosses only: no city sells them",
+    "ch": "仅由首领掉落：城市不出售",
+    "tc": "僅由首領掉落：城市不出售",
+    "kr": "보스만 남깁니다: 도시에서는 팔지 않습니다"
+  },
+  {
+    "id": -1200001723,
+    "key": "doc_manuals_src_special",
+    "en": "Left by bosses of realm {0} or above ({1}% of the manuals they leave)",
+    "ch": "由境界 {0} 及以上的首领掉落（其掉落秘籍的 {1}%）",
+    "tc": "由境界 {0} 及以上的首領掉落（其掉落秘籍的 {1}%）",
+    "kr": "경지 {0} 이상의 보스가 남깁니다 (남기는 비급의 {1}%)"
+  },
+  {
+    "id": -1200001724,
+    "key": "doc_manuals_learnt_now",
+    "en": "Studied from your bag: {0}",
+    "ch": "已从背包研读：{0}",
+    "tc": "已從背包研讀：{0}",
+    "kr": "가방에서 익힘: {0}"
+  },
+  {
+    "id": -1200001725,
+    "key": "doc_manuals_known",
+    "en": "Known ({0})",
+    "ch": "已知（{0}）",
+    "tc": "已知（{0}）",
+    "kr": "아는 것 ({0})"
+  },
+  {
+    "id": -1200001726,
+    "key": "doc_manuals_unknown",
+    "en": "Not known yet ({0})",
+    "ch": "尚未掌握（{0}）",
+    "tc": "尚未掌握（{0}）",
+    "kr": "아직 모름 ({0})"
+  },
+  {
+    "id": -1200001727,
+    "key": "doc_manuals_state_known",
+    "en": "Known",
+    "ch": "已知",
+    "tc": "已知",
+    "kr": "앎"
+  },
+  {
+    "id": -1200001728,
+    "key": "doc_manuals_state_bag",
+    "en": "In your bag",
+    "ch": "在背包中",
+    "tc": "在背包中",
+    "kr": "가방에 있음"
+  },
+  {
+    "id": -1200001729,
+    "key": "doc_manuals_state_none",
+    "en": "Not known",
+    "ch": "未知",
+    "tc": "未知",
+    "kr": "모름"
+  },
+  {
+    "id": -1200001730,
+    "key": "doc_manuals_unlocks",
+    "en": "Opens: {0}",
+    "ch": "解锁：{0}",
+    "tc": "解鎖：{0}",
+    "kr": "해금: {0}"
+  },
+  {
+    "id": -1200001731,
+    "key": "doc_manuals_insight",
+    "en": "Insight {0} (you: {1})",
+    "ch": "悟性 {0}（你：{1}）",
+    "tc": "悟性 {0}（你：{1}）",
+    "kr": "오성 {0} (나: {1})"
+  },
+  {
+    "id": -1200001732,
+    "key": "doc_manuals_realm",
+    "en": "Realm {0} (you: {1})",
+    "ch": "境界 {0}（你：{1}）",
+    "tc": "境界 {0}（你：{1}）",
+    "kr": "경지 {0} (나: {1})"
+  },
+  {
+    "id": -1200001733,
+    "key": "doc_manuals_where_city",
+    "en": "City markets; bosses of realm {0}-{1}",
+    "ch": "城市集市；境界 {0}-{1} 的首领",
+    "tc": "城市集市；境界 {0}-{1} 的首領",
+    "kr": "도시 시장; 경지 {0}-{1}의 보스"
+  },
+  {
+    "id": -1200001734,
+    "key": "doc_manuals_where_boss",
+    "en": "Bosses of realm {0}-{1}",
+    "ch": "境界 {0}-{1} 的首领",
+    "tc": "境界 {0}-{1} 的首領",
+    "kr": "경지 {0}-{1}의 보스"
   }
 ]

@@ -34,6 +34,11 @@ namespace MOD_rLvJjS.Mod
         private static ParamRow _statusChanceRow, _statusSecRow, _dotTickRow, _dotFlatRow, _dotAtkRow;
         private static readonly Dictionary<ForgeFlawEnum, UIItemText> _flawLabels = new Dictionary<ForgeFlawEnum, UIItemText>();
         private static readonly Dictionary<ForgeFlawEnum, UIItemToggle> _flawToggles = new Dictionary<ForgeFlawEnum, UIItemToggle>();
+        /// <summary>Page 3: the insight a flaw gives back, after its box; the flaws that do nothing to the draft (disabled).</summary>
+        private static readonly Dictionary<ForgeFlawEnum, UIItemText> _flawPoints = new Dictionary<ForgeFlawEnum, UIItemText>();
+        private static readonly HashSet<ForgeFlawEnum> _flawIdle = new HashSet<ForgeFlawEnum>();
+        /// <summary>Page 3: the space between the two columns of flaws.</summary>
+        private const float FLAW_COL = 300f;
 
         /// <summary>Page 1: the drafts are listed instead of the effects; the selected draft (-1: none).</summary>
         public static bool DraftsMode { get; private set; }
@@ -87,10 +92,6 @@ namespace MOD_rLvJjS.Mod
         private static UIItemButton _iconPrev, _iconNext;
         private static readonly List<UIItemImage> _iconFrame = new List<UIItemImage>();
         private static UIItemImage _iconGlow;
-        /// <summary>Page 4 of a heart art: its element (the basis asked to learn it) in place of the icons; choice 0: random.</summary>
-        private static UIItemSelect _heartSelect;
-        /// <summary>The elements of the choice (index 0: random among those the player can learn).</summary>
-        public static List<string> HeartChoices { get; private set; } = new List<string>();
         /// <summary>Pages 2-3: the power options and the description of the martial art being made.</summary>
         public static ForgeBoosts DraftBoosts { get; private set; } = new ForgeBoosts();
         public static string DraftDesc { get; private set; }
@@ -371,6 +372,8 @@ namespace MOD_rLvJjS.Mod
             _iconFrame.Clear();
             _flawLabels.Clear();
             _flawToggles.Clear();
+            _flawPoints.Clear();
+            _flawIdle.Clear();
             _help.Clear();
             _shapes.Clear();
             DraftsMode = false;
@@ -635,28 +638,77 @@ namespace MOD_rLvJjS.Mod
             ShowDrafts(true);
         }
 
-        /// <summary>Info of a draft (page 1).</summary>
+        /// <summary>
+        /// Info of a draft (page 1), in sections: what it is (kind, effect, element, trigger), its stage (numbers, area,
+        /// status, at the player's realm and the quality expected), its power options and flaws, then what it costs and
+        /// whether it can be made now (insight, Dao Essence, manuals, the reason).
+        /// </summary>
         private static string DraftInfo(ForgeDraft d)
         {
             var e = EffectCatalogHelper.Find(d.Stage?.EffectPath);
+            var w = g.world.playerUnit;
+            var stages = d.Stage == null ? new List<ForgeStage>() : new List<ForgeStage> { d.Stage };
             var lines = new List<string>
             {
                 $"{Icon(TypeIcon(d.MartialType))} <size=120%><b>{Paint(TITLE, d.Name ?? "-")}</b></size>",
             };
             if (d.FromNpc) lines.Add(Paint(GOLD, LocalTextHelper.LSF("doc_skillforge_draft_from", d.Source ?? "?")));
             if (!string.IsNullOrEmpty(d.Desc)) lines.Add($"<i>{d.Desc}</i>");
-            lines.Add("");
-            lines.Add(Line("jineng", GameTool.LS("doc_skillforge_martial_type"), TypeName(d.MartialType)));
-            lines.Add(Line(ElementIcon(e), GameTool.LS("doc_skillforge_effect_label"), e?.Name ?? d.Stage?.EffectPath));
-            if (d.Stage != null) lines.Add(Line("diejiacengshu", GameTool.LS("doc_skillforge_stages"), StageText(d.Stage)));
-            if (d.Flaws != null && d.Flaws.Count > 0) lines.Add(Line("huixin", GameTool.LS("doc_skillforge_flaws"), string.Join(", ", d.Flaws.Select(ForgeUIHelper.FlawText))));
-            var points = ForgeFormula.Points(d.MartialType, new[] { d.Stage }, d.Boosts, d.Flaws, d.TriggerChance, d.TriggerCooldown, d.Trigger, d.TriggerValue);
-            var limit = ForgeFormula.PointsLimit(Talent(g.world.playerUnit));
-            lines.Add(Line("wuxing", GameTool.LS("doc_skillforge_points"), $"{Paint(points <= limit ? GOOD : BAD, points.ToString("0.#"))} / {limit:0.#}"));
-            if (e != null && !(Instance?.IsUnlocked(e.Path) ?? false)) lines.Add(Paint(BAD, GameTool.LS("doc_skillforge_err_locked")));
-            if (!string.IsNullOrEmpty(d.SavedAt)) lines.Add(Paint(LABEL, d.SavedAt));
+
+            // what it is
+            lines.Add(Section("jineng", GameTool.LS("doc_tip_sec_art")));
+            lines.Add($"{Line(TypeIcon(d.MartialType), GameTool.LS("doc_skillforge_martial_type"), TypeName(d.MartialType))}   {Line(ElementIcon(e), GameTool.LS("doc_skillforge_effect_label"), e?.Name ?? d.Stage?.EffectPath)}");
+            if (d.MartialType == ForgeFormula.ABILITY)
+            {
+                var el = HeartBases.ElementOfEffect(e);
+                lines.Add($"{Line("gailv", GameTool.LS("doc_bp_trigger"), $"{TriggerName(d.Trigger)} ({d.TriggerChance}%, {d.TriggerCooldown:0.#} s)")}");
+                lines.Add(Line("jineng", GameTool.LS("doc_skillforge_icon_heart_label"), HeartBases.ElementName(el)));
+            }
+
+            // the stage at the player's realm
+            if (d.Stage != null)
+            {
+                lines.Add(Section("diejiacengshu", GameTool.LS("doc_skillforge_stages")));
+                var played = ForgeFormula.PlayedStages(stages, d.Flaws);
+                var level = Math.Max(1, ExpectedLevel());
+                var budget = ForgeFormula.CastsStages(d.MartialType) ? PlayerBudget(d.MartialType, level, false, ForgeFormula.IsAttack(d.MartialType) ? d.Boosts : null) : 0L;
+                foreach (var st in played)
+                {
+                    lines.Add($"<b>{StageText(st)}</b>");
+                    var numbers = st.DoesHit && budget > 0 ? LocalTextHelper.LSF("doc_skillforge_stage_numbers", ForgeFormula.PerHit(budget, played, st), st.ExpectedHits, AreaText(st)) : AreaText(st);
+                    lines.Add($"   {Paint(LABEL, numbers)}");
+                    if (st.Status != ForgeStatusEnum.None && st.DoesHit)
+                        lines.Add($"   {Icon(StatusIcon(st.Status))} {Paint(LABEL, $"{StatusText(st)} {st.StatusChance}% {ForgeFormula.StatusSec(st):0.#} s{(ForgeFormula.Stacks(st) ? " +" : "")}")}");
+                }
+                if (budget > 0) lines.Add(Line("shanghaiweili", GameTool.LS("doc_bp_damage"), $"{budget:#,##0}"));
+                var mp = ForgeFormula.TotalMpPercent(d.Boosts, stages, 0, d.Flaws);
+                lines.Add(Line("lingli", GameTool.LS("doc_bp_mp_cast"), $"{mp}%"));
+            }
+            if (d.Flaws != null && d.Flaws.Count > 0)
+            {
+                lines.Add(Section("huixin", GameTool.LS("doc_skillforge_flaws")));
+                foreach (var f in d.Flaws) lines.Add($"{Paint(BAD, ForgeUIHelper.FlawText(f))}: {Paint(LABEL, FlawDetail(f))}");
+            }
+
+            // what it costs, whether it can be made now
+            lines.Add(Section("daodian", GameTool.LS("doc_draft_sec_cost")));
+            var points = ForgeFormula.Points(d.MartialType, stages, d.Boosts, d.Flaws, d.TriggerChance, d.TriggerCooldown, d.Trigger, d.TriggerValue);
+            var limit = ForgeFormula.PointsLimit(Talent(w));
+            var cost = ForgeFormula.Cost(d.MartialType, stages, d.Flaws, d.Trigger, d.TriggerValue);
+            var essence = Instance?.GetEssence(w) ?? 0f;
+            lines.Add(Line("wuxing", GameTool.LS("doc_skillforge_points_short"), Paint(points <= limit ? GOOD : BAD, $"{points:0.#}/{limit:0.#}")));
+            lines.Add(Line("daodian", GameTool.LS("doc_skillforge_cost"), Paint(essence + 0.001f >= cost ? GOOD : BAD, $"{cost:0.0}/{essence:0.0}")));
+            var missing = Instance?.MissingForms(d.MartialType, stages) ?? new List<string>();
+            if (missing.Count > 0) lines.Add(Paint(BAD, LocalTextHelper.LSF("doc_draft_needs_manuals", string.Join(", ", missing.Select(FormName)))));
+            var error = d.Stage == null || Instance == null ? null
+                : Instance.CannotForge(w, d.MartialType, stages, true, d.Boosts, d.Flaws, d.TriggerChance, d.TriggerCooldown, d.Trigger, d.TriggerValue);
+            lines.Add(error == null ? Paint(GOOD, GameTool.LS("doc_draft_can_make")) : Paint(BAD, error));
+            if (!string.IsNullOrEmpty(d.SavedAt)) lines.Add($"<size=85%>{Paint(LABEL, LocalTextHelper.LSF("doc_draft_saved_at", d.SavedAt))}</size>");
             return string.Join("\n", lines);
         }
+
+        /// <summary>A section of an info text: a gap, then its icon and title (a line under it drawn by the text's color).</summary>
+        private static string Section(string icon, string title) => $"\n{Icon(icon)} <b>{Paint(GOLD, title)}</b>";
 
         /// <summary>Search as the player does: kind filter (0 all, then ForgeFormula.TYPES), words (tests).</summary>
         public static void SearchFor(int typeFilter, string text)
@@ -738,7 +790,7 @@ namespace MOD_rLvJjS.Mod
                 var d = Instance.Drafts[k];
                 Selected = EffectCatalogHelper.Find(d.Stage?.EffectPath);
                 Draft = null;
-                if (Selected != null) Preview?.Show(Selected);
+                if (Selected != null) PreviewDraft(d);
                 _infoText.Set(DraftInfo(d));
                 ShowPage(Page);
                 return;
@@ -749,6 +801,23 @@ namespace MOD_rLvJjS.Mod
             var shown = Preview?.Show(Selected) ?? false;
             _infoText.Set(Info(Selected, shown));
             ShowPage(Page);
+        }
+
+        /// <summary>Page 1, a draft chosen: its cast played in the arena (its stage, flaws and delay), else its effect.</summary>
+        private static void PreviewDraft(ForgeDraft d)
+        {
+            try
+            {
+                if (Preview == null || d?.Stage == null) return;
+                var played = ForgeFormula.PlayedStages(new List<ForgeStage> { d.Stage }, d.Flaws);
+                var budget = ForgeFormula.CastsStages(d.MartialType) ? PlayerBudget(d.MartialType, Math.Max(1, ExpectedLevel()), false, d.Boosts) : 0L;
+                Preview.Simulate(played, budget, d.Boosts?.ExtraDelayMs ?? 0);
+            }
+            catch (Exception ex)
+            {
+                DebugHelper.WriteLine($"Dao Insight: preview of the draft {d?.Name}: {ex.Message}");
+                Preview?.Show(Selected);
+            }
         }
 
         /// <summary>The text of the info panel of page 1 (tests).</summary>
@@ -1085,14 +1154,6 @@ namespace MOD_rLvJjS.Mod
             return pats == null || pats.Contains(Draft.Pattern);
         }
 
-        /// <summary>A manual studied while the window is open: the choices without their lock.</summary>
-        private static void RefreshAfterStudy()
-        {
-            if (Window == null || Draft == null || Tab == TAB_EFFECT) return;
-            LoadDraft();
-            Changed();
-        }
-
         /// <summary>The rows of page 2, one under the other: kind, pattern (attacks), numbers, name.</summary>
         private static void LayoutForm()
         {
@@ -1255,9 +1316,18 @@ namespace MOD_rLvJjS.Mod
                 label.Item.Size(200f, 28f);
                 label.Set(ForgeUIHelper.FlawText(f));
                 var toggle = P3(ui.AddToggle(FormCtrlX + 15f, _top, false));
-                toggle.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetFlaw(flaw, (bool)v)) });
+                // a flaw that does nothing to the draft cannot be taken (FlawRelevance)
+                toggle.SetWork(new UIItemWork
+                {
+                    ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetFlaw(flaw, (bool)v)),
+                    EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => !_flawIdle.Contains(flaw)),
+                });
+                var points = P3(ui.AddText(FormCtrlX + 50f, _top, ""));
+                points.Align(TextAnchor.MiddleLeft).Format(Color.black, 13, FontStyle.Bold);
+                points.Item.Size(60f, 28f);
                 _flawLabels[f] = label;
                 _flawToggles[f] = toggle;
+                _flawPoints[f] = points;
             }
 
             // under the preview (its bottom: _top - 420), above the buttons
@@ -1375,11 +1445,14 @@ namespace MOD_rLvJjS.Mod
                 var show = flaws.Contains(f);
                 _flawLabels[f].Active(show);
                 _flawToggles[f].Active(show);
+                _flawPoints[f].Active(show);
                 if (!show) continue;
                 var col = i % 2;
                 var rowY = y - (i / 2) * (ROW - 6f);
-                _flawLabels[f].Pos(FormLabelX - 105f + col * 260f, rowY);
-                _flawToggles[f].Pos(FormCtrlX + 5f + col * 260f, rowY);
+                // name | box | insight given back
+                _flawLabels[f].Pos(FormLabelX - 105f + col * FLAW_COL, rowY);
+                _flawToggles[f].Pos(FormCtrlX + 5f + col * FLAW_COL, rowY);
+                _flawPoints[f].Pos(FormCtrlX + 53f + col * FLAW_COL, rowY);
                 i++;
             }
         }
@@ -1478,6 +1551,7 @@ namespace MOD_rLvJjS.Mod
         public static void SetFlaw(ForgeFlawEnum f, bool on)
         {
             if (_loading || Draft == null) return;
+            if (on && _flawIdle.Contains(f)) on = false;
             if (on && !DraftFlaws.Contains(f)) DraftFlaws.Add(f);
             if (!on) DraftFlaws.Remove(f);
             if (_flawToggles.TryGetValue(f, out var t))
@@ -1725,9 +1799,6 @@ namespace MOD_rLvJjS.Mod
                 _iconImages.Add(img);
             }
             _iconNext = P4(ui.AddButton(_left + COL_B + 70f + ICONS * 62f - 12f, iconsY, () => ShowIcons(_iconPage + 1), ">").Size(32f, 52f).Align(TextAnchor.MiddleCenter));
-            // a heart art: the element in place of the icons (its options set by LoadIcons)
-            _heartSelect = P4(ui.AddSelect(_left + COL_B + 220f, iconsY + 8f, new[] { "-" }, 0).Size(380f, 30f));
-            _heartSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => { if (!_loading) ChooseHeartElement((int)v); }) });
             // the notice: inside the frame, under the icons
             _noticeText = P4(AddPanelText(ui, _left + COL_B + 5f, iconsY - 34f, 70f + ICONS * 62f + 10f, 64f, 14));
             _noticeY = _noticeText.Item.rectTransform.anchoredPosition.y;
@@ -1947,9 +2018,31 @@ namespace MOD_rLvJjS.Mod
             _stackPoints?.Set(PointsTag(StackPoints()));
             foreach (var f in _flawLabels)
             {
-                // what it gives back to this draft (nothing when it does not hurt it)
+                // what it gives back to this draft; one that does nothing to it is greyed out and cannot be taken (one
+                // taken before - a draft loaded, the art changed since - is given up: it gave nothing back)
                 var idle = Draft != null && ForgeFormula.FlawRelevance(f.Key, DraftType, new[] { Draft }, DraftTrigger, DraftTriggerValue) < 0.05f;
-                f.Value.Set($"{ForgeUIHelper.FlawText(f.Key)} {PointsTag(-FlawGivesBack(f.Key))}{(idle ? " " + GameTool.LS("doc_skillforge_flaw_idle") : "")}");
+                if (idle) _flawIdle.Add(f.Key); else _flawIdle.Remove(f.Key);
+                if (idle && DraftFlaws.Remove(f.Key) && _flawToggles.TryGetValue(f.Key, out var t))
+                {
+                    var was = _loading;
+                    _loading = true;
+                    try { t.Set(false); } finally { _loading = was; }
+                }
+                f.Value.Set(idle ? Paint(IDLE, $"{ForgeUIHelper.FlawText(f.Key)} {GameTool.LS("doc_skillforge_flaw_idle")}") : ForgeUIHelper.FlawText(f.Key));
+                if (_flawPoints.TryGetValue(f.Key, out var pt)) pt.Set(idle ? "" : PointsTag(-FlawGivesBack(f.Key)));
+                if (_flawToggles.TryGetValue(f.Key, out var tg))
+                {
+                    tg.SetEnable(!idle);
+                    if (idle && tg.Item.isOn)
+                    {
+                        var was = _loading;
+                        _loading = true;
+                        try { tg.Set(false); } finally { _loading = was; }
+                    }
+                    // the box dimmed; its tick shown only when taken (a disabled toggle keeps the alpha of its last fade)
+                    if (tg.Item.targetGraphic != null) tg.Item.targetGraphic.color = idle ? new Color(1f, 1f, 1f, 0.35f) : Color.white;
+                    if (tg.Item.graphic != null) tg.Item.graphic.canvasRenderer.SetAlpha(DraftFlaws.Contains(f.Key) ? 1f : 0f);
+                }
             }
             if (DraftType == ForgeFormula.ABILITY)
             {
@@ -1960,7 +2053,12 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>The value text of a row of page 2-3 (tests).</summary>
         public static string RowText(string key) => _rows.TryGetValue(key, out var r) ? r.Value.Get()?.ToString() : null;
-        public static string FlawLabel(ForgeFlawEnum f) => _flawLabels.TryGetValue(f, out var t) ? t.Get()?.ToString() : null;
+        /// <summary>The name of a flaw and the insight it gives back (tests).</summary>
+        public static string FlawLabel(ForgeFlawEnum f) => _flawLabels.TryGetValue(f, out var t) ? $"{t.Get()} {(_flawPoints.TryGetValue(f, out var p) ? p.Get() : "")}" : null;
+        /// <summary>A flaw that does nothing to the draft: greyed out, it cannot be taken (tests).</summary>
+        /// <summary>The box of a flaw is ticked (tests).</summary>
+        public static bool FlawTicked(ForgeFlawEnum f) => _flawToggles.TryGetValue(f, out var t) && t.Item.isOn;
+        public static bool FlawDisabled(ForgeFlawEnum f) => _flawIdle.Contains(f) && _flawToggles.TryGetValue(f, out var t) && !t.IsEnable();
 
         /// <summary>Creation points of the draft (tests).</summary>
         public static float DraftPoints() => Draft == null ? 0f : ForgeFormula.Points(DraftType, new[] { Draft }, ForgeFormula.IsAttack(DraftType) ? DraftBoosts : null, DraftFlaws, DraftTriggerChance, DraftTriggerCooldown, DraftTrigger, DraftTriggerValue);
@@ -2003,55 +2101,9 @@ namespace MOD_rLvJjS.Mod
             // only the icons that suit the effect (their pictures: SkillIconHelper), all when none does
             IconBases = EffectCatalogHelper.Icons.Suited(SkillHelper.GetMartialBaseIds((MartialType)DraftType, grade), Selected?.Attributes(), b => IconName(b, DraftType));
             if (!IconBases.Contains(DraftBaseId)) DraftBaseId = 0;
-            if (DraftType == ForgeFormula.ABILITY) LoadHeartChoices(grade);
             ShowIcons(DraftBaseId > 0 ? IconBases.IndexOf(DraftBaseId) / ICONS : 0);
         }
 
-        /// <summary>The elements of a heart art at the realm: what each asks to be learnt, what the player has.</summary>
-        private static void LoadHeartChoices(int grade)
-        {
-            var w = g.world.playerUnit;
-            HeartChoices = new List<string> { null };
-            HeartChoices.AddRange(HeartBases.Elements(grade));
-            var texts = HeartChoices.Select(el =>
-            {
-                if (el == null) return GameTool.LS("doc_heart_el_random");
-                var req = HeartBases.ElementRequirement(el, grade);
-                var name = HeartBases.ElementName(el);
-                if (req.Key == null) return name;
-                var have = HeartBases.Have(w, req.Key);
-                var ok = HeartBases.CanLearnElement(w, el, grade);
-                return $"{name}  {Paint(ok ? GOOD : BAD, LocalTextHelper.LSF("doc_heart_el_needs", req.Value, have))}";
-            }).ToArray();
-            _loading = true;
-            try
-            {
-                _heartSelect.SetSelections(texts);
-                var el0 = DraftBaseId > 0 ? HeartBases.ElementOf(DraftBaseId) : null;
-                _heartSelect.SelectIndex(Math.Max(0, HeartChoices.IndexOf(el0)), true);
-            }
-            finally { _loading = false; }
-        }
-
-        /// <summary>Choice <paramref name="index"/> of the element of a heart art: a base of it (0: random among those the player can learn).</summary>
-        public static void ChooseHeartElement(int index)
-        {
-            if (Window == null || DraftType != ForgeFormula.ABILITY || index < 0 || index >= HeartChoices.Count) return;
-            var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit.GetGradeLvl()));
-            var el = HeartChoices[index];
-            DraftBaseId = el == null ? 0 : HeartBases.RandomOf(el, grade);
-            if (_heartSelect != null && _heartSelect.SelectedIndex != index)
-            {
-                _loading = true;
-                try { _heartSelect.SelectIndex(index, true); } finally { _loading = false; }
-            }
-            ShowIcons(_iconPage);
-            RefreshTexts();
-        }
-
-        /// <summary>The element of the heart art being made (null: random) (tests).</summary>
-        public static string HeartElement => DraftType == ForgeFormula.ABILITY && DraftBaseId > 0 ? HeartBases.ElementOf(DraftBaseId) : null;
-        public static bool HeartSelectShown => _heartSelect != null && _heartSelect.IsActive();
 
         /// <summary>Page <paramref name="page"/> of the icons; the chosen one framed in gold.</summary>
         private static void ShowIcons(int page)
@@ -2065,12 +2117,11 @@ namespace MOD_rLvJjS.Mod
             _iconPrev?.Active(Tab == TAB_SHOW && !heart && pages > 1);
             _iconNext?.Active(Tab == TAB_SHOW && !heart && pages > 1);
             foreach (var f in _iconFrame) f.Active(Tab == TAB_SHOW && !heart);
-            // a heart art: the choice of its element in the row of the icons (the notice stays under it)
-            _heartSelect?.Active(Tab == TAB_SHOW && heart);
+            // no icon row (heart art): the notice moves up under the label (the element of the effect)
             if (_noticeText != null)
             {
                 var rt = _noticeText.Item.rectTransform;
-                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, _noticeY);
+                rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, _noticeY + (heart ? NOTICE_UP : 0f));
             }
             var level = ExpectedLevel();
             for (var i = 0; i < ICONS; i++)
@@ -2091,15 +2142,20 @@ namespace MOD_rLvJjS.Mod
             _iconText?.Set(Line("jineng", GameTool.LS("doc_skillforge_icon"), IconPickText(DraftBaseId > 0, _iconPage, pages, IconBases.Count)));
         }
 
-        /// <summary>The label of the element of a heart art: random (learnable), or the one chosen and whether the player can learn it.</summary>
+        /// <summary>The element of the heart art being made: that of its effect (HeartBases.ElementOfEffect) (tests).</summary>
+        public static string HeartElement => DraftType == ForgeFormula.ABILITY ? HeartBases.ElementOfEffect(EffectCatalogHelper.Find(Draft?.EffectPath)) : null;
+
+        /// <summary>The label of a heart art: the element of its effect, the basis it asks to be learnt and the player's (red: short).</summary>
         private static string HeartElementText()
         {
-            if (DraftBaseId <= 0) return GameTool.LS("doc_skillforge_icon_heart");
+            var el = HeartElement;
+            var text = LocalTextHelper.LSF("doc_skillforge_icon_heart", HeartBases.ElementName(el));
             var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit.GetGradeLvl()));
+            var req = HeartBases.ElementRequirement(el, grade);
+            if (req.Key == null) return text;
             var w = g.world.playerUnit;
-            if (HeartBases.CanLearn(w, DraftBaseId, grade)) return GameTool.LS("doc_heart_el_ok");
-            var req = HeartBases.Requirement(DraftBaseId, grade);
-            return Paint(BAD, LocalTextHelper.LSF("doc_heart_el_cannot", HeartBases.ElementName(req.Key), req.Value, HeartBases.Have(w, req.Key)));
+            var ok = HeartBases.CanLearnElement(w, el, grade);
+            return $"{text}  {Paint(ok ? GOOD : BAD, LocalTextHelper.LSF("doc_heart_el_needs", req.Value, HeartBases.Have(w, req.Key)))}";
         }
 
         private static UnityEngine.U2D.SpriteAtlas _skillAtlas;
@@ -2215,11 +2271,15 @@ namespace MOD_rLvJjS.Mod
             return Math.Abs(f.x - EdgesY(name).x) <= tol && Math.Abs(f.y - EdgesY(desc).y) <= tol;
         }
 
+        /// <summary>Page 4: the label of the icons (of a heart art: the element of its effect) (tests).</summary>
+        public static string IconLabel => _iconText?.Get()?.ToString();
         public static string ShowText => string.Join("\n", new[] { _showText, _combatText, _noticeText }.Select(x => x?.Get()?.ToString() ?? ""));
         public static bool CreateEnabled => _createButton?.IsEnable() ?? false;
 
         /// <summary>The last book made by the window.</summary>
         public static ForgedBook LastForged { get; private set; }
+        /// <summary>The draft kept by the last book made (null: the drafts were full).</summary>
+        public static ForgeDraft LastSavedDraft { get; private set; }
         public static string LastError { get; private set; }
 
         /// <summary>"Create" of page 3: the book made (null: see LastError).</summary>
@@ -2232,10 +2292,24 @@ namespace MOD_rLvJjS.Mod
             LastForged = book;
             LastError = error;
             if (book == null)
+            {
                 g.ui.MsgBox(GameTool.LS("doc_ui_warning"), error ?? GameTool.LS("doc_skillforge_failed"));
-            else
-                g.ui.MsgBox(GameTool.LS("doc_skillforge_title"), LocalTextHelper.LSF("doc_skillforge_created", book.Name, TypeName(book.MartialType), book.Grade, book.Level));
-            RefreshTexts();
+                RefreshTexts();
+                return null;
+            }
+            // the art made: its draft kept (under the name of the book: made again, it replaces the draft of that name) to
+            // be loaded again from page 1, then the window closed
+            var draft = CurrentDraft();
+            draft.Name = book.Name;
+            var saved = Instance.SaveDraft(draft, out var draftError);
+            LastSavedDraft = saved;
+            CloseWindow();
+            var text = LocalTextHelper.LSF("doc_skillforge_created", book.Name, TypeName(book.MartialType), book.Grade, book.Level);
+            text += "\n\n" + (saved != null
+                ? LocalTextHelper.LSF("doc_skillforge_created_draft", Instance.Drafts.Count, Cfg.MaxDrafts)
+                : LocalTextHelper.LSF("doc_skillforge_created_nodraft", draftError ?? GameTool.LS("doc_skillforge_failed")));
+            // told once the window is closed (a message opened with it would close with it)
+            ModLib.Mod.ModDelayEvent.Instance.DelayEvent(Instance, () => g.ui.MsgBox(GameTool.LS("doc_skillforge_title"), text), 300);
             return book;
         }
     }

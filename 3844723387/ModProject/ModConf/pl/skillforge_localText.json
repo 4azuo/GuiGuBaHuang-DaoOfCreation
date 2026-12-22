@@ -2547,7 +2547,7 @@
 	{
 		"id": "-1200001540",
 		"key": "doc_form_shop_head",
-		"en|ch|tc|kr": "Podręczniki tego roku. Twoje kamienie duchowe: {0}"
+		"en|ch|tc|kr": "Podręczniki tego roku. Masz [icon:zm_lingshi] {0}"
 	},
 	{
 		"id": "-1200001541",
@@ -3195,21 +3195,6 @@
 		"en|ch|tc|kr": "Żywioł"
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "losowo spośród żywiołów, których możesz się nauczyć"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "Ikona pochodzi ze sztuki walki gry tego samego rodzaju i królestwa, podstawy twojej księgi: daje też pasywne afiksy gry. Pokazane są te, które pasują do atrybutów efektu; nic nie wybrano: jedna losowo. Sztuka serca nie ma ikony: wybierz zamiast tego jej żywioł, podstawę wymaganą do nauki (losowo: taki, którego możesz się nauczyć)."
-	},
-	{
-		"id": "-1200001700",
-		"key": "doc_heart_el_random",
-		"en|ch|tc|kr": "Losowo (taki, którego możesz się nauczyć)"
-	},
-	{
 		"id": "-1200001701",
 		"key": "doc_heart_el_any",
 		"en|ch|tc|kr": "Dowolna podstawa"
@@ -3220,16 +3205,6 @@
 		"en|ch|tc|kr": "wymaga {0} (ty: {1})"
 	},
 	{
-		"id": "-1200001703",
-		"key": "doc_heart_el_ok",
-		"en|ch|tc|kr": "masz podstawę, by się jej nauczyć"
-	},
-	{
-		"id": "-1200001704",
-		"key": "doc_heart_el_cannot",
-		"en|ch|tc|kr": "nie możesz się jej nauczyć: potrzeba {0} {1}, masz {2}"
-	},
-	{
 		"id": "-1200001706",
 		"key": "doc_opt_book_tooltip",
 		"en|ch|tc|kr": "Podpowiedź stworzonych sztuk"
@@ -3238,5 +3213,150 @@
 		"id": "-1200001707",
 		"key": "doc_opt_book_tooltip_desc",
 		"en|ch|tc|kr": "Obok okna gry sztuki walki stworzonej Wglądem Dao (wyuczonej lub księgi): odtwarzany jej efekt i co robi (etapy, stany, wady, wyzwalacz, żywioł)."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "{0}, żywioł efektu"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Ikona pochodzi ze sztuki walki gry tego samego rodzaju i królestwa, podstawy twojej księgi: daje też pasywne afiksy gry. Pokazane są te, które pasują do atrybutów efektu; nic nie wybrano: jedna losowo. Sztuka serca nie ma ikony: jej podstawa należy do żywiołu jej efektu (efekt bez podstawy: dowolna podstawa), podstawy wymaganej do nauki."
+	},
+	{
+		"id": "-1200001714",
+		"key": "doc_tip_sec_art",
+		"en|ch|tc|kr": "Sztuka walki"
+	},
+	{
+		"id": "-1200001715",
+		"key": "doc_manuals_back",
+		"en|ch|tc|kr": "Wstecz"
+	},
+	{
+		"id": "-1200001716",
+		"key": "doc_manuals_rail",
+		"en|ch|tc|kr": "Podręczniki"
+	},
+	{
+		"id": "-1200001727",
+		"key": "doc_manuals_state_known",
+		"en|ch|tc|kr": "Znane"
+	},
+	{
+		"id": "-1200001708",
+		"key": "doc_skillforge_created_draft",
+		"en|ch|tc|kr": "Jej szkic zostaje na stronie 1 (Szkice {0}/{1}): wczytaj go tam, by stworzyć ją ponownie lub zmienić."
+	},
+	{
+		"id": "-1200001709",
+		"key": "doc_skillforge_created_nodraft",
+		"en|ch|tc|kr": "Nie udało się zachować jej szkicu: {0}"
+	},
+	{
+		"id": "-1200001710",
+		"key": "doc_draft_sec_cost",
+		"en|ch|tc|kr": "Koszt"
+	},
+	{
+		"id": "-1200001711",
+		"key": "doc_draft_needs_manuals",
+		"en|ch|tc|kr": "Potrzebne podręczniki: {0}"
+	},
+	{
+		"id": "-1200001712",
+		"key": "doc_draft_can_make",
+		"en|ch|tc|kr": "Można stworzyć teraz"
+	},
+	{
+		"id": "-1200001713",
+		"key": "doc_draft_saved_at",
+		"en|ch|tc|kr": "Zapisano {0}"
+	},
+	{
+		"id": "-1200001717",
+		"key": "doc_manuals_basic",
+		"en|ch|tc|kr": "Podstawowe"
+	},
+	{
+		"id": "-1200001718",
+		"key": "doc_manuals_advanced",
+		"en|ch|tc|kr": "Zaawansowane"
+	},
+	{
+		"id": "-1200001719",
+		"key": "doc_manuals_special",
+		"en|ch|tc|kr": "Specjalne"
+	},
+	{
+		"id": "-1200001720",
+		"key": "doc_manuals_head",
+		"en|ch|tc|kr": "Znane formy {0}/{1} · twój wgląd {2}, królestwo {3}"
+	},
+	{
+		"id": "-1200001721",
+		"key": "doc_manuals_src_basic",
+		"en|ch|tc|kr": "Sprzedawane na targach i w księgarniach miast ([icon:zm_lingshi] {0} za sztukę, kilka na rok), zostawiane też przez bossów"
+	},
+	{
+		"id": "-1200001722",
+		"key": "doc_manuals_src_advanced",
+		"en|ch|tc|kr": "Zostawiane tylko przez bossów: żadne miasto ich nie sprzedaje"
+	},
+	{
+		"id": "-1200001723",
+		"key": "doc_manuals_src_special",
+		"en|ch|tc|kr": "Zostawiane przez bossów królestwa {0} lub wyższego ({1}% podręczników, które zostawiają)"
+	},
+	{
+		"id": "-1200001724",
+		"key": "doc_manuals_learnt_now",
+		"en|ch|tc|kr": "Przestudiowano z torby: {0}"
+	},
+	{
+		"id": "-1200001725",
+		"key": "doc_manuals_known",
+		"en|ch|tc|kr": "Znane ({0})"
+	},
+	{
+		"id": "-1200001726",
+		"key": "doc_manuals_unknown",
+		"en|ch|tc|kr": "Jeszcze nieznane ({0})"
+	},
+	{
+		"id": "-1200001728",
+		"key": "doc_manuals_state_bag",
+		"en|ch|tc|kr": "W twojej torbie"
+	},
+	{
+		"id": "-1200001729",
+		"key": "doc_manuals_state_none",
+		"en|ch|tc|kr": "Nieznana"
+	},
+	{
+		"id": "-1200001730",
+		"key": "doc_manuals_unlocks",
+		"en|ch|tc|kr": "Otwiera: {0}"
+	},
+	{
+		"id": "-1200001731",
+		"key": "doc_manuals_insight",
+		"en|ch|tc|kr": "Wgląd {0} (ty: {1})"
+	},
+	{
+		"id": "-1200001732",
+		"key": "doc_manuals_realm",
+		"en|ch|tc|kr": "Królestwo {0} (ty: {1})"
+	},
+	{
+		"id": "-1200001733",
+		"key": "doc_manuals_where_city",
+		"en|ch|tc|kr": "Targi miast; bossowie królestwa {0}-{1}"
+	},
+	{
+		"id": "-1200001734",
+		"key": "doc_manuals_where_boss",
+		"en|ch|tc|kr": "Bossowie królestwa {0}-{1}"
 	}
 ]

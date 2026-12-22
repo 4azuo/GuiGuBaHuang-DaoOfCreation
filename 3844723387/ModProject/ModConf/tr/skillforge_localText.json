@@ -2547,7 +2547,7 @@
 	{
 		"id": "-1200001540",
 		"key": "doc_form_shop_head",
-		"en|ch|tc|kr": "Bu yılın el kitapları. Ruh taşların: {0}"
+		"en|ch|tc|kr": "Bu yılın el kitapları. Sende [icon:zm_lingshi] {0}"
 	},
 	{
 		"id": "-1200001541",
@@ -3195,21 +3195,6 @@
 		"en|ch|tc|kr": "Element"
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "öğrenebileceğin elementler arasından rastgele"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "Simge, oyunun aynı tür ve âlemdeki bir dövüş sanatına aittir, kitabının temelidir: oyunun pasif eklerini de verir. Efektin özelliklerine uyanlar gösterilir; seçilmezse: rastgele biri. Kalp sanatının simgesi yoktur: bunun yerine elementini, öğrenmek için istediği temeli seç (rastgele: öğrenebileceğin biri)."
-	},
-	{
-		"id": "-1200001700",
-		"key": "doc_heart_el_random",
-		"en|ch|tc|kr": "Rastgele (öğrenebileceğin biri)"
-	},
-	{
 		"id": "-1200001701",
 		"key": "doc_heart_el_any",
 		"en|ch|tc|kr": "Herhangi bir temel"
@@ -3220,16 +3205,6 @@
 		"en|ch|tc|kr": "{0} gerekli (sen: {1})"
 	},
 	{
-		"id": "-1200001703",
-		"key": "doc_heart_el_ok",
-		"en|ch|tc|kr": "öğrenmek için gereken temele sahipsin"
-	},
-	{
-		"id": "-1200001704",
-		"key": "doc_heart_el_cannot",
-		"en|ch|tc|kr": "öğrenemezsin: {0} {1} gerekli, sende {2}"
-	},
-	{
 		"id": "-1200001706",
 		"key": "doc_opt_book_tooltip",
 		"en|ch|tc|kr": "Yaratılan sanatların ipucu"
@@ -3238,5 +3213,150 @@
 		"id": "-1200001707",
 		"key": "doc_opt_book_tooltip_desc",
 		"en|ch|tc|kr": "Dao Kavrayışı ile yapılan bir dövüş sanatının oyun penceresinin yanında (öğrenilmiş ya da kitap): efekti oynatılır ve ne yaptığı gösterilir (aşamalar, durumlar, kusurlar, tetikleyici, element)."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "{0}, efektin elementi"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Simge, oyunun aynı tür ve âlemdeki bir dövüş sanatına aittir, kitabının temelidir: oyunun pasif eklerini de verir. Efektin özelliklerine uyanlar gösterilir; seçilmezse: rastgele biri. Kalp sanatının simgesi yoktur: temeli efektinin elementindendir (temeli olmayan efekt: herhangi bir temel), öğrenmek için istediği temeldir."
+	},
+	{
+		"id": "-1200001714",
+		"key": "doc_tip_sec_art",
+		"en|ch|tc|kr": "Dövüş sanatı"
+	},
+	{
+		"id": "-1200001715",
+		"key": "doc_manuals_back",
+		"en|ch|tc|kr": "Geri"
+	},
+	{
+		"id": "-1200001716",
+		"key": "doc_manuals_rail",
+		"en|ch|tc|kr": "El kitapları"
+	},
+	{
+		"id": "-1200001727",
+		"key": "doc_manuals_state_known",
+		"en|ch|tc|kr": "Bilinen"
+	},
+	{
+		"id": "-1200001708",
+		"key": "doc_skillforge_created_draft",
+		"en|ch|tc|kr": "Taslağı 1. sayfada tutuldu (Taslaklar {0}/{1}): yeniden yapmak ya da değiştirmek için oradan yükle."
+	},
+	{
+		"id": "-1200001709",
+		"key": "doc_skillforge_created_nodraft",
+		"en|ch|tc|kr": "Taslağı tutulamadı: {0}"
+	},
+	{
+		"id": "-1200001710",
+		"key": "doc_draft_sec_cost",
+		"en|ch|tc|kr": "Maliyet"
+	},
+	{
+		"id": "-1200001711",
+		"key": "doc_draft_needs_manuals",
+		"en|ch|tc|kr": "Gereken el kitapları: {0}"
+	},
+	{
+		"id": "-1200001712",
+		"key": "doc_draft_can_make",
+		"en|ch|tc|kr": "Şimdi yapılabilir"
+	},
+	{
+		"id": "-1200001713",
+		"key": "doc_draft_saved_at",
+		"en|ch|tc|kr": "Kaydedildi {0}"
+	},
+	{
+		"id": "-1200001717",
+		"key": "doc_manuals_basic",
+		"en|ch|tc|kr": "Temel"
+	},
+	{
+		"id": "-1200001718",
+		"key": "doc_manuals_advanced",
+		"en|ch|tc|kr": "İleri"
+	},
+	{
+		"id": "-1200001719",
+		"key": "doc_manuals_special",
+		"en|ch|tc|kr": "Özel"
+	},
+	{
+		"id": "-1200001720",
+		"key": "doc_manuals_head",
+		"en|ch|tc|kr": "Bilinen biçimler {0}/{1} · içgörün {2}, âlem {3}"
+	},
+	{
+		"id": "-1200001721",
+		"key": "doc_manuals_src_basic",
+		"en|ch|tc|kr": "Şehirlerin pazarlarında ve kitapçılarında satılır (tanesi [icon:zm_lingshi] {0}, yılda birkaç tane), bosslar da bırakır"
+	},
+	{
+		"id": "-1200001722",
+		"key": "doc_manuals_src_advanced",
+		"en|ch|tc|kr": "Yalnızca bosslar bırakır: hiçbir şehir satmaz"
+	},
+	{
+		"id": "-1200001723",
+		"key": "doc_manuals_src_special",
+		"en|ch|tc|kr": "Âlem {0} ve üstü bosslar bırakır (bıraktıkları kitapların %{1}'i)"
+	},
+	{
+		"id": "-1200001724",
+		"key": "doc_manuals_learnt_now",
+		"en|ch|tc|kr": "Çantandan çalışıldı: {0}"
+	},
+	{
+		"id": "-1200001725",
+		"key": "doc_manuals_known",
+		"en|ch|tc|kr": "Bilinen ({0})"
+	},
+	{
+		"id": "-1200001726",
+		"key": "doc_manuals_unknown",
+		"en|ch|tc|kr": "Henüz bilinmeyen ({0})"
+	},
+	{
+		"id": "-1200001728",
+		"key": "doc_manuals_state_bag",
+		"en|ch|tc|kr": "Çantanda"
+	},
+	{
+		"id": "-1200001729",
+		"key": "doc_manuals_state_none",
+		"en|ch|tc|kr": "Bilinmiyor"
+	},
+	{
+		"id": "-1200001730",
+		"key": "doc_manuals_unlocks",
+		"en|ch|tc|kr": "Açar: {0}"
+	},
+	{
+		"id": "-1200001731",
+		"key": "doc_manuals_insight",
+		"en|ch|tc|kr": "İçgörü {0} (sen: {1})"
+	},
+	{
+		"id": "-1200001732",
+		"key": "doc_manuals_realm",
+		"en|ch|tc|kr": "Âlem {0} (sen: {1})"
+	},
+	{
+		"id": "-1200001733",
+		"key": "doc_manuals_where_city",
+		"en|ch|tc|kr": "Şehir pazarları; âlem {0}-{1} bossları"
+	},
+	{
+		"id": "-1200001734",
+		"key": "doc_manuals_where_boss",
+		"en|ch|tc|kr": "Âlem {0}-{1} bossları"
 	}
 ]

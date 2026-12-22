@@ -136,6 +136,24 @@ namespace MOD_rLvJjS.Mod
             }
         }
 
+        /// <summary>
+        /// The description of a forged art in the game's windows ("Skill Info" of UIMartialInfo / UIMartialPropInfo...): its
+        /// own description and stages (BookTooltip.GameDesc), not the attack of its base that it never casts.
+        /// </summary>
+        [HarmonyPatch(typeof(UIMartialInfoTool), nameof(UIMartialInfoTool.GetDesc))]
+        public static class MartialDescPatch
+        {
+            public static void Postfix(DataProps.MartialData martialData, ref string __result)
+            {
+                try
+                {
+                    var book = SkillForgeEvent.GetBook(martialData?.data?.soleID);
+                    if (book != null && ForgeFormula.Cfg.BookTooltip) __result = BookTooltip.GameDesc(book);
+                }
+                catch { }
+            }
+        }
+
         /// <summary>A unit learns a book (player or NPC).</summary>
         [HarmonyPatch(typeof(DataUnit.UnitInfoData), nameof(DataUnit.UnitInfoData.StudyActionMartialProp))]
         public static class StudyActionMartialPropPatch

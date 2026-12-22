@@ -80,7 +80,8 @@ namespace MOD_rLvJjS.Mod
         public static string ClickManuals()
         {
             if (Instance == null) return null;
-            var learnt = ManualsInBag().Where(id => Instance.StudyManual(id, false)).Select(id => FormName(ForgeForms.FormOf(id))).ToList();
+            var learntForms = ManualsInBag().Where(id => Instance.StudyManual(id, false)).Select(ForgeForms.FormOf).ToList();
+            var learnt = learntForms.Select(FormName).ToList();
             var tooHard = ManualsInBag().Select(ForgeForms.FormOf).Where(f => !Instance.Forms.Contains(f) && !CanStudy(f)).ToList();
             string Names(IEnumerable<string> forms) => string.Join(", ", forms.Select(FormName).DefaultIfEmpty("-"));
             var text = string.Join("\n\n", new[]
@@ -92,8 +93,8 @@ namespace MOD_rLvJjS.Mod
                 LocalTextHelper.LSF("doc_form_list_basic", Names(ForgeForms.BASIC.Where(f => !Instance.KnowsForm(f)))),
                 LocalTextHelper.LSF("doc_form_list_advanced", Names(ForgeForms.ADVANCED.Where(f => !Instance.KnowsForm(f)))),
             }.Where(x => x != null));
-            g.ui.MsgBox(GameTool.LS("doc_form_manuals"), text);
-            if (learnt.Count > 0) RefreshAfterStudy();
+            // the window of the manuals (Dao Insight closed, opened again by its Back)
+            OpenManuals(learntForms);
             return text;
         }
 

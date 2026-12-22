@@ -52,16 +52,18 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
    - flaws (`ForgeFlawEnum`: backlash, unstable, drained, wild aim, bound, rooted, self hurt, exposed, short reach, sluggish,
      slow start, mana burn): insight given back, cheaper, better quality, each by how much it hurts the art
      (`ForgeFormula.FlawRelevance`: a wild aim on an area around the caster, a short reach on a stance / summon, backlash
-     healed back by its own stance... give nothing, marked on their row), the 2 dearest in full, the others `FlawExtraShare`;
+     healed back by its own stance... give nothing: greyed out, their box disabled, given up when the draft changes; the
+     insight a flaw gives back is shown after its box), the 2 dearest in full, the others `FlawExtraShare`;
      every row shows the insight it needs / gives back.
 4. **Create**: three columns - the preview with name / description under it, an overview (realm, quality odds, insight
    used / left, Dao Essence), in battle (damage of a cast and how it is made, the estimate on a target of the player's realm
    - the hit value x the share a target loses, measured in the player's battles: `SkillForgeEvent.Landed`, else
    `DefaultLandedRatio` - hits, reach, cooldown, MP in % and in MP, status, each flaw and what it does) - and a band with the
-   icons and a notice (why it cannot be made). A heart art has no icon (the game shows its book): its **element** is chosen
-   instead (`Helper/HeartBases`: the basis its base asks to be learnt, `basType` / `basRequire` of `BattleAbilityBase`, read
-   with the game's own numbers: `martialInfo.basType` / `basRequire` of a book of the base, `UnitActionPropMartialStudy.IsBasRequire`; each choice shows what it needs
-   and what the player has, red when the player could not learn it); random: a base the player can learn (NPCs too). The
+   icons and a notice (why it cannot be made). A heart art has no icon (the game shows its book): its **element** is that of
+   its effect (`Helper/HeartBases.ElementOfEffect`: its first element with a basis, `ForgeFormula.BASIS_OF`; light, dark,
+   none: any basis), its base one of that element (`ForgeFormula` bases of `BattleAbilityBase` by `basType`, NPCs too): the
+   basis it asks to be learnt (`martialInfo.basType` / `basRequire` of a book of the base, `UnitActionPropMartialStudy.IsBasRequire`)
+   is the one its effect already needs; the label shows it, what it needs and what the player has (red: short). The
    name and description typed are those of the book (ModLib 2.4.17: `ChangeAct` of the inputs; before, the default name
    stayed); while the player types, the keys of the game do nothing (ModLib `UIInputFocusGuard`). The icon is the base martial
    art: its skill icon of the atlas CommonSkillIcon, only those whose tags (`ModConf/skillforge_icontags.json`, from
@@ -74,7 +76,12 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
 - **Creation points**: every option has its points (`ForgeFormula.Points`), the insight left unused raises the quality
   (`QualityPerLeftoverPoint`), a martial art may need at most the creator's insight (talent; also for Arts Fusion and NPCs);
   shown at the top of pages 2-4.
-- **Drafts** (most `MaxDrafts`): "Save draft" on page 4, listed / loaded / deleted on page 1, shared between players as a code
+- **Create** (page 4): the book in the bag, its draft kept under its name (replaced when made again; `LastSavedDraft`), the
+  window closed, then the message (the book, the draft or why it could not be kept: the drafts full).
+- **Drafts** (most `MaxDrafts`): "Save draft" on page 4, listed / loaded / deleted on page 1 (the cast of the selected draft
+  played in the arena; its info in sections: the art - kind, effect, trigger and element of a heart art -, its stage with
+  its numbers at the player's realm, damage, MP, its flaws, the cost - insight, Dao Essence, manuals missing - and whether
+  it can be made now or why not), shared between players as a code
   ("Copy code" / "Paste code" of page 1: `ForgeDraft.ToCode` - `DOC1:` + base64 of its gzipped JSON -,
   `SkillForgeEvent.ImportDraft`: unknown kind / effect refused, renamed when the player has a draft of that name; its effect,
   forms and insight are checked when it is written); a structure of an NPC's forged art that hits the player may be noted as
@@ -183,11 +190,17 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
 ### Tooltip of a forged art
 
 `Helper/BookTooltip`, option `BookTooltip`: while the game shows a martial art made with Dao Insight (`UIMartialInfo`: an art
-learnt; `UIMartialPropInfo`: a book), a dark box beside its window (right, else left, on the screen; a child of the window,
-closed with it): its effect played in a small arena (`EffectPreview`, the stages as they are cast, again and again), then
-its description, kind, realm, quality, damage of a cast, stages with their numbers and statuses, flaws, MP, cooldown, the
-trigger of a heart art and the element / basis it asks (`BattlePanel.ForgedLines`). The game's own window still shows the
-stats of the base and its prefixes only.
+learnt; `UIMartialPropInfo`: a book), a dark panel in the look of ModLib `UISidePanel` (a title with its kind, gold sections
+with a rule, rows "label   value"; a child of the window, closed with it): its name and description, its effect played in
+a small arena (`EffectPreview`, the stages as they are cast, again and again), then the art (realm, quality, damage of a
+cast when a stage hits, MP, cooldown, the trigger and element / basis of a heart art), its stages with their numbers and
+statuses, its flaws. Placed where it covers no window of the game: the graphics of the window of the art and of every
+window over it (the hints of its effects, its mastery: a higher `sortingOrder`; not the full-screen, see-through or tiny
+ones; the window counted by the part seen, not the see-through margin of its background) are obstacles, the places
+beside each are tried at scale 1 then down to `MIN_SCALE`: beside the window of the art (a space of `NEAR`), its top level with it, when
+that covers nothing, else the nearest without overlap. The description of the game's window ("Skill Info", `UIMartialInfoTool.GetDesc`, patched:
+`SkillForgePatches.MartialDescPatch`) is that of the forged art (its description, stages, trigger, flaws: no icon of the
+mod), not the attack of its base, that it never casts.
 
 ### Battle panel
 
@@ -277,7 +290,12 @@ The forms (kinds, patterns, paths, releases, arrays, homing...) are learnt from 
 
 - basic ones sold in the cities (button in the book shop, and the market of a city; `ManualStock` a year), any of them left
   by bosses the player kills (mostly advanced, known ones too); studied (insight and realm needed) from the item window
-  (Study) or the Manuals button of Dao Insight;
+  (Study) or the Manuals button of Dao Insight, that opens the window of the manuals (`SkillForgeEvent.ManualsWindow.cs`,
+  Dao Insight closed, opened again by Back; the look of the information windows of Taoist: ModLib `PanelKit`, a rail of
+  pages): a page each group (basic, advanced, special) with where its manuals come from, a card each form, the known
+  first: what it opens in Dao Insight (`FormUnlocks`: kind, patterns, paths, rhythms, layouts, fields, marks, statuses,
+  numbers), the insight and realm its study needs beside the player's (`ManualNeeds`), the bosses / cities that have it
+  (`ManualWhere`), whether one is in the bag; the manuals of the bag the player can study are studied when it opens;
 - the same shop sells a copy of martial arts created by NPCs (`NpcArtStock` a year, `ForgeFormula.NpcArtStock`: of NPCs
   alive, not copies nor fusions, at most a realm above the player, none the player has; price `NpcArtPricePerGrade` x realm x
   quality: `NpcArtPrice`; once a year each: `NpcArtsBought`; the copy keeps the art: `DocApi.GiveCopy`);

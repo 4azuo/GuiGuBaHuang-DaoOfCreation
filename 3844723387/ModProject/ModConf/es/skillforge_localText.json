@@ -2532,7 +2532,7 @@
 	{
 		"id": "-1200001540",
 		"key": "doc_form_shop_head",
-		"en|ch|tc|kr": "Manuales de este año. Tus piedras espirituales: {0}"
+		"en|ch|tc|kr": "Manuales de este año. Tienes [icon:zm_lingshi] {0}"
 	},
 	{
 		"id": "-1200001541",
@@ -3195,21 +3195,6 @@
 		"en|ch|tc|kr": "Elemento"
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "al azar entre los elementos que puedes aprender"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "El icono es el de un arte marcial del juego del mismo tipo y reino, la base de tu libro: también da los afijos pasivos del juego. Se muestran los que encajan con los atributos del efecto; si no eliges ninguno: uno al azar. Un arte del corazón no tiene icono: elige en su lugar su elemento, la base que pide para aprenderlo (al azar: uno que puedas aprender)."
-	},
-	{
-		"id": "-1200001700",
-		"key": "doc_heart_el_random",
-		"en|ch|tc|kr": "Al azar (uno que puedas aprender)"
-	},
-	{
 		"id": "-1200001701",
 		"key": "doc_heart_el_any",
 		"en|ch|tc|kr": "Cualquier base"
@@ -3220,16 +3205,6 @@
 		"en|ch|tc|kr": "necesita {0} (tú: {1})"
 	},
 	{
-		"id": "-1200001703",
-		"key": "doc_heart_el_ok",
-		"en|ch|tc|kr": "tienes la base para aprenderlo"
-	},
-	{
-		"id": "-1200001704",
-		"key": "doc_heart_el_cannot",
-		"en|ch|tc|kr": "no puedes aprenderlo: se necesita {0} {1}, tienes {2}"
-	},
-	{
 		"id": "-1200001706",
 		"key": "doc_opt_book_tooltip",
 		"en|ch|tc|kr": "Descripción emergente de las artes creadas"
@@ -3238,5 +3213,150 @@
 		"id": "-1200001707",
 		"key": "doc_opt_book_tooltip_desc",
 		"en|ch|tc|kr": "Junto a la ventana del juego de un arte marcial creado con Percepción del Dao (aprendido o en libro): se reproduce su efecto y lo que hace (etapas, estados, defectos, activador, elemento)."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "{0}, el elemento del efecto"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "El icono es el de un arte marcial del juego del mismo tipo y reino, la base de tu libro: también da los afijos pasivos del juego. Se muestran los que encajan con los atributos del efecto; si no eliges ninguno: uno al azar. Un arte del corazón no tiene icono: su base es del elemento de su efecto (un efecto sin base: cualquier base), la base que pide para aprenderlo."
+	},
+	{
+		"id": "-1200001714",
+		"key": "doc_tip_sec_art",
+		"en|ch|tc|kr": "Arte marcial"
+	},
+	{
+		"id": "-1200001716",
+		"key": "doc_manuals_rail",
+		"en|ch|tc|kr": "Manuales"
+	},
+	{
+		"id": "-1200001727",
+		"key": "doc_manuals_state_known",
+		"en|ch|tc|kr": "Conocido"
+	},
+	{
+		"id": "-1200001708",
+		"key": "doc_skillforge_created_draft",
+		"en|ch|tc|kr": "Su borrador se guarda en la página 1 (Borradores {0}/{1}): cárgalo allí para crearlo de nuevo o cambiarlo."
+	},
+	{
+		"id": "-1200001709",
+		"key": "doc_skillforge_created_nodraft",
+		"en|ch|tc|kr": "No se pudo guardar su borrador: {0}"
+	},
+	{
+		"id": "-1200001710",
+		"key": "doc_draft_sec_cost",
+		"en|ch|tc|kr": "Coste"
+	},
+	{
+		"id": "-1200001711",
+		"key": "doc_draft_needs_manuals",
+		"en|ch|tc|kr": "Manuales necesarios: {0}"
+	},
+	{
+		"id": "-1200001712",
+		"key": "doc_draft_can_make",
+		"en|ch|tc|kr": "Se puede crear ahora"
+	},
+	{
+		"id": "-1200001713",
+		"key": "doc_draft_saved_at",
+		"en|ch|tc|kr": "Guardado {0}"
+	},
+	{
+		"id": "-1200001715",
+		"key": "doc_manuals_back",
+		"en|ch|tc|kr": "Volver"
+	},
+	{
+		"id": "-1200001717",
+		"key": "doc_manuals_basic",
+		"en|ch|tc|kr": "Básicos"
+	},
+	{
+		"id": "-1200001718",
+		"key": "doc_manuals_advanced",
+		"en|ch|tc|kr": "Avanzados"
+	},
+	{
+		"id": "-1200001719",
+		"key": "doc_manuals_special",
+		"en|ch|tc|kr": "Especiales"
+	},
+	{
+		"id": "-1200001720",
+		"key": "doc_manuals_head",
+		"en|ch|tc|kr": "Formas conocidas {0}/{1} · tu perspicacia {2}, reino {3}"
+	},
+	{
+		"id": "-1200001721",
+		"key": "doc_manuals_src_basic",
+		"en|ch|tc|kr": "Se venden en los mercados y librerías de las ciudades ([icon:zm_lingshi] {0} cada uno, unos pocos al año); también los dejan los jefes"
+	},
+	{
+		"id": "-1200001722",
+		"key": "doc_manuals_src_advanced",
+		"en|ch|tc|kr": "Solo los dejan los jefes: ninguna ciudad los vende"
+	},
+	{
+		"id": "-1200001723",
+		"key": "doc_manuals_src_special",
+		"en|ch|tc|kr": "Los dejan los jefes de reino {0} o superior ({1}% de los manuales que dejan)"
+	},
+	{
+		"id": "-1200001724",
+		"key": "doc_manuals_learnt_now",
+		"en|ch|tc|kr": "Estudiado de tu bolsa: {0}"
+	},
+	{
+		"id": "-1200001725",
+		"key": "doc_manuals_known",
+		"en|ch|tc|kr": "Conocidas ({0})"
+	},
+	{
+		"id": "-1200001726",
+		"key": "doc_manuals_unknown",
+		"en|ch|tc|kr": "Aún no conocidas ({0})"
+	},
+	{
+		"id": "-1200001728",
+		"key": "doc_manuals_state_bag",
+		"en|ch|tc|kr": "En tu bolsa"
+	},
+	{
+		"id": "-1200001729",
+		"key": "doc_manuals_state_none",
+		"en|ch|tc|kr": "No conocida"
+	},
+	{
+		"id": "-1200001730",
+		"key": "doc_manuals_unlocks",
+		"en|ch|tc|kr": "Abre: {0}"
+	},
+	{
+		"id": "-1200001731",
+		"key": "doc_manuals_insight",
+		"en|ch|tc|kr": "Perspicacia {0} (tú: {1})"
+	},
+	{
+		"id": "-1200001732",
+		"key": "doc_manuals_realm",
+		"en|ch|tc|kr": "Reino {0} (tú: {1})"
+	},
+	{
+		"id": "-1200001733",
+		"key": "doc_manuals_where_city",
+		"en|ch|tc|kr": "Mercados de ciudad; jefes de reino {0}-{1}"
+	},
+	{
+		"id": "-1200001734",
+		"key": "doc_manuals_where_boss",
+		"en|ch|tc|kr": "Jefes de reino {0}-{1}"
 	}
 ]

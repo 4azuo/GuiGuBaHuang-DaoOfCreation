@@ -2547,7 +2547,7 @@
 	{
 		"id": "-1200001540",
 		"key": "doc_form_shop_head",
-		"en|ch|tc|kr": "Manuali di quest'anno. Le tue pietre spirituali: {0}"
+		"en|ch|tc|kr": "Manuali di quest'anno. Hai [icon:zm_lingshi] {0}"
 	},
 	{
 		"id": "-1200001541",
@@ -3195,21 +3195,6 @@
 		"en|ch|tc|kr": "Elemento"
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "a caso tra gli elementi che puoi imparare"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "L'icona è quella di un'arte marziale del gioco dello stesso tipo e reame, la base del tuo libro: dà anche gli affissi passivi del gioco. Sono mostrate quelle adatte agli attributi dell'effetto; nessuna scelta: una a caso. Un'arte del cuore non ha icona: scegli invece il suo elemento, la base richiesta per impararla (a caso: una che puoi imparare)."
-	},
-	{
-		"id": "-1200001700",
-		"key": "doc_heart_el_random",
-		"en|ch|tc|kr": "A caso (uno che puoi imparare)"
-	},
-	{
 		"id": "-1200001701",
 		"key": "doc_heart_el_any",
 		"en|ch|tc|kr": "Qualsiasi base"
@@ -3220,16 +3205,6 @@
 		"en|ch|tc|kr": "richiede {0} (tu: {1})"
 	},
 	{
-		"id": "-1200001703",
-		"key": "doc_heart_el_ok",
-		"en|ch|tc|kr": "hai la base per impararla"
-	},
-	{
-		"id": "-1200001704",
-		"key": "doc_heart_el_cannot",
-		"en|ch|tc|kr": "non puoi impararla: serve {0} {1}, hai {2}"
-	},
-	{
 		"id": "-1200001706",
 		"key": "doc_opt_book_tooltip",
 		"en|ch|tc|kr": "Tooltip delle arti create"
@@ -3238,5 +3213,150 @@
 		"id": "-1200001707",
 		"key": "doc_opt_book_tooltip_desc",
 		"en|ch|tc|kr": "Accanto alla finestra del gioco di un'arte marziale creata con l'Intuizione del Dao (imparata o libro): il suo effetto riprodotto e cosa fa (fasi, stati, difetti, innesco, elemento)."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "{0}, l'elemento dell'effetto"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "L'icona è quella di un'arte marziale del gioco dello stesso tipo e reame, la base del tuo libro: dà anche gli affissi passivi del gioco. Sono mostrate quelle adatte agli attributi dell'effetto; nessuna scelta: una a caso. Un'arte del cuore non ha icona: la sua base è dell'elemento del suo effetto (un effetto senza base: qualsiasi base), la base richiesta per impararla."
+	},
+	{
+		"id": "-1200001714",
+		"key": "doc_tip_sec_art",
+		"en|ch|tc|kr": "Arte marziale"
+	},
+	{
+		"id": "-1200001715",
+		"key": "doc_manuals_back",
+		"en|ch|tc|kr": "Indietro"
+	},
+	{
+		"id": "-1200001716",
+		"key": "doc_manuals_rail",
+		"en|ch|tc|kr": "Manuali"
+	},
+	{
+		"id": "-1200001727",
+		"key": "doc_manuals_state_known",
+		"en|ch|tc|kr": "Conosciute"
+	},
+	{
+		"id": "-1200001708",
+		"key": "doc_skillforge_created_draft",
+		"en|ch|tc|kr": "La sua bozza resta a pagina 1 (Bozze {0}/{1}): caricala lì per crearla di nuovo o modificarla."
+	},
+	{
+		"id": "-1200001709",
+		"key": "doc_skillforge_created_nodraft",
+		"en|ch|tc|kr": "Impossibile conservare la sua bozza: {0}"
+	},
+	{
+		"id": "-1200001710",
+		"key": "doc_draft_sec_cost",
+		"en|ch|tc|kr": "Costo"
+	},
+	{
+		"id": "-1200001711",
+		"key": "doc_draft_needs_manuals",
+		"en|ch|tc|kr": "Manuali necessari: {0}"
+	},
+	{
+		"id": "-1200001712",
+		"key": "doc_draft_can_make",
+		"en|ch|tc|kr": "Si può creare ora"
+	},
+	{
+		"id": "-1200001713",
+		"key": "doc_draft_saved_at",
+		"en|ch|tc|kr": "Salvata {0}"
+	},
+	{
+		"id": "-1200001717",
+		"key": "doc_manuals_basic",
+		"en|ch|tc|kr": "Base"
+	},
+	{
+		"id": "-1200001718",
+		"key": "doc_manuals_advanced",
+		"en|ch|tc|kr": "Avanzati"
+	},
+	{
+		"id": "-1200001719",
+		"key": "doc_manuals_special",
+		"en|ch|tc|kr": "Speciali"
+	},
+	{
+		"id": "-1200001720",
+		"key": "doc_manuals_head",
+		"en|ch|tc|kr": "Forme conosciute {0}/{1} · la tua intuizione {2}, reame {3}"
+	},
+	{
+		"id": "-1200001721",
+		"key": "doc_manuals_src_basic",
+		"en|ch|tc|kr": "Venduti nei mercati e nelle librerie delle città ([icon:zm_lingshi] {0} l'uno, alcuni all'anno), lasciati anche dai boss"
+	},
+	{
+		"id": "-1200001722",
+		"key": "doc_manuals_src_advanced",
+		"en|ch|tc|kr": "Lasciati solo dai boss: nessuna città li vende"
+	},
+	{
+		"id": "-1200001723",
+		"key": "doc_manuals_src_special",
+		"en|ch|tc|kr": "Lasciati dai boss di reame {0} o superiore ({1}% dei manuali che lasciano)"
+	},
+	{
+		"id": "-1200001724",
+		"key": "doc_manuals_learnt_now",
+		"en|ch|tc|kr": "Studiato dalla tua borsa: {0}"
+	},
+	{
+		"id": "-1200001725",
+		"key": "doc_manuals_known",
+		"en|ch|tc|kr": "Conosciute ({0})"
+	},
+	{
+		"id": "-1200001726",
+		"key": "doc_manuals_unknown",
+		"en|ch|tc|kr": "Non ancora conosciute ({0})"
+	},
+	{
+		"id": "-1200001728",
+		"key": "doc_manuals_state_bag",
+		"en|ch|tc|kr": "Nella tua borsa"
+	},
+	{
+		"id": "-1200001729",
+		"key": "doc_manuals_state_none",
+		"en|ch|tc|kr": "Non conosciuta"
+	},
+	{
+		"id": "-1200001730",
+		"key": "doc_manuals_unlocks",
+		"en|ch|tc|kr": "Apre: {0}"
+	},
+	{
+		"id": "-1200001731",
+		"key": "doc_manuals_insight",
+		"en|ch|tc|kr": "Intuizione {0} (tu: {1})"
+	},
+	{
+		"id": "-1200001732",
+		"key": "doc_manuals_realm",
+		"en|ch|tc|kr": "Reame {0} (tu: {1})"
+	},
+	{
+		"id": "-1200001733",
+		"key": "doc_manuals_where_city",
+		"en|ch|tc|kr": "Mercati cittadini; boss di reame {0}-{1}"
+	},
+	{
+		"id": "-1200001734",
+		"key": "doc_manuals_where_boss",
+		"en|ch|tc|kr": "Boss di reame {0}-{1}"
 	}
 ]

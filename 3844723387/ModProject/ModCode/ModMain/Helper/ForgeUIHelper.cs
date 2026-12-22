@@ -19,6 +19,8 @@ namespace MOD_rLvJjS.Helper
         public const string GOOD = "#2f6b2f";
         public const string BAD = "#a02020";
         public const string GOLD = "#9a6a12";
+        /// <summary>A choice that does nothing here (a flaw of no effect on the art: disabled).</summary>
+        public const string IDLE = "#9b9184";
 
         /// <summary>An icon of the game in a text (ModLib TextIconHelper).</summary>
         public static string Icon(string name) => TextIconHelper.Icon(name);

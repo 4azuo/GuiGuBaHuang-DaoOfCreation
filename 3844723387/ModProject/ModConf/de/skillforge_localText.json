@@ -2532,7 +2532,7 @@
 	{
 		"id": "-1200001540",
 		"key": "doc_form_shop_head",
-		"en|ch|tc|kr": "Handbücher dieses Jahres. Deine Geistersteine: {0}"
+		"en|ch|tc|kr": "Handbücher dieses Jahres. Du hast [icon:zm_lingshi] {0}"
 	},
 	{
 		"id": "-1200001541",
@@ -3195,21 +3195,6 @@
 		"en|ch|tc|kr": "Element"
 	},
 	{
-		"id": "-1200001277",
-		"key": "doc_skillforge_icon_heart",
-		"en|ch|tc|kr": "zufällig unter den Elementen, die du lernen kannst"
-	},
-	{
-		"id": "-1200001383",
-		"key": "doc_help_icon",
-		"en|ch|tc|kr": "Das Symbol ist das einer Kampfkunst des Spiels derselben Art und desselben Reichs, die Basis deines Buches: Sie gibt auch die passiven Affixe des Spiels. Gezeigt werden die, die zu den Attributen des Effekts passen; keins gewählt: eins zufällig. Eine Herzkunst hat kein Symbol: Wähle stattdessen ihr Element, die Grundlage, die sie zum Erlernen verlangt (zufällig: eins, das du lernen kannst)."
-	},
-	{
-		"id": "-1200001700",
-		"key": "doc_heart_el_random",
-		"en|ch|tc|kr": "Zufällig (eins, das du lernen kannst)"
-	},
-	{
 		"id": "-1200001701",
 		"key": "doc_heart_el_any",
 		"en|ch|tc|kr": "Beliebige Grundlage"
@@ -3220,16 +3205,6 @@
 		"en|ch|tc|kr": "benötigt {0} (du: {1})"
 	},
 	{
-		"id": "-1200001703",
-		"key": "doc_heart_el_ok",
-		"en|ch|tc|kr": "du hast die Grundlage, um sie zu lernen"
-	},
-	{
-		"id": "-1200001704",
-		"key": "doc_heart_el_cannot",
-		"en|ch|tc|kr": "du kannst sie nicht lernen: {0} {1} benötigt, du hast {2}"
-	},
-	{
 		"id": "-1200001706",
 		"key": "doc_opt_book_tooltip",
 		"en|ch|tc|kr": "Tooltip der geschaffenen Künste"
@@ -3238,5 +3213,150 @@
 		"id": "-1200001707",
 		"key": "doc_opt_book_tooltip_desc",
 		"en|ch|tc|kr": "Neben dem Fenster des Spiels zu einer mit der Dao-Einsicht geschaffenen Kampfkunst (gelernt oder als Buch): ihr Effekt wird abgespielt und gezeigt, was sie tut (Stufen, Zustände, Schwächen, Auslöser, Element)."
+	},
+	{
+		"id": "-1200001277",
+		"key": "doc_skillforge_icon_heart",
+		"en|ch|tc|kr": "{0}, das Element des Effekts"
+	},
+	{
+		"id": "-1200001383",
+		"key": "doc_help_icon",
+		"en|ch|tc|kr": "Das Symbol ist das einer Kampfkunst des Spiels derselben Art und desselben Reichs, die Basis deines Buches: Sie gibt auch die passiven Affixe des Spiels. Gezeigt werden die, die zu den Attributen des Effekts passen; keins gewählt: eins zufällig. Eine Herzkunst hat kein Symbol: Ihre Basis gehört zum Element ihres Effekts (ein Effekt ohne Grundlage: beliebige Grundlage), der Grundlage, die sie zum Erlernen verlangt."
+	},
+	{
+		"id": "-1200001714",
+		"key": "doc_tip_sec_art",
+		"en|ch|tc|kr": "Kampfkunst"
+	},
+	{
+		"id": "-1200001716",
+		"key": "doc_manuals_rail",
+		"en|ch|tc|kr": "Handbücher"
+	},
+	{
+		"id": "-1200001727",
+		"key": "doc_manuals_state_known",
+		"en|ch|tc|kr": "Bekannt"
+	},
+	{
+		"id": "-1200001708",
+		"key": "doc_skillforge_created_draft",
+		"en|ch|tc|kr": "Sein Entwurf bleibt auf Seite 1 (Entwürfe {0}/{1}): dort laden, um es erneut zu erschaffen oder zu ändern."
+	},
+	{
+		"id": "-1200001709",
+		"key": "doc_skillforge_created_nodraft",
+		"en|ch|tc|kr": "Sein Entwurf konnte nicht behalten werden: {0}"
+	},
+	{
+		"id": "-1200001710",
+		"key": "doc_draft_sec_cost",
+		"en|ch|tc|kr": "Kosten"
+	},
+	{
+		"id": "-1200001711",
+		"key": "doc_draft_needs_manuals",
+		"en|ch|tc|kr": "Benötigte Handbücher: {0}"
+	},
+	{
+		"id": "-1200001712",
+		"key": "doc_draft_can_make",
+		"en|ch|tc|kr": "Kann jetzt erschaffen werden"
+	},
+	{
+		"id": "-1200001713",
+		"key": "doc_draft_saved_at",
+		"en|ch|tc|kr": "Gespeichert {0}"
+	},
+	{
+		"id": "-1200001715",
+		"key": "doc_manuals_back",
+		"en|ch|tc|kr": "Zurück"
+	},
+	{
+		"id": "-1200001717",
+		"key": "doc_manuals_basic",
+		"en|ch|tc|kr": "Grundlegend"
+	},
+	{
+		"id": "-1200001718",
+		"key": "doc_manuals_advanced",
+		"en|ch|tc|kr": "Fortgeschritten"
+	},
+	{
+		"id": "-1200001719",
+		"key": "doc_manuals_special",
+		"en|ch|tc|kr": "Besonders"
+	},
+	{
+		"id": "-1200001720",
+		"key": "doc_manuals_head",
+		"en|ch|tc|kr": "Bekannte Formen {0}/{1} · deine Einsicht {2}, Reich {3}"
+	},
+	{
+		"id": "-1200001721",
+		"key": "doc_manuals_src_basic",
+		"en|ch|tc|kr": "Verkauft auf den Märkten und in den Buchläden der Städte ([icon:zm_lingshi] {0} pro Stück, einige pro Jahr), auch von Bossen hinterlassen"
+	},
+	{
+		"id": "-1200001722",
+		"key": "doc_manuals_src_advanced",
+		"en|ch|tc|kr": "Nur von Bossen hinterlassen: keine Stadt verkauft sie"
+	},
+	{
+		"id": "-1200001723",
+		"key": "doc_manuals_src_special",
+		"en|ch|tc|kr": "Von Bossen ab Reich {0} hinterlassen ({1}% ihrer Handbücher)"
+	},
+	{
+		"id": "-1200001724",
+		"key": "doc_manuals_learnt_now",
+		"en|ch|tc|kr": "Aus deiner Tasche studiert: {0}"
+	},
+	{
+		"id": "-1200001725",
+		"key": "doc_manuals_known",
+		"en|ch|tc|kr": "Bekannt ({0})"
+	},
+	{
+		"id": "-1200001726",
+		"key": "doc_manuals_unknown",
+		"en|ch|tc|kr": "Noch nicht bekannt ({0})"
+	},
+	{
+		"id": "-1200001728",
+		"key": "doc_manuals_state_bag",
+		"en|ch|tc|kr": "In deiner Tasche"
+	},
+	{
+		"id": "-1200001729",
+		"key": "doc_manuals_state_none",
+		"en|ch|tc|kr": "Nicht bekannt"
+	},
+	{
+		"id": "-1200001730",
+		"key": "doc_manuals_unlocks",
+		"en|ch|tc|kr": "Öffnet: {0}"
+	},
+	{
+		"id": "-1200001731",
+		"key": "doc_manuals_insight",
+		"en|ch|tc|kr": "Einsicht {0} (du: {1})"
+	},
+	{
+		"id": "-1200001732",
+		"key": "doc_manuals_realm",
+		"en|ch|tc|kr": "Reich {0} (du: {1})"
+	},
+	{
+		"id": "-1200001733",
+		"key": "doc_manuals_where_city",
+		"en|ch|tc|kr": "Stadtmärkte; Bosse des Reichs {0}-{1}"
+	},
+	{
+		"id": "-1200001734",
+		"key": "doc_manuals_where_boss",
+		"en|ch|tc|kr": "Bosse des Reichs {0}-{1}"
 	}
 ]

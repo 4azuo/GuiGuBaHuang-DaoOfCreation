@@ -32,10 +32,15 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
             string bought = null;
             ForgedBook npcArt = null;
             var dlgOk = false;
+            var unlockAll = false;
             return new Scenario { Id = "TG-08", Feature = "SkillForgeEvent", Title = "Manuals: forms learnt from items, city shop, boss drops" }
                 .Step("items", c =>
                 {
                     var ev = SkillForgeEvent.Instance;
+                    // the forms learnt from manuals (the option UnlockAllForms of the player off while the test runs)
+                    unlockAll = ForgeFormula.Cfg.UnlockAllForms;
+                    ForgeFormula.Cfg.UnlockAllForms = false;
+                    c.Info($"UnlockAllForms of the settings: {unlockAll}");
                     saved = new HashSet<string>(ev.Forms);
                     ev.Forms.Clear();
                     foreach (var f in ForgeForms.ALL)
@@ -145,12 +150,37 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(SkillForgeEvent.Instance.Forms.Contains(bought), "the manuals of the bag are studied");
                     c.Assert((text ?? "").Contains(SkillForgeEvent.FormName("Summon")), "and what is missing is listed");
                 }, 900)
+                .Wait("manuals window", c => SkillForgeEvent.ManualsWindow != null, 5000, 200)
+                .Step("manuals window shown", c =>
+                {
+                    // a page a group (rail on the left), a card a form: what it opens, what its study needs, where it is found
+                    var ui = SkillForgeEvent.ManualsWindow;
+                    c.AssertEqual(3, ui?.Pages.Count ?? 0, "a page a group of forms (basic, advanced, special)");
+                    c.Assert(SkillForgeEvent.ManualsRail != null && SkillForgeEvent.ManualsRail.Rows.Count == 3, "the rail of the pages");
+                    c.AssertEqual(ForgeForms.ALL.Length, SkillForgeEvent.ManualCards.Count, "a card each form");
+                    c.Assert(SkillForgeEvent.ManualsLearntNow.Contains(bought), $"the manual of the bag told as studied ({string.Join(", ", SkillForgeEvent.ManualsLearntNow)})");
+                    var summon = SkillForgeEvent.ManualCards.TryGetValue("Summon", out var card) ? card : "";
+                    c.Info($"Summon: {summon}");
+                    c.Assert(summon.Contains(SkillForgeEvent.PatternText(ForgePatternEnum.Summon)), "a card tells what the form opens");
+                    c.Assert(summon.Contains(ForgeForms.InsightFor("Summon").ToString()) && summon.Contains(LocalTextHelper.LSF("doc_manuals_where_boss", ForgeForms.RealmFor("Summon"), ForgeForms.RealmFor("Summon") + ForgeFormula.Cfg.ManualRealmBelow)), "the insight its study needs, the bosses that leave it");
+                    c.Assert(SkillForgeEvent.ManualCards.Values.All(x => !x.Contains("doc_")), "no text key left");
+                    foreach (var f in new[] { "Rain", "Boomerang", "FieldTime", "Root", "Homing" })
+                        c.Assert(SkillForgeEvent.FormUnlocks(f).Count > 0, $"{f} opens {string.Join(", ", SkillForgeEvent.FormUnlocks(f))}");
+                    c.Snap("manuals-basic");
+                }, 800)
+                .Step("manuals advanced", c => SkillForgeEvent.ManualsWindow.Pages[1].Active(), 600)
+                .Step("manuals special", c => SkillForgeEvent.ManualsWindow.Pages[2].Active(), 600)
+                .Step("manuals closed", c =>
+                {
+                    SkillForgeEvent.CloseManuals(false);
+                    c.Assert(SkillForgeEvent.ManualsWindow == null, "the window of the manuals closed");
+                }, 500)
                 .Step("option off", c =>
                 {
                     CloseAll(UIType.TextInfo);
                     ForgeFormula.Cfg.UnlockAllForms = true;
                     c.Assert(SkillForgeEvent.Instance.KnowsForm("Summon"), "with UnlockAllForms every form is known");
-                    ForgeFormula.Cfg.UnlockAllForms = false;
+                    ForgeFormula.Cfg.UnlockAllForms = unlockAll;
                     SkillForgeEvent.Instance.Forms = saved;
                 }, 300);
         }

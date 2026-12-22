@@ -49,6 +49,7 @@
     <Compile Include="Mod\SkillForgeEvent.Library.cs" />
     <Compile Include="Mod\SkillForgeEvent.Browse.cs" />
     <Compile Include="Mod\SkillForgeEvent.Manuals.cs" />
+    <Compile Include="Mod\SkillForgeEvent.ManualsWindow.cs" />
     <Compile Include="Mod\SkillForgeEvent.Window.cs" />
     <Compile Include="Mod\ForgedSkill.cs" />
     <Compile Include="Mod\SkillForgePatches.cs" />
