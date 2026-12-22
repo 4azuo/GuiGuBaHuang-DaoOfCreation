@@ -6,7 +6,7 @@
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 [![Patreon](https://img.shields.io/badge/Patreon-support-f96854?logo=patreon)](https://www.patreon.com/Fouru)
 
-> v1.2.5: **Dao Insight** (create martial arts from the effects you comprehend), **Arts Fusion** (fuse two of them) and the **Art Library** (share your arts on fpage.site, learn the arts of other players); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances; texts in Portuguese (Brazil), Indonesian, Polish, Turkish and Italian.
+> v1.2.6: **Dao Insight** (create martial arts from the effects you comprehend), **Arts Fusion** (fuse two of them) and the **Art Library** (share your arts on fpage.site, learn the arts of other players); in battle, an arts panel, status icons (yours above the Energy bar, a boss's under its bar, over the heads), blind and seals of a slot, stacking statuses, resistances; texts in Portuguese (Brazil), Indonesian, Polish, Turkish and Italian.
 > The features are listed in [docs/DaoOfCreation/01-Features.md](docs/DaoOfCreation/01-Features.md).
 
 Dao of Creation is **free for everyone**, source available ([Fouru Mod License](LICENSE)). Support the work on [Ko-fi](https://ko-fi.com/fouru) or support me on [Patreon](https://www.patreon.com/Fouru) if you like it.
