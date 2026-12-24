@@ -97,6 +97,7 @@ namespace MOD_rLvJjS.Mod
             base.OnLoadGame();
             GiveStarterEffects();
             PrepareForms();
+            PrepareMastery();
         }
 
         // ------------------------------------------------------------------ units
@@ -341,7 +342,12 @@ namespace MOD_rLvJjS.Mod
         {
             base.OnBattleUnitDie(e);
             ForgePassives.OnDie(e);
-            try { DropManual(e?.unit, e?.hitData?.attackUnit); } catch (Exception ex) { DebugHelper.WriteLine(ex); }
+            try
+            {
+                DropManual(e?.unit, e?.hitData?.attackUnit);
+                if (LeftToPlayer(e?.unit, e?.hitData?.attackUnit)) DropMastery(e.unit.GetGradeLvl());
+            }
+            catch (Exception ex) { DebugHelper.WriteLine(ex); }
         }
 
         /// <summary>Heart arts that fire after a martial art of the game.</summary>
@@ -456,6 +462,8 @@ namespace MOD_rLvJjS.Mod
                 }
                 var forms = MissingForms(type, stages);
                 if (forms.Count > 0) return LocalTextHelper.LSF("doc_form_err", string.Join(", ", forms.Select(FormName)));
+                var above = MasteryError(type, stages, boosts, trigger, triggerCooldown);
+                if (above != null) return above;
             }
             var conflict = ConflictText(type, stages, boosts, flaws, trigger, triggerValue);
             if (conflict != null) return conflict;

@@ -180,8 +180,8 @@ namespace MOD_rLvJjS.Helper
             public object IdOf(object target) => target;
             public void Hit(object target, long damage, ForgeStage stage) => P.ShowNumber(damage <= 0 ? 0 : Mod.SkillForgeEvent.EstimateOfHit(damage));
             public void Summon(int monsterId, Vector2 pos, float lifeSec, bool stay) => P.ShowLabel(SummonCatalogHelper.NameOf(monsterId), pos, new Color(0.55f, 0.85f, 1f, 1f));
-            public void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec) =>
-                P.ShowLabel(string.Join(" ", new[] { healPercent > 0 ? $"+{healPercent}% HP" : null, attackPercent > 0 ? $"+{attackPercent}% ATK" : null, defensePercent > 0 ? $"+{defensePercent}% DEF" : null, resistPercent > 0 ? $"{resistPercent}% RES" : null }.Where(x => x != null)), SIM_CASTER, new Color(0.5f, 1f, 0.5f, 1f));
+            public void Stance(ForgeStage s, int index, float lifeSec) =>
+                P.ShowLabel(string.Join(" ", new[] { s.HealPercent > 0 ? $"+{s.HealPercent}% HP" : null, s.AttackPercent > 0 ? $"+{s.AttackPercent}% ATK" : null, s.DefensePercent > 0 ? $"+{s.DefensePercent}% DEF" : null, s.ResistPercent > 0 ? $"{s.ResistPercent}% RES" : null }.Where(x => x != null)), SIM_CASTER, new Color(0.5f, 1f, 0.5f, 1f));
             /// <summary>The name of the status rises over the target; later stages see it (condition "has a status").</summary>
             public void Status(object target, ForgeStage stage, long hitDamage)
             {
@@ -205,7 +205,7 @@ namespace MOD_rLvJjS.Helper
             public void Clone(ForgeStage stage, Vector2 pos, float lifeSec, bool stay) =>
                 P.ShowLabel(Mod.SkillForgeEvent.FormName("Clone"), pos, new Color(0.8f, 0.8f, 1f, 1f));
             public int MarksOn(object target) => P._marks;
-            public int Support(Enum.ForgeFieldEnum field, Vector2 centre, float radius, float sec)
+            public int Support(Enum.ForgeFieldEnum field, int index, Vector2 centre, float radius, float sec)
             {
                 P.ShowLabel(field == Enum.ForgeFieldEnum.Heal ? $"+{ForgeFormula.Cfg.FieldHealPercent}% HP" : $"+{ForgeFormula.Cfg.FieldBuffPercent}% {(field == Enum.ForgeFieldEnum.Might ? "ATK" : "DEF")}", SIM_CASTER, new Color(0.5f, 1f, 0.5f, 1f));
                 return 1;

@@ -155,8 +155,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 {
                     // a page a group (rail on the left), a card a form: what it opens, what its study needs, where it is found
                     var ui = SkillForgeEvent.ManualsWindow;
-                    c.AssertEqual(3, ui?.Pages.Count ?? 0, "a page a group of forms (basic, advanced, special)");
-                    c.Assert(SkillForgeEvent.ManualsRail != null && SkillForgeEvent.ManualsRail.Rows.Count == 3, "the rail of the pages");
+                    c.AssertEqual(4, ui?.Pages.Count ?? 0, "a page a group of forms (basic, advanced, special), one of the mastery books");
+                    c.Assert(SkillForgeEvent.ManualsRail != null && SkillForgeEvent.ManualsRail.Rows.Count == 4, "the rail of the pages");
                     c.AssertEqual(ForgeForms.ALL.Length, SkillForgeEvent.ManualCards.Count, "a card each form");
                     c.Assert(SkillForgeEvent.ManualsLearntNow.Contains(bought), $"the manual of the bag told as studied ({string.Join(", ", SkillForgeEvent.ManualsLearntNow)})");
                     var summon = SkillForgeEvent.ManualCards.TryGetValue("Summon", out var card) ? card : "";

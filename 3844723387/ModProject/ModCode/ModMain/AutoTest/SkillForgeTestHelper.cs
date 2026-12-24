@@ -60,6 +60,12 @@ namespace MOD_rLvJjS.AutoTest
             if (p != null) Player.GetDynProperty(p).baseValue += min - have;
         }
 
+        /// <summary>Every mastery book studied (tests of the window that use the highest numbers).</summary>
+        public static void MasterAll()
+        {
+            foreach (var s in ForgeMastery.KEYS) SkillForgeEvent.Instance.Studied[s] = ForgeMastery.Levels(s);
+        }
+
         /// <summary>The player's Dao Essence at its most (tests that make books).</summary>
         public static void FillEssence() => SkillForgeEvent.Instance?.SetEssence(Player, ForgeFormula.Cfg.MaxEssence);
 

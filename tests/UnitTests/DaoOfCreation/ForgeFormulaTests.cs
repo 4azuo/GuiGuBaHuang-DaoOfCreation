@@ -245,9 +245,30 @@ namespace UnitTests.DaoOfCreation
         {
             var plain = Stage(ForgePatternEnum.Stance, 1); plain.HealPercent = 0; plain.AttackPercent = 20; plain.DefensePercent = 0;
             var ward = plain.Clone(); ward.ResistPercent = 30;
-            Check.Eq(20f + 30f * ForgeFormula.Cfg.StanceResistWeight, ForgeFormula.StancePercent(ward), "priced percents");
+            Check.Eq(20f + 30f * ForgeFormula.Cfg.StanceResistWeight, ForgeFormula.StancePointsPercent(ward), "priced percents");
             Check.True(ForgeFormula.Points(ForgeFormula.SKILL_RIGHT, new[] { ward }) > ForgeFormula.Points(ForgeFormula.SKILL_RIGHT, new[] { plain }), "insight");
             Check.True(ForgeFormula.Cost(ForgeFormula.SKILL_RIGHT, new[] { ward }) > ForgeFormula.Cost(ForgeFormula.SKILL_RIGHT, new[] { plain }), "Dao Essence");
+        }
+
+        [TestMethod, Description("A stance: its duration above StanceFreeSec and its stacking priced; the heal by neither")]
+        public void Stance_DurationAndStackingPriced()
+        {
+            var cfg = ForgeFormula.Cfg;
+            var s = Stage(ForgePatternEnum.Stance, 1); s.HealPercent = 10; s.AttackPercent = 50; s.DefensePercent = 50;
+            Check.False(new ForgeStage().StanceStack, "off by default (books of before: renewed)");
+            s.LifeMs = 1000;
+            Check.Eq(110f, ForgeFormula.StancePointsPercent(s), "a short one: the plain price");
+            s.LifeMs = (int)(cfg.StanceFreeSec * 1000);
+            Check.Eq(110f, ForgeFormula.StancePointsPercent(s), "the free duration: the plain price");
+            s.LifeMs = 20000;
+            var time = 1f + cfg.StancePricePerSec * (20f - cfg.StanceFreeSec);
+            Check.Eq(10f + 100f * time, ForgeFormula.StancePointsPercent(s), 0.01, "20 s: attack and defense dearer, not the heal");
+            s.StanceStack = true;
+            Check.Eq(10f + 100f * time * cfg.StanceStackPoints, ForgeFormula.StancePointsPercent(s), 0.01, "stacking: insight");
+            Check.Eq(10f + 100f * time * cfg.StanceStackEssence, ForgeFormula.StanceEssencePercent(s), 0.01, "stacking: Dao Essence");
+            s.AttackPercent = s.DefensePercent = 0;
+            Check.False(ForgeFormula.StanceStacks(s), "nothing to stack");
+            Check.Eq(10f, ForgeFormula.StancePointsPercent(s), "a heal alone: neither priced");
         }
 
         [TestMethod, Description("A plain status and stacks of the same kind: the stronger part counts, whatever came first")]

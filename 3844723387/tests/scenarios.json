@@ -383,6 +383,26 @@
       ]
     },
     {
+      "id": "TB-15",
+      "kind": "auto",
+      "feature": "ForgeBattle",
+      "title": "A stance cast again: renewed or stacking, never a buff on a buff",
+      "description": "In a duel, a stance of +20 % attack for 8 s is cast 10 times in 3 s: once made to renew, once to stack. Each bonus is a percent of the attack without the timed buffs of the mod (before: of the attack with them, x1.2 each cast without end).",
+      "preconditions": "Test save loaded (world map); an NPC to duel",
+      "steps": [
+        "Make two stances of +20 % attack: renewed, stacking; duel the weakest NPC, kept still",
+        "Cast the renewed one 10 times, wait for its end",
+        "Cast the stacking one 10 times, wait for its end",
+        "Win, back to the map"
+      ],
+      "expected": [
+        "Stacking needs more insight",
+        "Renewed: +20 % attack after 10 casts",
+        "Stacking: +200 % attack after 10 casts; the attack without the buffs unchanged",
+        "The attack back to its value once each ended"
+      ]
+    },
+    {
       "id": "TG-04",
       "kind": "auto",
       "feature": "SkillForgeEvent",
@@ -567,6 +587,33 @@
         "PATCH {hidden:true}; DELETE /tol/v1/arts/42 then the page again, empty, nothing selected",
         "kind=spell&author=test, then kind=spell without the author; 503: maintenance, nothing listed",
         "The library closed, Dao Insight on its drafts with the learnt draft selected"
+      ]
+    },
+    {
+      "id": "TG-12",
+      "kind": "auto",
+      "feature": "SkillForgeEvent",
+      "title": "Mastery books: the limits of Dao Insight raised level by level, in order",
+      "description": "Without books the numbers of Dao Insight are limited (a stance: 10 % attack, 6 s, no stacking; a heart art: 10 s between two fires; 5 projectiles...). Each mastery book raises a limit; a level needs the one before it. The window keeps its sliders within the limits, a stronger design (draft, code) is refused with the book it needs, NPCs have no limit. The books come from the cities (first tiers) and bosses (the next level of a series). The mastery, forms, insight and realm of the player are put back.",
+      "preconditions": "Test save loaded; a city on the map",
+      "steps": [
+        "No book: a stance above the limits, sliders of the window",
+        "Study level 2 without level 1, then 1 and 2",
+        "Too hard a book",
+        "A boss of a high and of a low realm",
+        "City shop: buy one",
+        "Manuals button: the page of the mastery books",
+        "Option UnlockAllForms"
+      ],
+      "expected": [
+        "Every book is an item with its texts",
+        "Refused with the limit and the book needed; the sliders stop at the limit",
+        "Level 2 refused and kept until level 1 is studied; the limit follows: 10, 20, 30 %",
+        "Not enough insight / realm: refused, kept",
+        "A boss leaves a next level of its realm or below, never a later one",
+        "The city sells the next levels of the first tiers; paid; not twice",
+        "The page shows a card each series: level, limit, next book; the books of the bag are studied in order",
+        "UnlockAllForms: no limit"
       ]
     },
     {

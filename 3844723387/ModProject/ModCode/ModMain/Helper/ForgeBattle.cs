@@ -207,14 +207,28 @@ namespace MOD_rLvJjS.Helper
         /// <summary>Pushes / pulls refused (boss, protected, too large: tests).</summary>
         public static int NotMoved { get; private set; }
 
-        /// <summary>+percent (or -) of a battle value until end (ModLib CUnitHelper.AddPercentUntil). Returns the value added (shown).</summary>
-        /// One handler a value (its slot): each call adds a part with its own end, the ended parts are dropped (a handler a
-        /// call would stay on the value for the whole battle, read by the game at every use of the value).
-        public static int AddFor(DynInt v, int percent, float end)
+        /// <summary>
+        /// +percent (or -) of a battle value until end. A buff (+) is a percent of the value without the timed buffs of the mod
+        /// (a buff never grows on a buff: a stance cast again and again would double the value every other cast), a loss (-) of
+        /// the value now. <paramref name="key"/>: the part of this key is renewed, null: one more part. Returns the value added
+        /// (shown). One handler a value (its slot): each call adds a part with its own end, the ended parts are dropped (a
+        /// handler a call would stay on the value for the whole battle, read by the game at every use of the value).
+        /// </summary>
+        public static int AddFor(DynInt v, int percent, float end, string key = null)
         {
             if (v == null || percent == 0) return 0;
             var scale = Math.Max(1, v.scaleGetValue);
-            return AddPart(v, (int)Math.Round(v.value / (double)scale * percent / 100.0), end);
+            return AddPart(v, (int)Math.Round((percent > 0 ? WithoutBuffs(v) : v.value) / (double)scale * percent / 100.0), end, key, percent > 0);
+        }
+
+        /// <summary>A battle value as it is without the timed buffs of the mod (AddFor).</summary>
+        public static int WithoutBuffs(DynInt v)
+        {
+            if (v == null) return 0;
+            if (!_timed.TryGetValue(v.Pointer, out var slot)) return v.value;
+            slot.Parts.BuffsOff = true;
+            try { return v.value; }
+            finally { slot.Parts.BuffsOff = false; }
         }
 
         /// <summary>A battle value brought to <paramref name="target"/> (raised or lowered, at least 1) until end, as AddFor.
@@ -232,7 +246,7 @@ namespace MOD_rLvJjS.Helper
             $"{v.value} (base {v.baseValue}, scale {v.scaleGetValue}, min {v.mMinValue}{(v.onClampMinGetCall != null ? "+call" : "")}, max {v.mMaxValue}{(v.onClampMaxGetCall != null ? "+call" : "")}, lock {v.lockValue}, rate {v.changeRate})";
 
         /// <summary>A part of a value (in its unscaled units) until end, on the one handler of the value.</summary>
-        private static int AddPart(DynInt v, int add, float end)
+        private static int AddPart(DynInt v, int add, float end, string key = null, bool buff = false)
         {
             var scale = Math.Max(1, v.scaleGetValue);
             if (add == 0) return 0;
@@ -242,9 +256,9 @@ namespace MOD_rLvJjS.Helper
                 // gone) is never given to a new value that would find this slot and get no handler
                 _timed[v.Pointer] = slot = new TimedSlot { Owner = v };
                 var s = slot;
-                v.AddValue((DynInt.DynObjectAddHandler)(() => s.Sum(Time.time)), "DOC_Forge");
+                v.AddValue((DynInt.DynObjectAddHandler)(() => s.Parts.Sum(Time.time, int.MaxValue / 2 / scale)), "DOC_Forge");
             }
-            slot.Parts.Add(new KeyValuePair<int, float>(add, end));
+            slot.Parts.Add(add, end, Time.time, key, buff);
             TimedParts++;
             return add * scale;
         }
@@ -254,15 +268,7 @@ namespace MOD_rLvJjS.Helper
         {
             /// <summary>The value of the slot, kept alive while the slot is (Clear at the end of the battle).</summary>
             public DynInt Owner;
-            public readonly List<KeyValuePair<int, float>> Parts = new List<KeyValuePair<int, float>>();
-            public int Sum(float now)
-            {
-                if (Parts.Count == 0) return 0;
-                Parts.RemoveAll(p => now >= p.Value);
-                var sum = 0;
-                foreach (var p in Parts) sum += p.Key;
-                return sum;
-            }
+            public readonly TimedParts Parts = new TimedParts();
         }
 
         private static readonly Dictionary<IntPtr, TimedSlot> _timed = new Dictionary<IntPtr, TimedSlot>();
@@ -378,17 +384,18 @@ namespace MOD_rLvJjS.Helper
                 catch (Exception ex) { DebugHelper.WriteLine($"Dao Insight: summon {monsterId}: {ex.Message}"); }
             }
 
-            /// <summary>A stance on the caster: HP healed now, attack / defense up and a resistance while it lasts (DynInt add
-            /// handlers, ForgeStatuses.Ward).</summary>
-            public void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec)
+            /// <summary>A stance on the caster: HP healed now, attack / defense up and a resistance while it lasts (AddFor,
+            /// ForgeStatuses.Ward). Cast again: renewed (one part an art and stage), or one more part when it stacks.</summary>
+            public void Stance(ForgeStage stage, int index, float lifeSec)
             {
                 var d = Caster?.data;
                 if (d == null) return;
                 var end = Time.time + lifeSec;
-                if (healPercent > 0) d.hp = Math.Min(d.maxHP.value, d.hp + (int)(d.maxHP.value * healPercent / 100L));
-                if (attackPercent > 0) LastStanceAttack = AddFor(d.attack, attackPercent, end);
-                if (defensePercent > 0) AddFor(d.defense, defensePercent, end);
-                if (resistPercent > 0) ForgeStatuses.Ward(Caster, resistPercent, end);
+                var key = ForgeFormula.StanceStacks(stage) ? null : $"stance:{Book?.SoleId}:{index}";
+                if (stage.HealPercent > 0) d.hp = Math.Min(d.maxHP.value, d.hp + (int)(d.maxHP.value * (long)stage.HealPercent / 100L));
+                if (stage.AttackPercent > 0) LastStanceAttack = AddFor(d.attack, stage.AttackPercent, end, key);
+                if (stage.DefensePercent > 0) AddFor(d.defense, stage.DefensePercent, end, key);
+                if (stage.ResistPercent > 0) ForgeStatuses.Ward(Caster, stage.ResistPercent, end);
                 StanceCount++;
             }
 
@@ -485,9 +492,11 @@ namespace MOD_rLvJjS.Helper
                 Pulled++;
             }
 
-            public int Support(ForgeFieldEnum field, Vector2 centre, float radius, float sec)
+            public int Support(ForgeFieldEnum field, int index, Vector2 centre, float radius, float sec)
             {
                 var n = 0;
+                // each tick renews the buff of the field (the ticks overlap a little)
+                var key = $"field:{Book?.SoleId}:{index}";
                 if (Caster?.data == null) return 0;
                 foreach (var u in Units())
                 {
@@ -498,8 +507,8 @@ namespace MOD_rLvJjS.Helper
                     var d = u.data;
                     var c = ForgeFormula.Cfg;
                     if (field == ForgeFieldEnum.Heal) d.hp = Math.Min(d.maxHP.value, d.hp + Math.Max(1, (int)(d.maxHP.value * (long)c.FieldHealPercent / 100)));
-                    else if (field == ForgeFieldEnum.Might) AddFor(d.attack, c.FieldBuffPercent, Time.time + sec);
-                    else if (field == ForgeFieldEnum.Guard) AddFor(d.defense, c.FieldBuffPercent, Time.time + sec);
+                    else if (field == ForgeFieldEnum.Might) AddFor(d.attack, c.FieldBuffPercent, Time.time + sec, key);
+                    else if (field == ForgeFieldEnum.Guard) AddFor(d.defense, c.FieldBuffPercent, Time.time + sec, key);
                     n++;
                 }
                 FieldHelps += n;

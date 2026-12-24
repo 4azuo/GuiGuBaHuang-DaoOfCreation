@@ -145,7 +145,7 @@ namespace MOD_rLvJjS.Helper
             // the numbers of a step are only looks
             var extra = CastsStages(type) ? stages.Sum(ExtraCost) : 0f;
             var summons = SummonWeight(stages);
-            var stance = stages.Sum(StancePercent);
+            var stance = stages.Sum(StanceEssencePercent);
             var statuses = CastsStages(type) ? stages.Sum(s => (StatusShare(s) * (StatusCfg(s.Status)?.Essence ?? 0f) + DotEssence(s)) * StackEssenceMul(s)) : 0f;
             var flight = CastsStages(type) ? stages.Sum(FlightEssence) : 0f;
             var special = CastsStages(type) ? stages.Sum(SpecialEssence) : 0f;
@@ -420,7 +420,7 @@ namespace MOD_rLvJjS.Helper
             {
                 p += list.Sum(ExtraPoints);
                 p += c.PointsPerSummon * SummonWeight(list);
-                p += c.PointsPerStance10 * list.Sum(StancePercent) / 10f;
+                p += c.PointsPerStance10 * list.Sum(StancePointsPercent) / 10f;
                 p += list.Sum(StatusPoints) + list.Sum(DotPoints);
                 p += list.Sum(ScalePoints) + list.Sum(FlightPoints) + list.Sum(SpecialPoints);
             }
@@ -606,9 +606,24 @@ namespace MOD_rLvJjS.Helper
             return (float)Math.Round(1.0 + Math.Max(0f, Cfg.SummonTierCost) * Math.Log(Math.Max(1, hp), 2), 2);
         }
 
-        /// <summary>Percents a stance gives, as priced (StanceResistWeight per % of resistance).</summary>
-        public static float StancePercent(ForgeStage s) =>
-            s == null || s.Pattern != ForgePatternEnum.Stance ? 0f : s.HealPercent + s.AttackPercent + s.DefensePercent + s.ResistPercent * Math.Max(0f, Cfg.StanceResistWeight);
+        /// <summary>A stance cast again adds its attack / defense once more (its option, something to add).</summary>
+        public static bool StanceStacks(ForgeStage s) =>
+            s != null && s.Pattern == ForgePatternEnum.Stance && s.StanceStack && (s.AttackPercent > 0 || s.DefensePercent > 0);
+
+        /// <summary>Price factor of the duration of a stance: 1 up to StanceFreeSec, + StancePricePerSec a second above (a shorter
+        /// one is not cheaper: cast again as it ends, it would last for less).</summary>
+        public static float StanceTimeMul(ForgeStage s) =>
+            s == null || s.Pattern != ForgePatternEnum.Stance ? 1f : 1f + Math.Max(0f, Cfg.StancePricePerSec) * Math.Max(0f, s.LifeMs / 1000f - Cfg.StanceFreeSec);
+
+        /// <summary>Percents a stance gives, as priced: heal + (attack + defense (x <paramref name="stackMul"/> when it stacks) +
+        /// resistance x StanceResistWeight) x its duration (StanceTimeMul).</summary>
+        private static float StancePriced(ForgeStage s, float stackMul) =>
+            s == null || s.Pattern != ForgePatternEnum.Stance ? 0f
+            : s.HealPercent + ((s.AttackPercent + s.DefensePercent) * (StanceStacks(s) ? Math.Max(1f, stackMul) : 1f) + s.ResistPercent * Math.Max(0f, Cfg.StanceResistWeight)) * StanceTimeMul(s);
+
+        /// <summary>The priced percents of a stance for its creation points / its Dao Essence.</summary>
+        public static float StancePointsPercent(ForgeStage s) => StancePriced(s, Cfg.StanceStackPoints);
+        public static float StanceEssencePercent(ForgeStage s) => StancePriced(s, Cfg.StanceStackEssence);
 
         /// <summary>Monsters the stages call, each weighted by its tier (SummonTier).</summary>
         public static float SummonWeight(IEnumerable<ForgeStage> stages) =>

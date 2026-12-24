@@ -81,7 +81,8 @@ namespace MOD_rLvJjS.Mod
         {
             if (Instance == null) return null;
             var learntForms = ManualsInBag().Where(id => Instance.StudyManual(id, false)).Select(ForgeForms.FormOf).ToList();
-            var learnt = learntForms.Select(FormName).ToList();
+            var learntMastery = Instance.StudyMasteryOfBag();
+            var learnt = learntForms.Select(FormName).Concat(learntMastery).ToList();
             var tooHard = ManualsInBag().Select(ForgeForms.FormOf).Where(f => !Instance.Forms.Contains(f) && !CanStudy(f)).ToList();
             string Names(IEnumerable<string> forms) => string.Join(", ", forms.Select(FormName).DefaultIfEmpty("-"));
             var text = string.Join("\n\n", new[]
@@ -94,7 +95,7 @@ namespace MOD_rLvJjS.Mod
                 LocalTextHelper.LSF("doc_form_list_advanced", Names(ForgeForms.ADVANCED.Where(f => !Instance.KnowsForm(f)))),
             }.Where(x => x != null));
             // the window of the manuals (Dao Insight closed, opened again by its Back)
-            OpenManuals(learntForms);
+            OpenManuals(learntForms, 0, learntMastery);
             return text;
         }
 
@@ -108,12 +109,17 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Tests: chance of a manual (null: ManualBossChance).</summary>
         public static float? ManualChanceOverride { get; set; }
 
+        /// <summary>A boss, enemy of the player, killed by the player or a unit of its side.</summary>
+        private static bool LeftToPlayer(UnitCtrlBase dead, UnitCtrlBase killer)
+        {
+            var player = ModBattleEvent.PlayerUnit;
+            return dead != null && killer != null && player != null && CUnitHelper.IsBoss(dead) && (killer.IsPlayer() || !player.IsEnemy(killer)) && player.IsEnemy(dead);
+        }
+
         /// <summary>A boss killed by the player (or a unit of its side): maybe a manual (of any form, a known one too).</summary>
         public string DropManual(UnitCtrlBase dead, UnitCtrlBase killer)
         {
-            if (Cfg.UnlockAllForms || !CUnitHelper.IsBoss(dead) || killer == null) return null;
-            var player = ModBattleEvent.PlayerUnit;
-            if (player == null || !(killer.IsPlayer() || !player.IsEnemy(killer)) || !player.IsEnemy(dead)) return null;
+            if (Cfg.UnlockAllForms || !LeftToPlayer(dead, killer)) return null;
             if (_random.NextDouble() >= (ManualChanceOverride ?? Cfg.ManualBossChance)) return null;
             var w = g.world.playerUnit;
             var form = ForgeForms.Draw(_random, dead.GetGradeLvl());
@@ -202,6 +208,7 @@ namespace MOD_rLvJjS.Mod
                     _shopButtons.Add(buy);
                     y -= 52f;
                 }
+                y = AddMasteryRows(ui, town, left, y);
                 // martial arts created by the NPCs: a copy of each, once a year
                 ShopArts = NpcArtsFor(town);
                 if (ShopArts.Count > 0)
@@ -312,10 +319,11 @@ namespace MOD_rLvJjS.Mod
                 try
                 {
                     var id = __instance?.propData?.propsID ?? 0;
-                    if (ForgeForms.FormOf(id) == null || Instance == null || !(__instance.unit?.IsPlayer() ?? false)) return;
+                    var mastery = ForgeMastery.Of(id) != null;
+                    if ((ForgeForms.FormOf(id) == null && !mastery) || Instance == null || !(__instance.unit?.IsPlayer() ?? false)) return;
                     Action study = () =>
                     {
-                        Instance.StudyManual(id);
+                        if (mastery) Instance.StudyMastery(id); else Instance.StudyManual(id);
                         try { g.ui.CloseUI(__instance); } catch { }
                     };
                     __instance.CreateOption(GameTool.LS("doc_form_study"), study);

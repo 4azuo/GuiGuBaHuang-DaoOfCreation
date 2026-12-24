@@ -3358,5 +3358,285 @@
 		"id": "-1200001734",
 		"key": "doc_manuals_where_boss",
 		"en|ch|tc|kr": "Bos ranah {0}-{1}"
+	},
+	{
+		"id": "-1200001735",
+		"key": "doc_skillforge_stance_recast",
+		"en|ch|tc|kr": "Rapal lagi"
+	},
+	{
+		"id": "-1200001736",
+		"key": "doc_skillforge_stance_renew",
+		"en|ch|tc|kr": "Perbarui"
+	},
+	{
+		"id": "-1200001737",
+		"key": "doc_skillforge_stance_stack",
+		"en|ch|tc|kr": "Tumpuk"
+	},
+	{
+		"id": "-1200001738",
+		"key": "doc_help_stance_t",
+		"en|ch|tc|kr": "Kuda-kuda dirapal lagi"
+	},
+	{
+		"id": "-1200001739",
+		"key": "doc_help_stance",
+		"en|ch|tc|kr": "Yang terjadi saat kuda-kuda dirapal ketika masih aktif.\n\nPerbarui: waktu serangan dan pertahanan dimulai lagi, tidak pernah bertambah. Tumpuk: setiap rapalan menambahkannya sekali lagi, masing-masing dengan waktunya sendiri; jauh lebih mahal dalam wawasan dan Esensi Dao. Setiap bonus adalah persentase serangan dan pertahananmu tanpa bonus ini.\n\nKuda-kuda lebih dari 6 dtk lebih mahal untuk setiap detiknya. Resistansi hanya diperbarui; penyembuhan datang di setiap rapalan."
+	},
+	{
+		"id": "-1200001740",
+		"key": "doc_mastery_page",
+		"en|ch|tc|kr": "Penguasaan"
+	},
+	{
+		"id": "-1200001741",
+		"key": "doc_mastery_src",
+		"en|ch|tc|kr": "Setiap seri dipelajari tingkat demi tingkat: buku awal dijual di kota, yang lebih sulit ditinggalkan bos"
+	},
+	{
+		"id": "-1200001742",
+		"key": "doc_mastery_level",
+		"en|ch|tc|kr": "Tingkat {0}/{1}, batas: {2}"
+	},
+	{
+		"id": "-1200001743",
+		"key": "doc_mastery_next",
+		"en|ch|tc|kr": "Tingkat {0} memperluas batas menjadi: {1}"
+	},
+	{
+		"id": "-1200001744",
+		"key": "doc_mastery_order",
+		"en|ch|tc|kr": "Pelajari dulu {0}"
+	},
+	{
+		"id": "-1200001745",
+		"key": "doc_mastery_err",
+		"en|ch|tc|kr": "{0}: batasmu {1}. Pelajari dulu buku {2}"
+	},
+	{
+		"id": "-1200001746",
+		"key": "doc_mastery_desc",
+		"en|ch|tc|kr": "Buku yang memperluas satu batas Wawasan Dao. Tingkat dalam satu seri dipelajari berurutan: tingkat sebelumnya harus dikuasai dulu."
+	},
+	{
+		"id": "-1200001747",
+		"key": "doc_mastery_done",
+		"en|ch|tc|kr": "Tingkat tertinggi"
+	},
+	{
+		"id": "-1200001748",
+		"key": "doc_mastery_max",
+		"en|ch|tc|kr": "(maks.)"
+	},
+	{
+		"id": "-1200001749",
+		"key": "doc_mastery_attack",
+		"en|ch|tc|kr": "Kuda-kuda · Serangan naik"
+	},
+	{
+		"id": "-1200001750",
+		"key": "doc_mastery_defense",
+		"en|ch|tc|kr": "Kuda-kuda · Pertahanan naik"
+	},
+	{
+		"id": "-1200001751",
+		"key": "doc_mastery_resist",
+		"en|ch|tc|kr": "Kuda-kuda · Resistansi"
+	},
+	{
+		"id": "-1200001752",
+		"key": "doc_mastery_heal",
+		"en|ch|tc|kr": "Kuda-kuda · Penyembuhan"
+	},
+	{
+		"id": "-1200001753",
+		"key": "doc_mastery_duration",
+		"en|ch|tc|kr": "Kuda-kuda · Durasi"
+	},
+	{
+		"id": "-1200001754",
+		"key": "doc_mastery_stack",
+		"en|ch|tc|kr": "Kuda-kuda · Tumpuk"
+	},
+	{
+		"id": "-1200001755",
+		"key": "doc_mastery_cooldown",
+		"en|ch|tc|kr": "Jeda pemicu"
+	},
+	{
+		"id": "-1200001756",
+		"key": "doc_mastery_count",
+		"en|ch|tc|kr": "Proyektil · Jumlah"
+	},
+	{
+		"id": "-1200001757",
+		"key": "doc_mastery_hits",
+		"en|ch|tc|kr": "Hantaman"
+	},
+	{
+		"id": "-1200001758",
+		"key": "doc_mastery_status",
+		"en|ch|tc|kr": "Status · Peluang"
+	},
+	{
+		"id": "-1200001759",
+		"key": "doc_mastery_boosts",
+		"en|ch|tc|kr": "Opsi kekuatan"
+	},
+	{
+		"id": "-1200001760",
+		"key": "item_name384472331",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Serangan naik I"
+	},
+	{
+		"id": "-1200001761",
+		"key": "item_name384472332",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Serangan naik II"
+	},
+	{
+		"id": "-1200001762",
+		"key": "item_name384472333",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Serangan naik III"
+	},
+	{
+		"id": "-1200001763",
+		"key": "item_name384472334",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Serangan naik IV"
+	},
+	{
+		"id": "-1200001764",
+		"key": "item_name384472335",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Pertahanan naik I"
+	},
+	{
+		"id": "-1200001765",
+		"key": "item_name384472336",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Pertahanan naik II"
+	},
+	{
+		"id": "-1200001766",
+		"key": "item_name384472337",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Pertahanan naik III"
+	},
+	{
+		"id": "-1200001767",
+		"key": "item_name384472338",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Pertahanan naik IV"
+	},
+	{
+		"id": "-1200001768",
+		"key": "item_name384472339",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Resistansi I"
+	},
+	{
+		"id": "-1200001769",
+		"key": "item_name384472340",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Resistansi II"
+	},
+	{
+		"id": "-1200001770",
+		"key": "item_name384472341",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Resistansi III"
+	},
+	{
+		"id": "-1200001771",
+		"key": "item_name384472342",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Penyembuhan I"
+	},
+	{
+		"id": "-1200001772",
+		"key": "item_name384472343",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Penyembuhan II"
+	},
+	{
+		"id": "-1200001773",
+		"key": "item_name384472344",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Durasi I"
+	},
+	{
+		"id": "-1200001774",
+		"key": "item_name384472345",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Durasi II"
+	},
+	{
+		"id": "-1200001775",
+		"key": "item_name384472346",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Durasi III"
+	},
+	{
+		"id": "-1200001776",
+		"key": "item_name384472347",
+		"en|ch|tc|kr": "Kitab: Kuda-kuda · Tumpuk I"
+	},
+	{
+		"id": "-1200001777",
+		"key": "item_name384472348",
+		"en|ch|tc|kr": "Kitab: Jeda pemicu I"
+	},
+	{
+		"id": "-1200001778",
+		"key": "item_name384472349",
+		"en|ch|tc|kr": "Kitab: Jeda pemicu II"
+	},
+	{
+		"id": "-1200001779",
+		"key": "item_name384472350",
+		"en|ch|tc|kr": "Kitab: Jeda pemicu III"
+	},
+	{
+		"id": "-1200001780",
+		"key": "item_name384472351",
+		"en|ch|tc|kr": "Kitab: Proyektil · Jumlah I"
+	},
+	{
+		"id": "-1200001781",
+		"key": "item_name384472352",
+		"en|ch|tc|kr": "Kitab: Proyektil · Jumlah II"
+	},
+	{
+		"id": "-1200001782",
+		"key": "item_name384472353",
+		"en|ch|tc|kr": "Kitab: Proyektil · Jumlah III"
+	},
+	{
+		"id": "-1200001783",
+		"key": "item_name384472354",
+		"en|ch|tc|kr": "Kitab: Hantaman I"
+	},
+	{
+		"id": "-1200001784",
+		"key": "item_name384472355",
+		"en|ch|tc|kr": "Kitab: Hantaman II"
+	},
+	{
+		"id": "-1200001785",
+		"key": "item_name384472356",
+		"en|ch|tc|kr": "Kitab: Status · Peluang I"
+	},
+	{
+		"id": "-1200001786",
+		"key": "item_name384472357",
+		"en|ch|tc|kr": "Kitab: Status · Peluang II"
+	},
+	{
+		"id": "-1200001787",
+		"key": "item_name384472358",
+		"en|ch|tc|kr": "Kitab: Status · Peluang III"
+	},
+	{
+		"id": "-1200001788",
+		"key": "item_name384472359",
+		"en|ch|tc|kr": "Kitab: Opsi kekuatan I"
+	},
+	{
+		"id": "-1200001789",
+		"key": "item_name384472360",
+		"en|ch|tc|kr": "Kitab: Opsi kekuatan II"
+	},
+	{
+		"id": "-1200001790",
+		"key": "doc_mastery_min",
+		"en|ch|tc|kr": "(min.)"
 	}
 ]

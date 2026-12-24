@@ -49,6 +49,7 @@
     <Compile Include="Mod\SkillForgeEvent.Library.cs" />
     <Compile Include="Mod\SkillForgeEvent.Browse.cs" />
     <Compile Include="Mod\SkillForgeEvent.Manuals.cs" />
+    <Compile Include="Mod\SkillForgeEvent.Mastery.cs" />
     <Compile Include="Mod\SkillForgeEvent.ManualsWindow.cs" />
     <Compile Include="Mod\SkillForgeEvent.Window.cs" />
     <Compile Include="Mod\ForgedSkill.cs" />
@@ -58,6 +59,7 @@
     <Compile Include="Object\ForgeStage.cs" />
     <Compile Include="Object\ForgeBoosts.cs" />
     <Compile Include="Helper\ForgeForms.cs" />
+    <Compile Include="Helper\ForgeMastery.cs" />
     <Compile Include="Helper\FouruWebsite.cs" />
     <Compile Include="Helper\ForgeFormula.cs" />
     <Compile Include="Helper\ForgeSim.cs" />
@@ -69,6 +71,7 @@
     <Compile Include="Helper\ForgePassives.cs" />
     <Compile Include="Helper\BattlePanel.cs" />
     <Compile Include="Helper\StatusIcons.cs" />
+    <Compile Include="Helper\TimedParts.cs" />
     <Compile Include="Helper\BlindOverlay.cs" />
     <Compile Include="Helper\ForgeStatuses.cs" />
     <Compile Include="Enum\ForgeShapeEnums.cs" />
@@ -89,6 +92,7 @@
     <Compile Include="AutoTest\Scenarios\Core\TG09_Standalone.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG07_TaoistApi.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG08_Manuals.cs" />
+    <Compile Include="AutoTest\Scenarios\Skill\TG12_MasteryBooks.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG10_ArtLibrary.cs" />
     <Compile Include="AutoTest\Scenarios\Skill\TG11_ArtLibraryWindow.cs" />
     <Compile Include="AutoTest\Scenarios\Tool\TR01_Promo.cs" />
@@ -108,6 +112,7 @@
     <Compile Include="AutoTest\Scenarios\Battle\TB12_HeartLoop.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB13_Load.cs" />
     <Compile Include="AutoTest\Scenarios\Battle\TB14_StatusIconsBosses.cs" />
+    <Compile Include="AutoTest\Scenarios\Battle\TB15_StanceStacking.cs" />
     <Compile Include="Helper\DocApi.cs" />
     <Compile Include="Helper\DocStats.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

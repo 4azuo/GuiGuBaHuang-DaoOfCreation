@@ -5374,5 +5374,453 @@
     "ch": "境界 {0}-{1} 的首领",
     "tc": "境界 {0}-{1} 的首領",
     "kr": "경지 {0}-{1}의 보스"
+  },
+  {
+    "id": -1200001735,
+    "key": "doc_skillforge_stance_recast",
+    "en": "Cast again",
+    "ch": "再次施放",
+    "tc": "再次施放",
+    "kr": "다시 시전"
+  },
+  {
+    "id": -1200001736,
+    "key": "doc_skillforge_stance_renew",
+    "en": "Renew",
+    "ch": "刷新",
+    "tc": "刷新",
+    "kr": "갱신"
+  },
+  {
+    "id": -1200001737,
+    "key": "doc_skillforge_stance_stack",
+    "en": "Stack",
+    "ch": "叠加",
+    "tc": "疊加",
+    "kr": "중첩"
+  },
+  {
+    "id": -1200001738,
+    "key": "doc_help_stance_t",
+    "en": "Stance cast again",
+    "ch": "再次施放架势",
+    "tc": "再次施放架勢",
+    "kr": "자세 다시 시전"
+  },
+  {
+    "id": -1200001739,
+    "key": "doc_help_stance",
+    "en": "What happens when the stance is cast while it still lasts.\n\nRenew: its attack and defense start their time again, they never add up. Stack: each cast adds them once more, each with its own time; much dearer in insight and Dao Essence. Each bonus is a percent of your attack and defense without these bonuses.\n\nA stance longer than 6 s costs more for every second. The resistance is only renewed; the heal comes at each cast.",
+    "ch": "架势持续期间再次施放时的效果。\n\n刷新：攻击与防御重新计时，不会累加。叠加：每次施放再加一份，各自计时；所需悟性与道元高得多。每份加成都按不含这些加成的攻击与防御计算。\n\n架势超过 6 秒后，每多一秒花费更高。抗性只会刷新；治疗每次施放都生效。",
+    "tc": "架勢持續期間再次施放時的效果。\n\n刷新：攻擊與防禦重新計時，不會累加。疊加：每次施放再加一份，各自計時；所需悟性與道元高得多。每份加成都按不含這些加成的攻擊與防禦計算。\n\n架勢超過 6 秒後，每多一秒花費更高。抗性只會刷新；治療每次施放都生效。",
+    "kr": "자세가 지속되는 동안 다시 시전하면 생기는 일.\n\n갱신: 공격과 방어의 시간이 다시 시작되며 더해지지 않습니다. 중첩: 시전할 때마다 한 번 더 더해지고 각각 시간이 따로 흐릅니다. 오성과 도원가 훨씬 많이 듭니다. 각 보너스는 이 보너스들을 뺀 공격과 방어의 %입니다.\n\n6초보다 긴 자세는 1초마다 더 비쌉니다. 저항은 갱신만 되고, 치유는 시전할 때마다 적용됩니다."
+  },
+  {
+    "id": -1200001740,
+    "key": "doc_mastery_page",
+    "en": "Mastery",
+    "ch": "精通",
+    "tc": "精通",
+    "kr": "숙련"
+  },
+  {
+    "id": -1200001741,
+    "key": "doc_mastery_src",
+    "en": "Each series is studied level by level: the first books are sold in the cities, the harder ones are left by bosses",
+    "ch": "每个系列须逐级研习：前几级在城市出售，更难的由首领掉落",
+    "tc": "每個系列須逐級研習：前幾級在城市出售，更難的由首領掉落",
+    "kr": "각 계열은 단계별로 익힙니다. 낮은 단계의 책은 도시에서 팔고, 어려운 책은 보스가 남깁니다"
+  },
+  {
+    "id": -1200001742,
+    "key": "doc_mastery_level",
+    "en": "Level {0}/{1}, limit: {2}",
+    "ch": "等级 {0}/{1}，上限：{2}",
+    "tc": "等級 {0}/{1}，上限：{2}",
+    "kr": "단계 {0}/{1}, 한도: {2}"
+  },
+  {
+    "id": -1200001743,
+    "key": "doc_mastery_next",
+    "en": "Level {0} raises the limit to: {1}",
+    "ch": "等级 {0} 将上限提升至：{1}",
+    "tc": "等級 {0} 將上限提升至：{1}",
+    "kr": "단계 {0}: 한도가 {1}(으)로 확장"
+  },
+  {
+    "id": -1200001744,
+    "key": "doc_mastery_order",
+    "en": "Study {0} first",
+    "ch": "请先研习{0}",
+    "tc": "請先研習{0}",
+    "kr": "먼저 익히세요: {0}"
+  },
+  {
+    "id": -1200001745,
+    "key": "doc_mastery_err",
+    "en": "{0}: your limit is {1}. Study the book {2} first",
+    "ch": "{0}：你的上限为 {1}。请先研习{2}",
+    "tc": "{0}：你的上限為 {1}。請先研習{2}",
+    "kr": "{0}: 현재 한도는 {1}. 먼저 익힐 책: {2}"
+  },
+  {
+    "id": -1200001746,
+    "key": "doc_mastery_desc",
+    "en": "A book that raises a limit of Dao Insight. The levels of a series are studied in order: the one before must be learnt first.",
+    "ch": "提升悟法某项上限的书籍。同一系列须按顺序研习：必须先学会前一级。",
+    "tc": "提升悟法某項上限的書籍。同一系列須按順序研習：必須先學會前一級。",
+    "kr": "오법의 한도를 넓히는 책. 같은 계열은 순서대로 익혀야 하며, 앞 단계를 먼저 배워야 합니다."
+  },
+  {
+    "id": -1200001747,
+    "key": "doc_mastery_done",
+    "en": "Highest level",
+    "ch": "已达最高级",
+    "tc": "已達最高級",
+    "kr": "최고 단계"
+  },
+  {
+    "id": -1200001748,
+    "key": "doc_mastery_max",
+    "en": "(max)",
+    "ch": "（上限）",
+    "tc": "（上限）",
+    "kr": "(한도)"
+  },
+  {
+    "id": -1200001749,
+    "key": "doc_mastery_attack",
+    "en": "Stance · Attack up",
+    "ch": "架势 · 攻击提升",
+    "tc": "架勢 · 攻擊提升",
+    "kr": "자세 · 공격 증가"
+  },
+  {
+    "id": -1200001750,
+    "key": "doc_mastery_defense",
+    "en": "Stance · Defense up",
+    "ch": "架势 · 防御提升",
+    "tc": "架勢 · 防禦提升",
+    "kr": "자세 · 방어 증가"
+  },
+  {
+    "id": -1200001751,
+    "key": "doc_mastery_resist",
+    "en": "Stance · Resistance",
+    "ch": "架势 · 抗性",
+    "tc": "架勢 · 抗性",
+    "kr": "자세 · 저항"
+  },
+  {
+    "id": -1200001752,
+    "key": "doc_mastery_heal",
+    "en": "Stance · Heal",
+    "ch": "架势 · 回复",
+    "tc": "架勢 · 回復",
+    "kr": "자세 · 회복"
+  },
+  {
+    "id": -1200001753,
+    "key": "doc_mastery_duration",
+    "en": "Stance · Duration",
+    "ch": "架势 · 持续",
+    "tc": "架勢 · 持續",
+    "kr": "자세 · 지속"
+  },
+  {
+    "id": -1200001754,
+    "key": "doc_mastery_stack",
+    "en": "Stance · Stack",
+    "ch": "架势 · 叠加",
+    "tc": "架勢 · 疊加",
+    "kr": "자세 · 중첩"
+  },
+  {
+    "id": -1200001755,
+    "key": "doc_mastery_cooldown",
+    "en": "Trigger cooldown",
+    "ch": "发动冷却",
+    "tc": "發動冷卻",
+    "kr": "발동 재사용"
+  },
+  {
+    "id": -1200001756,
+    "key": "doc_mastery_count",
+    "en": "Projectiles · Number",
+    "ch": "飞弹 · 数量",
+    "tc": "飛彈 · 數量",
+    "kr": "투사체 · 개수"
+  },
+  {
+    "id": -1200001757,
+    "key": "doc_mastery_hits",
+    "en": "Hits",
+    "ch": "段数",
+    "tc": "段數",
+    "kr": "타수"
+  },
+  {
+    "id": -1200001758,
+    "key": "doc_mastery_status",
+    "en": "Status · Chance",
+    "ch": "状态 · 几率",
+    "tc": "狀態 · 機率",
+    "kr": "상태이상 · 확률"
+  },
+  {
+    "id": -1200001759,
+    "key": "doc_mastery_boosts",
+    "en": "Power options",
+    "ch": "威力强化",
+    "tc": "威力強化",
+    "kr": "위력 강화"
+  },
+  {
+    "id": -1200001760,
+    "key": "item_name384472331",
+    "en": "Manual: Stance · Attack up I",
+    "ch": "秘籍：架势 · 攻击提升 I",
+    "tc": "秘籍：架勢 · 攻擊提升 I",
+    "kr": "비급: 자세 · 공격 증가 I"
+  },
+  {
+    "id": -1200001761,
+    "key": "item_name384472332",
+    "en": "Manual: Stance · Attack up II",
+    "ch": "秘籍：架势 · 攻击提升 II",
+    "tc": "秘籍：架勢 · 攻擊提升 II",
+    "kr": "비급: 자세 · 공격 증가 II"
+  },
+  {
+    "id": -1200001762,
+    "key": "item_name384472333",
+    "en": "Manual: Stance · Attack up III",
+    "ch": "秘籍：架势 · 攻击提升 III",
+    "tc": "秘籍：架勢 · 攻擊提升 III",
+    "kr": "비급: 자세 · 공격 증가 III"
+  },
+  {
+    "id": -1200001763,
+    "key": "item_name384472334",
+    "en": "Manual: Stance · Attack up IV",
+    "ch": "秘籍：架势 · 攻击提升 IV",
+    "tc": "秘籍：架勢 · 攻擊提升 IV",
+    "kr": "비급: 자세 · 공격 증가 IV"
+  },
+  {
+    "id": -1200001764,
+    "key": "item_name384472335",
+    "en": "Manual: Stance · Defense up I",
+    "ch": "秘籍：架势 · 防御提升 I",
+    "tc": "秘籍：架勢 · 防禦提升 I",
+    "kr": "비급: 자세 · 방어 증가 I"
+  },
+  {
+    "id": -1200001765,
+    "key": "item_name384472336",
+    "en": "Manual: Stance · Defense up II",
+    "ch": "秘籍：架势 · 防御提升 II",
+    "tc": "秘籍：架勢 · 防禦提升 II",
+    "kr": "비급: 자세 · 방어 증가 II"
+  },
+  {
+    "id": -1200001766,
+    "key": "item_name384472337",
+    "en": "Manual: Stance · Defense up III",
+    "ch": "秘籍：架势 · 防御提升 III",
+    "tc": "秘籍：架勢 · 防禦提升 III",
+    "kr": "비급: 자세 · 방어 증가 III"
+  },
+  {
+    "id": -1200001767,
+    "key": "item_name384472338",
+    "en": "Manual: Stance · Defense up IV",
+    "ch": "秘籍：架势 · 防御提升 IV",
+    "tc": "秘籍：架勢 · 防禦提升 IV",
+    "kr": "비급: 자세 · 방어 증가 IV"
+  },
+  {
+    "id": -1200001768,
+    "key": "item_name384472339",
+    "en": "Manual: Stance · Resistance I",
+    "ch": "秘籍：架势 · 抗性 I",
+    "tc": "秘籍：架勢 · 抗性 I",
+    "kr": "비급: 자세 · 저항 I"
+  },
+  {
+    "id": -1200001769,
+    "key": "item_name384472340",
+    "en": "Manual: Stance · Resistance II",
+    "ch": "秘籍：架势 · 抗性 II",
+    "tc": "秘籍：架勢 · 抗性 II",
+    "kr": "비급: 자세 · 저항 II"
+  },
+  {
+    "id": -1200001770,
+    "key": "item_name384472341",
+    "en": "Manual: Stance · Resistance III",
+    "ch": "秘籍：架势 · 抗性 III",
+    "tc": "秘籍：架勢 · 抗性 III",
+    "kr": "비급: 자세 · 저항 III"
+  },
+  {
+    "id": -1200001771,
+    "key": "item_name384472342",
+    "en": "Manual: Stance · Heal I",
+    "ch": "秘籍：架势 · 回复 I",
+    "tc": "秘籍：架勢 · 回復 I",
+    "kr": "비급: 자세 · 회복 I"
+  },
+  {
+    "id": -1200001772,
+    "key": "item_name384472343",
+    "en": "Manual: Stance · Heal II",
+    "ch": "秘籍：架势 · 回复 II",
+    "tc": "秘籍：架勢 · 回復 II",
+    "kr": "비급: 자세 · 회복 II"
+  },
+  {
+    "id": -1200001773,
+    "key": "item_name384472344",
+    "en": "Manual: Stance · Duration I",
+    "ch": "秘籍：架势 · 持续 I",
+    "tc": "秘籍：架勢 · 持續 I",
+    "kr": "비급: 자세 · 지속 I"
+  },
+  {
+    "id": -1200001774,
+    "key": "item_name384472345",
+    "en": "Manual: Stance · Duration II",
+    "ch": "秘籍：架势 · 持续 II",
+    "tc": "秘籍：架勢 · 持續 II",
+    "kr": "비급: 자세 · 지속 II"
+  },
+  {
+    "id": -1200001775,
+    "key": "item_name384472346",
+    "en": "Manual: Stance · Duration III",
+    "ch": "秘籍：架势 · 持续 III",
+    "tc": "秘籍：架勢 · 持續 III",
+    "kr": "비급: 자세 · 지속 III"
+  },
+  {
+    "id": -1200001776,
+    "key": "item_name384472347",
+    "en": "Manual: Stance · Stack I",
+    "ch": "秘籍：架势 · 叠加 I",
+    "tc": "秘籍：架勢 · 疊加 I",
+    "kr": "비급: 자세 · 중첩 I"
+  },
+  {
+    "id": -1200001777,
+    "key": "item_name384472348",
+    "en": "Manual: Trigger cooldown I",
+    "ch": "秘籍：发动冷却 I",
+    "tc": "秘籍：發動冷卻 I",
+    "kr": "비급: 발동 재사용 I"
+  },
+  {
+    "id": -1200001778,
+    "key": "item_name384472349",
+    "en": "Manual: Trigger cooldown II",
+    "ch": "秘籍：发动冷却 II",
+    "tc": "秘籍：發動冷卻 II",
+    "kr": "비급: 발동 재사용 II"
+  },
+  {
+    "id": -1200001779,
+    "key": "item_name384472350",
+    "en": "Manual: Trigger cooldown III",
+    "ch": "秘籍：发动冷却 III",
+    "tc": "秘籍：發動冷卻 III",
+    "kr": "비급: 발동 재사용 III"
+  },
+  {
+    "id": -1200001780,
+    "key": "item_name384472351",
+    "en": "Manual: Projectiles · Number I",
+    "ch": "秘籍：飞弹 · 数量 I",
+    "tc": "秘籍：飛彈 · 數量 I",
+    "kr": "비급: 투사체 · 개수 I"
+  },
+  {
+    "id": -1200001781,
+    "key": "item_name384472352",
+    "en": "Manual: Projectiles · Number II",
+    "ch": "秘籍：飞弹 · 数量 II",
+    "tc": "秘籍：飛彈 · 數量 II",
+    "kr": "비급: 투사체 · 개수 II"
+  },
+  {
+    "id": -1200001782,
+    "key": "item_name384472353",
+    "en": "Manual: Projectiles · Number III",
+    "ch": "秘籍：飞弹 · 数量 III",
+    "tc": "秘籍：飛彈 · 數量 III",
+    "kr": "비급: 투사체 · 개수 III"
+  },
+  {
+    "id": -1200001783,
+    "key": "item_name384472354",
+    "en": "Manual: Hits I",
+    "ch": "秘籍：段数 I",
+    "tc": "秘籍：段數 I",
+    "kr": "비급: 타수 I"
+  },
+  {
+    "id": -1200001784,
+    "key": "item_name384472355",
+    "en": "Manual: Hits II",
+    "ch": "秘籍：段数 II",
+    "tc": "秘籍：段數 II",
+    "kr": "비급: 타수 II"
+  },
+  {
+    "id": -1200001785,
+    "key": "item_name384472356",
+    "en": "Manual: Status · Chance I",
+    "ch": "秘籍：状态 · 几率 I",
+    "tc": "秘籍：狀態 · 機率 I",
+    "kr": "비급: 상태이상 · 확률 I"
+  },
+  {
+    "id": -1200001786,
+    "key": "item_name384472357",
+    "en": "Manual: Status · Chance II",
+    "ch": "秘籍：状态 · 几率 II",
+    "tc": "秘籍：狀態 · 機率 II",
+    "kr": "비급: 상태이상 · 확률 II"
+  },
+  {
+    "id": -1200001787,
+    "key": "item_name384472358",
+    "en": "Manual: Status · Chance III",
+    "ch": "秘籍：状态 · 几率 III",
+    "tc": "秘籍：狀態 · 機率 III",
+    "kr": "비급: 상태이상 · 확률 III"
+  },
+  {
+    "id": -1200001788,
+    "key": "item_name384472359",
+    "en": "Manual: Power options I",
+    "ch": "秘籍：威力强化 I",
+    "tc": "秘籍：威力強化 I",
+    "kr": "비급: 위력 강화 I"
+  },
+  {
+    "id": -1200001789,
+    "key": "item_name384472360",
+    "en": "Manual: Power options II",
+    "ch": "秘籍：威力强化 II",
+    "tc": "秘籍：威力強化 II",
+    "kr": "비급: 위력 강화 II"
+  },
+  {
+    "id": -1200001790,
+    "key": "doc_mastery_min",
+    "en": "(min)",
+    "ch": "（下限）",
+    "tc": "（下限）",
+    "kr": "(최소)"
   }
 ]

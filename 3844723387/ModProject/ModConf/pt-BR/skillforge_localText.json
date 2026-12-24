@@ -3358,5 +3358,285 @@
 		"id": "-1200001734",
 		"key": "doc_manuals_where_boss",
 		"en|ch|tc|kr": "Chefes de reino {0}-{1}"
+	},
+	{
+		"id": "-1200001735",
+		"key": "doc_skillforge_stance_recast",
+		"en|ch|tc|kr": "Lançar de novo"
+	},
+	{
+		"id": "-1200001736",
+		"key": "doc_skillforge_stance_renew",
+		"en|ch|tc|kr": "Renovar"
+	},
+	{
+		"id": "-1200001737",
+		"key": "doc_skillforge_stance_stack",
+		"en|ch|tc|kr": "Acumular"
+	},
+	{
+		"id": "-1200001738",
+		"key": "doc_help_stance_t",
+		"en|ch|tc|kr": "Postura lançada de novo"
+	},
+	{
+		"id": "-1200001739",
+		"key": "doc_help_stance",
+		"en|ch|tc|kr": "O que acontece quando a postura é lançada enquanto ainda dura.\n\nRenovar: o tempo do ataque e da defesa recomeça, eles nunca se somam. Acumular: cada lançamento os adiciona mais uma vez, cada um com seu próprio tempo; custa muito mais percepção e Essência do Dao. Cada bônus é uma porcentagem do seu ataque e da sua defesa sem esses bônus.\n\nUma postura com mais de 6 s custa mais a cada segundo. A resistência é apenas renovada; a cura vem a cada lançamento."
+	},
+	{
+		"id": "-1200001740",
+		"key": "doc_mastery_page",
+		"en|ch|tc|kr": "Maestria"
+	},
+	{
+		"id": "-1200001741",
+		"key": "doc_mastery_src",
+		"en|ch|tc|kr": "Cada série é estudada nível a nível: os primeiros livros são vendidos nas cidades, os mais difíceis são deixados por chefes"
+	},
+	{
+		"id": "-1200001742",
+		"key": "doc_mastery_level",
+		"en|ch|tc|kr": "Nível {0}/{1}, limite: {2}"
+	},
+	{
+		"id": "-1200001743",
+		"key": "doc_mastery_next",
+		"en|ch|tc|kr": "O nível {0} amplia o limite para: {1}"
+	},
+	{
+		"id": "-1200001744",
+		"key": "doc_mastery_order",
+		"en|ch|tc|kr": "Estude {0} primeiro"
+	},
+	{
+		"id": "-1200001745",
+		"key": "doc_mastery_err",
+		"en|ch|tc|kr": "{0}: seu limite é {1}. Estude primeiro o livro {2}"
+	},
+	{
+		"id": "-1200001746",
+		"key": "doc_mastery_desc",
+		"en|ch|tc|kr": "Um livro que amplia um limite da Percepção do Dao. Os níveis de uma série são estudados em ordem: é preciso aprender o anterior primeiro."
+	},
+	{
+		"id": "-1200001747",
+		"key": "doc_mastery_done",
+		"en|ch|tc|kr": "Nível máximo"
+	},
+	{
+		"id": "-1200001748",
+		"key": "doc_mastery_max",
+		"en|ch|tc|kr": "(máx.)"
+	},
+	{
+		"id": "-1200001749",
+		"key": "doc_mastery_attack",
+		"en|ch|tc|kr": "Postura · Ataque +"
+	},
+	{
+		"id": "-1200001750",
+		"key": "doc_mastery_defense",
+		"en|ch|tc|kr": "Postura · Defesa +"
+	},
+	{
+		"id": "-1200001751",
+		"key": "doc_mastery_resist",
+		"en|ch|tc|kr": "Postura · Resistência"
+	},
+	{
+		"id": "-1200001752",
+		"key": "doc_mastery_heal",
+		"en|ch|tc|kr": "Postura · Cura"
+	},
+	{
+		"id": "-1200001753",
+		"key": "doc_mastery_duration",
+		"en|ch|tc|kr": "Postura · Duração"
+	},
+	{
+		"id": "-1200001754",
+		"key": "doc_mastery_stack",
+		"en|ch|tc|kr": "Postura · Acumular"
+	},
+	{
+		"id": "-1200001755",
+		"key": "doc_mastery_cooldown",
+		"en|ch|tc|kr": "Recarga do gatilho"
+	},
+	{
+		"id": "-1200001756",
+		"key": "doc_mastery_count",
+		"en|ch|tc|kr": "Projéteis · Número"
+	},
+	{
+		"id": "-1200001757",
+		"key": "doc_mastery_hits",
+		"en|ch|tc|kr": "Acertos"
+	},
+	{
+		"id": "-1200001758",
+		"key": "doc_mastery_status",
+		"en|ch|tc|kr": "Estado · Chance"
+	},
+	{
+		"id": "-1200001759",
+		"key": "doc_mastery_boosts",
+		"en|ch|tc|kr": "Opções de poder"
+	},
+	{
+		"id": "-1200001760",
+		"key": "item_name384472331",
+		"en|ch|tc|kr": "Manual: Postura · Ataque + I"
+	},
+	{
+		"id": "-1200001761",
+		"key": "item_name384472332",
+		"en|ch|tc|kr": "Manual: Postura · Ataque + II"
+	},
+	{
+		"id": "-1200001762",
+		"key": "item_name384472333",
+		"en|ch|tc|kr": "Manual: Postura · Ataque + III"
+	},
+	{
+		"id": "-1200001763",
+		"key": "item_name384472334",
+		"en|ch|tc|kr": "Manual: Postura · Ataque + IV"
+	},
+	{
+		"id": "-1200001764",
+		"key": "item_name384472335",
+		"en|ch|tc|kr": "Manual: Postura · Defesa + I"
+	},
+	{
+		"id": "-1200001765",
+		"key": "item_name384472336",
+		"en|ch|tc|kr": "Manual: Postura · Defesa + II"
+	},
+	{
+		"id": "-1200001766",
+		"key": "item_name384472337",
+		"en|ch|tc|kr": "Manual: Postura · Defesa + III"
+	},
+	{
+		"id": "-1200001767",
+		"key": "item_name384472338",
+		"en|ch|tc|kr": "Manual: Postura · Defesa + IV"
+	},
+	{
+		"id": "-1200001768",
+		"key": "item_name384472339",
+		"en|ch|tc|kr": "Manual: Postura · Resistência I"
+	},
+	{
+		"id": "-1200001769",
+		"key": "item_name384472340",
+		"en|ch|tc|kr": "Manual: Postura · Resistência II"
+	},
+	{
+		"id": "-1200001770",
+		"key": "item_name384472341",
+		"en|ch|tc|kr": "Manual: Postura · Resistência III"
+	},
+	{
+		"id": "-1200001771",
+		"key": "item_name384472342",
+		"en|ch|tc|kr": "Manual: Postura · Cura I"
+	},
+	{
+		"id": "-1200001772",
+		"key": "item_name384472343",
+		"en|ch|tc|kr": "Manual: Postura · Cura II"
+	},
+	{
+		"id": "-1200001773",
+		"key": "item_name384472344",
+		"en|ch|tc|kr": "Manual: Postura · Duração I"
+	},
+	{
+		"id": "-1200001774",
+		"key": "item_name384472345",
+		"en|ch|tc|kr": "Manual: Postura · Duração II"
+	},
+	{
+		"id": "-1200001775",
+		"key": "item_name384472346",
+		"en|ch|tc|kr": "Manual: Postura · Duração III"
+	},
+	{
+		"id": "-1200001776",
+		"key": "item_name384472347",
+		"en|ch|tc|kr": "Manual: Postura · Acumular I"
+	},
+	{
+		"id": "-1200001777",
+		"key": "item_name384472348",
+		"en|ch|tc|kr": "Manual: Recarga do gatilho I"
+	},
+	{
+		"id": "-1200001778",
+		"key": "item_name384472349",
+		"en|ch|tc|kr": "Manual: Recarga do gatilho II"
+	},
+	{
+		"id": "-1200001779",
+		"key": "item_name384472350",
+		"en|ch|tc|kr": "Manual: Recarga do gatilho III"
+	},
+	{
+		"id": "-1200001780",
+		"key": "item_name384472351",
+		"en|ch|tc|kr": "Manual: Projéteis · Número I"
+	},
+	{
+		"id": "-1200001781",
+		"key": "item_name384472352",
+		"en|ch|tc|kr": "Manual: Projéteis · Número II"
+	},
+	{
+		"id": "-1200001782",
+		"key": "item_name384472353",
+		"en|ch|tc|kr": "Manual: Projéteis · Número III"
+	},
+	{
+		"id": "-1200001783",
+		"key": "item_name384472354",
+		"en|ch|tc|kr": "Manual: Acertos I"
+	},
+	{
+		"id": "-1200001784",
+		"key": "item_name384472355",
+		"en|ch|tc|kr": "Manual: Acertos II"
+	},
+	{
+		"id": "-1200001785",
+		"key": "item_name384472356",
+		"en|ch|tc|kr": "Manual: Estado · Chance I"
+	},
+	{
+		"id": "-1200001786",
+		"key": "item_name384472357",
+		"en|ch|tc|kr": "Manual: Estado · Chance II"
+	},
+	{
+		"id": "-1200001787",
+		"key": "item_name384472358",
+		"en|ch|tc|kr": "Manual: Estado · Chance III"
+	},
+	{
+		"id": "-1200001788",
+		"key": "item_name384472359",
+		"en|ch|tc|kr": "Manual: Opções de poder I"
+	},
+	{
+		"id": "-1200001789",
+		"key": "item_name384472360",
+		"en|ch|tc|kr": "Manual: Opções de poder II"
+	},
+	{
+		"id": "-1200001790",
+		"key": "doc_mastery_min",
+		"en|ch|tc|kr": "(mín.)"
 	}
 ]

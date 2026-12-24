@@ -3358,5 +3358,285 @@
 		"id": "-1200001734",
 		"key": "doc_manuals_where_boss",
 		"en|ch|tc|kr": "境界{0}-{1}のボス"
+	},
+	{
+		"id": "-1200001735",
+		"key": "doc_skillforge_stance_recast",
+		"en|ch|tc|kr": "再発動"
+	},
+	{
+		"id": "-1200001736",
+		"key": "doc_skillforge_stance_renew",
+		"en|ch|tc|kr": "更新"
+	},
+	{
+		"id": "-1200001737",
+		"key": "doc_skillforge_stance_stack",
+		"en|ch|tc|kr": "重ね掛け"
+	},
+	{
+		"id": "-1200001738",
+		"key": "doc_help_stance_t",
+		"en|ch|tc|kr": "構えの再発動"
+	},
+	{
+		"id": "-1200001739",
+		"key": "doc_help_stance",
+		"en|ch|tc|kr": "構えの持続中にもう一度発動したときの動作。\n\n更新：攻撃と防御の時間が最初からになり、加算されません。重ね掛け：発動するたびにもう一度加算され、それぞれ別に時間が進みます。必要な悟性と道髄ははるかに多くなります。各ボーナスは、これらのボーナスを除いた攻撃と防御に対する割合です。\n\n6 秒を超える構えは 1 秒ごとに高くなります。耐性は更新されるだけです。回復は発動のたびに入ります。"
+	},
+	{
+		"id": "-1200001740",
+		"key": "doc_mastery_page",
+		"en|ch|tc|kr": "精通"
+	},
+	{
+		"id": "-1200001741",
+		"key": "doc_mastery_src",
+		"en|ch|tc|kr": "各系列は一段階ずつ学ぶ：初めの書は街で売られ、難しい書はボスが落とす"
+	},
+	{
+		"id": "-1200001742",
+		"key": "doc_mastery_level",
+		"en|ch|tc|kr": "レベル {0}/{1}、上限：{2}"
+	},
+	{
+		"id": "-1200001743",
+		"key": "doc_mastery_next",
+		"en|ch|tc|kr": "レベル {0} で上限を拡張：{1}"
+	},
+	{
+		"id": "-1200001744",
+		"key": "doc_mastery_order",
+		"en|ch|tc|kr": "先に{0}を学んでください"
+	},
+	{
+		"id": "-1200001745",
+		"key": "doc_mastery_err",
+		"en|ch|tc|kr": "{0}：現在の上限は {1}。先に書「{2}」を学んでください"
+	},
+	{
+		"id": "-1200001746",
+		"key": "doc_mastery_desc",
+		"en|ch|tc|kr": "道の悟りの上限を広げる書。同じ系列は順番に学ぶ：先に前のレベルを習得していなければならない。"
+	},
+	{
+		"id": "-1200001747",
+		"key": "doc_mastery_done",
+		"en|ch|tc|kr": "最高レベル"
+	},
+	{
+		"id": "-1200001748",
+		"key": "doc_mastery_max",
+		"en|ch|tc|kr": "（上限）"
+	},
+	{
+		"id": "-1200001749",
+		"key": "doc_mastery_attack",
+		"en|ch|tc|kr": "構え · 攻撃上昇"
+	},
+	{
+		"id": "-1200001750",
+		"key": "doc_mastery_defense",
+		"en|ch|tc|kr": "構え · 防御上昇"
+	},
+	{
+		"id": "-1200001751",
+		"key": "doc_mastery_resist",
+		"en|ch|tc|kr": "構え · 耐性"
+	},
+	{
+		"id": "-1200001752",
+		"key": "doc_mastery_heal",
+		"en|ch|tc|kr": "構え · 治癒"
+	},
+	{
+		"id": "-1200001753",
+		"key": "doc_mastery_duration",
+		"en|ch|tc|kr": "構え · 持続時間"
+	},
+	{
+		"id": "-1200001754",
+		"key": "doc_mastery_stack",
+		"en|ch|tc|kr": "構え · 重ね掛け"
+	},
+	{
+		"id": "-1200001755",
+		"key": "doc_mastery_cooldown",
+		"en|ch|tc|kr": "発動のクールダウン"
+	},
+	{
+		"id": "-1200001756",
+		"key": "doc_mastery_count",
+		"en|ch|tc|kr": "飛び道具 · 数"
+	},
+	{
+		"id": "-1200001757",
+		"key": "doc_mastery_hits",
+		"en|ch|tc|kr": "ヒット数"
+	},
+	{
+		"id": "-1200001758",
+		"key": "doc_mastery_status",
+		"en|ch|tc|kr": "状態 · 確率"
+	},
+	{
+		"id": "-1200001759",
+		"key": "doc_mastery_boosts",
+		"en|ch|tc|kr": "威力オプション"
+	},
+	{
+		"id": "-1200001760",
+		"key": "item_name384472331",
+		"en|ch|tc|kr": "秘伝書：構え · 攻撃上昇 I"
+	},
+	{
+		"id": "-1200001761",
+		"key": "item_name384472332",
+		"en|ch|tc|kr": "秘伝書：構え · 攻撃上昇 II"
+	},
+	{
+		"id": "-1200001762",
+		"key": "item_name384472333",
+		"en|ch|tc|kr": "秘伝書：構え · 攻撃上昇 III"
+	},
+	{
+		"id": "-1200001763",
+		"key": "item_name384472334",
+		"en|ch|tc|kr": "秘伝書：構え · 攻撃上昇 IV"
+	},
+	{
+		"id": "-1200001764",
+		"key": "item_name384472335",
+		"en|ch|tc|kr": "秘伝書：構え · 防御上昇 I"
+	},
+	{
+		"id": "-1200001765",
+		"key": "item_name384472336",
+		"en|ch|tc|kr": "秘伝書：構え · 防御上昇 II"
+	},
+	{
+		"id": "-1200001766",
+		"key": "item_name384472337",
+		"en|ch|tc|kr": "秘伝書：構え · 防御上昇 III"
+	},
+	{
+		"id": "-1200001767",
+		"key": "item_name384472338",
+		"en|ch|tc|kr": "秘伝書：構え · 防御上昇 IV"
+	},
+	{
+		"id": "-1200001768",
+		"key": "item_name384472339",
+		"en|ch|tc|kr": "秘伝書：構え · 耐性 I"
+	},
+	{
+		"id": "-1200001769",
+		"key": "item_name384472340",
+		"en|ch|tc|kr": "秘伝書：構え · 耐性 II"
+	},
+	{
+		"id": "-1200001770",
+		"key": "item_name384472341",
+		"en|ch|tc|kr": "秘伝書：構え · 耐性 III"
+	},
+	{
+		"id": "-1200001771",
+		"key": "item_name384472342",
+		"en|ch|tc|kr": "秘伝書：構え · 治癒 I"
+	},
+	{
+		"id": "-1200001772",
+		"key": "item_name384472343",
+		"en|ch|tc|kr": "秘伝書：構え · 治癒 II"
+	},
+	{
+		"id": "-1200001773",
+		"key": "item_name384472344",
+		"en|ch|tc|kr": "秘伝書：構え · 持続時間 I"
+	},
+	{
+		"id": "-1200001774",
+		"key": "item_name384472345",
+		"en|ch|tc|kr": "秘伝書：構え · 持続時間 II"
+	},
+	{
+		"id": "-1200001775",
+		"key": "item_name384472346",
+		"en|ch|tc|kr": "秘伝書：構え · 持続時間 III"
+	},
+	{
+		"id": "-1200001776",
+		"key": "item_name384472347",
+		"en|ch|tc|kr": "秘伝書：構え · 重ね掛け I"
+	},
+	{
+		"id": "-1200001777",
+		"key": "item_name384472348",
+		"en|ch|tc|kr": "秘伝書：発動のクールダウン I"
+	},
+	{
+		"id": "-1200001778",
+		"key": "item_name384472349",
+		"en|ch|tc|kr": "秘伝書：発動のクールダウン II"
+	},
+	{
+		"id": "-1200001779",
+		"key": "item_name384472350",
+		"en|ch|tc|kr": "秘伝書：発動のクールダウン III"
+	},
+	{
+		"id": "-1200001780",
+		"key": "item_name384472351",
+		"en|ch|tc|kr": "秘伝書：飛び道具 · 数 I"
+	},
+	{
+		"id": "-1200001781",
+		"key": "item_name384472352",
+		"en|ch|tc|kr": "秘伝書：飛び道具 · 数 II"
+	},
+	{
+		"id": "-1200001782",
+		"key": "item_name384472353",
+		"en|ch|tc|kr": "秘伝書：飛び道具 · 数 III"
+	},
+	{
+		"id": "-1200001783",
+		"key": "item_name384472354",
+		"en|ch|tc|kr": "秘伝書：ヒット数 I"
+	},
+	{
+		"id": "-1200001784",
+		"key": "item_name384472355",
+		"en|ch|tc|kr": "秘伝書：ヒット数 II"
+	},
+	{
+		"id": "-1200001785",
+		"key": "item_name384472356",
+		"en|ch|tc|kr": "秘伝書：状態 · 確率 I"
+	},
+	{
+		"id": "-1200001786",
+		"key": "item_name384472357",
+		"en|ch|tc|kr": "秘伝書：状態 · 確率 II"
+	},
+	{
+		"id": "-1200001787",
+		"key": "item_name384472358",
+		"en|ch|tc|kr": "秘伝書：状態 · 確率 III"
+	},
+	{
+		"id": "-1200001788",
+		"key": "item_name384472359",
+		"en|ch|tc|kr": "秘伝書：威力オプション I"
+	},
+	{
+		"id": "-1200001789",
+		"key": "item_name384472360",
+		"en|ch|tc|kr": "秘伝書：威力オプション II"
+	},
+	{
+		"id": "-1200001790",
+		"key": "doc_mastery_min",
+		"en|ch|tc|kr": "（下限）"
 	}
 ]

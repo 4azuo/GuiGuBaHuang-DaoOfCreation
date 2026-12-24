@@ -3358,5 +3358,285 @@
 		"id": "-1200001734",
 		"key": "doc_manuals_where_boss",
 		"en|ch|tc|kr": "Boss di reame {0}-{1}"
+	},
+	{
+		"id": "-1200001735",
+		"key": "doc_skillforge_stance_recast",
+		"en|ch|tc|kr": "Lancia di nuovo"
+	},
+	{
+		"id": "-1200001736",
+		"key": "doc_skillforge_stance_renew",
+		"en|ch|tc|kr": "Rinnova"
+	},
+	{
+		"id": "-1200001737",
+		"key": "doc_skillforge_stance_stack",
+		"en|ch|tc|kr": "Accumula"
+	},
+	{
+		"id": "-1200001738",
+		"key": "doc_help_stance_t",
+		"en|ch|tc|kr": "Postura lanciata di nuovo"
+	},
+	{
+		"id": "-1200001739",
+		"key": "doc_help_stance",
+		"en|ch|tc|kr": "Cosa succede quando la postura viene lanciata mentre dura ancora.\n\nRinnova: il tempo di attacco e difesa ricomincia, non si sommano mai. Accumula: ogni lancio li aggiunge ancora una volta, ciascuno con il proprio tempo; costa molta più intuizione ed Essenza del Dao. Ogni bonus è una percentuale del tuo attacco e della tua difesa senza questi bonus.\n\nUna postura oltre i 6 s costa di più per ogni secondo. La resistenza viene solo rinnovata; la cura arriva a ogni lancio."
+	},
+	{
+		"id": "-1200001740",
+		"key": "doc_mastery_page",
+		"en|ch|tc|kr": "Maestria"
+	},
+	{
+		"id": "-1200001741",
+		"key": "doc_mastery_src",
+		"en|ch|tc|kr": "Ogni serie si studia livello per livello: i primi libri si vendono nelle città, i più difficili li lasciano i boss"
+	},
+	{
+		"id": "-1200001742",
+		"key": "doc_mastery_level",
+		"en|ch|tc|kr": "Livello {0}/{1}, limite: {2}"
+	},
+	{
+		"id": "-1200001743",
+		"key": "doc_mastery_next",
+		"en|ch|tc|kr": "Il livello {0} estende il limite a: {1}"
+	},
+	{
+		"id": "-1200001744",
+		"key": "doc_mastery_order",
+		"en|ch|tc|kr": "Studia prima {0}"
+	},
+	{
+		"id": "-1200001745",
+		"key": "doc_mastery_err",
+		"en|ch|tc|kr": "{0}: il tuo limite è {1}. Studia prima il libro {2}"
+	},
+	{
+		"id": "-1200001746",
+		"key": "doc_mastery_desc",
+		"en|ch|tc|kr": "Un libro che estende un limite dell'Intuizione del Dao. I livelli di una serie si studiano in ordine: prima va appreso il precedente."
+	},
+	{
+		"id": "-1200001747",
+		"key": "doc_mastery_done",
+		"en|ch|tc|kr": "Livello massimo"
+	},
+	{
+		"id": "-1200001748",
+		"key": "doc_mastery_max",
+		"en|ch|tc|kr": "(max)"
+	},
+	{
+		"id": "-1200001749",
+		"key": "doc_mastery_attack",
+		"en|ch|tc|kr": "Postura · Attacco su"
+	},
+	{
+		"id": "-1200001750",
+		"key": "doc_mastery_defense",
+		"en|ch|tc|kr": "Postura · Difesa su"
+	},
+	{
+		"id": "-1200001751",
+		"key": "doc_mastery_resist",
+		"en|ch|tc|kr": "Postura · Resistenza"
+	},
+	{
+		"id": "-1200001752",
+		"key": "doc_mastery_heal",
+		"en|ch|tc|kr": "Postura · Cura"
+	},
+	{
+		"id": "-1200001753",
+		"key": "doc_mastery_duration",
+		"en|ch|tc|kr": "Postura · Durata"
+	},
+	{
+		"id": "-1200001754",
+		"key": "doc_mastery_stack",
+		"en|ch|tc|kr": "Postura · Accumula"
+	},
+	{
+		"id": "-1200001755",
+		"key": "doc_mastery_cooldown",
+		"en|ch|tc|kr": "Ricarica dell'innesco"
+	},
+	{
+		"id": "-1200001756",
+		"key": "doc_mastery_count",
+		"en|ch|tc|kr": "Proiettili · Numero"
+	},
+	{
+		"id": "-1200001757",
+		"key": "doc_mastery_hits",
+		"en|ch|tc|kr": "Colpi"
+	},
+	{
+		"id": "-1200001758",
+		"key": "doc_mastery_status",
+		"en|ch|tc|kr": "Stato · Probabilità"
+	},
+	{
+		"id": "-1200001759",
+		"key": "doc_mastery_boosts",
+		"en|ch|tc|kr": "Opzioni di potenza"
+	},
+	{
+		"id": "-1200001760",
+		"key": "item_name384472331",
+		"en|ch|tc|kr": "Manuale: Postura · Attacco su I"
+	},
+	{
+		"id": "-1200001761",
+		"key": "item_name384472332",
+		"en|ch|tc|kr": "Manuale: Postura · Attacco su II"
+	},
+	{
+		"id": "-1200001762",
+		"key": "item_name384472333",
+		"en|ch|tc|kr": "Manuale: Postura · Attacco su III"
+	},
+	{
+		"id": "-1200001763",
+		"key": "item_name384472334",
+		"en|ch|tc|kr": "Manuale: Postura · Attacco su IV"
+	},
+	{
+		"id": "-1200001764",
+		"key": "item_name384472335",
+		"en|ch|tc|kr": "Manuale: Postura · Difesa su I"
+	},
+	{
+		"id": "-1200001765",
+		"key": "item_name384472336",
+		"en|ch|tc|kr": "Manuale: Postura · Difesa su II"
+	},
+	{
+		"id": "-1200001766",
+		"key": "item_name384472337",
+		"en|ch|tc|kr": "Manuale: Postura · Difesa su III"
+	},
+	{
+		"id": "-1200001767",
+		"key": "item_name384472338",
+		"en|ch|tc|kr": "Manuale: Postura · Difesa su IV"
+	},
+	{
+		"id": "-1200001768",
+		"key": "item_name384472339",
+		"en|ch|tc|kr": "Manuale: Postura · Resistenza I"
+	},
+	{
+		"id": "-1200001769",
+		"key": "item_name384472340",
+		"en|ch|tc|kr": "Manuale: Postura · Resistenza II"
+	},
+	{
+		"id": "-1200001770",
+		"key": "item_name384472341",
+		"en|ch|tc|kr": "Manuale: Postura · Resistenza III"
+	},
+	{
+		"id": "-1200001771",
+		"key": "item_name384472342",
+		"en|ch|tc|kr": "Manuale: Postura · Cura I"
+	},
+	{
+		"id": "-1200001772",
+		"key": "item_name384472343",
+		"en|ch|tc|kr": "Manuale: Postura · Cura II"
+	},
+	{
+		"id": "-1200001773",
+		"key": "item_name384472344",
+		"en|ch|tc|kr": "Manuale: Postura · Durata I"
+	},
+	{
+		"id": "-1200001774",
+		"key": "item_name384472345",
+		"en|ch|tc|kr": "Manuale: Postura · Durata II"
+	},
+	{
+		"id": "-1200001775",
+		"key": "item_name384472346",
+		"en|ch|tc|kr": "Manuale: Postura · Durata III"
+	},
+	{
+		"id": "-1200001776",
+		"key": "item_name384472347",
+		"en|ch|tc|kr": "Manuale: Postura · Accumula I"
+	},
+	{
+		"id": "-1200001777",
+		"key": "item_name384472348",
+		"en|ch|tc|kr": "Manuale: Ricarica dell'innesco I"
+	},
+	{
+		"id": "-1200001778",
+		"key": "item_name384472349",
+		"en|ch|tc|kr": "Manuale: Ricarica dell'innesco II"
+	},
+	{
+		"id": "-1200001779",
+		"key": "item_name384472350",
+		"en|ch|tc|kr": "Manuale: Ricarica dell'innesco III"
+	},
+	{
+		"id": "-1200001780",
+		"key": "item_name384472351",
+		"en|ch|tc|kr": "Manuale: Proiettili · Numero I"
+	},
+	{
+		"id": "-1200001781",
+		"key": "item_name384472352",
+		"en|ch|tc|kr": "Manuale: Proiettili · Numero II"
+	},
+	{
+		"id": "-1200001782",
+		"key": "item_name384472353",
+		"en|ch|tc|kr": "Manuale: Proiettili · Numero III"
+	},
+	{
+		"id": "-1200001783",
+		"key": "item_name384472354",
+		"en|ch|tc|kr": "Manuale: Colpi I"
+	},
+	{
+		"id": "-1200001784",
+		"key": "item_name384472355",
+		"en|ch|tc|kr": "Manuale: Colpi II"
+	},
+	{
+		"id": "-1200001785",
+		"key": "item_name384472356",
+		"en|ch|tc|kr": "Manuale: Stato · Probabilità I"
+	},
+	{
+		"id": "-1200001786",
+		"key": "item_name384472357",
+		"en|ch|tc|kr": "Manuale: Stato · Probabilità II"
+	},
+	{
+		"id": "-1200001787",
+		"key": "item_name384472358",
+		"en|ch|tc|kr": "Manuale: Stato · Probabilità III"
+	},
+	{
+		"id": "-1200001788",
+		"key": "item_name384472359",
+		"en|ch|tc|kr": "Manuale: Opzioni di potenza I"
+	},
+	{
+		"id": "-1200001789",
+		"key": "item_name384472360",
+		"en|ch|tc|kr": "Manuale: Opzioni di potenza II"
+	},
+	{
+		"id": "-1200001790",
+		"key": "doc_mastery_min",
+		"en|ch|tc|kr": "(min)"
 	}
 ]

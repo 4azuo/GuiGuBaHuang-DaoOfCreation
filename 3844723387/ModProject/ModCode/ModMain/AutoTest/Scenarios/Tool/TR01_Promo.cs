@@ -145,6 +145,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Tool
                 {
                     CloseAll(UIType.GodEye, UIType.PiscesPendant, UIType.DevilDemon);
                     foreach (var f in ForgeForms.ALL) SkillForgeEvent.Instance.Forms.Add(f);
+                    MasterAll();
                     GiveBasis(200);
                     FillEssence();
                     var t = Player.GetDynProperty(ModLib.Enum.UnitDynPropertyEnum.Talent);

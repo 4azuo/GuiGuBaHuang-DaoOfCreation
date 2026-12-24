@@ -65,6 +65,14 @@ namespace MOD_rLvJjS.Object
             public float SecMul { get; set; } = 1f;
         }
 
+        /// <summary>A tier of the mastery books (SkillForge.MasteryTiers).</summary>
+        public class _MasteryTier
+        {
+            public int Insight { get; set; }
+            public int Realm { get; set; }
+            public int Price { get; set; }
+        }
+
         /// <summary>A flaw of SkillForge.Flaws.</summary>
         public class _Flaw
         {
@@ -206,6 +214,38 @@ namespace MOD_rLvJjS.Object
             public List<string> TimeSpaceForms { get; set; } = new List<string> { "FieldTime" };
             /// <summary>The special zones and the root on the player (an NPC's forged art): strength / time x this.</summary>
             public float ZonePlayerFactor { get; set; } = 0.6f;
+            /// <summary>Mastery books (Helper/ForgeMastery): the limit of each series of numbers of Dao Insight without books, then
+            /// after each level (the last level: no limit but that of Dao Insight). Attack / Defense / Resist / Heal: % of a
+            /// stance; Duration: seconds of a stance; Stack: 1 = a stance may stack; Cooldown: fewest seconds between two
+            /// fires of a heart art; Count: projectiles, strikes of a rain, traps; Hits: of a strike / an aura; Status: chance %;
+            /// Boosts: share of the most of each power option. UnlockAllForms: no limit.</summary>
+            public Dictionary<string, List<float>> MasteryLimits { get; set; } = new Dictionary<string, List<float>>
+            {
+                ["Attack"] = new List<float> { 10, 20, 30, 40, 50 },
+                ["Defense"] = new List<float> { 10, 20, 30, 40, 50 },
+                ["Resist"] = new List<float> { 15, 30, 45, 60 },
+                ["Heal"] = new List<float> { 10, 20, 30 },
+                ["Duration"] = new List<float> { 6, 10, 15, 20 },
+                ["Stack"] = new List<float> { 0, 1 },
+                ["Cooldown"] = new List<float> { 10, 6, 3, 1 },
+                ["Count"] = new List<float> { 5, 7, 9, 15 },
+                ["Hits"] = new List<float> { 3, 5, 8 },
+                ["Status"] = new List<float> { 30, 50, 75, 100 },
+                ["Boosts"] = new List<float> { 0.34f, 0.67f, 1 },
+            };
+            /// <summary>How hard a mastery book is by tier (1..4): insight / realm to study it, price in a city.</summary>
+            public Dictionary<string, _MasteryTier> MasteryTiers { get; set; } = new Dictionary<string, _MasteryTier>
+            {
+                ["1"] = new _MasteryTier { Insight = 60, Realm = 2, Price = 3000 },
+                ["2"] = new _MasteryTier { Insight = 80, Realm = 3, Price = 12000 },
+                ["3"] = new _MasteryTier { Insight = 100, Realm = 5, Price = 40000 },
+                ["4"] = new _MasteryTier { Insight = 120, Realm = 7, Price = 100000 },
+            };
+            /// <summary>The cities sell the mastery books up to this tier, those of so many series a year; chance that a boss
+            /// leaves the next book of a series (of its realm or below).</summary>
+            public int MasteryShopTier { get; set; } = 2;
+            public int MasteryStock { get; set; } = 3;
+            public float MasteryBossChance { get; set; } = 0.06f;
             public int ManualPrice { get; set; } = 2000;
             public int ManualStock { get; set; } = 4;
             /// <summary>Martial arts created by NPCs sold as a copy in the manual shop of a city: how many a year (of NPCs alive,
@@ -309,6 +349,13 @@ namespace MOD_rLvJjS.Object
             public float CostPerStance10 { get; set; } = 2f;
             /// <summary>A % of resistance of a stance (ForgeStage.ResistPercent) is priced as this many % of attack.</summary>
             public float StanceResistWeight { get; set; } = 1.5f;
+            /// <summary>Duration of a stance: up to StanceFreeSec at the plain price, every second above it adds this share to the
+            /// price of its attack / defense / resistance (the heal comes once: not priced by the duration).</summary>
+            public float StanceFreeSec { get; set; } = 6f;
+            public float StancePricePerSec { get; set; } = 0.1f;
+            /// <summary>A stance that stacks (ForgeStage.StanceStack): creation points / Dao Essence of its attack and defense x this.</summary>
+            public float StanceStackPoints { get; set; } = 2.5f;
+            public float StanceStackEssence { get; set; } = 2.5f;
             /// <summary>Level of the monsters called = realm x this (the game scales monsters by level).</summary>
             public int SummonLevelPerGrade { get; set; } = 5;
             /// <summary>A monster called has at least this share of the caster's max HP / attack.</summary>

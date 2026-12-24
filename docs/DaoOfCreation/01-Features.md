@@ -153,7 +153,10 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
   uses the same body around the point of its figure). A forged step keeps its move and plays its effect (`ForgedSkill`).
   Flaws played by `ForgeBattle`; uses give comprehension points.
 - **Stance** (semi-active: cast from an active slot): heals and raises attack / defense for a while (`ForgeBattle.AddFor`:
-  one DynInt add handler a value, each cast a timed part of it) and may give a **resistance** (`ResistPercent`: chance to
+  one DynInt add handler a value, its timed parts in `TimedParts`). Cast again while it lasts (option of page 2,
+  `StanceStack`): **renewed** (default; one part an art and stage) or **stacking** (each cast one more part, no limit; dearer:
+  `StanceStack*`). A bonus is a percent of the value without the timed buffs of the mod (`ForgeBattle.WithoutBuffs`), never of
+  a buffed one; a might / guard field renews its own at each tick. Longer than `StanceFreeSec` it is dearer a second (TB-15). It may give a **resistance** (`ResistPercent`: chance to
   shrug off each status, knockback, pull, binding of a forged art; slowed time, gravity and gale that much weaker:
   `ForgeStatuses.Ward` / `Resists`).
 - **Summon**: monsters of the game fighting for the caster (`BattleUnitMgr.CreateUnitMonst` on the caster's side, level =
@@ -300,6 +303,33 @@ The forms (kinds, patterns, paths, releases, arrays, homing...) are learnt from 
   alive, not copies nor fusions, at most a realm above the player, none the player has; price `NpcArtPricePerGrade` x realm x
   quality: `NpcArtPrice`; once a year each: `NpcArtsBought`; the copy keeps the art: `DocApi.GiveCopy`);
 - known to everybody: attack, spell, step, projectile, strike. NPCs know all; a save of before keeps the forms of its arts.
+
+## Mastery books
+
+How far the numbers of Dao Insight go (`Helper/ForgeMastery.cs`, `Mod/SkillForgeEvent.Mastery.cs`; items 384472331..360 after
+those of the forms): without books each series has a low limit, each book studied raises it, **in order** (level 2 needs level
+1); the last level is the limit of Dao Insight itself. It keeps the strongest designs for later in the game.
+
+| Series | Without books, then by level | Tier of level 1 |
+|--------|------------------------------|-----------------|
+| `Attack`, `Defense` (stance) | 10, 20, 30, 40, 50 % | 1 |
+| `Resist` (stance) | 15, 30, 45, 60 % | 1 |
+| `Heal` (stance) | 10, 20, 30 % | 1 |
+| `Duration` (stance) | 6, 10, 15, 20 s | 1 |
+| `Stack` (stance cast again) | renewed only, may stack | 3 |
+| `Cooldown` (trigger of a heart art, not at the start of a battle) | at least 10, 6, 3, 1 s | 2 |
+| `Count` (projectiles, rain, traps) | 5, 7, 9, 15 | 1 |
+| `Hits` (strike, aura) | 3, 5, 8 | 1 |
+| `Status` (chance) | 30, 50, 75, 100 % | 1 |
+| `Boosts` (power options, share of the most of each) | 34, 67, 100 % | 2 |
+
+- Each level is a tier harder than the one before: insight / realm 60 / 2, 80 / 3, 100 / 5, 120 / 7 (`MasteryTiers`).
+- The cities sell tiers 1-2 (next level of `MasteryStock` series a year); a boss leaves the next level of a series, of its
+  realm or below (`MasteryBossChance`, besides the manuals).
+- Studied from the item window or by the Manuals button (those of the bag, in order); last page of the window of the manuals.
+- The sliders of the window stop at the limit ("(max)"); a design above it (draft, code, art library) is refused with the
+  book it needs (`MasteryError` in `CannotForge`). Arts already made keep working, a fusion keeps the numbers of its two arts,
+  NPCs have no limit; a save of before keeps the levels its arts need; `UnlockAllForms`: no limit.
 
 ## Special effects
 

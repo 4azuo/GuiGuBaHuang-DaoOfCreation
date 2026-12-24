@@ -36,8 +36,9 @@ namespace MOD_rLvJjS.Helper
         /// <summary>A monster (BattleUnitAttr id) called at <paramref name="pos"/> for <paramref name="lifeSec"/>; it
         /// stays there (<paramref name="stay"/>) or moves to fight.</summary>
         void Summon(int monsterId, Vector2 pos, float lifeSec, bool stay);
-        /// <summary>A stance on the caster: heal, attack and defense up (%) for <paramref name="lifeSec"/>.</summary>
-        void Stance(int healPercent, int attackPercent, int defensePercent, int resistPercent, float lifeSec);
+        /// <summary>The stance <paramref name="stage"/> (number <paramref name="index"/> of the art) on the caster: heal, attack and
+        /// defense up (%) for <paramref name="lifeSec"/>; cast again it is renewed, or added when it stacks.</summary>
+        void Stance(ForgeStage stage, int index, float lifeSec);
         /// <summary>The status of <paramref name="stage"/> put on a target hit by <paramref name="hitDamage"/>.</summary>
         void Status(object target, ForgeStage stage, long hitDamage);
         /// <summary>HP of a target (share of its max, 0..1); a status on it (conditions of the stages).</summary>
@@ -48,8 +49,9 @@ namespace MOD_rLvJjS.Helper
         int TakeMarks(object target);
         /// <summary>A target moved towards a point (a pulling field).</summary>
         void Pull(object target, Vector2 to, float distance);
-        /// <summary>The caster and its allies within a circle helped (a field) for <paramref name="sec"/>; how many.</summary>
-        int Support(ForgeFieldEnum field, Vector2 centre, float radius, float sec);
+        /// <summary>The caster and its allies within a circle helped by a field (stage number <paramref name="index"/> of the art)
+        /// for <paramref name="sec"/>, renewed at each of its ticks; how many.</summary>
+        int Support(ForgeFieldEnum field, int index, Vector2 centre, float radius, float sec);
         /// <summary>A special zone of <paramref name="stage"/> (slowed time, binding, gravity, gale) at a point for
         /// <paramref name="sec"/>: its id, 0 when its upkeep cannot be paid (it does not start).</summary>
         int Zone(ForgeStage stage, Vector2 centre, float radius, float sec);
@@ -467,7 +469,7 @@ namespace MOD_rLvJjS.Helper
                         var fx = Spawn(st, _world.CasterPos, 0, life);
                         _follow.Add(new KeyValuePair<double, IForgeFx>(_time + life, fx));
                         StanceCount++;
-                        _world.Stance(st.HealPercent, st.AttackPercent, st.DefensePercent, st.ResistPercent, life);
+                        _world.Stance(st, idx, life);
                     });
                     break;
                 case ForgePatternEnum.Clone:
@@ -520,7 +522,7 @@ namespace MOD_rLvJjS.Helper
                                 var centre = st.IsSupport ? _world.CasterPos : target;
                                 SpawnCount++;
                                 _world.Spawn(st.EffectPath, centre, st.Scale * f, st.AngleDeg, Math.Max(0.6f, every + 0.3f));
-                                if (st.IsSupport) { Helped += _world.Support(st.Field, centre, st.AreaRadius, every + 0.3f); return; }
+                                if (st.IsSupport) { Helped += _world.Support(st.Field, idx, centre, st.AreaRadius, every + 0.3f); return; }
                                 if (st.Field == ForgeFieldEnum.Pull)
                                     foreach (var x in _world.Targets().ToList())
                                         if ((x.Value - centre).magnitude <= st.AreaRadius + BODY_RADIUS) _world.Pull(x.Key, centre, ForgeFormula.Cfg.FieldPull);

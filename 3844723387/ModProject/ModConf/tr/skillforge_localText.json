@@ -3358,5 +3358,285 @@
 		"id": "-1200001734",
 		"key": "doc_manuals_where_boss",
 		"en|ch|tc|kr": "Âlem {0}-{1} bossları"
+	},
+	{
+		"id": "-1200001735",
+		"key": "doc_skillforge_stance_recast",
+		"en|ch|tc|kr": "Yeniden kullanım"
+	},
+	{
+		"id": "-1200001736",
+		"key": "doc_skillforge_stance_renew",
+		"en|ch|tc|kr": "Yenile"
+	},
+	{
+		"id": "-1200001737",
+		"key": "doc_skillforge_stance_stack",
+		"en|ch|tc|kr": "Biriktir"
+	},
+	{
+		"id": "-1200001738",
+		"key": "doc_help_stance_t",
+		"en|ch|tc|kr": "Duruşu yeniden kullanma"
+	},
+	{
+		"id": "-1200001739",
+		"key": "doc_help_stance",
+		"en|ch|tc|kr": "Duruş hâlâ sürerken kullanıldığında ne olur.\n\nYenile: saldırı ve savunmanın süresi baştan başlar, asla toplanmazlar. Biriktir: her kullanım onları bir kez daha ekler, her birinin kendi süresi vardır; çok daha fazla kavrayış ve Dao Özü ister. Her bonus, bu bonuslar olmadan saldırı ve savunmanın yüzdesidir.\n\n6 sn'den uzun bir duruş her saniye için daha pahalıdır. Direnç yalnızca yenilenir; iyileştirme her kullanımda gelir."
+	},
+	{
+		"id": "-1200001740",
+		"key": "doc_mastery_page",
+		"en|ch|tc|kr": "Ustalık"
+	},
+	{
+		"id": "-1200001741",
+		"key": "doc_mastery_src",
+		"en|ch|tc|kr": "Her seri seviye seviye çalışılır: ilk kitaplar şehirlerde satılır, daha zorlarını patronlar bırakır"
+	},
+	{
+		"id": "-1200001742",
+		"key": "doc_mastery_level",
+		"en|ch|tc|kr": "Seviye {0}/{1}, sınır: {2}"
+	},
+	{
+		"id": "-1200001743",
+		"key": "doc_mastery_next",
+		"en|ch|tc|kr": "Seviye {0} sınırı şuna genişletir: {1}"
+	},
+	{
+		"id": "-1200001744",
+		"key": "doc_mastery_order",
+		"en|ch|tc|kr": "Önce {0} çalış"
+	},
+	{
+		"id": "-1200001745",
+		"key": "doc_mastery_err",
+		"en|ch|tc|kr": "{0}: sınırın {1}. Önce {2} kitabını çalış"
+	},
+	{
+		"id": "-1200001746",
+		"key": "doc_mastery_desc",
+		"en|ch|tc|kr": "Dao Kavrayışının bir sınırını genişleten kitap. Bir serinin seviyeleri sırayla çalışılır: önce bir önceki öğrenilmelidir."
+	},
+	{
+		"id": "-1200001747",
+		"key": "doc_mastery_done",
+		"en|ch|tc|kr": "En yüksek seviye"
+	},
+	{
+		"id": "-1200001748",
+		"key": "doc_mastery_max",
+		"en|ch|tc|kr": "(maks.)"
+	},
+	{
+		"id": "-1200001749",
+		"key": "doc_mastery_attack",
+		"en|ch|tc|kr": "Duruş · Saldırı artışı"
+	},
+	{
+		"id": "-1200001750",
+		"key": "doc_mastery_defense",
+		"en|ch|tc|kr": "Duruş · Savunma artışı"
+	},
+	{
+		"id": "-1200001751",
+		"key": "doc_mastery_resist",
+		"en|ch|tc|kr": "Duruş · Direnç"
+	},
+	{
+		"id": "-1200001752",
+		"key": "doc_mastery_heal",
+		"en|ch|tc|kr": "Duruş · İyileştirme"
+	},
+	{
+		"id": "-1200001753",
+		"key": "doc_mastery_duration",
+		"en|ch|tc|kr": "Duruş · Süre"
+	},
+	{
+		"id": "-1200001754",
+		"key": "doc_mastery_stack",
+		"en|ch|tc|kr": "Duruş · Biriktir"
+	},
+	{
+		"id": "-1200001755",
+		"key": "doc_mastery_cooldown",
+		"en|ch|tc|kr": "Tetikleyici bekleme süresi"
+	},
+	{
+		"id": "-1200001756",
+		"key": "doc_mastery_count",
+		"en|ch|tc|kr": "Mermiler · Sayı"
+	},
+	{
+		"id": "-1200001757",
+		"key": "doc_mastery_hits",
+		"en|ch|tc|kr": "İsabet"
+	},
+	{
+		"id": "-1200001758",
+		"key": "doc_mastery_status",
+		"en|ch|tc|kr": "Durum · Şans"
+	},
+	{
+		"id": "-1200001759",
+		"key": "doc_mastery_boosts",
+		"en|ch|tc|kr": "Güç seçenekleri"
+	},
+	{
+		"id": "-1200001760",
+		"key": "item_name384472331",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Saldırı artışı I"
+	},
+	{
+		"id": "-1200001761",
+		"key": "item_name384472332",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Saldırı artışı II"
+	},
+	{
+		"id": "-1200001762",
+		"key": "item_name384472333",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Saldırı artışı III"
+	},
+	{
+		"id": "-1200001763",
+		"key": "item_name384472334",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Saldırı artışı IV"
+	},
+	{
+		"id": "-1200001764",
+		"key": "item_name384472335",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Savunma artışı I"
+	},
+	{
+		"id": "-1200001765",
+		"key": "item_name384472336",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Savunma artışı II"
+	},
+	{
+		"id": "-1200001766",
+		"key": "item_name384472337",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Savunma artışı III"
+	},
+	{
+		"id": "-1200001767",
+		"key": "item_name384472338",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Savunma artışı IV"
+	},
+	{
+		"id": "-1200001768",
+		"key": "item_name384472339",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Direnç I"
+	},
+	{
+		"id": "-1200001769",
+		"key": "item_name384472340",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Direnç II"
+	},
+	{
+		"id": "-1200001770",
+		"key": "item_name384472341",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Direnç III"
+	},
+	{
+		"id": "-1200001771",
+		"key": "item_name384472342",
+		"en|ch|tc|kr": "El Kitabı: Duruş · İyileştirme I"
+	},
+	{
+		"id": "-1200001772",
+		"key": "item_name384472343",
+		"en|ch|tc|kr": "El Kitabı: Duruş · İyileştirme II"
+	},
+	{
+		"id": "-1200001773",
+		"key": "item_name384472344",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Süre I"
+	},
+	{
+		"id": "-1200001774",
+		"key": "item_name384472345",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Süre II"
+	},
+	{
+		"id": "-1200001775",
+		"key": "item_name384472346",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Süre III"
+	},
+	{
+		"id": "-1200001776",
+		"key": "item_name384472347",
+		"en|ch|tc|kr": "El Kitabı: Duruş · Biriktir I"
+	},
+	{
+		"id": "-1200001777",
+		"key": "item_name384472348",
+		"en|ch|tc|kr": "El Kitabı: Tetikleyici bekleme süresi I"
+	},
+	{
+		"id": "-1200001778",
+		"key": "item_name384472349",
+		"en|ch|tc|kr": "El Kitabı: Tetikleyici bekleme süresi II"
+	},
+	{
+		"id": "-1200001779",
+		"key": "item_name384472350",
+		"en|ch|tc|kr": "El Kitabı: Tetikleyici bekleme süresi III"
+	},
+	{
+		"id": "-1200001780",
+		"key": "item_name384472351",
+		"en|ch|tc|kr": "El Kitabı: Mermiler · Sayı I"
+	},
+	{
+		"id": "-1200001781",
+		"key": "item_name384472352",
+		"en|ch|tc|kr": "El Kitabı: Mermiler · Sayı II"
+	},
+	{
+		"id": "-1200001782",
+		"key": "item_name384472353",
+		"en|ch|tc|kr": "El Kitabı: Mermiler · Sayı III"
+	},
+	{
+		"id": "-1200001783",
+		"key": "item_name384472354",
+		"en|ch|tc|kr": "El Kitabı: İsabet I"
+	},
+	{
+		"id": "-1200001784",
+		"key": "item_name384472355",
+		"en|ch|tc|kr": "El Kitabı: İsabet II"
+	},
+	{
+		"id": "-1200001785",
+		"key": "item_name384472356",
+		"en|ch|tc|kr": "El Kitabı: Durum · Şans I"
+	},
+	{
+		"id": "-1200001786",
+		"key": "item_name384472357",
+		"en|ch|tc|kr": "El Kitabı: Durum · Şans II"
+	},
+	{
+		"id": "-1200001787",
+		"key": "item_name384472358",
+		"en|ch|tc|kr": "El Kitabı: Durum · Şans III"
+	},
+	{
+		"id": "-1200001788",
+		"key": "item_name384472359",
+		"en|ch|tc|kr": "El Kitabı: Güç seçenekleri I"
+	},
+	{
+		"id": "-1200001789",
+		"key": "item_name384472360",
+		"en|ch|tc|kr": "El Kitabı: Güç seçenekleri II"
+	},
+	{
+		"id": "-1200001790",
+		"key": "doc_mastery_min",
+		"en|ch|tc|kr": "(min.)"
 	}
 ]

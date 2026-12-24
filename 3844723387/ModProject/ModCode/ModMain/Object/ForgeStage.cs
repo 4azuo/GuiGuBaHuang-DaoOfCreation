@@ -63,6 +63,11 @@ namespace MOD_rLvJjS.Object
         /// <summary>Stance: chance (%) to shrug off each harmful effect of a forged art (statuses, pulls, binding zones) for
         /// LifeMs; a zone that acts all the time (time slowed, gravity, gale) is that much weaker.</summary>
         public int ResistPercent { get; set; }
+        /// <summary>Stance cast again while it lasts: true - its attack / defense are added once more (each cast its own end),
+        /// dearer (StanceStackPoints, StanceStackEssence); false - only renewed. Written only when true (the codes of the arts
+        /// without it stay the same).</summary>
+        [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+        public bool StanceStack { get; set; }
 
         /// <summary>Status put on the targets hit (page 3): which, chance of a hit (%), how long (s).</summary>
         public ForgeStatusEnum Status { get; set; }

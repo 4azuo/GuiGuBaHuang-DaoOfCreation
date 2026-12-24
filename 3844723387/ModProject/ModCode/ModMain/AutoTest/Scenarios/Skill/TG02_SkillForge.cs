@@ -71,6 +71,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
         /// <summary>Builds the scenario and its steps.</summary>
         public Scenario Create()
         {
+            var renewedPoints = 0f;
             float essenceBefore = 0;
             string learntId = null;
             var chosenBase = 0;
@@ -82,6 +83,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     CloseAll(UIType.TextInfo, UIType.TextInfoLong);
                     c.Assert(SkillForgeEvent.Instance != null, "SkillForgeEvent loaded in the save");
                     SkillForgeEvent.Instance.GiveStarterEffects();
+                    // the highest numbers of the window (the limits without books: TG-12)
+                    MasterAll();
                     // some basis of every attribute (small and medium effects; large ones / ultimates still refused)
                     GiveBasis(ForgeFormula.Cfg.ReqMedium);
                     // insight enough for the spell of the test (5 projectiles, a status, power options: more with Taoist)
@@ -291,11 +294,22 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(SkillForgeEvent.FlawDisabled(ForgeFlawEnum.ShortReach) && SkillForgeEvent.FlawDisabled(ForgeFlawEnum.Wild), "stance: short reach and wild aim disabled");
                     c.Snap("flaws-idle");
                 }, 1500)
-                .Step("stance, trap, field", c =>
+                .Step("stance", c =>
                 {
                     SkillForgeEvent.ShowTab(SkillForgeEvent.TAB_SETTINGS);
                     c.Assert(SkillForgeEvent.ShownParams.SequenceEqual(new[] { "DelayMs", "Scale", "AngleDeg", "LifeMs", "HealPercent", "AttackPercent", "DefensePercent", "ResistPercent" }), $"numbers of a stance ({string.Join(", ", SkillForgeEvent.ShownParams)})");
                     c.Info($"stance: {SkillForgeEvent.SettingsText?.Replace("\n", " | ")}");
+                    // cast again: renewed by default, stacking is dearer
+                    renewedPoints = SkillForgeEvent.DraftPoints();
+                    c.Assert(!SkillForgeEvent.Draft.StanceStack, "a stance is renewed by default");
+                    SkillForgeEvent.SetStanceStack(true);
+                    c.Assert(SkillForgeEvent.Draft.StanceStack && SkillForgeEvent.DraftPoints() > renewedPoints, $"stacking needs more insight ({renewedPoints} -> {SkillForgeEvent.DraftPoints()})");
+                    c.Snap("stance-stack");
+                }, 1500)
+                .Step("stance renewed, trap, field", c =>
+                {
+                    SkillForgeEvent.SetStanceStack(false);
+                    c.Assert(System.Math.Abs(SkillForgeEvent.DraftPoints() - renewedPoints) < 0.05f, "renewed again: its price back");
                     // trap: count (at most 5), trigger radius, how long it waits; field: radius, duration, interval
                     SkillForgeEvent.SetDraft(ForgeFormula.SKILL_RIGHT, ForgePatternEnum.Trap);
                     c.AssertEqual(ForgePatternEnum.Trap, SkillForgeEvent.Draft?.Pattern, "pattern trap");

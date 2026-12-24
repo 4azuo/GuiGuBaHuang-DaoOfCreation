@@ -13,7 +13,7 @@ namespace MOD_rLvJjS.Mod
     /// <summary>
     /// The window of the manuals (button Manuals of Dao Insight; Dao Insight closed, opened again by Back), in the look of
     /// the information windows of Taoist (ModLib PanelKit, a rail of pages on the left): a page each group of forms (basic,
-    /// advanced, special), where its manuals come from, then a card each form, known first: what it opens in Dao Insight,
+    /// advanced, special) and one of the mastery books (SkillForgeEvent.Mastery), where its manuals come from, then a card each form, known first: what it opens in Dao Insight,
     /// the insight and realm its study needs (the player's own beside them), where its manual is found, whether one is in the
     /// bag. The manuals of the bag the player can study are studied when the window opens (told on top).
     /// </summary>
@@ -30,11 +30,12 @@ namespace MOD_rLvJjS.Mod
         private static readonly string[] MANUAL_GROUP_KEYS = { "doc_manuals_basic", "doc_manuals_advanced", "doc_manuals_special" };
 
         /// <summary>Opens the window of the manuals on a page (Dao Insight closed).</summary>
-        public static void OpenManuals(List<string> learnt, int page = 0)
+        public static void OpenManuals(List<string> learnt, int page = 0, List<string> learntMastery = null)
         {
             CloseWindow();
             CloseManuals(false);
             ManualsLearntNow = learnt ?? new List<string>();
+            MasteryLearntNow = learntMastery ?? new List<string>();
             UICustom1.WhenFree(() => BuildManuals(page));
         }
 
@@ -54,6 +55,7 @@ namespace MOD_rLvJjS.Mod
         private static void BuildManuals(int page)
         {
             ManualCards.Clear();
+            MasteryCards.Clear();
             var ui = ManualsWindow = new UICustom1(GameTool.LS("doc_form_manuals"), GameTool.LS("doc_manuals_back"), () => CloseManuals(true));
             ui.IsShowNavigationButtons = true;
             for (var i = 0; i < MANUAL_GROUPS.Length; i++)
@@ -61,10 +63,14 @@ namespace MOD_rLvJjS.Mod
                 ui.AddPage();
                 FillManualsPage(ui, i);
             }
+            // the last page: the mastery books
+            ui.AddPage();
+            FillMasteryPage(ui);
             ui.Pages[Math.Max(0, Math.Min(page, ui.Pages.Count - 1))].Active();
             try
             {
                 var names = MANUAL_GROUPS.Select((forms, i) => $"{GameTool.LS(MANUAL_GROUP_KEYS[i])} {forms.Count(f => Instance?.KnowsForm(f) ?? false)}/{forms.Length}").ToList();
+                names.Add($"{GameTool.LS("doc_mastery_page")} {ForgeMastery.KEYS.Sum(LevelOf)}/{ForgeMastery.KEYS.Sum(ForgeMastery.Levels)}");
                 ManualsRail = UISideRail.ForPages(ui, GameTool.LS("doc_manuals_rail"), names);
             }
             catch (Exception ex)
@@ -179,12 +185,12 @@ namespace MOD_rLvJjS.Mod
         }
 
         /// <summary>The insight and realm the study of a form needs, the player's own beside them (red: short).</summary>
-        public static string ManualNeeds(string f, WorldUnitBase w)
+        public static string ManualNeeds(string f, WorldUnitBase w) => StudyNeedsText(ForgeForms.InsightFor(f), ForgeForms.RealmFor(f), w);
+
+        private static string StudyNeedsText(int ni, int nr, WorldUnitBase w)
         {
             var insight = Talent(w);
             var realm = w?.GetGradeLvl() ?? 1;
-            var ni = ForgeForms.InsightFor(f);
-            var nr = ForgeForms.RealmFor(f);
             return $"{Paint(insight + 0.001f >= ni ? GOOD : BAD, LocalTextHelper.LSF("doc_manuals_insight", ni, insight.ToString("0")))}   {Paint(realm >= nr ? GOOD : BAD, LocalTextHelper.LSF("doc_manuals_realm", nr, realm))}";
         }
 
