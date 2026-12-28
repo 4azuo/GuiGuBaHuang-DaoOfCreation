@@ -509,9 +509,10 @@ namespace MOD_rLvJjS.Mod
             var level = ForgeFormula.RollQuality(QualityScore(w) + ForgeFormula.FlawQuality(flaws, type, stages, trigger, triggerValue) + ForgeFormula.LeftoverQuality(points, ForgeFormula.PointsLimit(Talent(w))), _random);
             var bases = SkillHelper.GetMartialBaseIds((MartialType)type, grade);
             if (bases.Count == 0) { error = GameTool.LS("doc_skillforge_failed"); return null; }
-            // the base chosen by the player (its icon), else a random one
-            // the base chosen by the player (its icon), else a random one among those whose icon suits the effect
-            var suited = EffectCatalogHelper.Icons.Suited(bases, EffectCatalogHelper.Find(stages[0].EffectPath)?.Attributes(), b => IconName(b, type));
+            // the base chosen by the player (its icon), else a random one among those that suit the effect
+            var suited = SuitedBases(bases, type, new[] { EffectCatalogHelper.Find(stages[0].EffectPath) });
+            // an attack: never a base of another basis than its effect (a draft kept from before)
+            if (ForgeFormula.IsAttack(type) && !suited.Contains(baseId)) baseId = 0;
             // a heart art: a base of the element of its effect (the basis it asks to be learnt)
             if (type == ForgeFormula.ABILITY && !bases.Contains(baseId)) suited = HeartBases.ForEffect(EffectCatalogHelper.Find(stages[0].EffectPath), bases);
             var prop = SkillHelper.NewMartial((MartialType)type, bases.Contains(baseId) ? baseId : suited[_random.Next(suited.Count)], grade, level);
@@ -539,6 +540,30 @@ namespace MOD_rLvJjS.Mod
             DocStats.Created(book, w.IsPlayer(), points, ForgeFormula.PointsLimit(Talent(w)));
             DebugHelper.WriteLine($"Dao Insight: {w.GetName()} made '{book.Name}' ({(MartialType)type}, grade {grade}, level {level}, {stages.Count} stage(s)) {book.SoleId}");
             return book;
+        }
+
+        /// <summary>
+        /// The bases that suit the effects, the best icon first. An attack: those of the basis of the effects (the game asks
+        /// the basis of the base to learn the art and shows it as its kind: a palm art with a red icon is no fire art). Effects
+        /// without a basis, a step, or no such base at the realm: those whose icon shows an element of the effects.
+        /// </summary>
+        public static List<int> SuitedBases(IList<int> bases, int type, IList<EffectCatalogItem> effects)
+        {
+            var looks = effects.Where(e => e != null).SelectMany(e => e.Attributes()).Distinct().ToList();
+            if (ForgeFormula.IsAttack(type))
+            {
+                var kinds = ForgeFormula.BasTypesOf(effects);
+                var of = bases.Where(b => kinds.Contains(AttackBasType(b))).ToList();
+                if (of.Count > 0) return of.OrderByDescending(b => EffectCatalogHelper.Icons.Score(IconName(b, type), looks)).ToList();
+            }
+            return EffectCatalogHelper.Icons.Suited(bases, looks, b => IconName(b, type));
+        }
+
+        /// <summary>The basis (basType) of a base of attack art, null when it is not one.</summary>
+        public static string AttackBasType(int baseId)
+        {
+            try { return g.conf.battleSkillAttack.GetItem(baseId)?.basType; }
+            catch { return null; }
         }
 
         /// <summary>The default name of a stage: element + pattern + kind words.</summary>

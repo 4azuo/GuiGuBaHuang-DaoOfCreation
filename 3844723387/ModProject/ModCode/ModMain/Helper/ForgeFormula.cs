@@ -813,6 +813,15 @@ namespace MOD_rLvJjS.Helper
             ["thunder"] = "basisThunder", ["wind"] = "basisWind", ["earth"] = "basisEarth", ["wood"] = "basisWood",
         };
 
+        /// <summary>
+        /// The kinds of base (basType of the game: "basFire") an attack art of these effects may take: for each effect its first
+        /// element with a basis, the one Requirement asks. Empty: no effect with a basis (light, dark, none).
+        /// </summary>
+        public static List<string> BasTypesOf(IEnumerable<EffectCatalogItem> effects) =>
+            (effects ?? Enumerable.Empty<EffectCatalogItem>())
+                .Select(e => e?.Element?.FirstOrDefault(x => BASIS_OF.ContainsKey(x)))
+                .Where(el => el != null).Select(el => HeartBases.BasType(BASIS_OF[el])).Distinct().ToList();
+
         /// <summary>The monsters of a summon stay where they are called: chosen so, or a monster that stands still in the game.</summary>
         public static bool SummonStays(ForgeStage s) =>
             s != null && (s.SummonStay || (SummonCatalogHelper.All.FirstOrDefault(x => x.Id == s.SummonId)?.StandsStill ?? false));

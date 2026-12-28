@@ -66,7 +66,9 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
    is the one its effect already needs; the label shows it, what it needs and what the player has (red: short). The
    name and description typed are those of the book (ModLib 2.4.17: `ChangeAct` of the inputs; before, the default name
    stayed); while the player types, the keys of the game do nothing (ModLib `UIInputFocusGuard`). The icon is the base martial
-   art: its skill icon of the atlas CommonSkillIcon, only those whose tags (`ModConf/skillforge_icontags.json`, from
+   art: its skill icon of the atlas CommonSkillIcon. An attack: only the bases of the basis its effect asks
+   (`SkillForgeEvent.SuitedBases`, `basType` of BattleSkillAttack: the kind the game shows and asks to learn the art); an
+   effect without a basis, a step: those whose tags (`ModConf/skillforge_icontags.json`, from
    `GuiGuBaHuang-ModLib/docs/GameAssets/SkillIcons/tags.json`) share an element of the effect; random when none is chosen.
    The cast (`Helper/ForgeSim`, played again and again) goes from the player to a target NPC (their battle models, `BattleModelTool`)
    with hit numbers, hit power, quality odds, Dao Essence. The basis of the element of the effect is needed (by its size).
@@ -244,7 +246,7 @@ stages, learnt at once.
   their damage x hits and reach, a condition for each later stage (previous stage hit - not after a stage that never hits -,
   target below half HP, target with a status, read on the enemies within reach of where the stage acts: `ConditionReach`; a
   status its own art makes sure of gives half the bonus: `ConditionSelf*`): it hits harder, skipped when the condition fails;
-  the icon (base art) chosen among those that suit the effects of the stages, name / description.
+  the icon (base art) chosen among those that suit the effects of the stages (an attack: of their basis), name / description.
 - A fusion: realm and quality the mean of the two (a chance of +1), power options the higher of each, flaws of both, MP of
   both + `FusionMpPercent`, cooldown the longest x `FusionCooldownMul`, Dao Essence by the fused art x `FusionEssenceFactor`
   (at least `FusionCost`), at most `MaxStages` stages, the insight of the player at most; game icons

@@ -462,11 +462,15 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     // the icon: the third base of the kind
                     c.Info($"icons: {SkillForgeEvent.IconsShown} shown of {SkillForgeEvent.IconBases.Count} bases");
                     c.Assert(SkillForgeEvent.IconsShown > 0, "icons of the martial arts of the kind shown");
-                    // only the icons that suit the effect (its elements vs the tags of the pictures), when some do
+                    // only the bases of the basis of the effect (a fire effect made a palm art, 2026-12); no basis: by the pictures
                     var all = SkillHelper.GetMartialBaseIds((MartialType)SkillForgeEvent.DraftType, Player.GetGradeLvl());
                     var suit = all.Count(b => EffectCatalogHelper.Icons.Score(SkillForgeEvent.IconName(b, SkillForgeEvent.DraftType), SkillForgeEvent.Selected?.Attributes()) > 0);
                     c.Info($"elements {string.Join(", ", (SkillForgeEvent.Selected?.Attributes() ?? new List<string>()))}: {SkillForgeEvent.IconBases.Count} icons offered of {all.Count} ({suit} suit)");
-                    if (suit > 0)
+                    var kinds = ForgeFormula.BasTypesOf(new[] { SkillForgeEvent.Selected });
+                    var ofKind = all.Count(b => kinds.Contains(SkillForgeEvent.AttackBasType(b)));
+                    if (ofKind > 0)
+                        c.Assert(SkillForgeEvent.IconBases.Count == ofKind && SkillForgeEvent.IconBases.All(b => kinds.Contains(SkillForgeEvent.AttackBasType(b))), $"only the bases of the basis of the effect ({string.Join(", ", kinds)})");
+                    else if (suit > 0)
                         c.Assert(SkillForgeEvent.IconBases.Count == suit && SkillForgeEvent.IconBases.All(b => EffectCatalogHelper.Icons.Score(SkillForgeEvent.IconName(b, SkillForgeEvent.DraftType), SkillForgeEvent.Selected?.Attributes()) > 0), "only the icons that suit the effect");
                     c.Assert(SkillForgeEvent.DistinctIconsShown >= System.Math.Min(2, SkillForgeEvent.IconBases.Count), $"skill icons of the game, each base its own ({SkillForgeEvent.DistinctIconsShown} different)");
                     SkillForgeEvent.ClickIcon(System.Math.Min(2, SkillForgeEvent.IconBases.Count - 1));

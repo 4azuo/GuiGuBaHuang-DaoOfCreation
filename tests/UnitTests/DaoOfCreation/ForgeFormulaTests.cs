@@ -507,6 +507,18 @@ namespace UnitTests.DaoOfCreation
             Check.True(ForgeFormula.HitTypes(null).Key == 0, "no element");
         }
 
+        [TestMethod, Description("Bases of an attack art: the basis its effect asks (the first element with one), none for light / dark")]
+        public void BasTypesOf_SameAsRequirement()
+        {
+            var fire = new EffectCatalogItem { Element = new List<string> { "light", "fire", "palm" }, Size = "large" };
+            var frost = new EffectCatalogItem { Element = new List<string> { "frost" } };
+            var light = new EffectCatalogItem { Element = new List<string> { "light", "dark" } };
+            Check.Eq("basFire", string.Join(",", ForgeFormula.BasTypesOf(new[] { fire })), "fire first: a fire base, not a palm one");
+            Check.Eq("basisFire", ForgeFormula.Requirement(fire, ForgeFormula.ULTIMATE).Value.Key, "the basis asked is the same");
+            Check.Eq("basFire,basFroze", string.Join(",", ForgeFormula.BasTypesOf(new[] { fire, frost, fire, light, null })), "a fusion: the basis of each effect");
+            Check.Eq(0, ForgeFormula.BasTypesOf(new[] { light, null }).Count, "light / dark: no basis");
+        }
+
         [TestMethod, Description("Extra hits: a projectile costs more than another hit; with Taoist x TaoistExtraHitMul (points and Dao Essence)")]
         public void ExtraHits_ProjectileAndTaoist()
         {

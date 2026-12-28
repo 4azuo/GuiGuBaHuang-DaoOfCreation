@@ -170,12 +170,6 @@ namespace MOD_rLvJjS.Mod
         public static float FusionEssence(ForgedBook a, ForgedBook b) =>
             (float)Math.Round(Math.Max(Cfg.FusionCost, ForgeFormula.Cost(a.MartialType, FusedStages(a, b), FusedFlaws(a, b), a.Trigger, a.TriggerValue) * Cfg.FusionEssenceFactor), 1);
 
-        /// <summary>The elements of the effects of the stages of a fusion (icons that suit it).</summary>
-        public static EffectCatalogItem FusedLook(ForgedBook a, ForgedBook b) => new EffectCatalogItem
-        {
-            Element = a.Stages.Concat(b.Stages).Select(s => EffectCatalogHelper.Find(s.EffectPath)).Where(e => e != null).SelectMany(e => e.Element).Distinct().ToList(),
-        };
-
         /// <summary>The flaws of a fusion: those of both.</summary>
         public static List<ForgeFlawEnum> FusedFlaws(ForgedBook a, ForgedBook b) =>
             (a.Flaws ?? new List<ForgeFlawEnum>()).Concat(b.Flaws ?? new List<ForgeFlawEnum>()).Distinct().ToList();
@@ -466,14 +460,15 @@ namespace MOD_rLvJjS.Mod
             return b == null ? null : SkillIcon(BaseOf(soleId), b.MartialType, b.Level);
         }
 
-        /// <summary>The bases of the kind at the realm of the fusion whose icons suit its effects; the first art's base chosen by default.</summary>
+        /// <summary>The bases of the kind at the realm of the fusion that suit its effects (SuitedBases); the first art's base chosen by default.</summary>
         private static void LoadFusionIcons()
         {
             var a = Book(FusionPicks[0]);
             var b = Book(FusionPicks[1]);
             if (a == null || b == null) return;
             var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, FusedGrade(a, b)));
-            FusionIconBases = EffectCatalogHelper.Icons.Suited(SkillHelper.GetMartialBaseIds((MartialType)a.MartialType, grade), FusedLook(a, b)?.Attributes(), x => IconName(x, a.MartialType));
+            FusionIconBases = SuitedBases(SkillHelper.GetMartialBaseIds((MartialType)a.MartialType, grade), a.MartialType,
+                a.Stages.Concat(b.Stages).Select(s => EffectCatalogHelper.Find(s.EffectPath)).ToList());
             var baseA = BaseOf(a.SoleId);
             if (FusionBaseId == 0 || !FusionIconBases.Contains(FusionBaseId)) FusionBaseId = FusionIconBases.Contains(baseA) ? baseA : FusionIconBases.FirstOrDefault();
             ShowFusionIcons(Math.Max(0, FusionIconBases.IndexOf(FusionBaseId)) / FUSION_ICONS);

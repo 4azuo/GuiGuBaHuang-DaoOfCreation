@@ -2154,8 +2154,8 @@ namespace MOD_rLvJjS.Mod
         private static void LoadIcons()
         {
             var grade = Math.Max(MIN_GRADE, Math.Min(MAX_GRADE, g.world.playerUnit.GetGradeLvl()));
-            // only the icons that suit the effect (their pictures: SkillIconHelper), all when none does
-            IconBases = EffectCatalogHelper.Icons.Suited(SkillHelper.GetMartialBaseIds((MartialType)DraftType, grade), Selected?.Attributes(), b => IconName(b, DraftType));
+            // only the bases that suit the effect (an attack: of its basis; else by their pictures), all when none does
+            IconBases = SuitedBases(SkillHelper.GetMartialBaseIds((MartialType)DraftType, grade), DraftType, new[] { Selected });
             if (!IconBases.Contains(DraftBaseId)) DraftBaseId = 0;
             ShowIcons(DraftBaseId > 0 ? IconBases.IndexOf(DraftBaseId) / ICONS : 0);
         }
