@@ -56,6 +56,10 @@ namespace UnitTests.DaoOfCreation
             var dup = ArtUploadAnswer.Read(409, "{\"error\":\"duplicate\",\"id\":7}");
             Check.Eq(ArtUploadAnswer.DUPLICATE, dup.Result, "409 duplicate");
             Check.Eq(7L, dup.Id, "the id of the art uploaded before");
+            var taken = ArtUploadAnswer.Read(409, "{\"error\":\"taken\",\"id\":9}");
+            Check.True(taken.Result == ArtUploadAnswer.TAKEN && taken.Id == 9, "409 taken: the art of another player");
+            var hidden = ArtUploadAnswer.Read(409, "{\"error\":\"taken\"}");
+            Check.True(hidden.Result == ArtUploadAnswer.TAKEN && hidden.Id == 0, "409 taken by a hidden art: no id");
             var slot = ArtUploadAnswer.Read(409, "{\"error\":\"no_slot\",\"max\":5}");
             Check.Eq(ArtUploadAnswer.NO_SLOT, slot.Result, "409 no_slot");
             Check.Eq(5, slot.Max, "the slots");
@@ -89,7 +93,7 @@ namespace UnitTests.DaoOfCreation
         {
             var keys = JArray.Parse(File.ReadAllText(TestSetup.Repo("3844723387", "ModProject", "ModConf", "website_localText.json")))
                 .Select(x => (string)x["key"]).ToList();
-            foreach (var r in new[] { ArtUploadAnswer.OK, ArtUploadAnswer.DUPLICATE, ArtUploadAnswer.NO_SLOT, ArtUploadAnswer.INVALID_CODE,
+            foreach (var r in new[] { ArtUploadAnswer.OK, ArtUploadAnswer.DUPLICATE, ArtUploadAnswer.TAKEN, ArtUploadAnswer.NO_SLOT, ArtUploadAnswer.INVALID_CODE,
                 ArtUploadAnswer.INVALID_DESIGN, ArtUploadAnswer.SIGNED_OUT, ArtUploadAnswer.PERMISSION, ArtUploadAnswer.BANNED,
                 ArtUploadAnswer.OUTDATED, ArtUploadAnswer.BUSY, ArtUploadAnswer.UNREACHABLE, ArtUploadAnswer.ERROR })
                 Check.True(keys.Contains(ArtUpload.TextKey(r)), "text of " + r, ArtUpload.TextKey(r));

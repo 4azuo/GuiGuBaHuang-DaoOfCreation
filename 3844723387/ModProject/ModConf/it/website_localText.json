@@ -498,5 +498,10 @@
 		"id": "-1200003099",
 		"key": "doc_lib_err_unsupported",
 		"en|ch|tc|kr": "Il sito non può ancora farlo: riprova dopo il suo aggiornamento."
+	},
+	{
+		"id": "-1200003100",
+		"key": "doc_web_err_taken",
+		"en|ch|tc|kr": "Questa arte marziale è già nella biblioteca, caricata da un altro giocatore.\n{1}"
 	}
 ]

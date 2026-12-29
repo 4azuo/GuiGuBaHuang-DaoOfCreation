@@ -92,7 +92,8 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
   `X-Fouru-Mod: tol/dao-of-creation@<version>`, the permissions of the website for that client):
   - "Upload" (under "Copy code") sends the selected draft (`Helper/ArtUpload.cs`: POST `/api/integrate/tol/v1/arts` with
     its DOC1 code, name and description, permission `arts:upload`); the answer told: the page of the art, already uploaded
-    (its page), no slot left (the slots of the account), a design the game cannot make, and the errors below.
+    (its page), the same design uploaded by another player (409 `taken`: its page, none when that art is hidden; name,
+    description and icon do not count), no slot left (the slots of the account), a design the game cannot make, and the errors below.
   - "Art library" (under "Paste code") opens the **Art Library window** (`SkillForgeEvent.Browse.cs`, `Helper/ArtLibrary.cs`;
     Dao Insight is closed under it, "Back" opens it again on its drafts with the draft learnt last selected):
     - three lists: **All arts**, **My arts** (`author=<the account>`: with the hidden ones) and **Liked** (`liked=1`: the
@@ -113,7 +114,7 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
       question: the draft selected in Dao Insight when the library was opened becomes its design (PATCH `/tol/v1/arts/{id}`
       with its code only; the website checks it as an upload and keeps the id, name, description, likes and copies; the
       art answered is shown in its place, with the date of its design). Refused: not a DOC1, against the rules of the game,
-      another of the player's arts has it (its page); a website older than the call: "cannot do this yet";
+      another of the player's arts has it (its page), an art of another player has it (`taken`); a website older than the call: "cannot do this yet";
     - one call at a time (the buttons wait), its failure told in the window or in a message (not found, signed out, no
       permission, banned or muted, one's own art, refused change or design, too many calls, maintenance, mod too old, no
       answer).

@@ -136,6 +136,7 @@ namespace MOD_rLvJjS.Helper
                 case ArtLibraryAnswer.INVALID_CODE: return "doc_web_err_invalid_code";
                 case ArtLibraryAnswer.INVALID_DESIGN: return "doc_web_err_invalid_design";
                 case ArtLibraryAnswer.DUPLICATE: return "doc_web_err_duplicate";
+                case ArtLibraryAnswer.TAKEN: return "doc_web_err_taken";
                 case ArtLibraryAnswer.UNSUPPORTED: return "doc_lib_err_unsupported";
                 case ArtLibraryAnswer.OUTDATED: return "doc_web_err_outdated";
                 case ArtLibraryAnswer.BUSY: return "doc_lib_err_busy";
@@ -234,10 +235,12 @@ namespace MOD_rLvJjS.Helper
         public const string BANNED = "banned";
         public const string OWN_ART = "own_art";
         public const string INVALID = "invalid";
-        /// <summary>A new design refused: not a DOC1 code / against the rules of the game / another art of the player has it.</summary>
+        /// <summary>A new design refused: not a DOC1 code / against the rules of the game / another art of the player has it
+        /// (duplicate) / an art of another player has it (taken).</summary>
         public const string INVALID_CODE = "invalid_code";
         public const string INVALID_DESIGN = "invalid_design";
         public const string DUPLICATE = "duplicate";
+        public const string TAKEN = "taken";
         /// <summary>The website answered without doing what was asked (older than the call: a new design not kept).</summary>
         public const string UNSUPPORTED = "unsupported";
         public const string OUTDATED = "outdated";
@@ -260,7 +263,7 @@ namespace MOD_rLvJjS.Helper
         public bool Mine { get; set; }
         /// <summary>A like: the likes of the art now (-1: unknown).</summary>
         public int Likes { get; set; } = -1;
-        /// <summary>A new design refused: the rules it breaks ("code" or "code field"); the player's art that has it (duplicate).</summary>
+        /// <summary>A new design refused: the rules it breaks ("code" or "code field"); the art that has it (duplicate, taken; 0: a hidden one).</summary>
         public List<string> Errors { get; set; } = new List<string>();
         public long Id { get; set; }
         /// <summary>The numbers of arts of each filter value (GET /arts/facets); null: not in the answer.</summary>
@@ -318,7 +321,7 @@ namespace MOD_rLvJjS.Helper
             switch (status)
             {
                 case 400: return error == "own_art" ? OWN_ART : INVALID;
-                case 409: return error == "duplicate" ? DUPLICATE : ERROR;
+                case 409: return error == "duplicate" ? DUPLICATE : error == "taken" ? TAKEN : ERROR;
                 case 422: return error == "invalid_design" ? INVALID_DESIGN : error == "invalid_code" ? INVALID_CODE : INVALID;
                 case 401: return SIGNED_OUT;
                 case 403:

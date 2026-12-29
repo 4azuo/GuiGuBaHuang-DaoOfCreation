@@ -214,6 +214,8 @@ namespace MOD_rLvJjS.Mod
 
         private static void TellLibrary(string text)
         {
+            // a text ending with the page of an art, no page known: no empty line left
+            text = text?.TrimEnd();
             LastLibraryText = text;
             DebugHelper.WriteLine($"DaoOfCreation-Website: {text}");
             try { g.ui.MsgBox(GameTool.LS("doc_web_title"), text); }

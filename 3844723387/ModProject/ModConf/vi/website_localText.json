@@ -498,5 +498,10 @@
 		"id": "-1200003099",
 		"key": "doc_lib_err_unsupported",
 		"en|ch|tc|kr": "Trang web chưa làm được việc này: hãy thử lại sau khi trang được cập nhật."
+	},
+	{
+		"id": "-1200003100",
+		"key": "doc_web_err_taken",
+		"en|ch|tc|kr": "Võ học này đã có trong thư viện, do người chơi khác tải lên.\n{1}"
 	}
 ]

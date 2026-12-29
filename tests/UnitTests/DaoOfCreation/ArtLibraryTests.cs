@@ -156,6 +156,10 @@ namespace UnitTests.DaoOfCreation
             Check.Eq("too_many count, cost", string.Join(", ", bad.Errors), "the rules broken");
             var dup = ArtLibraryAnswer.ReadDesign(409, "{\"error\":\"duplicate\",\"id\":17}");
             Check.True(dup.Result == ArtLibraryAnswer.DUPLICATE && dup.Id == 17, "another art of the player has it");
+            var taken = ArtLibraryAnswer.ReadDesign(409, "{\"error\":\"taken\",\"id\":9}");
+            Check.True(taken.Result == ArtLibraryAnswer.TAKEN && taken.Id == 9, "an art of another player has it");
+            var hidden = ArtLibraryAnswer.ReadDesign(409, "{\"error\":\"taken\"}");
+            Check.True(hidden.Result == ArtLibraryAnswer.TAKEN && hidden.Id == 0, "a hidden art of another player has it: no id");
             Check.Eq(ArtLibraryAnswer.NOT_FOUND, ArtLibraryAnswer.ReadDesign(404, "{\"error\":\"not_found\"}").Result, "not the author's");
             Check.Eq(ArtLibraryAnswer.BUSY, ArtLibraryAnswer.ReadDesign(429, "{\"error\":\"rate_limited\"}").Result, "too many changes");
         }
@@ -169,7 +173,7 @@ namespace UnitTests.DaoOfCreation
             foreach (var r in new[] { ArtLibraryAnswer.NOT_FOUND, ArtLibraryAnswer.SIGNED_OUT, ArtLibraryAnswer.PERMISSION, ArtLibraryAnswer.BANNED,
                 ArtLibraryAnswer.OWN_ART, ArtLibraryAnswer.INVALID, ArtLibraryAnswer.OUTDATED, ArtLibraryAnswer.BUSY, ArtLibraryAnswer.MAINTENANCE,
                 ArtLibraryAnswer.UNREACHABLE, ArtLibraryAnswer.ERROR, ArtLibraryAnswer.INVALID_CODE, ArtLibraryAnswer.INVALID_DESIGN,
-                ArtLibraryAnswer.DUPLICATE, ArtLibraryAnswer.UNSUPPORTED })
+                ArtLibraryAnswer.DUPLICATE, ArtLibraryAnswer.TAKEN, ArtLibraryAnswer.UNSUPPORTED })
                 Check.True(keys.Contains(ArtLibrary.TextKey(r)), "text of " + r, ArtLibrary.TextKey(r));
             foreach (var e in ArtLibrary.ELEMENTS) Check.True(keys.Contains("doc_lib_el_" + e), "element " + e);
             foreach (var s in ArtLibrary.SORTS) Check.True(keys.Contains("doc_lib_sort_" + s), "order " + s);

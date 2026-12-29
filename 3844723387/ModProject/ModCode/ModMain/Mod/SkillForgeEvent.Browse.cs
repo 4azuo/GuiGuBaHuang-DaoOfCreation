@@ -632,7 +632,7 @@ namespace MOD_rLvJjS.Mod
                 var name = i >= 0 ? LibraryArts[i].Name : d.Name;
                 if (!a.Ok)
                 {
-                    // {0} the art, {1} the page of the art that has the design (duplicate), {3} the rules broken
+                    // {0} the art, {1} the page of the art that has the design (duplicate, taken; empty: a hidden one), {3} the rules broken
                     var page = ArtUpload.ArtPage(FouruWebsite.Account.BaseUrl(), a.Id) ?? string.Empty;
                     TellLibrary(LocalTextHelper.LSF(ArtLibrary.TextKey(a.Result), name ?? string.Empty, page, 0, string.Join(", ", a.Errors)));
                     return;

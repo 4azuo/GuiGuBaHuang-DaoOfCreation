@@ -64,6 +64,7 @@ namespace MOD_rLvJjS.Helper
             {
                 case ArtUploadAnswer.OK: return "doc_web_uploaded";
                 case ArtUploadAnswer.DUPLICATE: return "doc_web_err_duplicate";
+                case ArtUploadAnswer.TAKEN: return "doc_web_err_taken";
                 case ArtUploadAnswer.NO_SLOT: return "doc_web_err_no_slot";
                 case ArtUploadAnswer.INVALID_CODE: return "doc_web_err_invalid_code";
                 case ArtUploadAnswer.INVALID_DESIGN: return "doc_web_err_invalid_design";
@@ -83,6 +84,8 @@ namespace MOD_rLvJjS.Helper
     {
         public const string OK = "ok";
         public const string DUPLICATE = "duplicate";
+        /// <summary>The same design is in the library, uploaded by another account.</summary>
+        public const string TAKEN = "taken";
         public const string NO_SLOT = "no_slot";
         public const string INVALID_CODE = "invalid_code";
         public const string INVALID_DESIGN = "invalid_design";
@@ -98,7 +101,7 @@ namespace MOD_rLvJjS.Helper
         public string Result { get; set; }
         /// <summary>The HTTP status (0: no answer).</summary>
         public int Status { get; set; }
-        /// <summary>The id of the art (uploaded, or the one uploaded before: duplicate); 0: none.</summary>
+        /// <summary>The id of the art (uploaded, the one uploaded before: duplicate, or the one of another player: taken); 0: none (taken by a hidden art).</summary>
         public long Id { get; set; }
         /// <summary>The upload slots of the account (no_slot); 0: unknown.</summary>
         public int Max { get; set; }
@@ -145,6 +148,7 @@ namespace MOD_rLvJjS.Helper
                     return error == "forbidden" ? PERMISSION : ERROR;
                 case 409:
                     if (error == "duplicate") return DUPLICATE;
+                    if (error == "taken") return TAKEN;
                     if (error == "no_slot") return NO_SLOT;
                     return ERROR;
                 case 422: return error == "invalid_design" ? INVALID_DESIGN : INVALID_CODE;
