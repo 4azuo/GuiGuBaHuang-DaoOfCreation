@@ -276,7 +276,9 @@ stages, learnt at once.
     the 2-argument form is the source "default") and `Inflict(caster, target, status, seconds, hitDamage)` (a status put
     outside a forged art: constitutions, special monsters);
   - 4: `IsSummoning` (true only while a forged art makes its summon, the game's `CreateUnitMonst`: Taoist then applies no
-    growth / trait / shield to that monster, its numbers being the shares of its caster's).
+    growth / trait / shield to that monster, its numbers being the shares of its caster's);
+  - 5: `BookCode` (the DOC1 code of the design of a forged art, none for a fused one: Myriad Races sends it with the
+    character, the website links the art to the library).
 - **With Taoist** (`ForgeFormula.TaoistLoaded`): extra hits, projectiles and faster ticks cost x `TaoistExtraHitMul` (noted on
   page 2).
 

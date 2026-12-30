@@ -23,6 +23,17 @@ namespace UnitTests.DaoOfCreation
             SavedAt = "2026-11-26 10:00",
         };
 
+        [TestMethod, Description("DocApi.BookCode: a forged art gives back the design it was made with; a fused one: none")]
+        public void BookCode_IsTheDesign()
+        {
+            var d = Draft();
+            var book = new ForgedBook { MartialType = d.MartialType, Stages = new List<ForgeStage> { d.Stage.Clone() }, Boosts = d.Boosts.Clone(), Flaws = d.Flaws, Name = d.Name, Desc = d.Desc };
+            Check.Eq(d.ToCode(), ForgeDraft.CodeOf(book), "the code of the draft");
+            book.Fused = true;
+            Check.Eq(null, ForgeDraft.CodeOf(book), "fused");
+            Check.Eq(null, ForgeDraft.CodeOf(null), "not forged");
+        }
+
         [TestMethod, Description("ToCode -> FromCode keeps the martial art, not where the draft came from")]
         public void Code_RoundTrip()
         {

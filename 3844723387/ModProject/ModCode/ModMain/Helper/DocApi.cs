@@ -17,8 +17,8 @@ namespace MOD_rLvJjS.Helper
     {
         /// <summary>Version of this API (1: IsReady, NpcForge, GiveCopy, BookName, IsForged, ArtsOf, GetEssence, AddEssence;
         /// 2: StatusNames, SetStatusResist, GetStatusResist; 3: the resistances by source - SetStatusResist(source, ...),
-        /// RegisterStatusResistProvider, GetStatusResist(source, ...) -, Inflict; 4: IsSummoning).</summary>
-        public const int VERSION = 4;
+        /// RegisterStatusResistProvider, GetStatusResist(source, ...) -, Inflict; 4: IsSummoning; 5: BookCode).</summary>
+        public const int VERSION = 5;
 
         /// <summary>
         /// True only while a forged art is making its summon (the game's CreateUnitMonst called by Dao of Creation): a mod
@@ -95,6 +95,10 @@ namespace MOD_rLvJjS.Helper
 
         /// <summary>The name of a forged martial art (null: not forged).</summary>
         public static string BookName(string soleId) => SkillForgeEvent.GetBook(soleId)?.Name;
+
+        /// <summary>The DOC1 code of the design of a forged martial art (VERSION 5), what the art library of the website takes;
+        /// null: not forged, or made by Arts Fusion (several stages: no single design).</summary>
+        public static string BookCode(string soleId) => ForgeDraft.CodeOf(SkillForgeEvent.GetBook(soleId));
 
         /// <summary>A martial art made by Dao Insight / Arts Fusion (or a copy of one).</summary>
         public static bool IsForged(string soleId) => SkillForgeEvent.GetBook(soleId) != null;

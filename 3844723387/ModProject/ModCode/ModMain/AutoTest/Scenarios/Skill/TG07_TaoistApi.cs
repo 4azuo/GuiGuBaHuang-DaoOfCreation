@@ -46,6 +46,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     var made = ModApiHelper.Call<string>(HELPER, "NpcForge", null, id);
                     if (!c.Assert(made != null, "an NPC creates a martial art for a storyline")) return;
                     c.AssertEqual(SkillForgeEvent.GetBook(made).Name, ModApiHelper.Call<string>(HELPER, "BookName", null, made), "its name");
+                    c.AssertEqual(SkillForgeEvent.GetBook(made).EffectPath, ForgeDraft.FromCode(DocApi.BookCode(made))?.Stage.EffectPath, "the code of its design");
                     c.Assert(ModApiHelper.Call(HELPER, "ArtsOf", new string[0], id).Contains(made), "the arts of the NPC");
                     var copy = ModApiHelper.Call<string>(HELPER, "GiveCopy", null, made, Player.GetUnitId(), true);
                     c.Assert(copy != null && Player.data.unitData.GetActionMartial(copy) != null, "taught to the player");

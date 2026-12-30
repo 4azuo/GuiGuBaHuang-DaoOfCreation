@@ -89,6 +89,9 @@ namespace MOD_rLvJjS.Object
             catch { return null; }
         }
 
+        /// <summary>The code of the design of a forged book; null: none, or fused (several stages are no single design).</summary>
+        public static string CodeOf(ForgedBook b) => b == null || b.Fused || b.Stages.Count != 1 ? null : Of(b).ToCode();
+
         /// <summary>The structure of a forged book (its first stage) as a draft.</summary>
         public static ForgeDraft Of(ForgedBook b) => b == null || b.Stages.Count == 0 ? null : new ForgeDraft
         {
