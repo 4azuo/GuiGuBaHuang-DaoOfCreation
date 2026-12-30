@@ -65,6 +65,7 @@
     <Compile Include="Helper\ForgeSim.cs" />
     <Compile Include="Helper\ForgeBattle.cs" />
     <Compile Include="Helper\ForgeUIHelper.cs" />
+    <Compile Include="Helper\ForgeLook.cs" />
     <Compile Include="Helper\BookTooltip.cs" />
     <Compile Include="Helper\HeartBases.cs" />
     <Compile Include="Helper\ForgeZones.cs" />

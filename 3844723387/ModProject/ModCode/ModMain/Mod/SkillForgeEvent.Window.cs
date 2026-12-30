@@ -30,7 +30,7 @@ namespace MOD_rLvJjS.Mod
         public static List<ForgeFlawEnum> DraftFlaws { get; private set; } = new List<ForgeFlawEnum>();
         public static List<ForgeStatusEnum> DraftStatuses { get; private set; } = new List<ForgeStatusEnum>();
         private static UIItemSelect _statusSelect;
-        private static UIItemText _statusLabel, _flawTitle, _tradeText, _statusPoints, _desperatePoints;
+        private static UIItemText _statusLabel, _tradeText, _statusPoints, _desperatePoints;
         private static ParamRow _statusChanceRow, _statusSecRow, _dotTickRow, _dotFlatRow, _dotAtkRow;
         private static readonly Dictionary<ForgeFlawEnum, UIItemText> _flawLabels = new Dictionary<ForgeFlawEnum, UIItemText>();
         private static readonly Dictionary<ForgeFlawEnum, UIItemToggle> _flawToggles = new Dictionary<ForgeFlawEnum, UIItemToggle>();
@@ -38,7 +38,7 @@ namespace MOD_rLvJjS.Mod
         private static readonly Dictionary<ForgeFlawEnum, UIItemText> _flawPoints = new Dictionary<ForgeFlawEnum, UIItemText>();
         private static readonly HashSet<ForgeFlawEnum> _flawIdle = new HashSet<ForgeFlawEnum>();
         /// <summary>Page 3: the space between the two columns of flaws.</summary>
-        private const float FLAW_COL = 300f;
+        private const float FLAW_COL = 375f;
 
         /// <summary>Page 1: the drafts are listed instead of the effects; the selected draft (-1: none).</summary>
         public static bool DraftsMode { get; private set; }
@@ -69,7 +69,7 @@ namespace MOD_rLvJjS.Mod
         private static readonly List<UIItemBase>[] _pages = { new List<UIItemBase>(), new List<UIItemBase>(), new List<UIItemBase>(), new List<UIItemBase>() };
         private static UIItemSelect _filterSelect, _typeSelect, _patternSelect;
         private static UIItemInput _searchInput, _nameInput, _descInput;
-        private static UIItemText _pageText, _infoText, _settingsText, _showText, _essenceText, _patternLabel, _boostTitle, _desperateLabel;
+        private static UIItemText _pageText, _infoText, _settingsText, _showText, _essenceText, _patternLabel, _desperateLabel;
         private static UIItemToggle _desperateToggle;
         /// <summary>Page 3: the status stacks (lowered values, damage ticks).</summary>
         private static UIItemText _stackLabel, _stackPoints;
@@ -107,7 +107,7 @@ namespace MOD_rLvJjS.Mod
         };
         /// <summary>"?" buttons of the window by subject (texts doc_help_xxx); those of the rows follow their row (HelpX).</summary>
         private static readonly Dictionary<string, UIItemButton> _help = new Dictionary<string, UIItemButton>();
-        private static float HelpX => FormCtrlX + 375f;
+        private static float HelpX => _left + 748f;
         /// <summary>Numbers of page 2 explained by a "?".</summary>
         private static readonly string[] HELP_PARAMS = { "DelayMs", "Scale", "AngleDeg", "LifeMs", "Count", "Scatter", "HomingDeg", "Pierce", "IntervalMs", "FuseMs" };
 
@@ -130,10 +130,10 @@ namespace MOD_rLvJjS.Mod
         {
             var s = new ShapeSelect { Key = key, Icon = icon, Type = type, Patterns = patterns, Page = page };
             s.Label = FormLabel(ui, $"{Icon(icon)} {GameTool.LS($"doc_skillforge_{key.ToLowerInvariant()}")}", page);
-            s.Select = ui.AddSelect(FormCtrlX + 100f, _top, System.Enum.GetValues(type).Cast<int>().Select(v => ShapeText(key, v, type)).ToArray(), 0).Size(200f, 30f);
-            s.Points = ui.AddText(ValueX + 40f, _top, "");
-            s.Points.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            s.Points.Item.Size(60f, 30f);
+            s.Select = ui.AddSelect(CtrlX, _top, System.Enum.GetValues(type).Cast<int>().Select(v => ShapeText(key, v, type)).ToArray(), 0).Size(CTRL_W, 30f);
+            s.Points = ui.AddText(ValueX, _top, "");
+            s.Points.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            s.Points.Item.Size(VALUE_W, 30f);
             _pages[page - 1].Add(s.Select);
             _pages[page - 1].Add(s.Points);
             s.Select.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetShape(key, (int)v)) });
@@ -191,8 +191,8 @@ namespace MOD_rLvJjS.Mod
                 s.Points.Active(show);
                 PlaceHelp(s.Key, show, y);
                 if (!show) continue;
-                s.Label.Pos(FormLabelX - 95f, y);
-                s.Select.Pos(FormCtrlX + 100f, y);
+                s.Label.Pos(LabelX, y);
+                s.Select.Pos(CtrlX, y);
                 s.Points.Pos(ValueX, y);
                 y -= row;
             }
@@ -217,7 +217,8 @@ namespace MOD_rLvJjS.Mod
 
         private static readonly List<UIItemButton> _listButtons = new List<UIItemButton>();
         private static UIItemImage _listGlow;
-        private static readonly List<UIItemButton> _tabButtons = new List<UIItemButton>();
+        /// <summary>The pages, left of the window.</summary>
+        public static UISideRail Rail { get; private set; }
         private static UIItemButton _createButton, _nextButton;
         /// <summary>A row of page 2: label, slider, value.</summary>
         private class ParamRow { public UIItemText Label, Value; public UIItemSlider Slider; }
@@ -286,21 +287,29 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>Row height of the forms and lists.</summary>
         public const float ROW = 36f;
-        /// <summary>Page 2: right edge of the labels, start of the controls.</summary>
-        private static float FormLabelX => _left + 200f;
-        private static float FormCtrlX => _left + 215f;
-        /// <summary>Page 2-3: the value of a row (and its insight points), left aligned.</summary>
-        private static float ValueX => FormCtrlX + 270f;
+        /// <summary>Pages 2-3, the card of the form: its width; centres of its columns (label, control, box, value), all left aligned.</summary>
+        private const float FORM_W = 770f, LABEL_W = 210f, CTRL_W = 260f, VALUE_W = 210f;
+        private static float LabelX => _left + 12f + LABEL_W / 2f;
+        private static float CtrlX => _left + 230f + CTRL_W / 2f;
+        private static float ToggleX => _left + 245f;
+        private static float ValueX => _left + 510f + VALUE_W / 2f;
 
         /// <summary>
         /// Page 4 / fusion step 3 (a window of about 1200 x 700): column A (preview, name, description), B and C (panels),
         /// a band under B-C (icons, notice). x of the left edge / width of each column, y of the top of the panels.
         /// </summary>
-        public const float COL_A = 10f, COL_A_W = 390f, COL_B = 420f, COL_B_W = 370f, COL_C = 810f, PANEL_TOP = -40f;
-        public const float PANEL_H = 380f, PREVIEW_SIZE = 380f;
+        public const float COL_A = 10f, COL_A_W = 390f, COL_B = 430f, COL_B_W = 360f, COL_C = 826f, PANEL_TOP = -40f;
+        public const float PANEL_H = 398f, PREVIEW_SIZE = 400f;
         /// <summary>The band under B-C (its label line): its frame (BAND_H high) starts level with the top of the name box and
         /// ends level with the bottom of the description box of column A; NOTICE_UP: the notice moved up when there is no icon row.</summary>
-        public const float BAND_Y = -451f, BAND_H = 161f, NOTICE_UP = 60f;
+        public const float BAND_Y = -471f, BAND_H = 161f, NOTICE_UP = 60f;
+
+        /// <summary>The card of a panel (its title at top, PANEL_H of text) and the line under its title.</summary>
+        public static UIItemImage[] AddPanelCard(UICustom1 ui, float left, float top, float width) => new[]
+        {
+            ForgeLook.Card(ui, left - 10f, top + 18f, width + 10f, PANEL_H + 30f),
+            ui.AddRect(left + width / 2f - 5f, top - 15f, width - 6f, 2f, PanelKit.LINE),
+        };
 
         /// <summary>A panel title (icon + bold text) at the top of a column.</summary>
         public static UIItemText AddPanelTitle(UICustom1 ui, float left, float top, float width, string icon, string key)
@@ -344,6 +353,7 @@ namespace MOD_rLvJjS.Mod
             return t;
         }
 
+
         // ------------------------------------------------------------------ open / close
 
         /// <summary>Opens the Dao Insight window (martial art tab of the player window).</summary>
@@ -367,7 +377,6 @@ namespace MOD_rLvJjS.Mod
             var ui = Window = new UICustom1(GameTool.LS("doc_skillforge_title"), GameTool.LS("doc_skillforge_close"), CloseWindow);
             foreach (var p in _pages) p.Clear();
             _listButtons.Clear();
-            _tabButtons.Clear();
             _rows.Clear();
             _iconButtons.Clear();
             _iconImages.Clear();
@@ -384,19 +393,15 @@ namespace MOD_rLvJjS.Mod
             Selected = null;
             _left = ui.Columns[ui.FirstCol];
             _right = ui.Columns[ui.LastCol];
-            _top = ui.Rows[ui.FirstRow];
+            _top = ui.Rows[ui.FirstRow] + ForgeLook.TOP_UP;
             _bottom = ui.Rows[ui.LastRow];
 
-            // tabs (top left), Dao Essence (top right)
-            for (var i = 0; i < PAGES; i++)
-            {
-                var tab = i + 1;
-                _tabButtons.Add(ui.AddButton(_left + 85f + i * 145f, _top + 4f, () => ShowTab(tab), GameTool.LS($"doc_skillforge_tab{tab}")).Size(138f, 34f).Align(TextAnchor.MiddleCenter).Format(Color.black, 14));
-            }
-            Help(ui, 0, "essence", _right + 2f, _top + 4f);
-            _essenceText = ui.AddText(_right - 250f, _top + 4f, "");
+            // the pages in a rail left of the window, Dao Essence at the top right (the line of the title)
+            Rail = ForgeLook.Rail(ui, GameTool.LS("doc_skillforge_title"), Enumerable.Range(1, PAGES).Select(i => GameTool.LS($"doc_skillforge_tab{i}")), i => ShowTab(i + 1));
+            Help(ui, 0, "essence", _right - 12f, _top + ForgeLook.HEAD_Y);
+            _essenceText = ui.AddText(_right - 192f, _top + ForgeLook.HEAD_Y, "");
             _essenceText.Align(TextAnchor.MiddleRight).Format(Color.black, 15);
-            _essenceText.Item.Size(460f, 34f);
+            _essenceText.Item.Size(320f, 34f);
 
             Preview = new EffectPreview(ui.UI.canvas.transform, Vector2.zero, 380f);
             BuildPage1(ui);
@@ -408,6 +413,7 @@ namespace MOD_rLvJjS.Mod
             TypeFilter = 0;
             Search();
             ShowTab(1);
+            ForgeLook.Theme(WindowTheme.Cultivation);
             BackToDrafts();
         }
 
@@ -454,12 +460,11 @@ namespace MOD_rLvJjS.Mod
             Tab = tab;
             for (var i = 0; i < PAGES; i++)
                 foreach (var item in _pages[i]) item.Active(i + 1 == tab);
-            for (var i = 0; i < PAGES; i++)
-                _tabButtons[i].Format(i + 1 == tab ? new Color(0.6f, 0.1f, 0.1f) : Color.black, 14, i + 1 == tab ? FontStyle.Bold : FontStyle.Normal);
+            Rail?.Select(tab - 1);
             _essenceText.Set(EssenceLine());
             if (tab == 1)
             {
-                Preview.Place(new Vector2(_left + 560f, _top - 235f), 400f);
+                Preview.Place(new Vector2(_left + 563f, _top - 240f), 430f);
                 if (Selected != null) Preview.Show(Selected);
                 _filterSelect.Active(!DraftsMode);
                 _searchInput.Active(!DraftsMode);
@@ -473,8 +478,8 @@ namespace MOD_rLvJjS.Mod
             }
             else
             {
-                if (tab == TAB_SETTINGS) { Preview.Place(new Vector2(_right - 235f, _top - 230f), 380f); LayoutForm(); }
-                else if (tab == TAB_TRADE) { Preview.Place(new Vector2(_right - 235f, _top - 230f), 380f); LayoutTrade(); }
+                if (tab == TAB_SETTINGS) { Preview.Place(new Vector2(_right - SIDE_W / 2f, _top - 230f), 380f); LayoutForm(); }
+                else if (tab == TAB_TRADE) { Preview.Place(new Vector2(_right - SIDE_W / 2f, _top - 230f), 380f); LayoutTrade(); }
                 else { Preview.Place(new Vector2(_left + COL_A + COL_A_W / 2f, _top + PANEL_TOP - PREVIEW_SIZE / 2f), PREVIEW_SIZE); LoadIcons(); }
                 Simulate();
                 RefreshTexts();
@@ -501,10 +506,12 @@ namespace MOD_rLvJjS.Mod
         private static void BuildPage1(UICustom1 ui)
         {
             var listX = _left + 165f;
+            P1(ForgeLook.Card(ui, _left, _top - 20f, 330f, _top - 20f - (_bottom + 68f)));
+            P1(ForgeLook.Card(ui, _right - 402f, _top - 20f, 402f, _top - 20f - (_bottom + 68f)));
             var filters = new[] { GameTool.LS("doc_skillforge_kind_all") }.Concat(ForgeFormula.TYPES.Select(TypeName)).ToArray();
-            _filterSelect = P1(ui.AddSelect(listX, _top - 40f, filters, 0).Size(300f, 30f));
+            _filterSelect = P1(ui.AddSelect(listX - 17f, _top - 40f, filters, 0).Size(266f, 30f));
             _filterSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((item, v) => { TypeFilter = (int)v; Search(); }) });
-            Help(ui, TAB_EFFECT, "effects", listX + 172f, _top - 40f);
+            Help(ui, TAB_EFFECT, "effects", listX + 135f, _top - 40f);
             Help(ui, TAB_EFFECT, "drafts", _left + 226f, _bottom + 40f);
             _searchInput = P1(ui.AddInput(listX - 45f, _top - 76f, "").Size(210f, 30f));
             _searchButton = P1(ui.AddButton(listX + 108f, _top - 76f, Search, GameTool.LS("doc_skillforge_search")).Size(84f, 32f).Align(TextAnchor.MiddleCenter));
@@ -519,7 +526,7 @@ namespace MOD_rLvJjS.Mod
             for (var i = 0; i < PageSize; i++)
             {
                 var index = i;
-                _listButtons.Add(P1(ui.AddButton(listX, firstY - i * rowH, () => Select(index), "").Size(300f, 31f).Format(Color.black, 13)));
+                _listButtons.Add(P1(ForgeLook.Flat(ui.AddButton(listX, firstY - i * rowH, () => Select(index), ""), 300f, 30f)));
             }
             var navY = firstY - PageSize * rowH - 4f;
             P1(ui.AddButton(listX - 115f, navY, () => ShowPage(Page - 1), "<").Size(60f, 30f).Align(TextAnchor.MiddleCenter));
@@ -528,9 +535,9 @@ namespace MOD_rLvJjS.Mod
             _pageText.Item.Size(160f, 30f);
             P1(ui.AddButton(listX + 115f, navY, () => ShowPage(Page + 1), ">").Size(60f, 30f).Align(TextAnchor.MiddleCenter));
 
-            _infoText = P1(ui.AddText(_right - 200f, _top - 255f, ""));
+            _infoText = P1(ui.AddText(_right - 201f, (_top - 34f + _bottom + 74f) / 2f, ""));
             _infoText.Align(TextAnchor.UpperLeft, VerticalWrapMode.Truncate, HorizontalWrapMode.Wrap).Format(Color.black, 14);
-            _infoText.Item.Size(380f, 440f);
+            _infoText.Item.Size(380f, _top - 34f - (_bottom + 74f));
             // the preview plays again by itself (no replay button): an effect that ends is shown again
             _infoText.SetWork(new UIItemWork { UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x => { if (Tab == 1) Preview?.Tick(); }) });
             _nextButton = P1(ui.AddButton(_right - 110f, _bottom + 40f, () => NextFromEffect(), GameTool.LS("doc_skillforge_next_settings")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
@@ -755,7 +762,7 @@ namespace MOD_rLvJjS.Mod
                 {
                     var d = Instance.Drafts[k];
                     btn.Set($"{Icon(d.FromNpc ? "shengwang" : TypeIcon(d.MartialType))} {d.Name}");
-                    btn.Format(k == SelectedDraft ? new Color(0.55f, 0.1f, 0.1f) : Color.black, 13, k == SelectedDraft ? FontStyle.Bold : FontStyle.Normal);
+                    ForgeLook.Choose(btn, k == SelectedDraft, 13);
                     if (k == SelectedDraft) glowAt = i;
                     btn.Active(true);
                 }
@@ -763,7 +770,7 @@ namespace MOD_rLvJjS.Mod
                 {
                     var e = Results[k];
                     btn.Set($"{Icon(ElementIcon(e))} {e.Name}");
-                    btn.Format(e == Selected ? new Color(0.55f, 0.1f, 0.1f) : Color.black, 13, e == Selected ? FontStyle.Bold : FontStyle.Normal);
+                    ForgeLook.Choose(btn, e == Selected, 13);
                     if (e == Selected) glowAt = i;
                     btn.Active(true);
                 }
@@ -794,6 +801,7 @@ namespace MOD_rLvJjS.Mod
                 Draft = null;
                 if (Selected != null) PreviewDraft(d);
                 _infoText.Set(DraftInfo(d));
+                ForgeLook.Fit(_infoText, 14);
                 ShowPage(Page);
                 return;
             }
@@ -802,6 +810,7 @@ namespace MOD_rLvJjS.Mod
             Selected = Results[k];
             var shown = Preview?.Show(Selected) ?? false;
             _infoText.Set(Info(Selected, shown));
+            ForgeLook.Fit(_infoText, 14);
             ShowPage(Page);
         }
 
@@ -862,19 +871,45 @@ namespace MOD_rLvJjS.Mod
 
         private static UIItemText FormLabel(UICustom1 ui, string text, int page = TAB_SETTINGS)
         {
-            var t = ui.AddText(FormLabelX - 95f, _top, "");
+            var t = ui.AddText(LabelX, _top, "");
             _pages[page - 1].Add(t);
-            t.Align(TextAnchor.MiddleRight).Format(new Color(0.35f, 0.24f, 0.13f), 14);
+            t.Align(TextAnchor.MiddleLeft).Format(new Color(0.35f, 0.24f, 0.13f), 14);
             // the size before the text: Size resizes every child, the TextMeshPro twin of a text with icons too
-            t.Item.Size(190f, 32f);
+            t.Item.Size(LABEL_W, 32f);
             t.Set(text);
             return t;
         }
 
+        /// <summary>A slider of the form, as wide as its selects.</summary>
+        private static UIItemSlider FormSlider(UIItemSlider s)
+        {
+            var rt = s.Item.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(CTRL_W, rt.sizeDelta.y);
+            return s;
+        }
+
+        /// <summary>Pages 2-3: the card of the form and the card under the preview (its insight bar in it), y of the texts of the latter.</summary>
+        private static float SideLeft => _right - SIDE_W;
+        private const float SIDE_W = 396f, SIDE_TOP = 446f;
+        private static ForgeLook.Meter _settingsMeter, _tradeMeter;
+        private static ForgeLook.Stripes _settingsStripes, _tradeStripes;
+        private static ForgeLook.Section _boostTitle, _flawTitle;
+
+        private static void FormCards(UICustom1 ui, int page, out ForgeLook.Stripes stripes, out ForgeLook.Meter meter)
+        {
+            var bottom = _bottom + 68f;
+            void Add(UIItemBase x) => _pages[page - 1].Add(x);
+            Add(ForgeLook.Card(ui, _left, _top - 20f, FORM_W, _top - 20f - bottom));
+            stripes = new ForgeLook.Stripes(ui, _left + 2f, FORM_W - 4f, 26, Add);
+            Add(ForgeLook.Card(ui, SideLeft, _top - SIDE_TOP, SIDE_W, _top - SIDE_TOP - bottom));
+            meter = new ForgeLook.Meter(ui, SideLeft + 10f, _top - SIDE_TOP - 8f, SIDE_W - 20f, 20f, Add);
+        }
+
         private static void BuildPage2(UICustom1 ui)
         {
-            FormLabel(ui, $"{Icon("jineng")} {GameTool.LS("doc_skillforge_martial_type")}").Pos(FormLabelX - 95f, _top - 40f);
-            _typeSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top - 40f, new[] { "-" }, 0).Size(200f, 30f));
+            FormCards(ui, TAB_SETTINGS, out _settingsStripes, out _settingsMeter);
+            FormLabel(ui, $"{Icon("jineng")} {GameTool.LS("doc_skillforge_martial_type")}").Pos(LabelX, _top - 40f);
+            _typeSelect = P2(ui.AddSelect(CtrlX, _top - 40f, new[] { "-" }, 0).Size(CTRL_W, 30f));
             _typeSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetType((int)v)) });
             Help(ui, TAB_SETTINGS, "type", HelpX, _top - 40f);
             Help(ui, TAB_SETTINGS, "pattern", HelpX, _top - 40f - ROW);
@@ -882,31 +917,31 @@ namespace MOD_rLvJjS.Mod
             Help(ui, TAB_SETTINGS, "summon", HelpX, _top);
             foreach (var k in HELP_PARAMS) Help(ui, TAB_SETTINGS, k, HelpX, _top);
             _patternLabel = FormLabel(ui, $"{Icon("shifafangshi")} {GameTool.LS("doc_skillforge_pattern")}");
-            _patternLabel.Pos(FormLabelX - 95f, _top - 40f - ROW);
-            _patternSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top - 40f - ROW, new[] { "-" }, 0).Size(200f, 30f));
+            _patternLabel.Pos(LabelX, _top - 40f - ROW);
+            _patternSelect = P2(ui.AddSelect(CtrlX, _top - 40f - ROW, new[] { "-" }, 0).Size(CTRL_W, 30f));
             _patternSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetPattern((int)v)) });
             // heart art: its trigger
             _triggerLabel = FormLabel(ui, $"{Icon("zhandouxiaoguo")} {GameTool.LS("doc_skillforge_trigger")}");
-            _triggerSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, TRIGGERS.Select(TriggerName).ToArray(), 0).Size(200f, 30f));
+            _triggerSelect = P2(ui.AddSelect(CtrlX, _top, TRIGGERS.Select(TriggerName).ToArray(), 0).Size(CTRL_W, 30f));
             _triggerSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetTrigger((int)v)) });
             _chanceRow = TriggerRow(ui, "gailv", "doc_skillforge_t_chance", 5f, 100f, v => DraftTriggerChance = (int)Math.Round(v));
             _cdRow = TriggerRow(ui, "jinenglengque", "doc_skillforge_t_cooldown", 1f, 30f, v => DraftTriggerCooldown = Math.Max(CooldownLeast, (float)Math.Round(v)));
             _valueRow = TriggerRow(ui, "diejiacengshu", "doc_skillforge_t_value", 1f, 100f, v => DraftTriggerValue = (int)Math.Round(v));
             // summon: the monster
             _summonLabel = FormLabel(ui, $"{Icon("zhaohuanwu")} {GameTool.LS("doc_skillforge_summon_monster")}");
-            _summonSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, SummonCatalogHelper.All.Select(x => SummonCatalogHelper.NameOf(x.Id) + (x.StandsStill ? GameTool.LS("doc_skillforge_summon_still") : "") + $" ×{ForgeFormula.SummonTier(x.Id):0.##}").DefaultIfEmpty("-").ToArray(), 0).Size(200f, 30f));
+            _summonSelect = P2(ui.AddSelect(CtrlX, _top, SummonCatalogHelper.All.Select(x => SummonCatalogHelper.NameOf(x.Id) + (x.StandsStill ? GameTool.LS("doc_skillforge_summon_still") : "") + $" ×{ForgeFormula.SummonTier(x.Id):0.##}").DefaultIfEmpty("-").ToArray(), 0).Size(CTRL_W, 30f));
             _summonSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetSummon((int)v)) });
             // summon: the monsters move to fight, or stay (a random spot within the radius)
             _summonMoveLabel = FormLabel(ui, $"{Icon("shenfa")} {GameTool.LS("doc_skillforge_summon_move")}");
-            _summonMoveSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, new[] { GameTool.LS("doc_skillforge_summon_moves"), GameTool.LS("doc_skillforge_summon_stays") }, 0).Size(200f, 30f));
+            _summonMoveSelect = P2(ui.AddSelect(CtrlX, _top, new[] { GameTool.LS("doc_skillforge_summon_moves"), GameTool.LS("doc_skillforge_summon_stays") }, 0).Size(CTRL_W, 30f));
             _summonMoveSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetSummonStay((int)v == 1)) });
             // stance: cast again while it lasts, renewed or added
             _recastLabel = FormLabel(ui, $"{Icon("diejiacengshu")} {GameTool.LS("doc_skillforge_stance_recast")}");
-            _recastSelect = P2(ui.AddSelect(FormCtrlX + 100f, _top, new[] { GameTool.LS("doc_skillforge_stance_renew"), GameTool.LS("doc_skillforge_stance_stack") }, 0).Size(200f, 30f));
+            _recastSelect = P2(ui.AddSelect(CtrlX, _top, new[] { GameTool.LS("doc_skillforge_stance_renew"), GameTool.LS("doc_skillforge_stance_stack") }, 0).Size(CTRL_W, 30f));
             _recastSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetStanceStack((int)v == 1)) });
             _recastPoints = P2(ui.AddText(ValueX, _top, ""));
-            _recastPoints.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            _recastPoints.Item.Size(140f, 30f);
+            _recastPoints.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            _recastPoints.Item.Size(VALUE_W, 30f);
             Help(ui, TAB_SETTINGS, "stance", HelpX, _top);
             AddShape(ui, TAB_SETTINGS, "Path", "dandaosudu", typeof(ForgePathEnum), ForgePatternEnum.Projectile);
             AddShape(ui, TAB_SETTINGS, "Rhythm", "gongsu", typeof(ForgeRhythmEnum), ForgePatternEnum.Projectile);
@@ -919,17 +954,17 @@ namespace MOD_rLvJjS.Mod
                 var row = new ParamRow
                 {
                     Label = FormLabel(ui, $"{Icon(ParamIcon(key))} {GameTool.LS((string)p[1])}"),
-                    Slider = P2(ui.AddSlider(FormCtrlX + 95f, _top, (float)p[2], (float)p[3], (float)p[2])),
+                    Slider = P2(FormSlider(ui.AddSlider(CtrlX, _top, (float)p[2], (float)p[3], (float)p[2]))),
                     Value = P2(ui.AddText(ValueX, _top, "")),
                 };
-                row.Value.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-                row.Value.Item.Size(140f, 30f);
+                row.Value.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+                row.Value.Item.Size(VALUE_W, 30f);
                 row.Slider.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetParam(key, Convert.ToSingle(v))) });
                 _rows[key] = row;
             }
-            _settingsText = P2(ui.AddText(_right - 235f, _top - 480f, ""));
+            _settingsText = P2(ui.AddText(_right - SIDE_W / 2f, _top - SIDE_TOP - 34f - 80f, ""));
             _settingsText.Align(TextAnchor.UpperLeft, VerticalWrapMode.Truncate, HorizontalWrapMode.Wrap).Format(Color.black, 14);
-            _settingsText.Item.Size(390f, 110f);
+            _settingsText.Item.Size(376f, 160f);
             P2(ui.AddButton(_left + 110f, _bottom + 40f, () => ShowTab(1), GameTool.LS("doc_skillforge_back_effect")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
             P2(ui.AddButton(_right - 110f, _bottom + 40f, () => ShowTab(TAB_TRADE), GameTool.LS("doc_skillforge_next_trade")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
         }
@@ -939,11 +974,11 @@ namespace MOD_rLvJjS.Mod
             var row = new ParamRow
             {
                 Label = FormLabel(ui, $"{Icon(icon)} {GameTool.LS(text)}"),
-                Slider = P2(ui.AddSlider(FormCtrlX + 95f, _top, min, max, min)),
+                Slider = P2(FormSlider(ui.AddSlider(CtrlX, _top, min, max, min))),
                 Value = P2(ui.AddText(ValueX, _top, "")),
             };
-            row.Value.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            row.Value.Item.Size(140f, 30f);
+            row.Value.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            row.Value.Item.Size(VALUE_W, 30f);
             row.Slider.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) =>
             {
                 if (_loading || Draft == null) return;
@@ -1192,8 +1227,8 @@ namespace MOD_rLvJjS.Mod
             _patternLabel.Active(casts);
             _patternSelect.Active(casts);
             PlaceHelp("pattern", casts, _top - 40f - ROW);
-            _patternLabel.Pos(FormLabelX - 95f, _top - 40f - ROW);
-            _patternSelect.Pos(FormCtrlX + 100f, _top - 40f - ROW);
+            _patternLabel.Pos(LabelX, _top - 40f - ROW);
+            _patternSelect.Pos(CtrlX, _top - 40f - ROW);
             var y = _top - 40f - ROW * (casts ? 2 : 1);
             // heart art: trigger, chance, cooldown, value
             var range = TriggerRange(DraftTrigger);
@@ -1209,14 +1244,14 @@ namespace MOD_rLvJjS.Mod
             PlaceHelp("trigger", heart, y);
             if (heart)
             {
-                _triggerLabel.Pos(FormLabelX - 95f, y);
-                _triggerSelect.Pos(FormCtrlX + 100f, y);
+                _triggerLabel.Pos(LabelX, y);
+                _triggerSelect.Pos(CtrlX, y);
                 y -= ROW;
                 foreach (var r in new[] { _chanceRow, _cdRow, _valueRow })
                 {
                     if (r == _valueRow && range == null) continue;
-                    r.Label.Pos(FormLabelX - 95f, y);
-                    r.Slider.Pos(FormCtrlX + 95f, y);
+                    r.Label.Pos(LabelX, y);
+                    r.Slider.Pos(CtrlX, y);
                     r.Value.Pos(ValueX, y);
                     y -= ROW;
                 }
@@ -1232,14 +1267,14 @@ namespace MOD_rLvJjS.Mod
             PlaceHelp("summon", summon, y);
             if (summon)
             {
-                _summonLabel.Pos(FormLabelX - 95f, y);
-                _summonSelect.Pos(FormCtrlX + 100f, y);
+                _summonLabel.Pos(LabelX, y);
+                _summonSelect.Pos(CtrlX, y);
                 y -= ROW;
             }
             if (summon || clone)
             {
-                _summonMoveLabel.Pos(FormLabelX - 95f, y);
-                _summonMoveSelect.Pos(FormCtrlX + 100f, y);
+                _summonMoveLabel.Pos(LabelX, y);
+                _summonMoveSelect.Pos(CtrlX, y);
                 y -= ROW;
             }
             var stance = casts && Draft.Pattern == ForgePatternEnum.Stance;
@@ -1249,13 +1284,12 @@ namespace MOD_rLvJjS.Mod
             PlaceHelp("stance", stance, y);
             if (stance)
             {
-                _recastLabel.Pos(FormLabelX - 95f, y);
-                _recastSelect.Pos(FormCtrlX + 100f, y);
+                _recastLabel.Pos(LabelX, y);
+                _recastSelect.Pos(CtrlX, y);
                 _recastPoints.Pos(ValueX, y);
                 y -= ROW;
             }
             y = PlaceShapes(TAB_SETTINGS, y, ROW);
-            y -= 8f;
             foreach (var p in PARAMS)
             {
                 var key = (string)p[0];
@@ -1266,11 +1300,13 @@ namespace MOD_rLvJjS.Mod
                 row.Value.Active(show);
                 PlaceHelp(key, show, y);
                 if (!show) continue;
-                row.Label.Pos(FormLabelX - 95f, y);
-                row.Slider.Pos(FormCtrlX + 95f, y);
+                row.Label.Pos(LabelX, y);
+                row.Slider.Pos(CtrlX, y);
                 row.Value.Pos(ValueX, y);
                 y -= ROW;
             }
+            _settingsStripes.Clear();
+            _settingsStripes.Rows(_top - 40f, y, ROW);
         }
 
         // ------------------------------------------------------------------ page 3: trade-offs
@@ -1280,11 +1316,11 @@ namespace MOD_rLvJjS.Mod
             var row = new ParamRow
             {
                 Label = FormLabel(ui, $"{Icon(icon)} {GameTool.LS(text)}", TAB_TRADE),
-                Slider = P3(ui.AddSlider(FormCtrlX + 95f, _top, min, max, min)),
+                Slider = P3(FormSlider(ui.AddSlider(CtrlX, _top, min, max, min))),
                 Value = P3(ui.AddText(ValueX, _top, "")),
             };
-            row.Value.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            row.Value.Item.Size(140f, 30f);
+            row.Value.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            row.Value.Item.Size(VALUE_W, 30f);
             row.Slider.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => { if (!_loading && Draft != null) set(Convert.ToSingle(v)); }) });
             return row;
         }
@@ -1292,24 +1328,25 @@ namespace MOD_rLvJjS.Mod
         /// <summary>Page 3: status of the stage (by its element), power options (attacks), flaws (two columns).</summary>
         private static void BuildPage3(UICustom1 ui)
         {
+            FormCards(ui, TAB_TRADE, out _tradeStripes, out _tradeMeter);
             _statusLabel = FormLabel(ui, $"{Icon("zhandouxiaoguo")} {GameTool.LS("doc_skillforge_status")}", TAB_TRADE);
             foreach (var k in new[] { "status", "dot", "boosts", "flaws" }) Help(ui, TAB_TRADE, k, HelpX, _top);
             AddShape(ui, TAB_TRADE, "Mark", "huixin", typeof(ForgeMarkEnum));
-            _statusSelect = P3(ui.AddSelect(FormCtrlX + 100f, _top, new[] { "-" }, 0).Size(200f, 30f));
+            _statusSelect = P3(ui.AddSelect(CtrlX, _top, new[] { "-" }, 0).Size(CTRL_W, 30f));
             _statusSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetStatus((int)v)) });
             _statusPoints = P3(ui.AddText(ValueX, _top, ""));
-            _statusPoints.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            _statusPoints.Item.Size(140f, 30f);
+            _statusPoints.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            _statusPoints.Item.Size(VALUE_W, 30f);
             _statusChanceRow = TradeRow(ui, "gailv", "doc_skillforge_status_chance", 10f, 100f, v => SetStatusNumbers((int)Math.Round(v / 5f) * 5, Draft.StatusSec));
             _statusSecRow = TradeRow(ui, "chixushijian", "doc_skillforge_status_sec", 0.5f, 10f, v => SetStatusNumbers(Draft.StatusChance, (float)Math.Round(v * 2f) / 2f));
             _stackLabel = FormLabel(ui, $"{Icon("diejiacengshu")} {GameTool.LS("doc_skillforge_status_stack")}", TAB_TRADE);
-            _stackToggle = P3(ui.AddToggle(FormCtrlX + 30f, _top, false));
+            _stackToggle = P3(ui.AddToggle(ToggleX, _top, false));
             _stackPoints = P3(ui.AddText(ValueX, _top, ""));
-            _stackPoints.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            _stackPoints.Item.Size(140f, 30f);
+            _stackPoints.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            _stackPoints.Item.Size(VALUE_W, 30f);
             _stackToggle.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetStatusStack((bool)v)) });
             _sealLabel = FormLabel(ui, $"{Icon("zhandouxiaoguo")} {GameTool.LS("doc_skillforge_seal")}", TAB_TRADE);
-            _sealSelect = P3(ui.AddSelect(FormCtrlX + 100f, _top, SEALS.Select(k => $"{ForgeUIHelper.SealText(k)} (x{ForgeFormula.SealPrice(k):0.##})").ToArray(), 0).Size(200f, 30f));
+            _sealSelect = P3(ui.AddSelect(CtrlX, _top, SEALS.Select(k => $"{ForgeUIHelper.SealText(k)} (x{ForgeFormula.SealPrice(k):0.##})").ToArray(), 0).Size(CTRL_W, 30f));
             _sealSelect.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetSealKind((int)v)) });
             // a damage status: time between two ticks, damage added to each tick (flat, % of attack)
             var cfg = ForgeFormula.Cfg;
@@ -1317,51 +1354,45 @@ namespace MOD_rLvJjS.Mod
             _dotFlatRow = TradeRow(ui, "shanghaiweili", "doc_skillforge_dot_flat", cfg.DotFlatMin, cfg.DotFlatMax, v => SetDotNumbers(Draft.StatusTickMs, (int)Math.Round(v / 10f) * 10, Draft.StatusAtkPercent));
             _dotAtkRow = TradeRow(ui, "gongji", "doc_skillforge_dot_atk", cfg.DotAtkPercentMin, cfg.DotAtkPercentMax, v => SetDotNumbers(Draft.StatusTickMs, Draft.StatusFlat, (float)Math.Round(v * 4f) / 4f));
 
-            _boostTitle = P3(ui.AddText(FormLabelX + 60f, _top, ""));
-            _boostTitle.Align(TextAnchor.MiddleCenter).Format(Color.black, 15);
-            _boostTitle.Item.Size(380f, 30f);
-            _boostTitle.Set(Title("shanghaiweili", GameTool.LS("doc_skillforge_boosts")));
+            _boostTitle = new ForgeLook.Section(ui, _left + 10f, FORM_W - 20f, Title("shanghaiweili", GameTool.LS("doc_skillforge_boosts")), x => P3(x));
             foreach (var b in BOOSTS)
             {
                 var key = (string)b[0];
                 var row = new ParamRow
                 {
                     Label = FormLabel(ui, $"{Icon(BoostIcon(key))} {GameTool.LS((string)b[1])}", TAB_TRADE),
-                    Slider = P3(ui.AddSlider(FormCtrlX + 95f, _top, (float)b[2], (float)b[3], (float)b[2])),
+                    Slider = P3(FormSlider(ui.AddSlider(CtrlX, _top, (float)b[2], (float)b[3], (float)b[2]))),
                     Value = P3(ui.AddText(ValueX, _top, "")),
                 };
-                row.Value.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-                row.Value.Item.Size(140f, 30f);
+                row.Value.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+                row.Value.Item.Size(VALUE_W, 30f);
                 row.Slider.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetBoost(key, Convert.ToSingle(v))) });
                 _rows[key] = row;
             }
             _desperateLabel = FormLabel(ui, $"{Icon("huixin")} {GameTool.LS("doc_skillforge_b_desperate")}", TAB_TRADE);
-            _desperateToggle = P3(ui.AddToggle(FormCtrlX + 30f, _top, false));
+            _desperateToggle = P3(ui.AddToggle(ToggleX, _top, false));
             _desperatePoints = P3(ui.AddText(ValueX, _top, ""));
-            _desperatePoints.Align(TextAnchor.MiddleLeft).Format(Color.black, 14, FontStyle.Bold);
-            _desperatePoints.Item.Size(140f, 30f);
+            _desperatePoints.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 14);
+            _desperatePoints.Item.Size(VALUE_W, 30f);
             _desperateToggle.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetBoost("Desperate", (bool)v ? 1f : 0f)) });
 
-            _flawTitle = P3(ui.AddText(FormLabelX + 60f, _top, ""));
-            _flawTitle.Align(TextAnchor.MiddleCenter).Format(Color.black, 15);
-            _flawTitle.Item.Size(380f, 30f);
-            _flawTitle.Set(Title("huixin", GameTool.LS("doc_skillforge_flaws")));
+            _flawTitle = new ForgeLook.Section(ui, _left + 10f, FORM_W - 20f, Title("huixin", GameTool.LS("doc_skillforge_flaws")), x => P3(x));
             foreach (var f in ForgeFormula.FLAWS)
             {
                 var flaw = f;
-                var label = P3(ui.AddText(FormLabelX - 95f, _top, ""));
-                label.Align(TextAnchor.MiddleRight).Format(new Color(0.35f, 0.24f, 0.13f), 13);
-                label.Item.Size(200f, 28f);
+                var label = P3(ui.AddText(LabelX, _top, ""));
+                label.Align(TextAnchor.MiddleLeft).Format(new Color(0.35f, 0.24f, 0.13f), 13);
+                label.Item.Size(240f, 28f);
                 label.Set(ForgeUIHelper.FlawText(f));
-                var toggle = P3(ui.AddToggle(FormCtrlX + 15f, _top, false));
+                var toggle = P3(ui.AddToggle(ToggleX, _top, false));
                 // a flaw that does nothing to the draft cannot be taken (FlawRelevance)
                 toggle.SetWork(new UIItemWork
                 {
                     ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => SetFlaw(flaw, (bool)v)),
                     EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => !_flawIdle.Contains(flaw)),
                 });
-                var points = P3(ui.AddText(FormCtrlX + 50f, _top, ""));
-                points.Align(TextAnchor.MiddleLeft).Format(Color.black, 13, FontStyle.Bold);
+                var points = P3(ui.AddText(ValueX, _top, ""));
+                points.Align(TextAnchor.MiddleLeft).Format(PanelKit.TEXT, 13);
                 points.Item.Size(60f, 28f);
                 _flawLabels[f] = label;
                 _flawToggles[f] = toggle;
@@ -1369,9 +1400,9 @@ namespace MOD_rLvJjS.Mod
             }
 
             // under the preview (its bottom: _top - 420), above the buttons
-            _tradeText = P3(ui.AddText(_right - 235f, _top - 505f, ""));
+            _tradeText = P3(ui.AddText(_right - SIDE_W / 2f, _top - SIDE_TOP - 34f - 85f, ""));
             _tradeText.Align(TextAnchor.UpperLeft, VerticalWrapMode.Truncate, HorizontalWrapMode.Wrap).Format(Color.black, 13);
-            _tradeText.Item.Size(390f, 150f);
+            _tradeText.Item.Size(376f, 170f);
             P3(ui.AddButton(_left + 110f, _bottom + 40f, () => ShowTab(TAB_SETTINGS), GameTool.LS("doc_skillforge_back_settings")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
             P3(ui.AddButton(_right - 110f, _bottom + 40f, () => ShowTab(TAB_SHOW), GameTool.LS("doc_skillforge_next_show")).Size(200f, 38f).Align(TextAnchor.MiddleCenter));
         }
@@ -1392,8 +1423,8 @@ namespace MOD_rLvJjS.Mod
                 r.Slider.Active(show);
                 r.Value.Active(show);
                 if (!show) return;
-                r.Label.Pos(FormLabelX - 95f, y);
-                r.Slider.Pos(FormCtrlX + 95f, y);
+                r.Label.Pos(LabelX, y);
+                r.Slider.Pos(CtrlX, y);
                 r.Value.Pos(ValueX, y);
                 y -= ROW;
             }
@@ -1403,8 +1434,8 @@ namespace MOD_rLvJjS.Mod
             PlaceHelp("status", hits, y);
             if (hits)
             {
-                _statusLabel.Pos(FormLabelX - 95f, y);
-                _statusSelect.Pos(FormCtrlX + 100f, y);
+                _statusLabel.Pos(LabelX, y);
+                _statusSelect.Pos(CtrlX, y);
                 _statusPoints.Pos(ValueX, y);
                 y -= ROW;
             }
@@ -1417,8 +1448,8 @@ namespace MOD_rLvJjS.Mod
             _stackPoints.Active(stackable);
             if (stackable)
             {
-                _stackLabel.Pos(FormLabelX - 95f, y);
-                _stackToggle.Pos(FormCtrlX + 15f, y);
+                _stackLabel.Pos(LabelX, y);
+                _stackToggle.Pos(ToggleX, y);
                 _stackPoints.Pos(ValueX, y);
                 y -= ROW;
             }
@@ -1427,8 +1458,8 @@ namespace MOD_rLvJjS.Mod
             _sealSelect.Active(seal);
             if (seal)
             {
-                _sealLabel.Pos(FormLabelX - 95f, y);
-                _sealSelect.Pos(FormCtrlX + 100f, y);
+                _sealLabel.Pos(LabelX, y);
+                _sealSelect.Pos(CtrlX, y);
                 y -= ROW;
             }
             var dot = status && ForgeFormula.IsDot(Draft.Status);
@@ -1437,6 +1468,8 @@ namespace MOD_rLvJjS.Mod
             Row(_dotFlatRow, dot);
             Row(_dotAtkRow, dot);
             y = PlaceShapes(TAB_TRADE, y, ROW);
+            _tradeStripes.Clear();
+            _tradeStripes.Rows(_top - 40f, y, ROW);
             // power options (attacks)
             _boostTitle.Active(attack);
             _desperateLabel.Active(attack);
@@ -1453,20 +1486,22 @@ namespace MOD_rLvJjS.Mod
             if (attack)
             {
                 y -= 6f;
-                _boostTitle.Pos(FormLabelX + 60f, y);
+                _boostTitle.Pos(y, ROW);
                 y -= ROW;
+                var first = y;
                 foreach (var b in BOOSTS)
                 {
                     var row = _rows[(string)b[0]];
-                    row.Label.Pos(FormLabelX - 95f, y);
-                    row.Slider.Pos(FormCtrlX + 95f, y);
+                    row.Label.Pos(LabelX, y);
+                    row.Slider.Pos(CtrlX, y);
                     row.Value.Pos(ValueX, y);
                     y -= ROW;
                 }
-                _desperateLabel.Pos(FormLabelX - 95f, y);
-                _desperateToggle.Pos(FormCtrlX + 15f, y);
+                _desperateLabel.Pos(LabelX, y);
+                _desperateToggle.Pos(ToggleX, y);
                 _desperatePoints.Pos(ValueX, y);
                 y -= ROW;
+                _tradeStripes.Rows(first, y, ROW);
             }
             // flaws: two columns
             _flawTitle.Active(flaws.Count > 0);
@@ -1474,7 +1509,7 @@ namespace MOD_rLvJjS.Mod
             if (flaws.Count > 0)
             {
                 y -= 6f;
-                _flawTitle.Pos(FormLabelX + 60f, y);
+                _flawTitle.Pos(y, ROW);
                 y -= ROW;
             }
             var i = 0;
@@ -1487,12 +1522,13 @@ namespace MOD_rLvJjS.Mod
                 if (!show) continue;
                 var col = i % 2;
                 var rowY = y - (i / 2) * (ROW - 6f);
-                // name | box | insight given back
-                _flawLabels[f].Pos(FormLabelX - 105f + col * FLAW_COL, rowY);
-                _flawToggles[f].Pos(FormCtrlX + 5f + col * FLAW_COL, rowY);
-                _flawPoints[f].Pos(FormCtrlX + 53f + col * FLAW_COL, rowY);
+                // box | name | insight given back
+                _flawToggles[f].Pos(_left + 28f + col * FLAW_COL, rowY);
+                _flawLabels[f].Pos(_left + 170f + col * FLAW_COL, rowY);
+                _flawPoints[f].Pos(_left + 325f + col * FLAW_COL, rowY);
                 i++;
             }
+            if (i > 0) _tradeStripes.Rows(y, y - (i + 1) / 2 * (ROW - 6f), ROW - 6f);
         }
 
         /// <summary>The status of the stage (page 3, tests): index in the select (0: none).</summary>
@@ -1813,14 +1849,15 @@ namespace MOD_rLvJjS.Mod
             _descInput.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((x, v) => { if (!_loading) DraftDesc = v?.ToString(); }) });
 
             // column B: what the martial art is (name, kind, realm, quality, insight, Dao Essence)
+            foreach (var x in AddPanelCard(ui, _left + COL_B, _top + PANEL_TOP, COL_B_W).Concat(AddPanelCard(ui, _left + COL_C, _top + PANEL_TOP, _right - _left - COL_C))) P4(x);
             P4(AddPanelTitle(ui, _left + COL_B, _top + PANEL_TOP, COL_B_W, "huafu", "doc_skillforge_panel_overview"));
-            _showText = P4(AddPanelText(ui, _left + COL_B, _top + PANEL_TOP - 20f, COL_B_W, PANEL_H));
+            _showText = P4(AddPanelText(ui, _left + COL_B, _top + PANEL_TOP - 24f, COL_B_W, PANEL_H));
             Help(ui, TAB_SHOW, "overview", _left + COL_B + COL_B_W - 20f, _top + PANEL_TOP);
-            Help(ui, TAB_SHOW, "combat", _right - 12f, _top + PANEL_TOP);
+            Help(ui, TAB_SHOW, "combat", _right - 20f, _top + PANEL_TOP);
             // column C: how it fights (damage, cooldown, MP, status, flaws, the cast of the preview)
-            var widthC = _right - _left - COL_C;
+            var widthC = _right - _left - COL_C - 8f;
             P4(AddPanelTitle(ui, _left + COL_C, _top + PANEL_TOP, widthC, "shanghaiweili", "doc_skillforge_panel_combat"));
-            _combatText = P4(AddPanelText(ui, _left + COL_C, _top + PANEL_TOP - 20f, widthC, PANEL_H));
+            _combatText = P4(AddPanelText(ui, _left + COL_C, _top + PANEL_TOP - 24f, widthC, PANEL_H));
             _showText.SetWork(new UIItemWork { UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x => { if (Tab == TAB_SHOW && Preview != null && Preview.SimRuns != _shownRuns) RefreshTexts(); }) });
 
             // band under B-C: the icon of the book = its base martial art (framed), then the notice (why it cannot be made)
@@ -1902,6 +1939,10 @@ namespace MOD_rLvJjS.Mod
             // the insight used is at the top of the window
             _settingsText?.Set(string.Join("\n", new[] { costLine, damageLine, SpecialLine(), triggerLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
             _tradeText?.Set(string.Join("\n", new[] { costLine, statusLine, boostLine, priceLine, flawLine, leftLine, error != null ? Paint(BAD, error) : "" }.Where(x => !string.IsNullOrEmpty(x))));
+            foreach (var m in new[] { _settingsMeter, _tradeMeter })
+                m?.Set(points, limit, $"{Icon("wuxing")} {GameTool.LS("doc_skillforge_points_short")} {points:0.#} / {limit:0.#}");
+            ForgeLook.Fit(_settingsText, 14);
+            ForgeLook.Fit(_tradeText, 13);
             RefreshPointTags();
             _essenceText?.Set(EssenceLine());
             if (Preview != null) _shownRuns = Preview.SimRuns;
@@ -1948,8 +1989,9 @@ namespace MOD_rLvJjS.Mod
                 foreach (var f in DraftFlaws) combat.Add($"   · {Paint(LABEL, FlawDetail(f))}");
             }
             _showText?.Set(string.Join("\n", overview));
-            _combatText?.Format(Color.black, combat.Count > 13 ? 11 : 13);
             _combatText?.Set(string.Join("\n", combat));
+            ForgeLook.Fit(_showText, 13);
+            ForgeLook.Fit(_combatText, 13);
             // the notice band: why it cannot be made, else what happens
             _noticeText?.Set(error != null ? Paint(BAD, $"{Icon("huixin")} {error}") : Paint(GOOD, GameTool.LS("doc_skillforge_ready")));
         }

@@ -22,6 +22,10 @@ One row per event or feature (`3844723387/ModProject/ModCode/ModMain/Mod/`), its
 
 ## Dao Insight
 
+Look of the windows (Dao Insight, Arts Fusion, Art library, manuals): `Helper/ForgeLook` on the colours of ModLib `PanelKit`
+- the picture of ModLib `WindowTheme.Cultivation` in place of the parchment, the pages in a rail left of the window
+(ModLib `UISideRail`), cards under the columns, flat list rows (the chosen one gold), section titles with a line, striped rows, labels left aligned, the insight as a bar under the preview.
+
 **Dao Insight** (Ngộ Pháp): button of the martial art tab of the player window, right of Unlearn. 4 pages:
 
 1. **Effect**: the comprehended effects filtered by the kind of martial art they suit (`ForgeFormula.SuitableTypes`: attack,

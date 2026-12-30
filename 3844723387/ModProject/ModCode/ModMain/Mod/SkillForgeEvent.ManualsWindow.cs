@@ -77,6 +77,7 @@ namespace MOD_rLvJjS.Mod
             {
                 DebugHelper.WriteLine($"Dao Insight: manuals rail: {ex.Message}");
             }
+            ForgeLook.Theme(WindowTheme.Cultivation);
         }
 
         /// <summary>A page: the group, where its manuals come from, the known forms then the others, a card each.</summary>

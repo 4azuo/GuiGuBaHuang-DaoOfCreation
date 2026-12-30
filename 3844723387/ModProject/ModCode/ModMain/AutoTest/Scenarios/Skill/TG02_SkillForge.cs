@@ -192,7 +192,11 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                 }, 500)
                 .Step("page 2", c =>
                 {
-                    SkillForgeEvent.ShowTab(2);
+                    c.AssertEqual(4, SkillForgeEvent.Rail.Rows.Count, "the rail: a row a page");
+                    c.AssertEqual(0, SkillForgeEvent.Rail.Selected, "the rail: page 1 chosen");
+                    SkillForgeEvent.Rail.Click(1);
+                    c.AssertEqual(2, SkillForgeEvent.Tab, "a click on the rail shows page 2");
+                    c.AssertEqual(1, SkillForgeEvent.Rail.Selected, "the rail: page 2 chosen");
                     c.Info($"figures: {SkillForgeEvent.Preview.FiguresInfo}");
                     c.Assert(SkillForgeEvent.Preview.HasFigures, "the player's battle model and a target NPC's on the arena");
                 }, 800);

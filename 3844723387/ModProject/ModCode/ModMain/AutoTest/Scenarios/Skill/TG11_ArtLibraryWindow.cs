@@ -140,6 +140,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(spell != null && spell.EndsWith("(1)"), $"the arts of a kind after its name: {spell}");
                     var attack = SkillForgeEvent.LibraryFilterText("kind", 1);
                     c.Assert(attack != null && attack.EndsWith("(0)"), $"a kind without art: {attack}");
+                    c.Assert(SkillForgeEvent.LibraryInfoInside, "the text of the art inside its card");
                     c.Snap("all-arts");
                     c.Assert(SkillForgeEvent.ClickLikeArt(), "liked");
                 }, 1500)
@@ -162,7 +163,8 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(d != null && d.Name == THEIRS && SkillForgeEvent.Instance.Drafts.Contains(d), "a draft of the art");
                     c.Snap("learnt");
                     g.ui.CloseUI(UIType.CheckPopup);
-                    SkillForgeEvent.ShowLibraryTab(SkillForgeEvent.LIB_TAB_LIKED);
+                    SkillForgeEvent.LibraryRail.Click(SkillForgeEvent.LIB_TAB_LIKED);
+                    c.AssertEqual(SkillForgeEvent.LIB_TAB_LIKED, SkillForgeEvent.LibraryRail.Selected, "the rail: the liked arts chosen");
                 }, 800)
                 .Wait("liked arts", c => SkillForgeEvent.LibraryIdle && SkillForgeEvent.LibraryTab == SkillForgeEvent.LIB_TAB_LIKED && SkillForgeEvent.SelectedArt?.Detailed == true, 20000)
                 .Step("liked arts", c =>
@@ -172,6 +174,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.Assert(SkillForgeEvent.LibraryLiked && !SkillForgeEvent.LibraryMine, "liked, another's");
                     var site = (FakeSite)c.Bag["site"];
                     lock (site.Requests) c.AssertEqual("/api/integrate/tol/v1/arts/facets?liked=1", site.Routed.LastOrDefault(), "the numbers of the liked arts");
+                    c.Assert(SkillForgeEvent.LibraryInfoInside, "the text of the art inside its card");
                     c.Snap("liked-arts");
                     SkillForgeEvent.ShowLibraryTab(true);
                 }, 800)
@@ -183,6 +186,7 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     c.AssertEqual("/api/integrate/tol/v1/arts/42", reqs.Last().path, "my art's page");
                     c.Assert(SkillForgeEvent.LibraryEditShown && SkillForgeEvent.LibraryEditName == MINE, $"the author's fields, with its name: {SkillForgeEvent.LibraryEditName}");
                     c.Assert(!SkillForgeEvent.ClickLikeArt(), "one's own art is not liked");
+                    c.Assert(SkillForgeEvent.LibraryInfoInside, "the text of the art inside its card");
                     c.Snap("my-arts");
                     c.Assert(SkillForgeEvent.ClickSaveArt("Renamed Art", "A new description"), "saved");
                 }, 800)

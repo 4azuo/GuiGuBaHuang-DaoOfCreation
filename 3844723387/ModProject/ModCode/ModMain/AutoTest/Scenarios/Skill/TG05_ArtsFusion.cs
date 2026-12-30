@@ -93,7 +93,9 @@ namespace MOD_rLvJjS.AutoTest.Scenarios.Skill
                     // step 1: the first martial art; step 2: only those of its kind; step 3: the fusion
                     SkillForgeEvent.Pick(list.FindIndex(x => x.SoleId == a?.SoleId));
                     c.AssertEqual(1, SkillForgeEvent.FusionStep, "step 1");
-                    SkillForgeEvent.ShowFusionStep(2);
+                    SkillForgeEvent.FusionRail.Click(1);
+                    c.AssertEqual(2, SkillForgeEvent.FusionStep, "a click on the rail shows step 2");
+                    c.AssertEqual(1, SkillForgeEvent.FusionRail.Selected, "the rail: step 2 chosen");
                     var second = SkillForgeEvent.FusionList;
                     c.Assert(second.All(x => x.MartialType == a.MartialType && x.SoleId != a.SoleId), "step 2 lists the martial arts of the kind of the first");
                     SkillForgeEvent.Pick(second.FindIndex(x => x.SoleId == b?.SoleId));

@@ -58,7 +58,8 @@ namespace MOD_rLvJjS.Mod
         private static bool _backToDrafts;
         private static float _ll, _lr, _lt, _lb;
         private static readonly List<UIItemButton> _libRows = new List<UIItemButton>();
-        private static readonly List<UIItemButton> _libTabs = new List<UIItemButton>();
+        /// <summary>The lists (LIB_TAB_*), left of the window.</summary>
+        public static UISideRail LibraryRail { get; private set; }
         private static UIItemInput _libSearch, _libName, _libDesc;
         private static UIItemSelect _libKind, _libElement, _libPattern, _libStatus, _libRealm, _libSort;
         private static UIItemText _libInfo, _libPage, _libNameLabel, _libDescLabel;
@@ -133,21 +134,19 @@ namespace MOD_rLvJjS.Mod
             var ui = LibraryWindow = new UICustom1(GameTool.LS("doc_web_title"), GameTool.LS("doc_lib_back"), () => CloseLibrary(true));
             _ll = ui.Columns[ui.FirstCol];
             _lr = ui.Columns[ui.LastCol];
-            _lt = ui.Rows[ui.FirstRow];
+            _lt = ui.Rows[ui.FirstRow] + ForgeLook.TOP_UP;
             _lb = ui.Rows[ui.LastRow];
             _libRows.Clear();
-            _libTabs.Clear();
             _libFilters.Clear();
             var brown = new Color(0.35f, 0.24f, 0.13f);
 
-            // the three lists (top left)
+            // the three lists in a rail left of the window
             var tabKeys = new[] { "doc_lib_tab_all", "doc_lib_tab_mine", "doc_lib_tab_liked" };
-            for (var i = 0; i < tabKeys.Length; i++)
-            {
-                var tab = i;
-                _libTabs.Add(ui.AddButton(_ll + 80f + i * 135f, _lt + 4f, () => ShowLibraryTab(tab), GameTool.LS(tabKeys[i])).Size(130f, 34f).Align(TextAnchor.MiddleCenter).Format(Color.black, 14));
-            }
+            LibraryRail = ForgeLook.Rail(ui, GameTool.LS("doc_web_title"), tabKeys.Select(k => GameTool.LS(k)), ShowLibraryTab);
 
+            // the cards under the list and the art
+            ForgeLook.Card(ui, _ll, _lt - 20f, 330f, _lt - 20f - (_lb + 68f));
+            ForgeLook.Card(ui, _lr - 402f, _lt - 20f, 402f, _lt - 20f - (_lb + 68f));
             // column 1: search, order, the arts of the page
             var listX = _ll + 165f;
             _libSearch = ui.AddInput(listX - 45f, _lt - 40f, "").Size(210f, 30f);
@@ -163,7 +162,7 @@ namespace MOD_rLvJjS.Mod
             for (var i = 0; i < rows; i++)
             {
                 var index = i;
-                _libRows.Add(ui.AddButton(listX, firstY - i * rowH, () => SelectArt(index), "").Size(300f, 31f).Format(Color.black, 13));
+                _libRows.Add(ForgeLook.Flat(ui.AddButton(listX, firstY - i * rowH, () => SelectArt(index), ""), 300f, 30f));
             }
             var navY = firstY - rows * rowH - 4f;
             _libPrev = ui.AddButton(listX - 115f, navY, () => LoadLibrary(LibraryFilter.Page - 1), "<").Size(60f, 30f).Align(TextAnchor.MiddleCenter);
@@ -175,22 +174,19 @@ namespace MOD_rLvJjS.Mod
             _libNext.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => !_libBusy && LibraryMore) });
 
             // column 2: the filters, the preview of the selected art's effect
-            var fx = _ll + 430f;
+            var fx = _ll + 418f;
             _libKind = LibraryFilterSelect(ui, fx, _lt - 40f, "kind", ArtLibrary.KINDS, "doc_lib_all_kinds", ArtLibrary.KINDS.Select(k => TypeName(ArtLibrary.MartialTypeOf(k))));
-            _libElement = LibraryFilterSelect(ui, fx + 135f, _lt - 40f, "element", ArtLibrary.ELEMENTS, "doc_lib_all_elements", ArtLibrary.ELEMENTS.Select(e => GameTool.LS($"doc_lib_el_{e}")));
-            _libPattern = LibraryFilterSelect(ui, fx + 270f, _lt - 40f, "pattern", ArtLibrary.PATTERNS, "doc_lib_all_patterns", ArtLibrary.PATTERNS.Select(p => GameTool.LS($"doc_skillforge_pattern_{p.ToLowerInvariant()}")));
+            _libElement = LibraryFilterSelect(ui, fx + 145f, _lt - 40f, "element", ArtLibrary.ELEMENTS, "doc_lib_all_elements", ArtLibrary.ELEMENTS.Select(e => GameTool.LS($"doc_lib_el_{e}")));
+            _libPattern = LibraryFilterSelect(ui, fx + 290f, _lt - 40f, "pattern", ArtLibrary.PATTERNS, "doc_lib_all_patterns", ArtLibrary.PATTERNS.Select(p => GameTool.LS($"doc_skillforge_pattern_{p.ToLowerInvariant()}")));
             _libStatus = LibraryFilterSelect(ui, fx, _lt - 76f, "status", ArtLibrary.STATUSES, "doc_lib_all_statuses", ArtLibrary.STATUSES.Select(s => GameTool.LS($"doc_skillforge_status_{s.ToLowerInvariant()}")));
             var realms = Enumerable.Range(1, ArtLibrary.MAX_REALM).ToArray();
-            _libRealm = LibraryFilterSelect(ui, fx + 135f, _lt - 76f, "realm", realms.Select(r => r.ToString()).ToArray(), "doc_lib_all_realms", realms.Select(r => LocalTextHelper.LSF("doc_lib_realm_n", r)));
-            var size = Math.Max(160f, Math.Min(380f, (_lt - 110f) - (_lb + 80f)));
-            Preview = new EffectPreview(ui.UI.canvas.transform, new Vector2(_ll + 565f, _lt - 110f - size / 2f), size);
+            _libRealm = LibraryFilterSelect(ui, fx + 145f, _lt - 76f, "realm", realms.Select(r => r.ToString()).ToArray(), "doc_lib_all_realms", realms.Select(r => LocalTextHelper.LSF("doc_lib_realm_n", r)));
+            var size = Math.Max(160f, Math.Min(430f, (_lt - 110f) - (_lb + 80f)));
+            Preview = new EffectPreview(ui.UI.canvas.transform, new Vector2(_ll + 563f, _lt - 110f - size / 2f), size);
 
             // column 3: the art, its author's changes (the player's own art only)
-            var infoTop = _lt - 30f;
-            var infoBottom = _lb + 250f;
-            _libInfo = ui.AddText(_lr - 200f, (infoTop + infoBottom) / 2f, "");
+            _libInfo = ui.AddText(_lr - 200f, _lt - 200f, "");
             _libInfo.Align(TextAnchor.UpperLeft, VerticalWrapMode.Truncate, HorizontalWrapMode.Wrap).Format(Color.black, 14);
-            _libInfo.Item.Size(380f, infoTop - infoBottom);
             _libInfo.SetWork(new UIItemWork { UpdateAct = ActionHelper.WTracedAction<UIItemBase>(x => Preview?.Tick()) });
             _libNameLabel = ui.AddText(_lr - 355f, _lb + 215f, "");
             _libNameLabel.Align(TextAnchor.MiddleRight).Format(brown, 14);
@@ -219,7 +215,7 @@ namespace MOD_rLvJjS.Mod
             });
 
             // the bottom: open a copied link, like, learn
-            ui.AddButton(_ll + 350f, _lb + 40f, () => ClickDownload(), GameTool.LS("doc_lib_paste")).Size(200f, 38f).Align(TextAnchor.MiddleCenter)
+            ui.AddButton(_ll + 110f, _lb + 40f, () => ClickDownload(), GameTool.LS("doc_lib_paste")).Size(200f, 38f).Align(TextAnchor.MiddleCenter)
                 .SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => !Downloading) });
             _libLike = ui.AddButton(_lr - 350f, _lb + 40f, () => ClickLikeArt(), "").Size(200f, 38f).Align(TextAnchor.MiddleCenter);
             _libLike.SetWork(new UIItemWork
@@ -233,12 +229,13 @@ namespace MOD_rLvJjS.Mod
             _libLearn.SetWork(new UIItemWork { EnableAct = ActionHelper.WTracedFunc<UIItemBase, bool>(x => !Downloading && SelectedArt != null) });
             ui.IsAutoUpdate = true;
             ShowLibraryTab(LIB_TAB_ALL);
+            ForgeLook.Theme(WindowTheme.Cultivation);
         }
 
         private static UIItemSelect LibraryFilterSelect(UICustom1 ui, float x, float y, string group, string[] values, string allKey, IEnumerable<string> names)
         {
             var n = names.ToArray();
-            var s = ui.AddSelect(x, y, new[] { GameTool.LS(allKey) }.Concat(n).ToArray(), 0).Size(130f, 30f);
+            var s = ui.AddSelect(x, y, new[] { GameTool.LS(allKey) }.Concat(n).ToArray(), 0).Size(140f, 30f);
             s.SetWork(new UIItemWork { ChangeAct = ActionHelper.WTracedAction<UIItemBase, object>((item, v) => { if (!_libLoading) SearchLibrary(); }) });
             _libFilters.Add((s, group, values, n, allKey));
             return s;
@@ -281,11 +278,7 @@ namespace MOD_rLvJjS.Mod
         {
             if (LibraryWindow == null) return;
             LibraryTab = tab < LIB_TAB_ALL || tab > LIB_TAB_LIKED ? LIB_TAB_ALL : tab;
-            for (var i = 0; i < _libTabs.Count; i++)
-            {
-                var on = i == LibraryTab;
-                _libTabs[i].Format(on ? new Color(0.6f, 0.1f, 0.1f) : Color.black, 14, on ? FontStyle.Bold : FontStyle.Normal);
-            }
+            LibraryRail?.Select(LibraryTab);
             SearchLibrary();
         }
 
@@ -356,8 +349,8 @@ namespace MOD_rLvJjS.Mod
                 else _libFacetsWanted = false;
                 ShowLibraryList(a);
             });
-            if (asked) _libInfo.Set(GameTool.LS("doc_lib_loading"));
-            else _libInfo.Set(Paint(BAD, string.Format(GameTool.LS("doc_web_err_sync_off"), FouruWebsite.Account.DisplayName())));
+            if (asked) SetLibraryInfo(GameTool.LS("doc_lib_loading"));
+            else SetLibraryInfo(Paint(BAD, string.Format(GameTool.LS("doc_web_err_sync_off"), FouruWebsite.Account.DisplayName())));
             return asked;
         }
 
@@ -380,7 +373,7 @@ namespace MOD_rLvJjS.Mod
             }
             Preview?.Clear();
             ShowArtEdit();
-            _libInfo.Set(!a.Ok ? Paint(BAD, GameTool.LS(ArtLibrary.TextKey(a.Result)))
+            SetLibraryInfo(!a.Ok ? Paint(BAD, GameTool.LS(ArtLibrary.TextKey(a.Result)))
                 : GameTool.LS(LibraryTab == LIB_TAB_MINE ? "doc_lib_none_mine" : LibraryTab == LIB_TAB_LIKED ? "doc_lib_none_liked" : "doc_lib_none"));
         }
 
@@ -394,7 +387,7 @@ namespace MOD_rLvJjS.Mod
                 var art = LibraryArts[i];
                 var name = art.Hidden ? Paint(LABEL, $"({art.Name})") : art.Name;
                 btn.Set($"{Icon(TypeIcon(ArtLibrary.MartialTypeOf(art.Kind)))} {name}  {Paint(GOLD, "+" + art.Likes)}");
-                btn.Format(i == LibrarySelected ? new Color(0.55f, 0.1f, 0.1f) : Color.black, 13, i == LibrarySelected ? FontStyle.Bold : FontStyle.Normal);
+                ForgeLook.Choose(btn, i == LibrarySelected, 13);
                 if (i == LibrarySelected) glowAt = i;
                 btn.Active(true);
             }
@@ -431,7 +424,7 @@ namespace MOD_rLvJjS.Mod
                 if (now == null || now.Id != id) return;
                 if (!a.Ok || a.Art == null)
                 {
-                    _libInfo.Set(_libInfo.Get() + "\n\n" + Paint(BAD, GameTool.LS(ArtLibrary.TextKey(a.Result))));
+                    SetLibraryInfo(_libInfo.Get() + "\n\n" + Paint(BAD, GameTool.LS(ArtLibrary.TextKey(a.Result))));
                     return;
                 }
                 LibraryArts[LibrarySelected] = a.Art;
@@ -474,7 +467,7 @@ namespace MOD_rLvJjS.Mod
             if (art.Hidden) lines.Add(Paint(LABEL, GameTool.LS("doc_lib_hidden")));
             if (!art.StillValid) lines.Add(Paint(BAD, GameTool.LS("doc_lib_not_valid")));
             if (LibraryLiked) lines.Add(Paint(GOOD, GameTool.LS("doc_lib_liked")));
-            _libInfo.Set(string.Join("\n", lines));
+            SetLibraryInfo(string.Join("\n", lines));
         }
 
         /// <summary>The author's fields are shown (the player's own art selected).</summary>
@@ -482,6 +475,38 @@ namespace MOD_rLvJjS.Mod
 
         /// <summary>The name in the author's field.</summary>
         public static string LibraryEditName => _libName?.Item?.text;
+
+        /// <summary>The text of the right card as drawn lies in its box, above the name to change (the player's own art) (tests).</summary>
+        public static bool LibraryInfoInside
+        {
+            get
+            {
+                if (_libInfo == null) return false;
+                var twin = TextIconHelper.GetTwin(_libInfo.Item);
+                var drawn = UIHelper.GetWorldCorners(twin != null && twin.gameObject.activeSelf ? twin.rectTransform : _libInfo.Item.rectTransform);
+                var box = UIHelper.GetWorldCorners(_libInfo.Item.rectTransform);
+                var scale = Math.Abs(_libInfo.Item.rectTransform.lossyScale.y);
+                for (var i = 0; i < 4; i += 2)
+                    if (Math.Abs(drawn[i].x - box[i].x) > 2f * scale || Math.Abs(drawn[i].y - box[i].y) > 2f * scale) return false;
+                if (twin != null && twin.gameObject.activeSelf && twin.preferredHeight > _libInfo.Item.rectTransform.rect.height + 1f) return false;
+                return !_libName.IsActive() || box[0].y >= EdgesY(_libName).x;
+            }
+        }
+
+        /// <summary>
+        /// The text of the right card: down to its bottom, or above the name and the description to change (the player's own
+        /// art), its font as large as fits.
+        /// </summary>
+        private static void SetLibraryInfo(string text)
+        {
+            var top = _lt - 30f;
+            var bottom = LibraryMine && SelectedArt != null ? _lb + 242f : _lb + 76f;
+            // the label only: Size would also stretch its TextMeshPro twin (a child that already fills it)
+            _libInfo.Item.rectTransform.sizeDelta = new Vector2(380f, top - bottom);
+            _libInfo.Pos(_lr - 200f, (top + bottom) / 2f);
+            _libInfo.Set(text);
+            ForgeLook.Fit(_libInfo, 14);
+        }
 
         /// <summary>The author's fields shown for the player's own art, filled with its name and description.</summary>
         private static void ShowArtEdit()

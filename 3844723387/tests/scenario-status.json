@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T10:22:21",
+  "updatedAt": "2026-12-30T12:24:39",
   "counts": {
     "OK": 26,
     "NG": 1,
@@ -37,8 +37,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-24T10:22:21",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261224-101055",
+      "lastRun": "2026-12-30T12:24:39",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121415",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -81,8 +81,8 @@
       "feature": "SkillForgeEvent",
       "title": "Dao Insight: martial art tab button, 3 pages, arena preview, damage, create, refusals",
       "result": "OK",
-      "lastRun": "2026-12-24T09:58:06",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261224-094255",
+      "lastRun": "2026-12-30T12:24:39",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121415",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -296,7 +296,11 @@
         "TG-02-208": "OK",
         "TG-02-209": "OK",
         "TG-02-210": "OK",
-        "TG-02-211": "OK"
+        "TG-02-211": "OK",
+        "TG-02-212": "OK",
+        "TG-02-213": "OK",
+        "TG-02-214": "OK",
+        "TG-02-215": "OK"
       }
     },
     {
@@ -1018,8 +1022,8 @@
       "feature": "SkillForgeEvent",
       "title": "Arts Fusion: locked, story, fuse two martial arts with their stages",
       "result": "OK",
-      "lastRun": "2026-12-24T09:58:06",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261224-094255",
+      "lastRun": "2026-12-30T12:24:39",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121415",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -1078,7 +1082,9 @@
         "TG-05-53": "OK",
         "TG-05-54": "OK",
         "TG-05-55": "OK",
-        "TG-05-56": "OK"
+        "TG-05-56": "OK",
+        "TG-05-57": "OK",
+        "TG-05-58": "OK"
       }
     },
     {
@@ -1125,8 +1131,8 @@
       "feature": "SkillForgeEvent",
       "title": "Manuals: forms learnt from items, city shop, boss drops",
       "result": "OK",
-      "lastRun": "2026-12-24T10:22:21",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261224-101055",
+      "lastRun": "2026-12-30T12:24:39",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121415",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -1301,8 +1307,8 @@
       "feature": "SkillForgeEvent",
       "title": "Art library window: browse, search, learn, like, change, redesign and delete one's own arts",
       "result": "OK",
-      "lastRun": "2026-12-24T09:58:06",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261224-094255",
+      "lastRun": "2026-12-30T12:24:39",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121415",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -1362,7 +1368,11 @@
         "TG-11-54": "OK",
         "TG-11-55": "OK",
         "TG-11-56": "OK",
-        "TG-11-57": "OK"
+        "TG-11-57": "OK",
+        "TG-11-58": "OK",
+        "TG-11-59": "OK",
+        "TG-11-60": "OK",
+        "TG-11-61": "OK"
       }
     },
     {
